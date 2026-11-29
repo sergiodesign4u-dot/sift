@@ -220,7 +220,54 @@
      of a brief) would paint over it while the page scrolls. The bottom tabs come last and need none. */
   --layer-shell: 1;
 
-  --ease: cubic-bezier(0.22,1,0.36,1);   /* technical decision. Ease out, restrained */
+  /* --- motion. Stage 11 Step 2. Source: design/kit/docs/motion.md (census, moment inventory,
+         table C). Every movement does one of three jobs: CONNECTION (where did this come from),
+         STATUS (is it still working), RESPONSE (was my action taken). A token here exists because
+         a row of the inventory asks for it, and it says which.
+
+     NO THEME PAIR, and that is said, not forgotten: the :root / [data-theme="light"] pair is a
+     property of the semantic level, that is of colour. A duration and a curve do not change with
+     the theme, exactly like a width (Stage 10).
+
+     TWO DURATIONS, NOT THREE. The ladder is fast (RESPONSE), base (a change inside a component),
+     slow (the appearance of a large element). Every appearance of a large element in the
+     inventory (C2 the filter panel, C5 the dialog over the brief, C6 the theme picker) waits for
+     a state that does not exist yet (backlog A11-1, A11-4, A11-5), so no existing moment reads a
+     slow duration, and a token nobody reads fails the idle check. Three is a ceiling, not a quota.
+     --dur-slow is born with the first of those states, with its inventory row. --- */
+  --dur-fast: 120ms;   /* RESPONSE: hover, press, a check, a chip turning on (inventory B2, R1 to R22).
+                          The census found one job on two numbers, 150 (16 slots: the controls) and
+                          120 (6 slots: the rows). One job, one number: the lower one, because a
+                          response slower than about 150 ms no longer reads as an answer, and 150
+                          sits on that line with no room for the press. Taken by every component at Step 3 */
+  --dur-base: 240ms;   /* a change inside a component: the selection bar arriving (C1), a band arriving
+                          (C7), a status resolving (S2, S4, S5). Twice the fast step, so the two jobs
+                          read as different when they stand side by side, and under the ~300 ms past
+                          which a wait deserves a STATUS of its own. No reference gave it: table C never
+                          supplies a duration. Read from Step 4 */
+
+  /* THREE CURVES. No spring and no overshoot by default: a bounce reads as "something went wrong"
+     in exactly the states where a person least wants that. */
+  --ease-standard: cubic-bezier(0.22,1,0.36,1);  /* most transitions, and every RESPONSE. The census's one
+                          curve (the former --ease, technical decision, Stage 07): 14 transitions ride on
+                          it today and no inventory row asked to change it */
+  --ease-enter:    cubic-bezier(0.16,1,0.3,1);   /* an arrival: a sharp start and a long settle, no overshoot.
+                          Table C, row C4 (a citation landing on its evidence, perplexity.ai measured).
+                          Read by C1 from Step 4, and by C4 when its state exists (A11-3) */
+  --ease-exit:     cubic-bezier(0.7,0,0.84,0);   /* a departure: the mirror of the enter curve, a slow start
+                          and a quick finish, so a leaving element does not linger. Derived by symmetry,
+                          no reference. Read by C1 leaving (the selection cleared), Step 4 */
+  --ease: var(--ease-standard);  /* TEMPORARY, Stage 11 Step 2 to Step 3: the name the 14 transitions of the
+                          census still read. It goes when Step 3 moves the last of them onto the tokens above */
+
+  /* TWO DISTANCES. A movement longer than about one and a half times the height of its element
+     stops reading as a connection and starts reading as travel. In rem, like every space. */
+  --move-sm: 0.25rem;  /* 4px. An arrival that says "this one": table C, row C4 (a 5px offset or a 5%
+                          scale toward the source), set on the 4px step of the spacing scale. Read by C4
+                          (A11-3) and C7, the band (Step 4) */
+  --move-md: 0.75rem;  /* 12px. The selection bar rising from the edge it lives on (C1): about a fifth of its
+                          own height (56px at 1280, 110px in two rows at 360, measured), short enough to read as "came from there". Read from Step 4 */
+
   --shadow-dark:  0 2px 4px var(--black-a40);   /* the one depth, on a dark ground */
   --shadow-light: 0 2px 4px var(--black-a12);   /* its light pair: on white a shadow is a hint, not a hole */
 
@@ -278,6 +325,37 @@
   --step-current-line: var(--grey-050);  /* LINE. The ring of the current phase in the phase strip: kit.css drew it in --porcelain, and no line role carries that step. 1 rule, 2.1 and 2.2. Step 7: 16.60 dark / 19.35 light on --bg-page */
   --text-accent:       var(--cyan-400);  /* INK. Born at round 3 (organisms), accepted at Step 6 as a role: the accent as ink where it marks "this is the product" or "you are here", 2 rules (the brand mark in the app header, the current bottom tab). Not --text-evidence, which A2 keeps for the citation alone. Same pair as --text-evidence, so the same ratios. Step 7: 9.13 dark / 6.27 light on --bg-page */
   --tier-mark:         var(--grey-700);  /* FILL. The square bullet of a tier feature on 0.0: kit.css drew it in --line-2, which became --line-control, a line role. A fill may not borrow a line role. 1 rule, decorative. Step 7: 1.76 dark / 2.83 light on --bg-surface, decorative */
+}
+
+/* ============================ LESS MOTION ============================
+   Stage 11 Step 2. A duty, not an option of the product, and it has ONE mechanism: the motion
+   tokens are redefined here, so every rule that reads var(--dur-*) or var(--move-*) obeys by
+   itself, the components Stage 12 has not written yet included, without knowing this block exists.
+   Thirty rules are not written; four values are.
+
+   WHY @media WORKS HERE AND DID NOT WITH var() AT STAGE 10. There we ASKED a media query about the
+   value of a custom property (min-width: var(--bp-shell-wide)), and a query is evaluated before the
+   cascade of custom properties, so it never matches. Here the query asks the system setting, which
+   it can read, and INSIDE it a custom property is REDEFINED, which is ordinary cascade. Asking and
+   redefining are different things, and confusing them is expensive.
+
+   1ms, not 0: a transition of 0s fires no transitionend, and a script waiting for that event would
+   wait forever. The distances go to 0: the element still arrives, in place. LESS MOTION NEVER
+   CANCELS A STATE: what appears still appears, only the movement goes.
+
+   NO SAFETY NET ON *, deliberately. The Stage 08 net (transition and animation none !important on
+   every element) came out of base.css at this step: placed first, it makes the reduce audit green
+   on an empty place, because under it no component that ignores the tokens can be seen. Step 5
+   audits without it, then decides whether it returns, last. What the override does not reach (a
+   @keyframes loop, a literal in a component, a move between documents) is listed in motion.md,
+   section 6. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --move-sm: 0px;
+    --move-md: 0px;
+  }
 }
 
 /* ============================ THE LIGHT PAIR ============================

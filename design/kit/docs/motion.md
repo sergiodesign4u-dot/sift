@@ -6,7 +6,7 @@ CONNECTION (where did this come from), STATUS (is it still working), RESPONSE (w
 A moment with none of the three is not here, and has no animation.*
 
 *Visible place: `design/kit/motion.html`, the fourth child of the Design System group, built at
-Step 2. Until then this file is read here and on the Step 1 review page.*
+Step 2: every section of this file has a section there, with live examples of each token.*
 
 *Internal document, English. No em dash anywhere in this file.*
 
@@ -15,7 +15,7 @@ Sections, in the order the stage fills them:
 1. The census: what moved before Stage 11 (Step 1)
 2. The moment inventory (Step 1)
 3. Character references, table C (Step 1)
-4. The register of durations and curves (Step 2)
+4. The register of durations, curves and distances, and less motion (Step 2)
 5. Tone, cross-document moves, the viewport point (Step 4)
 6. What the token override does not reach (Step 5)
 7. Screen to moments, the slice for Stage 12 (Step 6)
@@ -229,3 +229,85 @@ was taken from them.
 Two moments, not three, and that is the answer: C1 has no public source. Measured and not used:
 the Perplexity and Amplitude home pages (many durations, `transition: all` on Amplitude), because
 they were not one of the named moments.
+
+---
+
+## 4. The register of durations, curves and distances, and less motion
+
+Written to `design/system/tokens.css` at Step 2 (2026-11-28), on the PRIMITIVE level, beside the
+geometry, with an origin comment on each. **No theme pair**: the light pair is a property of the
+semantic level, that is of colour; a duration, a curve and a distance do not change with the
+theme, like a width at Stage 10. Shown live on `motion.html#durations`, `#curves`, `#distances`.
+
+### Durations: two, not three
+
+| Token | Value | Job | Why this number | Read by |
+|---|---|---|---|---|
+| `--dur-fast` | 120ms | RESPONSE | The census found one job on two numbers, 150 (16 slots, the controls) and 120 (6 slots, the rows). One job, one number, the lower: a response slower than about 150 ms no longer reads as an answer, and 150 sits on that line with no room for the press | R1 to R22, Step 3 |
+| `--dur-base` | 240ms | a change inside a component | Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a STATUS of its own. Table C supplies no duration, by rule | C1, C7, S2, S4, S5, Step 4 |
+| `--dur-slow` | **not introduced** | the appearance of a large element | Every such appearance (C2, C5, C6) is STATE NEEDED (A11-1, A11-4, A11-5); no existing moment reads it, and a token nobody reads fails the idle check | born with the first of those states |
+
+The skeleton's 1.4 s is the period of a loop, not a step of this ladder: under reduce a loop is not
+shortened (1 ms flickers), it stops. Whether the period becomes a token is decided at Step 5 with
+the loop's curve and property (table C row S1, S3: linear, on `transform`).
+
+### Curves: three, no spring
+
+| Token | Value | Where | Origin |
+|---|---|---|---|
+| `--ease-standard` | `cubic-bezier(0.22,1,0.36,1)` | most transitions, every RESPONSE | the census's one curve, the former `--ease` (technical decision, Stage 07); 14 transitions ride on it and no row asked to change it |
+| `--ease-enter` | `cubic-bezier(0.16,1,0.3,1)` | an arrival | **table C, row C4** (perplexity.ai, measured). Read by C1 at Step 4, by C4 with A11-3 |
+| `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure | the mirror of the enter curve, derived by symmetry, no reference. Read by C1 leaving, Step 4 |
+| `--ease` | `var(--ease-standard)` | - | **temporary alias**, Step 2 to Step 3: the name the 14 census transitions still read; removed when Step 3 moves the last |
+
+### Distances: two
+
+| Token | Value | Origin | Read by |
+|---|---|---|---|
+| `--move-sm` | 0.25rem (4px) | **table C, row C4**: a 5px offset or a 5% scale toward the source, set on the 4px step of the spacing scale | C4 (A11-3), C7, Step 4 |
+| `--move-md` | 0.75rem (12px) | the selection bar rising from its edge (C1): about a fifth of its own height (56px at 1280, 110px in two rows at 360, measured) | C1, Step 4 |
+
+### Less motion
+
+One mechanism: `@media (prefers-reduced-motion: reduce)` right after the `:root` block of
+`tokens.css` redefines `--dur-fast` and `--dur-base` to 1ms and `--move-sm` and `--move-md` to 0px.
+Every rule that reads them obeys by itself, the components of Stage 12 included. 1ms, not 0, so
+that `transitionend` still fires; 0px, so that an element still arrives, in place: **less motion
+never cancels a state**. The curves stay: a curve on 1ms moves nothing.
+
+Why `@media` works here and did not with `var()` at Stage 10: there a query was ASKED about the
+value of a custom property, and a query is evaluated before custom properties exist; here the
+query asks the system setting, and inside it a custom property is REDEFINED, which is ordinary
+cascade.
+
+**The safety net came out.** The Stage 08 rule in `base.css`, `*, *::before, *::after
+{ transition: none !important; animation: none !important }` under reduce, is gone. Step 5 audits
+without it and decides whether it returns, last. The page `motion.html#reduce` carries a switch that
+redefines the same tokens through a class on the root; the real check is the browser's emulation,
+at Step 5.
+
+---
+
+## 5. Tone, cross-document moves, the viewport point
+
+Filled at Step 4.
+
+---
+
+## 6. What the token override does not reach
+
+Declared now, so the idle check binds it; completed at Step 5. Two rows were closed at Step 2,
+because taking the net out would otherwise have left them moving under reduce.
+
+| What | Why the override does not reach it | Closed by | Status |
+|---|---|---|---|
+| the skeleton loop (S1, S3) | a `@keyframes` loop on 1ms turns a sweep into flicker | `skeleton.css`: `@media (prefers-reduced-motion: reduce) { .skel { animation: none } }`, the still bar; the bar stays | closed, Step 2 |
+| the anchor scroll (C4) | `scroll-behavior` has no duration | `base.css`: `html { scroll-behavior: auto }` under reduce | closed, Step 2 |
+| the 14 census transitions | a literal duration (150 or 120 ms) in the component file | Step 3 moves each onto `--dur-fast` | **open until Step 3**: under reduce these colour fades run 120 to 150 ms; colour only, no travel |
+| a move between documents | no transition reaches a navigation | the fork at Step 4 | none exists |
+
+---
+
+## 7. Screen to moments, the slice for Stage 12
+
+Filled at Step 6.

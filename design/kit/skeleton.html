@@ -24,8 +24,8 @@
   The page links ../system/index.css, the SAME entry point a product screen links: it is not a
   copy of the component, it is the component. This component is not interactive: the matrix has
   no forced states. Its one behaviour is the shimmer, which is running on this page. Under
-  prefers-reduced-motion base.css turns it off for the whole product; that state is NOT faked
-  here with a style attribute, it is described.
+  prefers-reduced-motion the bar's own rule in skeleton.css stops it (Stage 11 Step 2; until then
+  a net in base.css did); that state is NOT faked here with a style attribute, it is described.
 
   Bars are stacked by wrapping each in .u-full (base.css) inside a flex-wrap container. The group
   molecules .skelcard and .skelrow are declared in design/system/components/skeleton-card.css and
@@ -62,8 +62,9 @@
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
         <p class="kit-note">Not interactive: no hover, focus or pressed state. A skeleton is a placeholder. Its one behaviour is the
-          shimmer, and that stops entirely under prefers-reduced-motion, which base.css handles for the whole product in one
-          rule: <code class="kit-mono">animation: none !important</code>. This page does not fake the reduced-motion state with
+          shimmer, and that stops entirely under prefers-reduced-motion, by the bar's own rule in <code class="kit-mono">skeleton.css</code>:
+          the loop is replaced by the still bar, not sped up (a 1ms loop flickers), and the bar stays. Stage 11 Step 2 moved it there
+          from a net on every element in base.css; see <a href="motion.html#reduce">Motion, less motion</a>. This page does not fake the reduced-motion state with
           an inline style, so to see it, switch the system setting and reload: the bars then stand still.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
@@ -206,7 +207,7 @@
           <tr><td>width</td><td>a &middot; b &middot; c</td><td><b>Uneven, on purpose.</b> Equal bars read as a table; uneven ones read as lines of prose, which is what is coming</td></tr>
           <tr><td>shape</td><td>generic &middot; shaped like the real row</td><td><b>Where the arriving thing has a distinctive shape, the skeleton takes it.</b> On 2.2 the skeleton has the checkbox and rank columns of the theme card, so the wait promises what arrives</td></tr>
         </tbody></table></div>
-        <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> A skeleton is a placeholder. Its one behaviour is the shimmer, and that stops entirely under prefers-reduced-motion, which base.css handles for the whole product in one rule.</p>
+        <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> A skeleton is a placeholder. Its one behaviour is the shimmer, and that stops entirely under prefers-reduced-motion, by the bar's own rule in skeleton.css (Stage 11 Step 2).</p>
         <p class="kit-note">Four states are given to a component because it is interactive, not because a template has four cells. Faking one with a class the product does not carry (<code class="kit-mono">.is-hover</code>) would be the same defect as an invented role.</p>
       </section>
 
@@ -234,6 +235,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-28</td><td>Less motion moved into the bar's own file: under <code>prefers-reduced-motion</code> the loop stops by a rule in <code>skeleton.css</code>, because the net on every element in <code>base.css</code> came out. Nothing changes on screen in either setting</td><td><code>docs/decisions.md</code>, Stage 11 Step 2</td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The widths became a live matrix and the old Rule and anti-rule specimens became the Do and Do not cards</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>
           <tr><td>2026-08-19</td><td>Split out of the flat kit into <code>components/skeleton.css</code>, with its page, in the round that took all 17 atoms</td><td>commit <code>2353608</code></td></tr>
           <tr><td>2026-08-18</td><td>The skeleton, the theme-card skeleton and the loading skeleton were grown out of the colour layer into <code>kit.css</code></td><td>commit <code>d461e12</code></td></tr>

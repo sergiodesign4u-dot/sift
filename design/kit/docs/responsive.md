@@ -298,7 +298,7 @@ widths, 918 frames, 0 overflow, one carrier where there is navigation. Switch: 3
 
 **The product's width queries now: exactly the register.** Two `@media` on width, both
 `@media (min-width: 37.5rem)`, in `app-header.css` and `bottom-tabs.css`; 0 in a screen file. The
-product's third `@media`, `base.css:72`, asks for reduced motion, not width, and is not a point. Every other width answer is one of
+product's other `@media` ask for reduced motion, not width, and are not points: since Stage 11 Step 2 the token override in `tokens.css`, the anchor scroll in `base.css` and the still skeleton in `skeleton.css` (`motion.md`). Every other width answer is one of
 the 17 container queries above (15 rows of thresholds: the legal pair and the heading and note pair share theirs), or a fluid value.
 The seventeenth came at Step 6: the 6.1 brief composer (N4).
 

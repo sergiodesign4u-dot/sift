@@ -7,8 +7,11 @@
    item, grouped by source, under a head that is already real. What is known before the wait (the
    count, the recency, the rank) is shown as itself and never as a grey bar.
 
-   The shimmer stops entirely under prefers-reduced-motion, which base.css handles for the whole
-   product in one rule. Not interactive.
+   The shimmer stops entirely under prefers-reduced-motion, by the rule at the end of this file.
+   Until Stage 11 Step 2 base.css stopped it with a net on every element; the net is gone, and a
+   loop is the one thing the token override cannot fix: 1ms on a loop turns a sweep into flicker,
+   so under reduce the loop is replaced by the still bar, not sped up. The bar itself stays: less
+   motion never removes the wait. Its curve, property and period are Stage 11 Step 5. Not interactive.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 1): FLUID, and it already was. The three bar lengths
    are percentages of whatever holds them (64, 52 and 30), so a loading row keeps its proportions
    at any width with no threshold. Nothing changed here at Stage 10.
@@ -25,3 +28,4 @@
 .skel.b { width: 30%; height: 7px; }
 .skel.c { width: 64%; }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }

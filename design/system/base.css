@@ -1,6 +1,6 @@
 /* design/system/base.css - what belongs to no component.
 
-   The reset, the typographic ground, the one focus ring, the motion switch, and the two layout
+   The reset, the typographic ground, the one focus ring, the anchor scroll under less motion, and the two layout
    utilities. Everything here is either a rule on a bare element or a utility that exists so that
    a width or an alignment never has to be written as a contextual override of a component.
 
@@ -69,10 +69,12 @@ a { color: inherit; }
 /* The icon sprite carrier. It has no size and no ink of its own: it is a definitions block. */
 .sprite { position: absolute; width: 0; height: 0; }
 
+/* Less motion for the one thing here no token reaches: the smooth jump to an anchor (moment C4,
+   a citation chip carrying the eye to its evidence). scroll-behavior has no duration to redefine,
+   so it is switched off by name, on the one element that carries it. Everything that does have a
+   duration obeys the token override in tokens.css. Stage 11 Step 2 removed the safety net that
+   stood here since Stage 08 (transition and animation none !important on every element): placed
+   first, it hid every component that ignores the tokens. motion.md, section 6. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-    animation: none !important;
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 }
