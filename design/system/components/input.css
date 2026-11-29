@@ -1,5 +1,6 @@
 /* design/system/components/input.css - level 1, atom.
-   Reads: --bg-surface, --text-primary, --text-secondary, --line-control, --line-hover, --opacity-disabled, --ring-offset-wide
+   Reads: --bg-surface, --text-primary, --text-secondary, --line-control, --line-hover, --opacity-disabled, --ring-offset-wide,
+          --dur-fast, --ease-standard
    Page:  design/kit/input.html
    Stands on: 8 screens. 18 fields across the product: text 8, email 4, password 4, textarea 6, select 1, title-inline 2.
 
@@ -22,7 +23,7 @@
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: var(--type-sm);
-  transition: border-color .15s var(--ease);
+  transition: border-color var(--dur-fast) var(--ease-standard);   /* R4 hover, Stage 11 Step 3. Focus is the global ring, at once: the border does not change on focus. The error arrives with its document */
 }
 .input:hover { border-color: var(--line-hover); }
 .input::placeholder { color: var(--text-secondary); }

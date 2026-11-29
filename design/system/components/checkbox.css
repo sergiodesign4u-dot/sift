@@ -1,5 +1,6 @@
 /* design/system/components/checkbox.css - level 1, atom.
-   Reads: --bg-raised, --line-control, --line-hover, --bg-action, --text-on-action, --opacity-disabled
+   Reads: --bg-raised, --line-control, --line-hover, --bg-action, --text-on-action, --opacity-disabled,
+          --dur-fast, --ease-standard
    Page:  design/kit/checkbox.html
    Stands on: 2.0 Synthesis and 7.2 Data and privacy. 11 occurrences.
 
@@ -20,14 +21,19 @@
   border-radius: var(--radius-sm);
   background: var(--bg-raised);
   cursor: pointer; position: relative; flex: none;
-  transition: background-color .15s var(--ease), border-color .15s var(--ease);
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
 }
 .check:hover { border-color: var(--line-hover); }
 .check:checked { background: var(--bg-action); border-color: var(--bg-action); }
-.check:checked::after {
+/* The tick is drawn at rest and hidden, so it can fade in with the fill instead of popping at the
+   first frame while the fill is still on its way (R7, Stage 11 Step 3). Opacity only. */
+.check::after {
   content: ""; position: absolute; left: 5px; top: 2px;
   width: 4px; height: 8px;
   border: solid var(--text-on-action); border-width: 0 2px 2px 0;
   transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
 }
+.check:checked::after { opacity: 1; }
 .check[disabled] { opacity: var(--opacity-disabled); cursor: not-allowed; }

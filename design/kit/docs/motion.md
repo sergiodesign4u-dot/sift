@@ -16,9 +16,10 @@ Sections, in the order the stage fills them:
 2. The moment inventory (Step 1)
 3. Character references, table C (Step 1)
 4. The register of durations, curves and distances, and less motion (Step 2)
-5. Tone, cross-document moves, the viewport point (Step 4)
-6. What the token override does not reach (Step 5)
-7. Screen to moments, the slice for Stage 12 (Step 6)
+5. Components: motion on the states that exist (Step 3)
+6. Tone, cross-document moves, the viewport point (Step 4)
+7. What the token override does not reach (Step 5)
+8. Screen to moments, the slice for Stage 12 (Step 6)
 
 Screens are named by their IA node, as in `wireframes/_nav.js`.
 
@@ -288,13 +289,45 @@ at Step 5.
 
 ---
 
-## 5. Tone, cross-document moves, the viewport point
+## 5. Components: motion on the states that exist
+
+Step 3. Motion lands on a state Stage 08 already declared, in the component's own file, next to
+the state; the component is passed once, its css and its page's **Motion** sub-point together.
+Every transition reads `--dur-fast` and `--ease-standard`, names its properties (never `all`),
+and stands on the base selector, so the return to rest fades too. The focus ring (`outline`) is in
+no transition list: it appears at once (R23). Rounds go up the ladder, each opened by a roll-call of
+the full level from `inventory.md` and closed by N = M + K.
+
+### Round 1, atoms: 17 = 8 move + 9 do not
+
+| Atom | States in its css | Moments | What moves, on which state | Verdict |
+|---|---|---|---|---|
+| Button | hover, active, disabled, done form | R1, R2, R3 | hover and press: `background-color`, `border-color`, `color` (icon button: `color`). No scale on the press: it reads as a return. R3, the done form, is content and swaps at once: a fade would leave the label unreadable | moves |
+| Input | hover, disabled | R4 | hover: `border-color`. **Correction of the inventory:** R5 "focus border" does not exist; the border does not change on focus, the global ring does, at once (R23). The error is not painted by `input.css` and arrives with its document | moves |
+| Checkbox | hover, checked, disabled | R6, R7 | hover: `border-color`; check: `background-color`, `border-color`, and the tick by `opacity` 0 to 1, **new**: the tick is drawn at rest and hidden, so it fades with the fill instead of popping at the first frame | moves |
+| Filter chip | hover, on, disabled | R8, R9 | `color`, `border-color`, `background-color`, and the count's `color`, **new**: it snapped on "on" while the chip faded | moves |
+| Citation marker | hover (linked form) | R10 | `background-color`, `color`. The static index is a mark | moves |
+| Inline text link | hover | R11 | muted and text action: `color`. The plain underline appears at once: a yes-or-no mark, a fade on it reads as lag. Was 0 before the stage | moves |
+| List row link | hover | R12 | `background-color`; was 120 ms | moves |
+| Skeleton bar | the loop | S1, S3 | STATUS: the curve moved off the `--ease` alias to `--ease-standard`, the same curve; period and curve are Step 5; still under reduce since Step 2 | moves |
+| Drag handle | the cursor only | none | a cursor does not animate; the dragging state is A11-11 in the backlog | does not move: no animatable state |
+| Avatar | focus-visible | none | the ring is global and at once; the hover is empty on purpose | does not move: no state of its own to animate |
+| Field label, Confidence, Status tag, Rank, Icon slot, Scope line, Group heading | none | none | | do not move (7): not interactive |
+
+New motion in this round: two, both on `opacity` or `color`, each evening out a response that
+already existed (the checkbox tick, the chip count). Nothing was removed: every census transition
+on an atom had a row with a job. Measured by computed style at 360 and 1280, normally and under
+emulated reduce, on the eight atom pages and `motion.html#components`.
+
+---
+
+## 6. Tone, cross-document moves, the viewport point
 
 Filled at Step 4.
 
 ---
 
-## 6. What the token override does not reach
+## 7. What the token override does not reach
 
 Declared now, so the idle check binds it; completed at Step 5. Two rows were closed at Step 2,
 because taking the net out would otherwise have left them moving under reduce.
@@ -303,11 +336,11 @@ because taking the net out would otherwise have left them moving under reduce.
 |---|---|---|---|
 | the skeleton loop (S1, S3) | a `@keyframes` loop on 1ms turns a sweep into flicker | `skeleton.css`: `@media (prefers-reduced-motion: reduce) { .skel { animation: none } }`, the still bar; the bar stays | closed, Step 2 |
 | the anchor scroll (C4) | `scroll-behavior` has no duration | `base.css`: `html { scroll-behavior: auto }` under reduce | closed, Step 2 |
-| the 14 census transitions | a literal duration (150 or 120 ms) in the component file | Step 3 moves each onto `--dur-fast` | **open until Step 3**: under reduce these colour fades run 120 to 150 ms; colour only, no travel |
+| the 14 census transitions | a literal duration (150 or 120 ms) in the component file | Step 3 moves each onto `--dur-fast` | **7 closed at Step 3 round 1** (the atoms: Button 2, Input, Checkbox, Chip, Citation, List row link); **7 open** until rounds 2 and 3 (Theme card 2, Snippet, Source row, Brief row, Account shell, App header): under reduce those still run 120 to 150 ms, colour only |
 | a move between documents | no transition reaches a navigation | the fork at Step 4 | none exists |
 
 ---
 
-## 7. Screen to moments, the slice for Stage 12
+## 8. Screen to moments, the slice for Stage 12
 
 Filled at Step 6.

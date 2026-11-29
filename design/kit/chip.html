@@ -76,6 +76,15 @@
             </tbody>
           </table>
         </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">RESPONSE. The count fades with its chip: until Stage 11 its ink snapped on "on" while the rest of the chip faded.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>R8 hover</td><td><code>color</code>, <code>border-color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>R9 on</td><td><code>color</code>, <code>background-color</code>, <code>border-color</code>; the count its <code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><button class="chip" type="button" aria-pressed="false" onclick="this.classList.toggle('is-on');this.setAttribute('aria-pressed',this.classList.contains('is-on'))">Intercom <span class="chip-count">30</span></button> <button class="chip is-on" type="button" aria-pressed="true" onclick="this.classList.toggle('is-on');this.setAttribute('aria-pressed',this.classList.contains('is-on'))">CSV <span class="chip-count">12</span></button></div>
+        <p class="kit-note">Live. Hover, and click to turn a chip on or off. The click handler is the stand's: in the product the toolbar owns it. Every value is a token; the same curves, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="forms">
@@ -221,6 +230,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-21</td><td><code>.chip-count</code> is 11.5px again, as in <code>kit.css</code>, instead of <code>--type-2xs</code> (11px). Drift nobody approved, reverted</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The states became a live matrix drawn from the product's own rules; the snapshots moved to Technical as the measurement beside it</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>
           <tr><td>2026-08-19</td><td>Split out of the flat kit into <code>components/chip.css</code>, with its page among the 17 atoms</td><td>commit <code>2353608</code></td></tr>

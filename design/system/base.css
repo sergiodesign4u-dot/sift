@@ -74,7 +74,7 @@ a { color: inherit; }
    so it is switched off by name, on the one element that carries it. Everything that does have a
    duration obeys the token override in tokens.css. Stage 11 Step 2 removed the safety net that
    stood here since Stage 08 (transition and animation none !important on every element): placed
-   first, it hid every component that ignores the tokens. motion.md, section 6. */
+   first, it hid every component that ignores the tokens. motion.md, section 7. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

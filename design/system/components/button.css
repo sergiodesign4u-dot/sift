@@ -1,7 +1,8 @@
 /* design/system/components/button.css - level 1, atom.
 
    Reads: --bg-action, --bg-action-hover, --text-on-action, --text-primary, --text-secondary,
-          --line-control, --line-hover, --bg-hover, --opacity-disabled, --line-hairline
+          --line-control, --line-hover, --bg-hover, --opacity-disabled, --line-hairline,
+          --dur-fast, --ease-standard
    Page:  design/kit/button.html
    Stands on: every screen of the product. 67 filled, 33 outlined, 4 bare, 13 icon-only, 11 large,
           counted across all 38 wireframes.
@@ -14,6 +15,13 @@
    Every state is a token override and not a style. The filled hover used to be
    filter: brightness(1.08), which was the one state in this product written as a style; it is
    --bg-action-hover now, and the theme pair came with it.
+
+   MOTION (Stage 11 Step 3, round 1): RESPONSE, moments R1 hover and R2 press. The ground, the
+   line and the ink fade over --dur-fast on --ease-standard, written on the base selector so the
+   return to rest fades too. Nothing travels: no scale on the press, which reads as a return.
+   The done form (R3, "Quote copied") is content and swaps at once: a fade would leave the label
+   unreadable for its whole length. The focus ring is not in the list and appears at once.
+   Under less motion the token is 1ms (tokens.css).
 
    No em dash anywhere in this file.
 */
@@ -35,7 +43,7 @@
   cursor: pointer;
   border: 0;   /* kit.css:191 and :326. Only the outline emphasis draws a border. Reverted at Step 6 */
   background: transparent;
-  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 
 /* ---- emphasis: fill. One per zone, and it is the next move. ---- */
@@ -84,7 +92,7 @@
   color: var(--text-secondary);
   cursor: pointer;
   line-height: 1;
-  transition: color .15s var(--ease);
+  transition: color var(--dur-fast) var(--ease-standard);
 }
 .btn--icon:hover { color: var(--text-primary); }
 .btn--icon .ic { width: 16px; height: 16px; }

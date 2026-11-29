@@ -1,6 +1,6 @@
 /* design/system/components/chip.css - level 1, atom.
    Reads: --bg-surface, --bg-raised, --text-secondary, --text-primary, --line-control, --line-hover,
-          --opacity-disabled, --font-mono, --type-xs, --size-target, --space-2, --space-5, --radius-md, --ease
+          --opacity-disabled, --font-mono, --type-xs, --size-target, --space-2, --space-5, --radius-md, --dur-fast, --ease-standard
    Page:  design/kit/chip.html
    Stands on: in colour 2.0, 4.0, 4.1, 10 occurrences; in grey 2.0, 4.0, 4.1, 6.1 and 6.2,
           12 occurrences (6.1 and 6.2 "Add themes" is a ghost button in colour since Stage 08 Step 9).
@@ -26,11 +26,12 @@
   border: 1px solid var(--line-control);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: color .15s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease);
+  transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
 }
 .chip:hover { color: var(--text-primary); border-color: var(--line-hover); }
 .chip .ic { width: 14px; height: 14px; }
-.chip-count { font-family: var(--font-mono); font-size: 0.71875rem; /* kit.css:106. Reverted at Step 6 */ color: var(--text-secondary); }
+.chip-count { font-family: var(--font-mono); font-size: 0.71875rem; /* kit.css:106. Reverted at Step 6 */ color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-standard);   /* the count fades with its chip on R9, Stage 11 Step 3; it used to snap */ }
 .chip.is-on { color: var(--text-primary); background: var(--bg-raised); border-color: var(--line-hover); }
 .chip.is-on .chip-count { color: var(--text-primary); }
 .chip[disabled] { opacity: var(--opacity-disabled); cursor: not-allowed; }

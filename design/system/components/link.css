@@ -1,5 +1,5 @@
 /* design/system/components/link.css - level 1, atom.
-   Reads: --text-primary, --text-secondary
+   Reads: --text-primary, --text-secondary, --dur-fast, --ease-standard
    Page:  design/kit/link.html
    Stands on: 18 screens, 88 occurrences: the largest single group of controls in the product.
 
@@ -16,6 +16,9 @@
 .link { color: var(--text-primary); text-decoration: none; }
 .link:hover { text-decoration: underline; }
 .link--muted { color: var(--text-secondary); }
+/* R11, Stage 11 Step 3: the two forms whose ink changes fade it. The underline of the plain link
+   appears at once: it is a yes-or-no mark, and a fade on it reads as lag. */
+.link--muted, .link--action { transition: color var(--dur-fast) var(--ease-standard); }
 .link--muted:hover { color: var(--text-primary); }
 .link--action {
   display: inline-flex; align-items: center; min-height: var(--size-target);

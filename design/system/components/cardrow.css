@@ -1,5 +1,5 @@
 /* design/system/components/cardrow.css - level 1, atom.
-   Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --type-sm, --type-xs, --weight-medium, --space-1, --ease
+   Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --type-sm, --type-xs, --weight-medium, --space-1, --dur-fast, --ease-standard
    Page:  design/kit/cardrow.html
    Stands on: 7.0 Account. 3 occurrences, and the rollout needs it.
 
@@ -13,7 +13,7 @@
   display: block; padding: 0.9375rem var(--space-3);
   border-bottom: 1px solid var(--line-hairline);
   text-decoration: none; color: inherit;
-  transition: background-color .12s var(--ease);
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 .cardrow:hover { background: var(--bg-hover); }
 

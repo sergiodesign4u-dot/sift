@@ -1262,3 +1262,18 @@ The stage that makes the system move, and only where a movement does a job. The 
 | `motion.html` in Foundations after Responsive; the roadmap child Animation `done`, the group keeps `wip` (4/4) until Step 6 | The page exists, so it is reachable from every page; the stand is not done until the stage closes | Clearing `wip` now |
 | The owner reviewed the foundations on `motion.html` and kept them as they stand (2026-11-29): two durations, three curves, two distances, the override | The review sits at Step 2 on purpose: a change here costs one file and reaches every reader through `var()`; after Step 3 it costs every component and every stand page | Opening Step 3 before the review |
 
+### Step 3, round 1: the atoms
+
+| Decision | Why | Rejected |
+|---|---|---|
+| Roll-call of all 17 atoms before any css: 8 move, 9 do not, 8 + 9 = 17; shown to the owner and taken with "go" (2026-11-29) | The moment inventory is sorted by event; a component no moment names would not be seen | Working from the moment list alone |
+| Every atom transition reads `var(--dur-fast) var(--ease-standard)`, properties by name, on the base selector; `outline` is in no list | One job, one number; the return to rest must fade too; a fast Tab must never wait for the ring | Literals, `all`, a transition inside `:hover` |
+| The press moves colour only, no `scale` | It reads as a return (button.css since Stage 08); calm, not loud, and nothing in the job asks for travel | A 0.98 scale on press |
+| The done form "Quote copied" swaps at once | It is content; a fade leaves the label unreadable for its whole length | A cross-fade of the label |
+| The checkbox tick fades by `opacity`, drawn at rest and hidden | The fill faded over 120 ms while the tick popped at the first frame: one response in two tempos | Leaving the tick instant |
+| The chip count fades its `color` with its chip | It snapped on "on" while the chip faded | |
+| The plain link's underline appears at once; muted and text action fade their ink | An underline is a yes-or-no mark; a fade on it reads as lag. The link moved 0 before the stage (a gap of the census) | Animating `text-decoration-color` |
+| Inventory R5 "focus border" withdrawn on verification | `input.css` does not change the border on focus; the focus is the global ring, R23 | |
+| The skeleton loop moved off the `--ease` alias onto `--ease-standard` now | The same curve; the alias loses a reader in its own round. Period and curve stay Step 5 | Waiting for the last round |
+| On `motion.html#components` the slow switch redefines `--dur-fast` on that scene as `calc(var(--dur-base) * 3)` | The real components read the token, not a demo multiple; a property cannot read itself, and through the base step less motion still gives 3 ms | A literal 720ms, which would outlive a token change and ignore reduce |
+

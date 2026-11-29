@@ -390,7 +390,7 @@ curves, no spring: `--ease-standard`, `--ease-enter`, `--ease-exit`. Two distanc
 **Less motion is a token override.** Under `prefers-reduced-motion: reduce` the durations become
 1ms and the distances 0px in `tokens.css`; every rule that reads them obeys by itself. An element
 still arrives: only the movement goes. The safety net on every element was removed at Stage 11
-Step 2; what the override does not reach is a list in `motion.md`, section 6.
+Step 2; what the override does not reach is a list in `motion.md`, section 7.
 
 ## Elevation & Depth
 

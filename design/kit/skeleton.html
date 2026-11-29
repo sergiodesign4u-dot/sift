@@ -81,6 +81,12 @@
             </tbody>
           </table>
         </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">STATUS, a loop. The bars in the matrix above are live. The period and the curve are decided at Step 5; the curve moved off the temporary <code>--ease</code> alias onto <code>--ease-standard</code>, which is the same curve.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>S1, S3 waiting</td><td><code>background-position</code>, a 1.4 s infinite loop</td><td>1.4 s, not a token until Step 5</td><td><code>--ease-standard</code></td><td>stops: the still bar stays, by its own rule</td></tr>
+        </tbody></table></div>
+        <p class="kit-note">The token register and less motion are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="forms">
@@ -235,6 +241,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-29</td><td>The loop reads <code>--ease-standard</code> instead of the temporary <code>--ease</code> alias, the same curve; a Motion sub-point under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-28</td><td>Less motion moved into the bar's own file: under <code>prefers-reduced-motion</code> the loop stops by a rule in <code>skeleton.css</code>, because the net on every element in <code>base.css</code> came out. Nothing changes on screen in either setting</td><td><code>docs/decisions.md</code>, Stage 11 Step 2</td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The widths became a live matrix and the old Rule and anti-rule specimens became the Do and Do not cards</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>
           <tr><td>2026-08-19</td><td>Split out of the flat kit into <code>components/skeleton.css</code>, with its page, in the round that took all 17 atoms</td><td>commit <code>2353608</code></td></tr>
