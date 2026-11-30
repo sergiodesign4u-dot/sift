@@ -1,6 +1,6 @@
 /* design/system/components/legal-doc.css - level 3, organism.
    Reads: --line-hairline, --text-primary, --text-secondary, --font-mono, --size-target, --space-*, --type-*, --weight-strong, --leading-loose, --tracking-title,
-          --container-text
+          --container-text, --dur-fast, --ease-standard
    Page:  design/kit/legal-doc.html
    Stands on: 9.0, 9.1, 9.2. All three are still in grey: no colour screen carries this organism yet.
    One form: crumb, H1, meta, the TOC (molecule legal-toc), prose, related.
@@ -19,11 +19,15 @@
    the public column, which declares itself (public-doc.css). In the 45rem column it is 676px, so
    the rail never shows there and the contents stay in flow: 9.x takes the rail by standing in
    the wide column (.public-main--wide), which Stage 12 states on the screen.
+   MOTION (Stage 11 Step 3, round 3): RESPONSE, R22 hover. The crumb link's ink fades over
+   --dur-fast, the breadcrumb's answer; until Stage 11 it changed at once, a gap of the census.
+   The related links underline at once, like the plain link: a yes-or-no mark. The contents keep
+   the legal TOC molecule's own motion.
    No em dash anywhere in this file.
 */
 
 .legal-crumb { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: var(--space-8); }
-.legal-crumb a { color: var(--text-secondary); text-decoration: none; }
+.legal-crumb a { color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
 .legal-crumb a:hover { color: var(--text-primary); }
 .legal-meta { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-3); }
 .legal-prose { font-size: var(--type-legal); line-height: var(--leading-loose); color: var(--text-secondary); max-width: var(--container-text); }

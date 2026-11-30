@@ -1,6 +1,6 @@
 /* design/system/components/brief-row.css - level 2, molecule.
    Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary,
-          --weight-medium, --type-base, --space-*, --ease
+          --weight-medium, --type-base, --space-*, --dur-fast, --ease-standard
    Page:  design/kit/brief-row.html
    Stands on: 6.0. Shared 2 occurrences, draft 1.
    Contains: the status tag (.tag) and the outlined button (.btn--ghost).
@@ -16,6 +16,9 @@
    it, the title breaks in two under 430px of place (measured on 6.0), so below a 28rem place the
    actions take their own row and the buttons share it. The placer declares the container (the
    page column, screen-shell.css). Until Stage 10 this was a viewport query at 820.
+   MOTION (Stage 11 Step 3, round 2): RESPONSE, R17 hover. The row's ground fades over --dur-fast
+   (was 120 ms written in the file). The title's underline appears at once, like the plain link's:
+   a yes-or-no mark, and a fade on it reads as lag.
    No em dash anywhere in this file.
 */
 
@@ -23,7 +26,7 @@
   display: flex; align-items: center; gap: var(--space-5);
   padding: var(--space-6) var(--space-3);
   border-bottom: 1px solid var(--line-hairline);
-  transition: background .12s var(--ease);
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 .brief-row:hover { background: var(--bg-hover); }
 .brief-main { position: relative; flex: 1; min-width: 0; }

@@ -88,6 +88,14 @@
           </table>
         </div>
         <p class="kit-note">The words in the redacted mark, "name removed", come from the Stage 07 stand <code class="kit-mono">design/kit/kit.html</code>. <code class="kit-mono">voice/docs/microcopy.md</code> has no line for a redaction inside a snippet, and the voice glossary prefers "scrubbed" over "redact" [?].</p>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">RESPONSE. The whole snippet is the link, so the whole strip answers with its ground. Arriving here from a citation (C4) is the page's anchor scroll, which goes to <code>auto</code> under less motion.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>R15 hover</td><td><code>background-color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><a class="snippet" href="#motion"><div class="snippet-quote">"Took me three tries to understand I had to import feedback before anything would show up."</div><div class="snippet-meta"><span class="cite">3</span> Intercom &middot; 5 days ago &middot; Customer, SMB</div></a></div>
+        <p class="kit-note">Live. Hover the snippet. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="props">
@@ -195,7 +203,8 @@
           <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code> dark, <code>--grey-550</code> light</td><td>the meta line and the redaction</td></tr>
           <tr><td><code>--bg-raised</code></td><td><code>--grey-850</code> dark, <code>--grey-075</code> light</td><td>the ground of the redaction mark</td></tr>
           <tr><td><code>--font-mono</code>, <code>--type-sm</code>, <code>--type-2xs</code>, <code>--container-text</code></td><td>tokens.css</td><td>the meta face, the quote and meta sizes, the 52ch text measure</td></tr>
-          <tr><td><code>--space-3</code>, <code>--space-4</code>, <code>--radius-sm</code>, <code>--ease</code></td><td>tokens.css</td><td>side padding and the meta margin, the meta gap, the mark's corner, the transition</td></tr>
+          <tr><td><code>--space-3</code>, <code>--space-4</code>, <code>--radius-sm</code></td><td>tokens.css</td><td>side padding and the meta margin, the meta gap, the mark's corner</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground fade on hover; 1ms under less motion</td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--bg-hover</code></td><td>The ground lifts one step across the whole strip</td></tr>
@@ -227,6 +236,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the ground reads <code>--dur-fast</code> and <code>--ease-standard</code> instead of 120 ms, <code>background-color</code> by name; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the snippet quote reads <code>--container-text</code> (52ch, about 70 characters) instead of <code>--measure-prose</code> (92ch), which is deleted. No query. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/snippet.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>
           <tr><td>2026-08-18</td><td>Declared in the flat kit <code>design/kit/kit.css</code> at Stage 07 Step 3, with <code>.redacted</code>. The redacted form was accepted with its appearance taken from the mono meta line of the same snippet</td><td>commit <code>d461e12</code>; <code>design/kit/docs/inventory.md</code>, "Control without a form: every row closed"</td></tr>

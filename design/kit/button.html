@@ -293,6 +293,7 @@
           <tr><td><code>--line-hover</code>, <code>--bg-hover</code></td><td><code>--grey-400</code>, <code>--grey-900</code></td><td>outline and bare, under the pointer</td></tr>
           <tr><td><code>--line-focus</code></td><td>drawn once in base.css</td><td>the one focus ring the whole product uses. A component that redraws it is a second focus style</td></tr>
           <tr><td><code>--opacity-disabled</code></td><td>0.45 dark, 0.50 light</td><td>disabled. Not a colour</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the fade of ground, line and ink on hover and press; 1ms under less motion</td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token it reads</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--bg-action-hover</code> (fill), <code>--line-hover</code> and <code>--bg-hover</code> (outline, bare)</td><td>The ground and the line. Never the geometry: a border appearing on hover moves the neighbours by a pixel, and that is the jump</td></tr>

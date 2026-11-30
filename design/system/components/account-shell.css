@@ -1,5 +1,5 @@
 /* design/system/components/account-shell.css - level 3, organism.
-   Reads: --line-hairline, --bg-surface, --bg-page, --bg-action, --text-primary, --text-secondary, --font-mono, --radius-md, --radius-sm, --size-target, --space-*, --type-*, --weight-*, --tracking-caps, --ease
+   Reads: --line-hairline, --bg-surface, --bg-page, --bg-action, --text-primary, --text-secondary, --font-mono, --radius-md, --radius-sm, --size-target, --space-*, --type-*, --weight-*, --tracking-caps, --dur-fast, --ease-standard
    Page:  design/kit/account-shell.html
    Stands on: 7.0, 7.1, 7.2, 7.3. In colour: account.html (7.0) and account-data.html (7.2).
    One form: side nav plus panel. Per nav item: rest, hover, current.
@@ -13,13 +13,18 @@
    so it could not be 13rem there and the full width on its own row at once.
    The panel's own contents are molecules and are not redeclared: account-row, cardrow.
    NOT HERE: .cardrow-t and .cardrow-d, the list row link's zones (cardrow.css, since Step 6).
+   MOTION (Stage 11 Step 3, round 3): RESPONSE, R21 nav hover. The ink and the ground fade together
+   over --dur-fast on --ease-standard; they were 150 ms on the browser's curve and 120 ms on the
+   --ease alias, two numbers and two curves on one element. This file was the alias's last
+   reader, and the alias left tokens.css with it. The current item's rule (border-left-color) is
+   not in the list: it arrives with its document.
    No em dash anywhere in this file.
 */
 
 .acct-layout { display: flex; flex-direction: column; gap: var(--space-8); }
 .acct-nav { display: flex; flex-direction: column; gap: 0.125rem; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-2); }
 .acct-nav-home { display: flex; align-items: center; min-height: var(--size-target); padding: var(--space-1) var(--space-4); font-size: 0.75rem; font-weight: var(--weight-strong); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-primary); text-decoration: none; }
-.acct-nav-link { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); padding: var(--space-4); border-radius: var(--radius-sm); border-left: 2px solid transparent; font-size: var(--type-sm); color: var(--text-secondary); text-decoration: none; transition: color .15s, background .12s var(--ease); }
+.acct-nav-link { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); padding: var(--space-4); border-radius: var(--radius-sm); border-left: 2px solid transparent; font-size: var(--type-sm); color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
 .acct-nav-link:hover { color: var(--text-primary); background: var(--bg-page); /* a hover that goes darker than its surface: no state token carries it, so it reads the page ground. Accepted at Step 6 */ }
 .acct-nav-link.is-current { color: var(--text-primary); background: var(--bg-page); /* a hover that goes darker than its surface: no state token carries it, so it reads the page ground. Accepted at Step 6 */ border-left-color: var(--bg-action); }
 .acct-panel { flex: 1; min-width: 0; }

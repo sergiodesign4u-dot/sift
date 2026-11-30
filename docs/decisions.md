@@ -1277,3 +1277,30 @@ The stage that makes the system move, and only where a movement does a job. The 
 | The skeleton loop moved off the `--ease` alias onto `--ease-standard` now | The same curve; the alias loses a reader in its own round. Period and curve stay Step 5 | Waiting for the last round |
 | On `motion.html#components` the slow switch redefines `--dur-fast` on that scene as `calc(var(--dur-base) * 3)` | The real components read the token, not a demo multiple; a property cannot read itself, and through the base step less motion still gives 3 ms | A literal 720ms, which would outlive a token change and ignore reduce |
 
+### Step 3, round 2: the molecules
+
+| Decision | Why | Rejected |
+|---|---|---|
+| Roll-call of all 22 molecules before any css: 6 move, 16 do not, 6 + 16 = 22; shown to the owner and taken with "go" (2026-11-30) | Same rule as round 1: a molecule no moment names would not be seen | |
+| A molecule moves only on a state of its own; where the state is an atom's (Account row's checkbox, Toolbar's chips, Form field's input) it adds nothing | The atom already moves since round 1; a second transition on the parent would double the answer | |
+| Selection bar, Screen head, Notice band and Phase strip are not in Step 3 | Their motion is an arrival (C1, C7) or a status (S2): Step 4, by the tone of `voice.md` | Fading the selection bar now as a micro-interaction |
+| The theme card's selected strip fades in with the checkbox, on `box-shadow`, by the owner's decision on a paint property ("го", 2026-11-30) | The tick has faded since round 1 while the strip snapped: one select in two tempos. One row repaints per click, and there is no select-all in wireframes or design (grep: 0) | Leaving the strip instant |
+| At rest the strip is drawn `inset 2px 0 0 transparent` | Only the colour changes; from `none` the bar would also grow from 0 to 2px | Interpolating from `none` |
+| `background` in a transition list became `background-color` (Theme card, Snippet, Source row, Brief row) | The shorthand named every background longhand; only the colour changes | |
+| The brief title's underline appears at once | The plain link's rule from round 1: a yes-or-no mark | Animating `text-decoration-color` |
+| Breadcrumb and Legal TOC links fade their ink, new | They changed at once while the muted link atom faded the same change: a gap of the census | |
+| The Reads tables on the kit pages name `--dur-fast` and `--ease-standard`; the rows that read only `--ease` are gone (Cardrow and Skeleton from round 1 too) | Round 1 left the old token on two pages; a page that names a token its file no longer reads is drift | |
+
+### Step 3, round 3: the organisms, and Step 3 closed
+
+| Decision | Why | Rejected |
+|---|---|---|
+| Roll-call of all 12 organisms before any css: 3 move, 9 do not, 3 + 9 = 12; taken with "го" (2026-12-01) | Same rule as rounds 1 and 2 | |
+| The current tab (App header) and the current nav item (Account shell) are in no transition list; App header's `background` left its list | The current item arrives with a new document, so there is nothing to animate; on hover the tab's ground does not change | Keeping `background` in the list "for completeness" |
+| Account shell: `color` and `background-color` on one token and one curve | It was 150 ms on the browser's curve and 120 ms on the alias, on one element | |
+| The legal crumb link fades its ink, new; the related links underline at once | The breadcrumb's answer and the plain link's rule | |
+| Screen shell and Dialog are not in Step 3; Form and Bottom tabs do not move | C1, C5 and S4 are a connection and a status (Step 4); a busy button does not exist (A11-9); bottom tabs have no hover | |
+| The `--ease` alias removed from `tokens.css`, and from `DESIGN.md` and the kit pages that still named it (Checkbox, Input, Skeleton card, Account shell) | Its last reader, `account-shell.css`, moved; a token with no reader is a defect of the idle check. `design/concept/*.html` declare their own `--ease` and never read the system | Keeping it as a harmless synonym |
+| The patterns roll-call, which the pack puts before any css of Step 3, taken last: 2 = 0 + 2. An earlier note sent it to Step 4; withdrawn on reading the pack | Neither pattern declares a state; a chip re-filters in place with no job, and the one composition with a connection (C3, Load more) is a candidate with its state A11-2. So Step 4 part B starts empty | Inventing a pattern transition |
+| Step 3 closed at 53 = 17 + 36 (51 components, 2 patterns) | 20 transition declarations, all on `var(--dur-fast) var(--ease-standard)`, 0 `all`, 0 literal durations; the skeleton loop's 1.4 s period is Step 5 | |
+

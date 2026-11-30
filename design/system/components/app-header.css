@@ -1,7 +1,7 @@
 /* design/system/components/app-header.css - level 3, organism (shell).
    Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --text-accent, --bg-raised,
           --size-bar, --size-target, --type-sm, --weight-strong, --space-3, --space-5, --space-6,
-          --space-8, --radius-md
+          --space-8, --radius-md, --dur-fast, --ease-standard
    Page:  design/kit/app-header.html
    Stands on: 27 screens, canonical global 0.1 (inventory). In colour, 20 of them.
    Contains: .avatar, an atom with its own file (avatar.css).
@@ -35,6 +35,10 @@
    .brand and .spacer are this file's, and the public bar uses both (public-bar.css only sets the
    brand's ink on its own bar). Kept as literals, byte for byte, because no primitive equals them:
    the brand at 13px with 0.06em tracking, and the 2px gap between tabs.
+   MOTION (Stage 11 Step 3, round 3): RESPONSE, R20 tab hover. The ink fades over --dur-fast on
+   --ease-standard; it was 150 ms on the browser's default curve, beside the token. The ground is
+   not in the list: it changes only on the current tab, which arrives with its document. Below
+   37.5rem the tabs are not drawn and the bottom tabs, which have no hover, carry the sections.
    No em dash anywhere in this file.
 */
 
@@ -42,7 +46,7 @@
 .brand { display: flex; align-items: center; gap: var(--space-3); font-weight: var(--weight-strong); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8125rem; color: var(--text-primary); }
 .brand .mark { color: var(--text-accent); }
 .navtabs { display: none; gap: 0.125rem; }
-.navtabs a { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: var(--type-sm); color: var(--text-secondary); text-decoration: none; padding: 0 var(--space-5); border-radius: var(--radius-md); transition: color .15s, background .15s; }
+.navtabs a { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: var(--type-sm); color: var(--text-secondary); text-decoration: none; padding: 0 var(--space-5); border-radius: var(--radius-md); transition: color var(--dur-fast) var(--ease-standard); }
 .navtabs a:hover { color: var(--text-primary); }
 .navtabs a.active { color: var(--text-primary); background: var(--bg-raised); }
 .spacer { flex: 1; }

@@ -88,6 +88,15 @@
             </tbody>
           </table>
         </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">RESPONSE, from 37.5rem, where the tabs are drawn. The tab's ink fades; it was 150 ms on the browser's default curve, beside the token. Below 37.5rem the bottom tabs carry the sections, and they have no hover.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>R20 tab hover</td><td><code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>current</td><td>primary ink on the raised ground, at once: it arrives with its document</td><td>none</td><td>none</td><td>the same</td></tr>
+          <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><nav class="navtabs" aria-label="Sections, live example"><a href="#motion">Synthesis</a><a href="#motion" class="active" aria-current="page">Sources</a><a href="#motion">Briefs</a></nav></div>
+        <p class="kit-note">Live. From 37.5rem wide, hover the two tabs that are not current. At 360 the tabs are not drawn, as on the screens. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="forms">
@@ -219,14 +228,15 @@
           <tr><td><code>--size-bar</code>, <code>--size-target</code></td><td>tokens.css</td><td>the 52px bar, shared with the public bar; the 44px tab</td></tr>
           <tr><td><code>--type-sm</code>, <code>--weight-strong</code>, <code>--radius-md</code></td><td>tokens.css</td><td>the tab label; the brand weight; the tab corners</td></tr>
           <tr><td><code>--space-3</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--space-8</code></td><td>tokens.css</td><td>the brand gap; the tab side padding; the gap between zones; the bar's side padding</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the tab's ink fade on hover; 1ms under less motion</td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
-          <tr><td>hover</td><td><code>--text-primary</code></td><td>The ink only, in .15s. No ground and no geometry</td></tr>
+          <tr><td>hover</td><td><code>--text-primary</code></td><td>The ink only, over <code>--dur-fast</code> (Stage 11; it was .15s). No ground and no geometry</td></tr>
           <tr><td>current</td><td><code>--text-primary</code>, <code>--bg-raised</code></td><td>Primary ink on a raised ground, by <code>.active</code></td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The ring from base.css</td></tr>
           <tr><td>active, disabled</td><td><b>absent</b></td><td>app-header.css paints neither</td></tr>
         </tbody></table></div>
-        <p class="kit-note">Kept off the scale, byte for byte, because no primitive equals them: the brand at 13px with 0.06em tracking, and the 2px gap between tabs. The transition has no easing in kit.css and has none here.</p>
+        <p class="kit-note">Kept off the scale, byte for byte, because no primitive equals them: the brand at 13px with 0.06em tracking, and the 2px gap between tabs. The transition had no easing in kit.css; since Stage 11 it reads <code class="kit-mono">--ease-standard</code>.</p>
       </section>
 
       <section class="kit-sec" id="shots">
@@ -257,6 +267,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 3 round 3: the tab's ink reads <code>--dur-fast</code> and <code>--ease-standard</code> instead of 150 ms on the browser's curve; <code>background</code> left the list (the current tab arrives with its document); a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R8 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>
           <tr><td>2026-11-21</td><td><code>--text-accent</code> is accepted as a role, and the account nav hover on <code>--bg-page</code> with it. The <code>.ic</code> base rule now lives in <code>base.css</code></td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/app-header.css</code>, on semantic roles, and this page in the card format. The brand mark reads <code>--text-accent</code>, pending the owner; the current tab reads <code>--bg-raised</code></td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>

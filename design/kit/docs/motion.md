@@ -256,10 +256,10 @@ the loop's curve and property (table C row S1, S3: linear, on `transform`).
 
 | Token | Value | Where | Origin |
 |---|---|---|---|
-| `--ease-standard` | `cubic-bezier(0.22,1,0.36,1)` | most transitions, every RESPONSE | the census's one curve, the former `--ease` (technical decision, Stage 07); 14 transitions ride on it and no row asked to change it |
+| `--ease-standard` | `cubic-bezier(0.22,1,0.36,1)` | most transitions, every RESPONSE | the census's one curve, the former `--ease` (technical decision, Stage 07); the 14 census transitions read it since Step 3, and no row asked to change it |
 | `--ease-enter` | `cubic-bezier(0.16,1,0.3,1)` | an arrival | **table C, row C4** (perplexity.ai, measured). Read by C1 at Step 4, by C4 with A11-3 |
 | `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure | the mirror of the enter curve, derived by symmetry, no reference. Read by C1 leaving, Step 4 |
-| `--ease` | `var(--ease-standard)` | - | **temporary alias**, Step 2 to Step 3: the name the 14 census transitions still read; removed when Step 3 moves the last |
+| ~~`--ease`~~ | ~~`var(--ease-standard)`~~ | - | **removed at Step 3, round 3** (2026-12-01). A temporary alias from Step 2: the name the 14 census transitions read until Step 3 moved them; its last reader was `account-shell.css`. `design/concept/*.html` declare their own `--ease` and never read the system |
 
 ### Distances: two
 
@@ -319,6 +319,88 @@ already existed (the checkbox tick, the chip count). Nothing was removed: every 
 on an atom had a row with a job. Measured by computed style at 360 and 1280, normally and under
 emulated reduce, on the eight atom pages and `motion.html#components`.
 
+### Round 2, molecules: 22 = 6 move + 16 do not
+
+A molecule moves only where it has a state of its own. Where the state belongs to an atom inside
+it (a checkbox, a chip, a button), the atom already moves and the molecule adds nothing.
+
+| Molecule | States in its css | Moments | What moves, on which state | Verdict |
+|---|---|---|---|---|
+| Theme card | row hover, selected, drill hover | R13, R14 | hover: `background-color` (was 120 ms) and the drill's `color` (was 150 ms). Select: the strip, `box-shadow` transparent to `--bg-action`, **new**, by the owner's decision on a paint property (2026-11-30): it fades in with the checkbox inside it, one row per click, and the product has no select-all. At rest the strip is drawn transparent, so only its colour changes and nothing grows | moves |
+| Evidence snippet | hover | R15 | `background-color`, was 120 ms. Arriving from a citation (C4) is the anchor scroll in `base.css` | moves |
+| Source row | hover | R16 | `background-color`, was 120 ms. The sync in progress (S5) is Step 4 | moves |
+| Saved brief row | row hover, title hover | R17 | the row's `background-color`, was 120 ms. The title's underline appears at once, like the plain link's | moves |
+| Breadcrumb | hover | R18 | the link's `color`, **new**: it changed at once, a gap of the census | moves |
+| Legal TOC | hover | R19 | the link's `color`, **new**: it changed at once, a gap of the census | moves |
+| Selection bar | hidden or present, the shell's trigger | C1 | its arrival is a CONNECTION | not in Step 3: no interactive state of its own; Step 4 |
+| Screen head | the action hides while the bar is up | part of C1 | | not in Step 3: Step 4, with C1 |
+| Notice band | three tones, not interactive | C7 | its arrival (A11-6) | not in Step 3: Step 4 |
+| Phase strip | upcoming, current, done; not interactive | S2 | the step change is a STATUS | not in Step 3: Step 4 |
+| Toolbar | none of its own, the chips keep theirs | C2 | an open filter panel does not exist (A11-1) | does not move: no state of its own |
+| Composer row | none of its own | drag | the dragging state does not exist (A11-11) | does not move: no state of its own |
+| Account row | checked, which is the checkbox's | none | the atom moves itself | does not move: no state of its own |
+| Form field | the error line | none | the error arrives with its document | does not move: no interactive state |
+| Skeleton card | none | S1, S3 | the shimmer is the bar atom's | does not move: no state of its own |
+| Provenance list, Raw item, Source card, Action bar, Auth card, Tier card, Step card | none | none | their links and buttons keep their own | do not move (7): not interactive |
+
+New motion in this round: three. Two close gaps of the census (breadcrumb and legal TOC links,
+on `color`, the answer the muted link atom already gives), and one is the selected strip, the only
+paint property in the round, approved by the owner by name. Five census transitions on four molecules moved from a
+literal onto the token, and `background` in a transition list became `background-color`: the
+shorthand named every background longhand, and only the colour changes. Measured by computed style
+at 360 and 1280, normally and under emulated reduce, on the six molecule pages and
+`motion.html#components`.
+
+### Round 3, organisms: 12 = 3 move + 9 do not
+
+| Organism | States in its css | Moments | What moves, on which state | Verdict |
+|---|---|---|---|---|
+| App header | tab hover, current, from 37.5rem | R20 | hover: the tab's `color`; it was 150 ms on the browser's default curve. `background` left the list: it changes only on the current tab, which arrives with its document | moves |
+| Account shell | nav hover, current | R21 | hover: `color` and `background-color` together; they were 150 ms on the browser's curve and 120 ms on the `--ease` alias. The current item's accent rule arrives with its document. The alias's last reader: the alias left `tokens.css` in this round | moves |
+| Legal document | crumb link hover, related link hover | R22 | the crumb link's `color`, **new**, the breadcrumb's answer; the related links underline at once, like the plain link | moves |
+| Screen shell | the C1 trigger | C1 | its motion is a CONNECTION | not in Step 3: no interactive state of its own; Step 4 |
+| Dialog | the generating form | S4, C5 | a STATUS and a CONNECTION | not in Step 3: Step 4 |
+| Form | submitting `[?]` | submit | a busy button does not exist (A11-9) | does not move: no state |
+| Bottom tabs | current only, no hover | none | the current tab arrives with its document | does not move: no interactive state |
+| App footer, Public bar, Empty or error state, Public document, Marketing shell | none | none | their buttons and links keep their own | do not move (5): not interactive |
+
+New motion in this round: one, the crumb link of the legal document, a gap of the census. The two
+last census literals moved onto the token, and with them two drifts: one element on two numbers and
+two curves (the account nav), and a transition on the browser's default curve (the header tab).
+
+### Patterns: 2 = 0 move + 2 do not
+
+The roll-call the pack puts before any css of Step 3, taken last here and recorded as such: the
+moment inventory is sorted by event and names no pattern by construction.
+
+| Pattern | States in its css | Moments | Verdict |
+|---|---|---|---|
+| Grouped list | none: `patterns/grouped-list.css` places a heading over a body and declares no state | none | does not move: no state of its own. Its rows, cards and empty state move by their own rows above |
+| Filtered list | none: `patterns/filtered-list.css` places a toolbar over its list | C2 (an open filter panel) is A11-1 and does not exist | does not move: no state of its own. A chip re-filters the list in place, an instant recompute with no job (rejected in section 2, B1); the chip's `on` is its own RESPONSE, R9 |
+
+So Step 4, part B (the transitions of compositions) starts empty, and says so: the one candidate
+with a CONNECTION, the list and its "Load more" foot (C3), is not a pattern yet and its state is
+A11-2.
+
+### Step 3 closed: 53 = 17 move + 36 do not
+
+| Level | N | Move | Do not move |
+|---|---|---|---|
+| Atoms | 17 | 8 | 9 |
+| Molecules | 22 | 6 | 16 |
+| Organisms | 12 | 3 | 9 |
+| Patterns | 2 | 0 | 2 |
+| **All** | **53** | **17** | **36** |
+
+Every transition in the system reads `var(--dur-fast) var(--ease-standard)` with its properties by
+name: 20 declarations, 0 `all`, 0 literal durations; the one literal left is the skeleton loop's
+1.4 s period, which is Step 5. Paint properties only (colour, ground, line), plus one `opacity` (the
+checkbox tick) and one `box-shadow` approved by the owner by name (the selected strip). Nothing
+travels. Six components are deferred to Step 4 by their job (Selection bar, Screen head, Notice
+band, Phase strip, Screen shell, Dialog).
+Measured by computed style at 360 and 1280, normally and under emulated reduce, on the 17 pages
+that move and on `motion.html#components`.
+
 ---
 
 ## 6. Tone, cross-document moves, the viewport point
@@ -336,7 +418,7 @@ because taking the net out would otherwise have left them moving under reduce.
 |---|---|---|---|
 | the skeleton loop (S1, S3) | a `@keyframes` loop on 1ms turns a sweep into flicker | `skeleton.css`: `@media (prefers-reduced-motion: reduce) { .skel { animation: none } }`, the still bar; the bar stays | closed, Step 2 |
 | the anchor scroll (C4) | `scroll-behavior` has no duration | `base.css`: `html { scroll-behavior: auto }` under reduce | closed, Step 2 |
-| the 14 census transitions | a literal duration (150 or 120 ms) in the component file | Step 3 moves each onto `--dur-fast` | **7 closed at Step 3 round 1** (the atoms: Button 2, Input, Checkbox, Chip, Citation, List row link); **7 open** until rounds 2 and 3 (Theme card 2, Snippet, Source row, Brief row, Account shell, App header): under reduce those still run 120 to 150 ms, colour only |
+| the 14 census transitions | a literal duration (150 or 120 ms) in the component file | Step 3 moves each onto `--dur-fast` | **closed, Step 3**: all 14 on `--dur-fast`, 7 in round 1 (the atoms: Button 2, Input, Checkbox, Chip, Citation, List row link), 5 in round 2 (Theme card 2, Snippet, Source row, Brief row), 2 in round 3 (Account shell, App header). Grep: 20 transition declarations in `components/`, all on `var(--dur-fast) var(--ease-standard)`; 0 in `patterns/` |
 | a move between documents | no transition reaches a navigation | the fork at Step 4 | none exists |
 
 ---

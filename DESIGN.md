@@ -673,7 +673,6 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--ease-standard` | `cubic-bezier(0.22,1,0.36,1)` | the former `--ease`, technical decision. Ease out, restrained |
 | `--ease-enter` | `cubic-bezier(0.16,1,0.3,1)` | an arrival; table C row C4, perplexity.ai measured |
 | `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure; the mirror of the enter curve |
-| `--ease` | `var(--ease-standard)` | temporary alias until Stage 11 Step 3 |
 | `--move-sm` | `0.25rem` | an arrival that says "this one"; table C row C4 |
 | `--move-md` | `0.75rem` | the selection bar rising from its edge (C1) |
 | `--shadow-dark` | `0 2px 4px var(--black-a40)` | the one depth, on a dark ground |

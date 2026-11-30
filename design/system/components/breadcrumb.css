@@ -1,5 +1,6 @@
 /* design/system/components/breadcrumb.css - level 2, molecule.
-   Reads: --line-hairline, --text-primary, --text-secondary, --size-target, --space-2, --gutter-page
+   Reads: --line-hairline, --text-primary, --text-secondary, --size-target, --space-2, --gutter-page,
+          --dur-fast, --ease-standard
    Page:  design/kit/breadcrumb.html
    Stands on: 9 screens (inventory); in colour 3.2 and the four 4.0 states. The links inside are plain
    anchors styled by this file, not the atom .link.
@@ -21,11 +22,13 @@
    only a narrower window collapses. The query reads the frame (.app), where the bar stands. The
    separators are spans (.bc-sep, aria-hidden), so the form can hide them; the parent is the third
    child from the end in every chain the product has (link, separator, current page).
+   MOTION (Stage 11 Step 3, round 2): RESPONSE, R18 hover. The link's ink fades over --dur-fast,
+   the same answer as the muted link atom. Until Stage 11 it changed at once, a gap of the census.
    No em dash anywhere in this file.
 */
 
 .breadcrumb { display: flex; align-items: center; gap: var(--space-2); font-size: 0.75rem; color: var(--text-secondary); padding: 0 calc(var(--frame-inset, 0px) + var(--gutter-page)); border-bottom: 1px solid var(--line-hairline); }
-.breadcrumb a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-secondary); text-decoration: none; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
 .breadcrumb a:hover { color: var(--text-primary); }
 .breadcrumb span { color: var(--text-secondary); }
 

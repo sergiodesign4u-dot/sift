@@ -176,7 +176,7 @@
       <div class="mo-row"><button class="btn--ghost" id="mo-curve-btn">Run</button></div>
     </div>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Token</th><th>Value</th><th>Where</th><th>Origin</th></tr></thead><tbody>
-      <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td>most transitions, and every response</td><td>The census's one curve, the former <code>--ease</code> (technical decision, Stage 07). 14 transitions ride on it and no inventory row asked to change it. <code>--ease</code> stays as its alias until Step 3 moves the last reader</td></tr>
+      <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td>most transitions, and every response</td><td>The census's one curve, the former <code>--ease</code> (technical decision, Stage 07). The 14 census transitions read it since Step 3, and no inventory row asked to change it. Its temporary alias <code>--ease</code> was removed at Step 3, round 3, with its last reader</td></tr>
       <tr><td><code>--ease-enter</code></td><td><code>cubic-bezier(0.16,1,0.3,1)</code></td><td>an arrival: a sharp start, a long settle</td><td><a href="#refs">Table C</a>, row C4: a citation landing on its evidence, measured on perplexity.ai. Read by C1 at Step 4, by C4 when its state exists (A11-3)</td></tr>
       <tr><td><code>--ease-exit</code></td><td><code>cubic-bezier(0.7,0,0.84,0)</code></td><td>a departure: a slow start, a quick finish, so a leaving element does not linger</td><td>The mirror of the enter curve, derived by symmetry, no reference. Read by C1 leaving, Step 4</td></tr>
     </tbody></table></div>
@@ -210,7 +210,7 @@
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Not reached by the override</th><th>Why</th><th>Closed by</th><th>Status</th></tr></thead><tbody>
       <tr><td>the skeleton loop</td><td>a <code>@keyframes</code> loop on 1ms turns a sweep into flicker</td><td>the bar's own rule in <code>skeleton.css</code>: the loop is replaced by the still bar, the bar stays</td><td>closed, Step 2 (taken early: without the net the loop would run under reduce until Step 5)</td></tr>
       <tr><td>the anchor scroll (C4)</td><td><code>scroll-behavior</code> has no duration to redefine</td><td><code>html { scroll-behavior: auto }</code> under reduce, <code>base.css</code></td><td>closed, Step 2</td></tr>
-      <tr><td>14 transitions with literal durations</td><td>they read 150 or 120 ms written in the file, not a token: colour only, no travel</td><td>Step 3 moves each onto <code>--dur-fast</code></td><td><b>7 closed at Step 3, round 1</b> (the atoms, now 1ms under reduce); <b>7 open</b> until rounds 2 and 3: under reduce those colour fades still run for 120 to 150 ms</td></tr>
+      <tr><td>14 transitions with literal durations</td><td>they read 150 or 120 ms written in the file, not a token: colour only, no travel</td><td>Step 3 moves each onto <code>--dur-fast</code></td><td><b>closed at Step 3</b>: all 14 on <code>--dur-fast</code>, 7 in round 1, 5 in round 2, 2 in round 3; now 1ms under reduce</td></tr>
       <tr><td>a move between documents</td><td>no transition reaches a navigation</td><td>the fork at Step 4</td><td>none exists today</td></tr>
     </tbody></table></div>
     </section>
@@ -236,7 +236,54 @@
       <div class="mo-row"><a class="cardrow" href="#components"><strong class="cardrow-t">Plan and limits</strong><span class="cardrow-d">Free plan. 3,750 of 5,000 items used this month.</span></a></div>
     </div>
     <p class="mo-cap">The real components from <b>index.css</b>, not demo copies. Hover them, click the chip and the box. With <b>Slow every demo down 6x</b> on, their own token is redefined on this scene to <b>720ms</b>; with less motion on, it is <b>1ms</b>. Each one's page carries a <b>Motion</b> sub-point under Variants and states.</p>
-    <p class="mo-stub">Round 2, molecules, and round 3, organisms, follow, each opened by its roll-call. The temporary <code class="kit-mono">--ease</code> alias is removed when the last reader moves.</p>
+    <h3 class="kit-h3">Round 2, molecules: 22 = 6 move + 16 do not</h3>
+    <p class="kit-note">A molecule moves only where it has a state of its own. Where the state belongs to an atom inside it, the atom already moves and the molecule adds nothing. Four molecules are not in this step at all: their motion is an arrival or a status, which is Step 4.</p>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Molecule</th><th>States in its css</th><th>Moments</th><th>What moves</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td>Theme card</td><td>row hover, selected, drill hover</td><td>R13, R14</td><td>ground and drill ink (were 120 and 150 ms); the selected strip fades in with the checkbox, new, a <code>box-shadow</code> approved by the owner by name</td><td><b>moves</b></td></tr>
+      <tr><td>Evidence snippet</td><td>hover</td><td>R15</td><td>ground; was 120 ms</td><td><b>moves</b></td></tr>
+      <tr><td>Source row</td><td>hover</td><td>R16</td><td>ground; was 120 ms</td><td><b>moves</b></td></tr>
+      <tr><td>Saved brief row</td><td>row hover, title hover</td><td>R17</td><td>the row's ground; the title underline at once</td><td><b>moves</b></td></tr>
+      <tr><td>Breadcrumb</td><td>hover</td><td>R18</td><td>the link's ink</td><td><b>moves, was 0</b></td></tr>
+      <tr><td>Legal TOC</td><td>hover</td><td>R19</td><td>the link's ink</td><td><b>moves, was 0</b></td></tr>
+      <tr><td>Selection bar, Screen head, Notice band, Phase strip</td><td>hidden or present, a tone, a step: no interactive state</td><td>C1, C7, S2</td><td>an arrival or a status</td><td>not in Step 3: Step 4</td></tr>
+      <tr><td>Toolbar, Composer row, Account row, Form field, Skeleton card</td><td>none of their own</td><td>none</td><td>the atoms inside move themselves; an open filter (A11-1) and dragging (A11-11) do not exist; the field error arrives with its document</td><td>does not move</td></tr>
+      <tr><td>Provenance list, Raw item, Source card, Action bar, Auth card, Tier card, Step card</td><td>none</td><td>none</td><td>not interactive (7)</td><td>does not move</td></tr>
+    </tbody></table></div>
+    <div class="scene mo-comp">
+      <nav class="breadcrumb" aria-label="Breadcrumb, live example"><a href="#components">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Onboarding is confusing</span></nav>
+      <ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#components"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#components" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul>
+      <a class="snippet" href="#components"><div class="snippet-quote">"Took me three tries to understand I had to import feedback before anything would show up."</div><div class="snippet-meta"><span class="cite">3</span> Intercom &middot; 5 days ago &middot; Customer, SMB</div></a>
+    </div>
+    <p class="mo-cap">The real molecules from <b>index.css</b>. Hover the breadcrumb link, the row and the snippet; tick the box in the row and the strip on its left edge fades in with the tick. The brief row, the source row and the legal TOC answer the same way on their own pages.</p>
+    <h3 class="kit-h3">Round 3, organisms: 12 = 3 move + 9 do not</h3>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Organism</th><th>States in its css</th><th>Moments</th><th>What moves</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td>App header</td><td>tab hover, current, from 37.5rem</td><td>R20</td><td>the tab's ink; it was 150 ms on the browser's curve. The current tab arrives with its document</td><td><b>moves</b></td></tr>
+      <tr><td>Account shell</td><td>nav hover, current</td><td>R21</td><td>ink and ground together; they were 150 and 120 ms on two curves. The last reader of <code>--ease</code>, which left with it</td><td><b>moves</b></td></tr>
+      <tr><td>Legal document</td><td>crumb hover, related hover</td><td>R22</td><td>the crumb link's ink; the related underline at once</td><td><b>moves, was 0</b></td></tr>
+      <tr><td>Screen shell, Dialog</td><td>the C1 trigger; the generating form</td><td>C1, S4, C5</td><td>a connection or a status</td><td>not in Step 3: Step 4</td></tr>
+      <tr><td>Form, Bottom tabs</td><td>submitting <code>[?]</code>; current only</td><td>none</td><td>a busy button does not exist (A11-9); the current tab arrives with its document</td><td>does not move</td></tr>
+      <tr><td>App footer, Public bar, Empty or error state, Public document, Marketing shell</td><td>none</td><td>none</td><td>not interactive (5)</td><td>does not move</td></tr>
+    </tbody></table></div>
+    <div class="scene mo-comp">
+      <div class="mo-row"><nav class="acct-nav" aria-label="Account sections, live example"><a class="acct-nav-link is-current" href="#components" aria-current="page">Plan and limits</a><a class="acct-nav-link" href="#components">Data and privacy</a><a class="acct-nav-link" href="#components">Members</a></nav></div>
+      <div class="mo-row"><nav class="legal-crumb" aria-label="Legal breadcrumb, live example"><a href="#components">Home</a> <span>&rsaquo;</span> Legal <span>&rsaquo;</span> Terms of Service</nav></div>
+    </div>
+    <p class="mo-cap">The account nav and the legal crumb from <b>index.css</b>. Hover the links that are not current. The header tabs answer the same way on <a href="app-header.html#motion">App header</a>, from 37.5rem, where they are drawn.</p>
+    <h3 class="kit-h3">Patterns: 2 = 0 move + 2 do not</h3>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Pattern</th><th>States in its css</th><th>Moments</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td><a href="grouped-list.html">Grouped list</a></td><td>none: a heading over a body</td><td>none</td><td>does not move: its rows, cards and empty state move by their own rows</td></tr>
+      <tr><td><a href="filtered-list.html">Filtered list</a></td><td>none: a toolbar over its list</td><td>C2 needs an open filter panel, A11-1</td><td>does not move: a chip re-filters in place, an instant recompute with no job; the chip's <code>on</code> is its own response</td></tr>
+    </tbody></table></div>
+    <p class="kit-note">The moment inventory is sorted by event and names no pattern, so the patterns get a roll-call of their own. Step 4, part B, starts empty: the one composition with a connection, the list and its "Load more" foot (C3), is still a candidate and its state is A11-2.</p>
+    <h3 class="kit-h3">Step 3 closed: 53 = 17 move + 36 do not</h3>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Level</th><th>N</th><th>Move</th><th>Do not move</th></tr></thead><tbody>
+      <tr><td>Atoms</td><td>17</td><td>8</td><td>9</td></tr>
+      <tr><td>Molecules</td><td>22</td><td>6</td><td>16</td></tr>
+      <tr><td>Organisms</td><td>12</td><td>3</td><td>9</td></tr>
+      <tr><td>Patterns</td><td>2</td><td>0</td><td>2</td></tr>
+      <tr><td><b>All</b></td><td><b>53</b></td><td><b>17</b></td><td><b>36</b></td></tr>
+    </tbody></table></div>
+    <p class="kit-note">Every transition in the system reads <code class="kit-mono">var(--dur-fast) var(--ease-standard)</code> with its properties by name: 20 declarations, none on <code class="kit-mono">all</code>, no literal duration. The one literal left is the skeleton loop's 1.4 s period, which is Step 5. Nothing travels: colour, ground and line, one <code class="kit-mono">opacity</code> (the checkbox tick) and one <code class="kit-mono">box-shadow</code> approved by the owner by name (the selected strip). Six components wait for Step 4 by their job.</p>
     </section>
 
     <section class="kit-sec" id="states"><h2 class="kit-h2">Screen states</h2>

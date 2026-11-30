@@ -128,7 +128,7 @@
           <tr><td>Width</td><td>variant</td><td><code>.a</code> 52% &middot; <code>.b</code> 30% &middot; <code>.c</code> 64%</td><td>full width of the container: no class</td></tr>
           <tr><td>Height</td><td>set by the component</td><td>10px; <code>.b</code> is 7px</td><td>10px</td></tr>
           <tr><td>Shape</td><td>composition</td><td>generic &middot; shaped like the real row</td><td>generic</td></tr>
-          <tr><td>Motion</td><td>behaviour</td><td>shimmer, 1.4s on <code>--ease</code>; off under prefers-reduced-motion</td><td>running</td></tr>
+          <tr><td>Motion</td><td>behaviour</td><td>shimmer, 1.4s on <code>--ease-standard</code>; off under prefers-reduced-motion</td><td>running</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive: no hover, focus or pressed</td><td>none</td></tr>
         </tbody></table></div>
       </section>
@@ -221,8 +221,8 @@
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
           <tr><td><code>--bg-surface</code>, <code>--bg-raised</code></td><td><code>--grey-900</code>, <code>--grey-850</code></td><td>the two stops of the shimmer</td></tr>
-          <tr><td><code>--ease</code></td><td>technical decision</td><td>the one curve, the same one every transition uses</td></tr>
           <tr><td><code>--radius-sm</code></td><td><code>design/system/tokens.css</code></td><td>the corner of the bar</td></tr>
+          <tr><td><code>--ease-standard</code></td><td>tokens.css, Stage 11 (the former <code>--ease</code>, the same curve)</td><td>the curve of the loop; its period is Stage 11 Step 5</td></tr>
         </tbody></table></div>
       </section>
 

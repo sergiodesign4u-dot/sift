@@ -101,6 +101,15 @@
             </tbody>
           </table>
         </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">RESPONSE. The row answers the pointer with its ground and the drill with its ink. The selected strip fades in together with the checkbox it belongs to: at rest it is drawn transparent, so only its colour changes and nothing grows. The strip is a <code>box-shadow</code>, a paint property; the owner approved it by name, because one row repaints per click and the product has no select-all. Showing the selection bar on the first check is C1, a connection, and comes at Step 4.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>R13 hover</td><td>the row <code>background-color</code>; the drill <code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>R14 select</td><td>the strip <code>box-shadow</code>, transparent to <code>--bg-action</code>; the checkbox inside fades by its own rule</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#motion"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#motion" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul></div>
+        <p class="kit-note">Live. Hover the row, tick the box and untick it: the strip and the tick arrive together. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="forms">
@@ -218,7 +227,8 @@
           <tr><td><code>--bg-action</code></td><td><code>--cyan-400</code> dark, <code>--cyan-700</code> light</td><td>the 2px strip of the selected row. A strip is a fill by the surface rule, the same claim as the checked checkbox</td></tr>
           <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--grey-050</code> / <code>--grey-400</code> dark, <code>--grey-950</code> / <code>--grey-550</code> light</td><td>the label and the drill on hover; the quote, the provenance and the drill at rest</td></tr>
           <tr><td><code>--font-mono</code>, <code>--type-base</code>, <code>--type-xs</code>, <code>--type-2xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the provenance face, and the sizes of label, quote and provenance</td></tr>
-          <tr><td><code>--space-2</code>, <code>--space-3</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--size-target</code>, <code>--ease</code></td><td>tokens.css</td><td>the gaps and side padding, the drill target, the transitions</td></tr>
+          <tr><td><code>--space-2</code>, <code>--space-3</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--size-target</code></td><td>tokens.css</td><td>the gaps and side padding, the drill target</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground and drill fade on hover, the selected strip fade; 1ms under less motion</td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--bg-hover</code>, <code>--text-primary</code> on the drill</td><td>The ground lifts one step and the drill steps to primary ink. Nothing moves: the 2px nudge it carried from kit.css was removed at Stage 08 Step 9, against the rule that a state does not move the element</td></tr>
@@ -258,6 +268,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the ground and the drill read <code>--dur-fast</code> and <code>--ease-standard</code> instead of 120 and 150 ms; the selected strip fades in with the checkbox (owner's decision on <code>box-shadow</code>); a Motion sub-point with a live row under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the theme card measures its place, not the window. The 820 viewport query became a container query at 29rem (464px): below it the pill goes under the body and the quote clamps to two lines. The quote keeps 78ch. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Limits, R7: widened by the owner to every provenance line that names a theme, after the first screen built from the system named one on 5.0 without its count</td><td><code>docs/decisions.md</code>, "Stage 09 Step 5"</td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R7 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>

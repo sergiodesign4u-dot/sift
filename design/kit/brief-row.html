@@ -82,6 +82,15 @@
             </tbody>
           </table>
         </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">RESPONSE. The row answers with its ground. The title's underline appears at once, as the plain link's does: it is a yes-or-no mark, and a fade on it reads as lag.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>R17 hover, row</td><td><code>background-color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>R17 hover, title</td><td>the underline, at once</td><td>none</td><td>none</td><td>the same</td></tr>
+          <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><div class="brief-row"> <div class="brief-main"> <a class="brief-title" href="#motion">Q3 roadmap: what customers need most</a> <div class="brief-meta">3 themes &middot; 89 feedback items behind them &middot; shared 2 days ago by Alex Rivera &middot; link is live</div> </div> <span class="tag">Shared</span> <div class="brief-actions"><a class="btn--ghost" href="#motion">Open</a></div> </div></div>
+        <p class="kit-note">Live. Hover the row, then the title. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="props">
@@ -205,7 +214,7 @@
           <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>title, then meta</td></tr>
           <tr><td><code>--type-base</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the title</td></tr>
           <tr><td><code>--space-1</code>, <code>-3</code>, <code>-5</code>, <code>-6</code></td><td>tokens.css</td><td>gaps and padding. Off-scale literals kept: 12px meta size, 1.5 line height, the -12px overlay</td></tr>
-          <tr><td><code>--ease</code></td><td>tokens.css</td><td>the .12s background transition</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground fade on hover of the row; 1ms under less motion</td></tr>
         </tbody></table></div>
         <p class="kit-note">The row hover is <code>--bg-hover</code>, the same token as the list row link (<a class="link" href="cardrow.html">cardrow.html</a>).</p>
       </section>
@@ -236,6 +245,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the ground reads <code>--dur-fast</code> and <code>--ease-standard</code> instead of 120 ms, <code>background-color</code> by name; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the saved brief row measures its place. The 820 viewport query became a container query at 28rem (448px): below it the actions take their own row and the buttons share it. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td><code>.list</code>, the list reset, now lives in <code>base.css</code></td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/brief-row.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>

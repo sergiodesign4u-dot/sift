@@ -1,7 +1,7 @@
 /* design/system/components/theme-card.css - level 2, molecule.
    Reads: --line-hairline, --bg-hover, --bg-action, --text-primary, --text-secondary, --font-mono,
           --type-base, --type-xs, --type-2xs, --weight-medium, --space-2, --space-3, --space-4,
-          --space-6, --size-target, --ease
+          --space-6, --size-target, --dur-fast, --ease-standard
    Page:  design/kit/theme-card.html
    Stands on: 2.0 Synthesis, 6 rows. Canonical, owner 2.0.
    Contains: .check, .rank, .conf and .badge-low, which are atoms with their own files.
@@ -34,10 +34,17 @@
    On hover the drill changes its ink and nothing else. Until Stage 08 Step 9 it also nudged 2px
    right with a transform, kept from kit.css; the owner removed it against the rule that a state
    does not move the element.
+
+   MOTION (Stage 11 Step 3, round 2): RESPONSE, moments R13 hover and R14 select. The ground and
+   the drill's ink fade over --dur-fast on --ease-standard (they were 120 and 150 ms written in
+   the file). The selected strip fades in with the checkbox inside it, by the owner's decision on
+   box-shadow (2026-11-30): at rest the strip is drawn transparent, so only its colour changes and
+   nothing grows. One row repaints per click; the product has no select-all. Showing the selection
+   bar on the first check is C1, a connection, and belongs to Step 4.
    No em dash anywhere in this file.
 */
 
-.theme { display: grid; grid-template-columns: 22px 20px 1fr auto 20px; align-items: start; gap: var(--space-2) var(--space-6); padding: 0.8125rem var(--space-3); border-bottom: 1px solid var(--line-hairline); transition: background .12s var(--ease); }
+.theme { display: grid; grid-template-columns: 22px 20px 1fr auto 20px; align-items: start; gap: var(--space-2) var(--space-6); padding: 0.8125rem var(--space-3); border-bottom: 1px solid var(--line-hairline); box-shadow: inset 2px 0 0 transparent; transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .theme:hover { background: var(--bg-hover); }
 .theme:has(.check:checked) { box-shadow: inset 2px 0 0 var(--bg-action); }
 
@@ -46,7 +53,7 @@
 .theme-quote { display: block; font-size: var(--type-xs); color: var(--text-secondary); line-height: 1.55; margin-top: 0.4375rem; padding-left: 0.6875rem; border-left: 1px solid var(--line-hairline); max-width: 78ch; }
 .theme-prov { display: block; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: 0.4375rem; }
 
-.theme-drill { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-target); min-height: var(--size-target); color: var(--text-secondary); font-size: 1.125rem; text-decoration: none; line-height: 1; transition: color .15s var(--ease); }
+.theme-drill { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-target); min-height: var(--size-target); color: var(--text-secondary); font-size: 1.125rem; text-decoration: none; line-height: 1; transition: color var(--dur-fast) var(--ease-standard); }
 .theme:hover .theme-drill { color: var(--text-primary); }
 
 /* threshold 29rem: below it the pill moves under the body and the quote clamps to two lines */

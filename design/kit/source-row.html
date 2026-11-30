@@ -90,6 +90,14 @@
             </tbody>
           </table>
         </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">RESPONSE. The row answers with its ground; the buttons inside keep their own motion from the button atom. The sync in progress (S5) is a status of the screen and comes at Step 4.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>R16 hover</td><td><code>background-color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><div class="src-row"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-upload"></use></svg></span> <div class="src-main"> <span class="src-name">CSV import <span class="tag">Imported</span></span> <span class="src-sub">Batch import</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">840</span></div> <div class="src-stat"><span class="src-stat-l">Imported</span><span class="src-stat-v">2 days ago</span></div> </div> <div class="src-rowactions"><a class="btn--ghost" href="#motion">Manage</a></div> </div></div>
+        <p class="kit-note">Live. Hover the row, then the button inside it. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="props">
@@ -242,7 +250,7 @@
           <tr><td><code>--font-mono</code></td><td>tokens.css</td><td>the line, the stat labels and values</td></tr>
           <tr><td><code>--type-base</code>, <code>--type-xs</code>, <code>--type-2xs</code>, <code>--type-3xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>name, stat value, line, stat label</td></tr>
           <tr><td><code>--space-1</code>, <code>-3</code>, <code>-4</code>, <code>-5</code>, <code>-6</code>, <code>-7</code>, <code>-9</code></td><td>tokens.css</td><td>gaps and padding. Off-scale literals kept: 3px stat gap, 0.05em tracking, 12px alert type, 150px basis</td></tr>
-          <tr><td><code>--ease</code></td><td>tokens.css</td><td>the .12s background transition</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground fade on hover; 1ms under less motion</td></tr>
         </tbody></table></div>
         <p class="kit-note">The hover is <code>--bg-hover</code>, the same token as the list row link (<a class="link" href="cardrow.html">cardrow.html</a>).</p>
       </section>
@@ -280,6 +288,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the ground reads <code>--dur-fast</code> and <code>--ease-standard</code> instead of 120 ms, <code>background-color</code> by name; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the source row measures its place. The 820 viewport query became a container query at 36rem (576px): below it the stats and the actions each take a full row and the buttons share theirs. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Where it stands corrected: 3.6 draws no source row on the grey, it lists its source as a provenance list. Inventory recounted: 4 rows, 3 healthy and 1 failed</td><td><code>docs/decisions.md</code>, "Stage 09 Step 6"</td></tr>
           <tr><td>2026-11-21</td><td>The alert line reads the new solid role <code>--line-warning-strong</code>, not the 32 percent edge, as <code>kit.css</code> drew it. <code>.list</code> now lives in <code>base.css</code></td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

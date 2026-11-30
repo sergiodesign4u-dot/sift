@@ -101,6 +101,14 @@
           </table>
         </div>
         <p class="kit-note">In the Hover and Focus rows the first link is the one forced into the state.</p>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">RESPONSE. Each link's ink steps to primary, the same answer as the muted link atom. Before Stage 11 it changed at once: a gap the census found. The jump to a section is the page's anchor scroll, which goes to <code>auto</code> under less motion.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>R19 hover</td><td><code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><div class="kit-cell-fixed"><nav class="legal-toc" aria-label="On this page, live example"><div class="legal-toc-t">On this page</div><ul><li><a href="#motion">The agreement</a></li><li><a href="#motion">Acceptable use</a></li><li><a href="#motion">Liability</a></li></ul></nav></div></div>
+        <p class="kit-note">Live. Hover the links. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="props">
@@ -200,6 +208,7 @@
           <tr><td><code>--radius-md</code>, <code>--size-target</code></td><td>tokens.css</td><td>the corner; the 44px link target</td></tr>
           <tr><td><code>--font-mono</code>, <code>--type-3xs</code>, <code>--type-xs</code>, <code>--weight-medium</code>, <code>--tracking-caps</code></td><td>tokens.css</td><td>the title and the links</td></tr>
           <tr><td><code>--space-2</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--space-7</code>, <code>--space-8</code></td><td>tokens.css</td><td>margin and padding of the box</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the link ink fade on hover; 1ms under less motion</td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--text-primary</code></td><td>The link ink steps up from secondary</td></tr>
@@ -234,6 +243,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the links' ink fades on <code>--dur-fast</code> and <code>--ease-standard</code>, new (it changed at once); a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. From a 46rem place the box is the legal document's sticky rail: links in a column, outer margin 0. The wrapping form is unchanged below it</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the legal contents box was checked against its place and is fluid by its flex-wrap. The CSS did not change. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/legal-toc.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>

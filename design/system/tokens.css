@@ -249,16 +249,14 @@
   /* THREE CURVES. No spring and no overshoot by default: a bounce reads as "something went wrong"
      in exactly the states where a person least wants that. */
   --ease-standard: cubic-bezier(0.22,1,0.36,1);  /* most transitions, and every RESPONSE. The census's one
-                          curve (the former --ease, technical decision, Stage 07): 14 transitions ride on
-                          it today and no inventory row asked to change it */
+                          curve (the former --ease, technical decision, Stage 07): the 14 transitions of
+                          the census read it since Step 3, and no inventory row asked to change it */
   --ease-enter:    cubic-bezier(0.16,1,0.3,1);   /* an arrival: a sharp start and a long settle, no overshoot.
                           Table C, row C4 (a citation landing on its evidence, perplexity.ai measured).
                           Read by C1 from Step 4, and by C4 when its state exists (A11-3) */
   --ease-exit:     cubic-bezier(0.7,0,0.84,0);   /* a departure: the mirror of the enter curve, a slow start
                           and a quick finish, so a leaving element does not linger. Derived by symmetry,
                           no reference. Read by C1 leaving (the selection cleared), Step 4 */
-  --ease: var(--ease-standard);  /* TEMPORARY, Stage 11 Step 2 to Step 3: the name the 14 transitions of the
-                          census still read. It goes when Step 3 moves the last of them onto the tokens above */
 
   /* TWO DISTANCES. A movement longer than about one and a half times the height of its element
      stops reading as a connection and starts reading as travel. In rem, like every space. */

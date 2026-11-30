@@ -1,6 +1,6 @@
 /* design/system/components/source-row.css - level 2, molecule.
    Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --line-warning-strong,
-          --font-mono, --weight-medium, --type-base, --type-xs, --type-2xs, --type-3xs, --space-*, --ease
+          --font-mono, --weight-medium, --type-base, --type-xs, --type-2xs, --type-3xs, --space-*, --dur-fast, --ease-standard
    Page:  design/kit/source-row.html
    Stands on: 3.0, 3.5, 3.6. Healthy 5 occurrences, failed 1.
    Contains: the icon slot (.iconslot--row), the status tag (.tag, .tag--alert), the buttons (.btn--ghost, .btn).
@@ -21,6 +21,9 @@
    width), so below a 36rem place the stats and the actions each take a full row and the buttons
    share theirs. The placer declares the container (the page column, screen-shell.css). Until
    Stage 10 this was a viewport query at 820.
+   MOTION (Stage 11 Step 3, round 2): RESPONSE, R16 hover. The ground fades over --dur-fast (was
+   120 ms written in the file); the buttons inside keep their own. The sync in progress (S5) is a
+   status of the screen and belongs to Step 4.
    No em dash anywhere in this file.
 */
 
@@ -29,7 +32,7 @@
   padding: var(--space-6) var(--space-3);
   border-bottom: 1px solid var(--line-hairline);
   flex-wrap: wrap;
-  transition: background .12s var(--ease);
+  transition: background-color var(--dur-fast) var(--ease-standard);
 }
 .src-row:hover { background: var(--bg-hover); }
 .src-main { flex: 1 1 150px; min-width: 0; }

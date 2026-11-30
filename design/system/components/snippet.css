@@ -1,6 +1,6 @@
 /* design/system/components/snippet.css - level 2, molecule.
    Reads: --line-hairline, --bg-hover, --bg-raised, --text-primary, --text-secondary, --font-mono,
-          --type-sm, --type-2xs, --space-3, --space-4, --container-text, --radius-sm, --ease
+          --type-sm, --type-2xs, --space-3, --space-4, --container-text, --radius-sm, --dur-fast, --ease-standard
    Page:  design/kit/snippet.html
    Stands on: 4.0 Theme detail and 4.1 low signal, 12 snippets. Canonical, owner 4.0.
    Contains: .cite, the static citation index, an atom in components/citation.css.
@@ -15,10 +15,13 @@
    meta line of the same snippet, on the raised surface.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2): a CONTAINER. The quote stops at --container-text
    (52ch, about 70 characters) and wraps; until Stage 10 it read --measure-prose, 92ch. No query.
+   MOTION (Stage 11 Step 3, round 2): RESPONSE, R15 hover. The ground fades over --dur-fast (was
+   120 ms written in the file). Arriving at a snippet from its citation (C4) is the page's anchor
+   scroll in base.css, not this file.
    No em dash anywhere in this file.
 */
 
-.snippet { display: block; padding: 0.9375rem var(--space-3); border-bottom: 1px solid var(--line-hairline); text-decoration: none; color: inherit; transition: background .12s var(--ease); }
+.snippet { display: block; padding: 0.9375rem var(--space-3); border-bottom: 1px solid var(--line-hairline); text-decoration: none; color: inherit; transition: background-color var(--dur-fast) var(--ease-standard); }
 .snippet:hover { background: var(--bg-hover); }
 .snippet-quote { font-size: var(--type-sm); color: var(--text-primary); line-height: 1.65; max-width: var(--container-text); }
 .snippet-meta { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-3); }
