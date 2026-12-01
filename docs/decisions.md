@@ -1341,3 +1341,32 @@ The stage that makes the system move, and only where a movement does a job. The 
 | The motion rule written in `architecture.md` (an eighth kind of new), `architecture.html` and `design/system/CLAUDE.md` (line 8, the blank line removed to stay within ten); motion by script and `@view-transition` named as forbidden | The reader could not find it; Stage 12 is where twenty screens would each bring a duration | A note in `motion.md` only |
 | `motion.md` section 8, the screen slice, built mechanically from the 37 pages of the registry | Stage 12 asks by screen; a slice written by hand drifts from the pages | Per-flow lists |
 
+### Stage 11 closed (2026-12-02): what carries forward
+
+The stage in one paragraph: motion lives in the system, never on a screen. 41 moments were named
+from two corpora, each with one of three jobs; motion went only onto states that existed. Three
+durations, all tokens (`--dur-fast` 120ms, `--dur-base` 240ms, `--loop-period` 1.4s), four curves
+(`--ease-standard`, `--ease-enter`, `--ease-exit`, `--ease-loop`) and one distance (`--move-md`).
+Less motion is a token override, proved on 92 pages; no safety net on `*`. One movement travels:
+C1, the selection bar. 13 moments wait for a state (backlog A11-1 to A11-13). Commits: d7c2934
+(Step 1), 04a11b9 (Step 2), 0185a23 and 8ef87ca (Step 3), faf138c (Step 4), 8d958d4 (Step 5),
+ae44dd3 (Step 6).
+
+Technical facts the next stage needs, each learned by measuring in this stage:
+
+| Fact | Where it bit | What to do |
+|---|---|---|
+| `@starting-style` cascades like any rule: a starting pose on the component's base selector is outranked by the more specific shown-state rule, and the entry never animates | C1, Step 4: the bar appeared with no movement until the starting pose moved under the trigger selector | Put the starting pose under the same selector as the shown state |
+| A transition takes the timing of the state it goes TO | C1: the enter curve sits on the shown rule, the exit curve on the hidden one | Write the curve on the destination state |
+| An element leaving `display: none` has no style to transition from; a delayed `display` does not hold (Chromium shows the element for the whole delay) | the head action, Step 6 | Use an `@starting-style` hidden pose plus a delayed `visibility`, scoped so it does not fire on page load |
+| `@starting-style` also fires on page load | the first try of the head action fix waited 240 ms on every load | Scope it to an interaction (here a checkbox in focus or under the pointer; Safari does not focus a clicked checkbox) |
+| A transition with no curve renders the browser's `ease`, even on a 0s step | the head action's `visibility` step | Name a token curve on every entry of a transition list |
+| A transition list cannot be appended to: a second `transition` on a `.btn` replaces the button's own list | the head action is a `.btn` | Repeat the component's list and say so in a comment; the screen never does this |
+| A screenshot in headless Chromium waits for the main thread | the "script busy" demo on `motion.html` could not be captured mid-block | The compositor claim is shown live, not as a frame |
+| The detector's "em-dash" count includes the `--` of token names | `motion.html` (164) | Grep the character U+2014 itself; the detector count is not evidence |
+
+What the instruments taught: the computed-style sweep confirms numbers but cannot see a missing
+rule; Codex reads what is written and counted a stand demo as a token's reader; the clean-context
+reader, asked the next stage's question, found the one real defect (two primary actions during
+the bar's exit). Keep all three; none replaces another.
+

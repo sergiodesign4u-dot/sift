@@ -130,6 +130,11 @@ page, a named section registered in that page's `NAV_SECTIONS`, or a satellite p
   width answer is a component's `@container` on a place its placer declares, each threshold in the
   register. Type and spacing in rem; continuous text stops at `--container-text`. A width change
   moves 360 by 0 px, and every wide difference is a row of the width audit.
+  **Motion lives in the system the same way** (Stage 11, `design/kit/docs/motion.md`): a movement
+  exists only for a job (connection, status, response) on a state that exists, reads the motion
+  tokens, travels only by `transform` and `opacity`, and obeys less motion through the token
+  override in `tokens.css`. No `transition`, `animation`, `@keyframes` or motion by script in a
+  screen file; a new duration, curve or distance is the owner's decision.
 - **Wireframes stay grey and are never colored in place.** `wireframes/_wf.css` is the structural
   contract. From stage 06 color lands on copies in `design/`; stage 05 is the last stage that edits
   text in `wireframes/`. A block, page, or state that appears first in a wireframe is an IA defect:
