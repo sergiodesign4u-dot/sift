@@ -1,5 +1,5 @@
 /* design/system/components/skeleton.css - level 1, atom.
-   Reads: --bg-surface, --bg-raised, --ease-standard
+   Reads: --bg-surface, --bg-raised, --ease-loop
    Page:  design/kit/skeleton.html
    Stands on: 2.2 and 4.2.
 
@@ -11,7 +11,8 @@
    Until Stage 11 Step 2 base.css stopped it with a net on every element; the net is gone, and a
    loop is the one thing the token override cannot fix: 1ms on a loop turns a sweep into flicker,
    so under reduce the loop is replaced by the still bar, not sped up. The bar itself stays: less
-   motion never removes the wait. Its curve, property and period are Stage 11 Step 5. Not interactive.
+   motion never removes the wait. Its curve is --ease-loop, linear, since Stage 11 Step 4: the tone
+   of loading is an even repeat. Its property and period are Step 5. Not interactive.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 1): FLUID, and it already was. The three bar lengths
    are percentages of whatever holds them (64, 52 and 30), so a loading row keeps its proportions
    at any width with no threshold. Nothing changed here at Stage 10.
@@ -22,7 +23,7 @@
   height: 10px; border-radius: var(--radius-sm);
   background: linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-raised) 50%, var(--bg-surface) 100%);
   background-size: 200% 100%;
-  animation: shimmer 1.4s var(--ease-standard) infinite;   /* off the temporary --ease alias, Stage 11 Step 3; the same curve. Period and curve: Step 5 */
+  animation: shimmer 1.4s var(--ease-loop) infinite;   /* an even repeat, the tone of loading (Stage 11 Step 4); it ran on the ease-out curve until then. Period and property: Step 5 */
 }
 .skel.a { width: 52%; }
 .skel.b { width: 30%; height: 7px; }

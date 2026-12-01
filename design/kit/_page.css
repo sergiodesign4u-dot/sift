@@ -94,6 +94,7 @@ a.kit-link:hover { color: var(--text-primary); background: var(--bg-raised); }
 /* ---------- the scene: where product material stands ---------- */
 .scene { background: var(--bg-page); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: 22px; margin-top: 18px; }
 .scene--tight { padding: 0; overflow: hidden; }
+.scene > .app { min-height: 0; }   /* a real screen shell shown as a live example (Stage 11 Step 4, C1): the shell keeps its trigger, the stand drops its 100vh */
 .scene-label { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
 
 /* ---------- hub cards ---------- */

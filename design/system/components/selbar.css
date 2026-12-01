@@ -1,6 +1,6 @@
 /* design/system/components/selbar.css - level 2, molecule.
    Reads: --line-hairline, --bg-surface, --text-secondary, --type-xs, --space-3, --space-4,
-          --space-5, --space-6, --gutter-page
+          --space-5, --space-6, --gutter-page, --dur-base, --ease-exit, --move-md
    Page:  design/kit/selbar.html
    Stands on: 2.0 on selection; 6.1 and 6.2 always present. Not interactive itself: its buttons
    are the button atom and keep their own states.
@@ -25,11 +25,27 @@
    At 360 the static bar's note and its buttons would squeeze into narrow columns and every one of
    them would wrap; the buttons share the line. This is LAYOUT on the bar's own children, not an
    undeclared variant of the button: no size, colour or weight is touched.
+
+   MOTION (Stage 11 Step 4): CONNECTION, moment C1. On the first tick the bar rises --move-md (12px)
+   from the edge it lives on and fades in, over --dur-base on --ease-enter; when the last tick goes,
+   it sinks and fades out on --ease-exit, and only then leaves the layout (display is a discrete
+   transition, so the bar is not cut off mid-fade). Only transform and opacity move: cheap, and
+   nothing above the bar shifts, because it stands at the end of the page. This file holds the
+   hidden pose and the transition list; the shown pose, the enter curve and the starting pose
+   (@starting-style) are on the trigger in screen-shell.css, which owns every rule tying this bar to
+   the shell. The starting pose must sit there: it cascades like any rule, and written here with a
+   weaker selector the trigger's shown pose overrode it and the bar arrived at once (measured). The
+   static bar is always there and does not move. Under less motion the tokens give 1ms and 0px:
+   the bar still appears, at once. A browser without @starting-style shows it at once, as before.
    No em dash anywhere in this file.
 */
 
-.selbar { display: none; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-5) var(--space-3) 0; }
-.selbar--static { display: flex; padding: var(--space-6) calc(var(--frame-inset, 0px) + var(--gutter-page)); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
+.selbar {
+  display: none; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-5) var(--space-3) 0;
+  opacity: 0; transform: translateY(var(--move-md));
+  transition: opacity var(--dur-base) var(--ease-exit), transform var(--dur-base) var(--ease-exit), display var(--dur-base) var(--ease-exit) allow-discrete;
+}
+.selbar--static { display: flex; padding: var(--space-6) calc(var(--frame-inset, 0px) + var(--gutter-page)); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); opacity: 1; transform: none; transition: none; }
 .selbar-note { font-size: var(--type-xs); color: var(--text-secondary); margin-right: auto; }
 
 /* threshold 42rem of the frame: below it the static bar's buttons share their line */

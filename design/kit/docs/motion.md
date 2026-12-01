@@ -240,7 +240,7 @@ geometry, with an origin comment on each. **No theme pair**: the light pair is a
 semantic level, that is of colour; a duration, a curve and a distance do not change with the
 theme, like a width at Stage 10. Shown live on `motion.html#durations`, `#curves`, `#distances`.
 
-### Durations: two, not three
+### Durations: two
 
 | Token | Value | Job | Why this number | Read by |
 |---|---|---|---|---|
@@ -252,13 +252,14 @@ The skeleton's 1.4 s is the period of a loop, not a step of this ladder: under r
 shortened (1 ms flickers), it stops. Whether the period becomes a token is decided at Step 5 with
 the loop's curve and property (table C row S1, S3: linear, on `transform`).
 
-### Curves: three, no spring
+### Curves: four, no spring (three for a change of state, one for a loop)
 
 | Token | Value | Where | Origin |
 |---|---|---|---|
 | `--ease-standard` | `cubic-bezier(0.22,1,0.36,1)` | most transitions, every RESPONSE | the census's one curve, the former `--ease` (technical decision, Stage 07); the 14 census transitions read it since Step 3, and no row asked to change it |
 | `--ease-enter` | `cubic-bezier(0.16,1,0.3,1)` | an arrival | **table C, row C4** (perplexity.ai, measured). Read by C1 at Step 4, by C4 with A11-3 |
 | `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure | the mirror of the enter curve, derived by symmetry, no reference. Read by C1 leaving, Step 4 |
+| `--ease-loop` | `linear` | a loop only, never a transition | **the fourth curve, the owner's decision at Step 4** (2026-12-01), from the tone check: loading is "an even repeat" in `voice.md`, and the ease-out loop ran fast, crawled and jumped back at every cycle. Read by the skeleton loop (S1, S3) |
 | ~~`--ease`~~ | ~~`var(--ease-standard)`~~ | - | **removed at Step 3, round 3** (2026-12-01). A temporary alias from Step 2: the name the 14 census transitions read until Step 3 moved them; its last reader was `account-shell.css`. `design/concept/*.html` declare their own `--ease` and never read the system |
 
 ### Distances: two
@@ -405,7 +406,64 @@ that move and on `motion.html#components`.
 
 ## 6. Tone, cross-document moves, the viewport point
 
-Filled at Step 4.
+Step 4. Three decisions first, because they decide how much of the tone check is motion at all.
+
+### Between screens: A, no motion between documents
+
+The owner's decision (2026-12-01, on the recommendation). Every screen is its own html document,
+and a navigation unloads the page with its styles, so no `transition` reaches X1 to X26 (section 2).
+The three results were:
+
+| Result | What it gives | Why taken or not |
+|---|---|---|
+| **A. No motion between documents** | the CONNECTION work stays inside a document: C1 (the selection bar), C4 (a citation landing on its evidence), C7 (the band) | **taken**: zero code, zero risk, and no promise that silently does not hold |
+| B. `@view-transition { navigation: auto }` in `base.css` | by itself a cross-fade of the whole page on every navigation, the three tabs included | not taken: a cross-fade says nothing about where a thing came from, so it does not do the CONNECTION job of X1 or X2; that needs a `view-transition-name` on both ends of each pair, which is work in components, and it adds a beat to every click in a product whose emotion is calm. It also cannot run on the `file://` stand |
+| C. One flow of its own (X1, X2: list to theme to item) | the row becoming the theme header | not taken: the price of B plus a pair of names per move, for the one flow; it can come back as a decision of its own if a stakeholder walk asks for it |
+
+So a screen state that is its own document (an empty, an error, a loading, a success page) arrives
+with its document and does not move. The states that change INSIDE a document are the motion of
+this step.
+
+### The viewport point: no motion
+
+The 37.5rem shell swap moves the sections between the header and the bottom tabs while a person
+drags the window edge and is not reading. No surface exists wide that is missing narrow (section
+2, "The viewport point"). The default holds: no motion on the point.
+
+### The tone check, state by state
+
+Part A. Each screen state against its line of microcopy, in the four values of the tone: duration,
+curve, amplitude, direction. The lines are the ones on the colour screens (`design/*.html`), which
+`microcopy.md` holds.
+
+| State | Screens and their line | Duration | Curve | Amplitude | Direction | Against the tone |
+|---|---|---|---|---|---|---|
+| Empty | 2.1 "Nothing to synthesize yet", 3.1 "No sources connected", 6.5 "No briefs yet" | none | none | 0 | none | holds: a calm arrival, no rise from below; it arrives with its document |
+| Error | 2.3 "Synthesis failed ... no feedback was lost", the theme error "Could not load this theme", the sync error band on 3.x | none | none | 0 | none | holds: short and no spring, by a margin |
+| Guard notices | 4.1 "Thin evidence", 5.1 "scrubbed beyond display", 6.2 the low-signal band | none | none | 0 | none | holds. The band arriving inside the document (C7) is not drawn: A11-6 |
+| Success | 6.3 "The link is live" | none | none | 0 | none | holds: name the fact, no celebration |
+| Success in a document | R3, "Copy quote" to "Quote copied" | at once | none | 0 | none | **a mismatch with the pack's orientation (success: base and soft), kept by the owner's decision**: a fade leaves the label unreadable for its length, and `voice.md` asks to name the fact, which an instant swap does |
+| Loading | 2.2 "Reading 3,750 feedback items from 2 sources ... the work carries on", 4.2 "Opening the items and their citations", the skeletons | a 1.4 s loop | `--ease-loop`, linear | the highlight across the bar | left to right | **a mismatch, fixed in the motion**: on `--ease-standard` the highlight ran fast, crawled, then jumped back, against "an even repeat". The text was right, so the motion changed |
+| Selection, C1 | 2.0 "1 theme selected", Set priority, Build brief | `--dur-base` | `--ease-enter` in, `--ease-exit` out | `--move-md` (12px) and the fade | up from the edge the bar lives on | **new**, a CONNECTION: the bar comes from where it stands; the head action leaves at once |
+
+Two mismatches, both decided by the owner on 2026-12-01 ("как рекомендуешь"): the loop's curve
+was fixed (a fourth curve, `--ease-loop`), and "Quote copied" stays instant. Neither changed a line
+of `microcopy.md`, so `voice.html` is not rebuilt.
+
+C1 is the first motion in the product that travels. The bar's hidden pose and its transition list
+are in `selbar.css`; its shown pose, enter curve and starting pose (`@starting-style`) are on the
+trigger in `screen-shell.css`. The starting pose has to sit under the trigger's own selector: it
+cascades like any rule, and written in `selbar.css` with a weaker selector it was outranked by the
+shown pose and the bar arrived at once (measured, then moved). `display` leaves as a discrete
+transition, so the bar finishes its fade before it leaves the layout. Under less motion the bar
+appears and leaves at once: the state stays, the travel goes. A browser without `@starting-style`
+shows the bar at once, as it did before the stage.
+
+### Patterns, part B: empty
+
+Patterns: 2 = 0 + 2 (section 5). Neither declares a state, so no composition gets a transition in
+its own file; the motion lies on its components. The one composition with a CONNECTION, the list
+and its "Load more" foot (C3), is a candidate and its state is A11-2.
 
 ---
 

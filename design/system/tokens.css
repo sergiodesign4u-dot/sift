@@ -246,7 +246,8 @@
                           which a wait deserves a STATUS of its own. No reference gave it: table C never
                           supplies a duration. Read from Step 4 */
 
-  /* THREE CURVES. No spring and no overshoot by default: a bounce reads as "something went wrong"
+  /* FOUR CURVES: three for a change of state, one for a loop. No spring and no overshoot by
+     default: a bounce reads as "something went wrong"
      in exactly the states where a person least wants that. */
   --ease-standard: cubic-bezier(0.22,1,0.36,1);  /* most transitions, and every RESPONSE. The census's one
                           curve (the former --ease, technical decision, Stage 07): the 14 transitions of
@@ -257,6 +258,11 @@
   --ease-exit:     cubic-bezier(0.7,0,0.84,0);   /* a departure: the mirror of the enter curve, a slow start
                           and a quick finish, so a leaving element does not linger. Derived by symmetry,
                           no reference. Read by C1 leaving (the selection cleared), Step 4 */
+  --ease-loop:     linear;                       /* a loop: an even repeat with no jolt, the tone of loading in
+                          voice.md ("a wait stays silent", the loading row of the tone table). The FOURTH
+                          curve, by the owner's decision (Stage 11 Step 4, 2026-12-01): an ease-out on a
+                          loop ran fast, crawled, then jumped back at every cycle. Read by the skeleton
+                          loop (S1, S3) only; a transition never reads it */
 
   /* TWO DISTANCES. A movement longer than about one and a half times the height of its element
      stops reading as a connection and starts reading as travel. In rem, like every space. */

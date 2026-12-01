@@ -76,6 +76,16 @@
             </tbody>
           </table>
         </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">CONNECTION, moment C1: the bar comes from the edge it lives on. On the first tick it rises <code>--move-md</code> (12px) and fades in; when the last tick goes it sinks and fades out, and only then leaves the layout, because <code>display</code> is a discrete transition. Only <code>transform</code> and <code>opacity</code> move, and nothing above the bar shifts: it stands at the end of the page. The hidden pose and the transition list are in <code>selbar.css</code>; the shown pose, the enter curve and the starting pose are on the trigger in <code>screen-shell.css</code>, which owns the rule that shows the bar. The head action leaves at once. The static bar does not move.</p>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
+          <tr><td>C1, the first tick</td><td><code>transform</code> from 12px to none, <code>opacity</code> 0 to 1</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td><td>1ms and 0px: the bar appears at once</td></tr>
+          <tr><td>C1, the last tick goes</td><td>the same, back, then <code>display</code></td><td><code>--dur-base</code></td><td><code>--ease-exit</code></td><td>1ms: it leaves at once</td></tr>
+          <tr><td>the head action</td><td>leaves and returns at once: two primary actions never stand together</td><td>none</td><td>none</td><td>the same</td></tr>
+          <tr><td>the static bar, 6.1 and 6.2</td><td>nothing: it is always there</td><td>none</td><td>none</td><td>the same</td></tr>
+        </tbody></table></div>
+        <div class="scene"><div class="app"><header class="screenhead"><div class="screenhead-row"><div class="head-text"><p class="h1">Synthesis</p></div><a class="btn head-action" href="#motion">Build brief</a></div></header><ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#motion"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#motion" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul><div class="selbar"><span class="selbar-note">1 theme selected</span><a class="btn--ghost" href="#motion">Set priority</a><a class="btn" href="#motion">Build brief</a></div></div></div>
+        <p class="kit-note">Live: the real screen shell, theme card and bar. Tick the box and untick it. A browser without <code>@starting-style</code> shows the bar at once, as before. Slowed down on <a href="motion.html#states">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="props">
@@ -192,6 +202,7 @@
           <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code> dark, <code>--grey-550</code> light</td><td>the note</td></tr>
           <tr><td><code>--type-xs</code></td><td>tokens.css</td><td>the note</td></tr>
           <tr><td><code>--space-3</code>, <code>--space-4</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--gutter-page</code></td><td>tokens.css</td><td>the gap and the padding of both forms; the static bar's side gutter is <code>--gutter-page</code>, 16px at a 360 window growing to 22px at 1040 and up</td></tr>
+          <tr><td><code>--dur-base</code>, <code>--ease-exit</code>, <code>--move-md</code></td><td>tokens.css, Stage 11</td><td>the hidden pose and the transition of C1; 1ms and 0px under less motion. The enter curve is read by the trigger in screen-shell.css</td></tr>
         </tbody></table></div>
         <p class="kit-note">Every value in selbar.css lands on a primitive; nothing is kept off the scale.</p>
       </section>
@@ -228,6 +239,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 4, C1: the bar rises 12px and fades in over <code>--dur-base</code> on <code>--ease-enter</code>, and leaves on <code>--ease-exit</code>; a Motion sub-point with the live shell under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 4"</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the selection bar measures its frame. The 820 viewport query became a container query at 42rem (672px) of the frame: below it the static bar's buttons share their line. Its side gutter is now <code>--gutter-page</code>. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R1, R2, R3 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/selbar.css</code>, on semantic roles, and this page in the card format. The trigger rules stayed with the shell</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>

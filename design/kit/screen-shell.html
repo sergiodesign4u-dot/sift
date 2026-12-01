@@ -246,6 +246,7 @@
           <tr><td><code>--shadow-sheet</code></td><td><code>--shadow-dark</code>, <code>--shadow-light</code></td><td>the stand frame: the one depth, shared with the dialog</td></tr>
           <tr><td><code>--radius-lg</code></td><td>tokens.css</td><td>the 12px corners of the stand frame, the sheet radius</td></tr>
           <tr><td><code>--space-6</code>, <code>--space-7</code>, <code>--space-9</code></td><td>tokens.css</td><td>the notice's 14px above and below; its fluid <code>--gutter-page</code> gutter when it stands in the frame; the 22px gutter of the main</td></tr>
+          <tr><td><code>--ease-enter</code>, <code>--move-md</code></td><td>tokens.css, Stage 11</td><td>the selection bar's enter curve and starting pose, on the trigger (C1); the transition list is in selbar.css</td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept off the scale, byte for byte, because no primitive equals them: the stand frame's 560px floor, the main's 20px vertical padding and the screen's 100vh. No state token: the shell has no state of its own.</p>
       </section>
@@ -278,6 +279,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-01</td><td>Stage 11 Step 4, C1: the selection trigger also carries the bar's shown pose, its enter curve and its starting pose (<code>@starting-style</code> under the same selector, so the shown pose does not outrank it). Motion on <a href="selbar.html#motion">Selection bar</a></td><td><code>docs/decisions.md</code>, "Stage 11 Step 4"</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: a notice placed directly in the frame takes <code>--gutter-page</code> (16px at 360 to 22px from 1040) instead of switching at 820. The shell has no <code>@media</code> of its own any more</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The breadcrumb slot named in the anatomy: a direct child of <code>.app</code>, right after the header. The reader at Step 6 could only infer it from the padding</td><td><code>docs/decisions.md</code>, "Stage 09 Step 6"</td></tr>
           <tr><td>2026-11-21</td><td><code>.appframe</code>, the stand edition, and its two twins (the selection trigger and the notice gutter) moved from <code>screen-shell.css</code> to <code>design/kit/_page.css</code>: it wears no product screen, and a stand style in a component file is a defect. Values unchanged</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

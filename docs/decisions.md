@@ -1304,3 +1304,17 @@ The stage that makes the system move, and only where a movement does a job. The 
 | The patterns roll-call, which the pack puts before any css of Step 3, taken last: 2 = 0 + 2. An earlier note sent it to Step 4; withdrawn on reading the pack | Neither pattern declares a state; a chip re-filters in place with no job, and the one composition with a connection (C3, Load more) is a candidate with its state A11-2. So Step 4 part B starts empty | Inventing a pattern transition |
 | Step 3 closed at 53 = 17 + 36 (51 components, 2 patterns) | 20 transition declarations, all on `var(--dur-fast) var(--ease-standard)`, 0 `all`, 0 literal durations; the skeleton loop's 1.4 s period is Step 5 | |
 
+### Step 4: state transitions and compositions
+
+| Decision | Why | Rejected |
+|---|---|---|
+| Between screens: A, no motion between documents ("как рекомендуешь", 2026-12-01) | No `transition` reaches a navigation; the CONNECTION work stays inside a document (C1, C4, C7). A state that is its own page arrives with its document | B, `@view-transition { navigation: auto }`: a whole-page cross-fade on every click says nothing about where a thing came from, needs names on both ends for X1 and X2, and cannot run on `file://`. C, one flow: the price of B for one flow |
+| No motion on the viewport point | It fires while a person drags the window edge; no surface exists wide that is missing narrow | Animating the shell swap |
+| Patterns, part B, empty | Neither pattern declares a state; C3 is a candidate with its state A11-2 | Inventing a composition transition |
+| Tone check: a state that is its own page does not move; the lines checked are the colour screens' | Fork A: it arrives with its document. Empty, error, guard notices and success all hold against `voice.md` | |
+| The skeleton loop reads a fourth curve, `--ease-loop: linear` ("как рекомендуешь", 2026-12-01) | Loading is "an even repeat"; on the ease-out curve the highlight ran fast, crawled and jumped back. The text was right, so the motion changed | Keeping three curves and the jolt; moving the decision to Step 5 |
+| "Quote copied" (R3) stays instant, against the pack's orientation for success | A fade leaves the label unreadable for its length; `voice.md` asks to name the fact, and an instant swap does | A base, soft cross-fade |
+| C1: the selection bar rises `--move-md` and fades in over `--dur-base` on `--ease-enter`, leaves on `--ease-exit`, `display` as a discrete transition; the head action leaves at once | A CONNECTION: the bar comes from the edge it lives on; only `transform` and `opacity`; at the end of the page nothing above it shifts; two primary actions never stand together, even for a frame | A slide from off-screen (travel, not connection); fading the head action out |
+| The shown pose, enter curve and `@starting-style` of C1 sit on the trigger in `screen-shell.css`; the hidden pose and transition list in `selbar.css` | A transition takes the curve of the state it goes to; `@starting-style` cascades like any rule, and in `selbar.css` it was outranked by the trigger and the bar arrived at once (measured with getAnimations, then moved) | All of it in `selbar.css` |
+| `.scene > .app { min-height: 0 }` in `design/kit/_page.css` | The live C1 example is the real shell with its real trigger; the stand only drops the 100vh | A fake bar with a demo class |
+

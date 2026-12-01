@@ -82,9 +82,9 @@
           </table>
         </div>
         <h3 class="kit-h3" id="motion">Motion</h3>
-        <p class="kit-note">STATUS, a loop. The bars in the matrix above are live. The period and the curve are decided at Step 5; the curve moved off the temporary <code>--ease</code> alias onto <code>--ease-standard</code>, which is the same curve.</p>
+        <p class="kit-note">STATUS, a loop. The bars in the matrix above are live. The curve is <code>--ease-loop</code>, linear, since Stage 11 Step 4: the tone of loading in <code>voice.md</code> is an even repeat, and on the ease-out curve the highlight ran fast, crawled, then jumped back at every cycle. The period and the property are Step 5.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
-          <tr><td>S1, S3 waiting</td><td><code>background-position</code>, a 1.4 s infinite loop</td><td>1.4 s, not a token until Step 5</td><td><code>--ease-standard</code></td><td>stops: the still bar stays, by its own rule</td></tr>
+          <tr><td>S1, S3 waiting</td><td><code>background-position</code>, a 1.4 s infinite loop</td><td>1.4 s, not a token until Step 5</td><td><code>--ease-loop</code>, linear</td><td>stops: the still bar stays, by its own rule</td></tr>
         </tbody></table></div>
         <p class="kit-note">The token register and less motion are on <a href="motion.html#components">Motion</a>.</p>
       </section>
@@ -128,7 +128,7 @@
           <tr><td>Width</td><td>variant</td><td><code>.a</code> 52% &middot; <code>.b</code> 30% &middot; <code>.c</code> 64%</td><td>full width of the container: no class</td></tr>
           <tr><td>Height</td><td>set by the component</td><td>10px; <code>.b</code> is 7px</td><td>10px</td></tr>
           <tr><td>Shape</td><td>composition</td><td>generic &middot; shaped like the real row</td><td>generic</td></tr>
-          <tr><td>Motion</td><td>behaviour</td><td>shimmer, 1.4s on <code>--ease-standard</code>; off under prefers-reduced-motion</td><td>running</td></tr>
+          <tr><td>Motion</td><td>behaviour</td><td>shimmer, 1.4s on <code>--ease-loop</code>, linear; off under prefers-reduced-motion</td><td>running</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive: no hover, focus or pressed</td><td>none</td></tr>
         </tbody></table></div>
       </section>
@@ -222,7 +222,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
           <tr><td><code>--bg-surface</code>, <code>--bg-raised</code></td><td><code>--grey-900</code>, <code>--grey-850</code></td><td>the two stops of the shimmer</td></tr>
           <tr><td><code>--radius-sm</code></td><td><code>design/system/tokens.css</code></td><td>the corner of the bar</td></tr>
-          <tr><td><code>--ease-standard</code></td><td>tokens.css, Stage 11 (the former <code>--ease</code>, the same curve)</td><td>the curve of the loop; its period is Stage 11 Step 5</td></tr>
+          <tr><td><code>--ease-loop</code></td><td>tokens.css, Stage 11 Step 4, the fourth curve</td><td>the even curve of the loop; its period is Stage 11 Step 5</td></tr>
         </tbody></table></div>
       </section>
 
@@ -241,6 +241,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-01</td><td>The loop reads <code>--ease-loop</code>, linear, the fourth curve: the tone of loading is an even repeat, and the ease-out loop jolted at every cycle (Stage 11 Step 4, the tone check)</td><td><code>docs/decisions.md</code>, "Stage 11 Step 4"</td></tr>
           <tr><td>2026-11-29</td><td>The loop reads <code>--ease-standard</code> instead of the temporary <code>--ease</code> alias, the same curve; a Motion sub-point under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-28</td><td>Less motion moved into the bar's own file: under <code>prefers-reduced-motion</code> the loop stops by a rule in <code>skeleton.css</code>, because the net on every element in <code>base.css</code> came out. Nothing changes on screen in either setting</td><td><code>docs/decisions.md</code>, Stage 11 Step 2</td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The widths became a live matrix and the old Rule and anti-rule specimens became the Do and Do not cards</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>

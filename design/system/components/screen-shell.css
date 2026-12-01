@@ -1,6 +1,6 @@
 /* design/system/components/screen-shell.css - level 3, organism (shell).
    Reads: --bg-page, --text-primary, --space-6,
-          --space-7, --space-9
+          --space-7, --space-9, --ease-enter, --move-md
    Page:  design/kit/screen-shell.html
    Stands on: 27 screens (inventory). In colour .app holds 22: the 20 signed-in screens, plus 0.0
    Home and 6.4 Shared brief under the public bar.
@@ -19,6 +19,11 @@
      4, usage rule R1). Pure CSS, so the proof is clickable. selbar.css and screen-head.css leave it
      out on purpose. Narrowed at Stage 09 Step 1 from any `.check:checked` to `.theme .check:checked`:
      a settings checkbox on a screen with a head action would otherwise hide that action.
+     Since Stage 11 Step 4 the trigger also carries the bar's shown pose (no offset, full opacity)
+     and its enter curve, because a transition takes the curve of the state it goes TO, and the
+     starting pose the bar rises from, under the same selector so it is not outranked; the
+     transition list itself is in selbar.css (moment C1). The head action leaves at once: its place
+     is taken by the bar, and two primary actions must never stand together, even for a frame.
    - a notice in the frame rather than inside a padded main brings the gutter with it, 22px, and
      16px at 360.
    - a state block or a dialog that IS the screen is centred in the canvas. :only-child is
@@ -53,7 +58,8 @@
 .app { --frame-inset: max(0px, (100% - var(--container-page)) / 2); container-type: inline-size; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg-page); color: var(--text-primary); }
 .app > .appmain { flex: 1; }
 .app > .notice { margin: var(--space-6) calc(var(--frame-inset) + var(--gutter-page)); }
-.app:has(.theme .check:checked) .selbar { display: flex; }
+.app:has(.theme .check:checked) .selbar { display: flex; opacity: 1; transform: none; transition-timing-function: var(--ease-enter); }
+@starting-style { .app:has(.theme .check:checked) .selbar { opacity: 0; transform: translateY(var(--move-md)); } }
 .app:has(.theme .check:checked) .head-action { display: none; }
 
 /* a block that IS the screen is centred in the canvas */
