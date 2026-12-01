@@ -18,7 +18,7 @@ Sections, in the order the stage fills them:
 4. The register of durations, curves and distances, and less motion (Step 2)
 5. Components: motion on the states that exist (Step 3)
 6. Tone, cross-document moves, the viewport point (Step 4)
-7. What the token override does not reach (Step 5)
+7. Frame cost, and what the token override does not reach (Step 5)
 8. Screen to moments, the slice for Stage 12 (Step 6)
 
 Screens are named by their IA node, as in `wireframes/_nav.js`.
@@ -249,8 +249,8 @@ theme, like a width at Stage 10. Shown live on `motion.html#durations`, `#curves
 | `--dur-slow` | **not introduced** | the appearance of a large element | Every such appearance (C2, C5, C6) is STATE NEEDED (A11-1, A11-4, A11-5); no existing moment reads it, and a token nobody reads fails the idle check | born with the first of those states |
 
 The skeleton's 1.4 s is the period of a loop, not a step of this ladder: under reduce a loop is not
-shortened (1 ms flickers), it stops. Whether the period becomes a token is decided at Step 5 with
-the loop's curve and property (table C row S1, S3: linear, on `transform`).
+shortened (1 ms flickers), it stops. Decided at Step 5: the period is `--loop-period` 1.4s, a token
+off the ladder, not redefined under reduce; the curve linear (Step 4), the property `transform`.
 
 ### Curves: four, no spring (three for a change of state, one for a loop)
 
@@ -467,17 +467,112 @@ and its "Load more" foot (C3), is a candidate and its state is A11-2.
 
 ---
 
-## 7. What the token override does not reach
+## 7. Frame cost, and what the token override does not reach
 
-Declared now, so the idle check binds it; completed at Step 5. Two rows were closed at Step 2,
-because taking the net out would otherwise have left them moving under reduce.
+### Frame cost: every animated property in the system
+
+On each frame of a movement the browser may lay out (where every box is), paint (the pixels that
+changed) and composite (put the layers together). `width`, `height`, `top`, `left`, `right`,
+`bottom`, `margin` and `padding` cost all three on every frame. A colour, a ground or a shadow
+costs paint and composite. `transform` and `opacity` cost composite only, on the compositor's own
+thread, so they keep moving while the page's script is busy. Counted in `design/system/` by grep,
+2026-12-01, one row per property in a transition list:
+
+| Property | Declarations | Where | Frame cost | Decision |
+|---|---|---|---|---|
+| `transform`, `opacity` | 3 | Selection bar C1 (both), checkbox tick (opacity) | composite only | the rule |
+| `display`, discrete | 1 | Selection bar C1 | none: not interpolated, it waits for the fade to end | keep |
+| `color`, `background-color`, `border-color` | 12 + 10 + 4 | every RESPONSE: buttons, chip and its count, citation chip, input, checkbox box, the rows, links, navigation | paint, no layout; one element at a time, the one under the pointer, for 120 ms | **kept**, the owner's decision (2026-12-01): one element at a time, no layout; an overlay layer on 15 components buys nothing measured |
+| `box-shadow` | 1 | Theme card, the 2px inset strip of a selected row | paint: a hard inset line, no blur, on the one row just checked, inside the rectangle its ground already repaints | **kept**, the owner's decision (2026-12-01) |
+| `background-position` | 1, a loop | Skeleton bar (S1, S3) | paint of every bar on every frame for the whole wait, 18 bars at once on 2.2 loading | **moved to `transform`**, below |
+| `width`, `height`, `top`, `left`, `right`, `bottom`, `margin`, `padding` | **0** | - | layout | none to move |
+| `transition: all` | **0** | - | - | none to replace |
+| `will-change` | **0** | - | - | none standing |
+
+**Expensive to cheap, was and is.**
+
+| Where | Was | Is | Same look |
+|---|---|---|---|
+| Skeleton bar, the loop (`skeleton.css`) | the bar's own gradient, `background-size: 200%`, moved by `background-position` 200% to -200% in 1.4 s: every bar repainted every frame | the bar is one still tone (`--bg-surface`); the gradient sits on `.skel::after`, six bars wide from four bars to the left (`left: -400%; width: 600%`, tiles of `100% / 3`, so each tile is two bars, where the old tiles sat), moved by `transform: translateX(calc(400% / 6))` in 1.4 s, four bars, as before | **yes**, by pixels: frames paused at six points of the loop (0 to 1167 ms), both themes, 360 px, on 2.2 loading and the kit page: largest channel difference 4 of 255 (edge smoothing of the gradient); every element's box on 8 of the 9 pages that carry a bar (all but this motion page), at 360 and 1280: unchanged, but for 0.02 px in the width of a few text boxes on two pages, the same jitter as between two runs |
+
+The kit's motion page carries one deliberate `left` transition: the frame cost demo, the expensive
+lane beside the cheap one. It is prototype chrome, not the system, and a grep for layout
+transitions at Step 6 names it as that.
+
+**The period is a token: `--loop-period` 1.4s** (the owner's decision, 2026-12-01). It is the period of
+a loop, not a step of the duration ladder (section 4), and under reduce the loop is replaced, not
+shortened, so the reduce block does not redefine it. Read by `skeleton.css` only; no duration is
+written as a literal in a component any more.
+
+### What the token override does not reach
+
+Declared at Step 2, so the idle check binds it. Two rows were closed at Step 2, because taking the
+net out would otherwise have left them moving under reduce; the sweep below found one more.
 
 | What | Why the override does not reach it | Closed by | Status |
 |---|---|---|---|
-| the skeleton loop (S1, S3) | a `@keyframes` loop on 1ms turns a sweep into flicker | `skeleton.css`: `@media (prefers-reduced-motion: reduce) { .skel { animation: none } }`, the still bar; the bar stays | closed, Step 2 |
+| the skeleton loop (S1, S3) | a `@keyframes` loop on 1ms turns a sweep into flicker | `skeleton.css`: under reduce `.skel::after { animation: none; display: none }`: the sheen layer goes, the bar stays in one even tone | closed, Step 2; the even tone since Step 5 (until then the still bar kept half a gradient) |
 | the anchor scroll (C4) | `scroll-behavior` has no duration | `base.css`: `html { scroll-behavior: auto }` under reduce | closed, Step 2 |
-| the 14 census transitions | a literal duration (150 or 120 ms) in the component file | Step 3 moves each onto `--dur-fast` | **closed, Step 3**: all 14 on `--dur-fast`, 7 in round 1 (the atoms: Button 2, Input, Checkbox, Chip, Citation, List row link), 5 in round 2 (Theme card 2, Snippet, Source row, Brief row), 2 in round 3 (Account shell, App header). Grep: 20 transition declarations in `components/`, all on `var(--dur-fast) var(--ease-standard)`; 0 in `patterns/` |
-| a move between documents | no transition reaches a navigation | the fork at Step 4 | none exists |
+| the 14 census transitions | a literal duration (150 or 120 ms) in the component file | Step 3 moves each onto `--dur-fast` | **closed, Step 3**: all 14 on `--dur-fast`, 7 in round 1 (the atoms: Button 2, Input, Checkbox, Chip, Citation, List row link), 5 in round 2 (Theme card 2, Snippet, Source row, Brief row), 2 in round 3 (Account shell, App header) |
+| a move between documents | no transition reaches a navigation | the fork at Step 4 | A: none exists |
+| the roadmap sidebar, prototype chrome (`/_nav.css`) | three colour fades written as 150 ms in the file; not the product, reads no token | `/_nav.css`: `.nav-top, .nav-link, .nav-section > a { transition: none }` under reduce | **closed, Step 5**: the only rows of the sweep above 1ms |
+
+**Product rows: 4, all closed. Chrome rows: 1, closed.** **No safety net on `*`, by the owner's decision
+(2026-12-01):** the sweep is green without it, and the net as written (1ms on every animation)
+would turn a future loop into flicker and hide a literal from the check. Code that arrives at
+Stage 12 is caught by this sweep and by grep, not silenced.
+
+### The proof: the sweep with the system setting emulated
+
+All 92 pages (`design/*.html` and `design/kit/*.html`), each loaded twice in Playwright, plainly and
+with `prefers-reduced-motion: reduce` emulated, at 360 px (measured: `clientWidth` 360 on every
+page) and at 1280. Every element and its `::before` and `::after`, by computed style
+(`transitionDuration`, `animationName`, `animationDuration`, `animationIterationCount`), grouped by
+element; the largest value over all pages. 2026-12-01. The sign: under reduce, `1ms` or no motion
+passes, anything above 1ms is a defect. **Defects: 0** (3 before the sidebar rule, all chrome).
+Durations do not change with width: the 360 and 1280 columns are equal on every row, so one is shown.
+
+| Element | What moves | Pages | Plain | Under reduce |
+|---|---|---|---|---|
+| `acct-nav-link` | color, background-color | 5 | 120ms | 1ms |
+| `breadcrumb a` | color | 10 | 120ms | 1ms |
+| `brief-row` | background-color | 5 | 120ms | 1ms |
+| `btn` | background-color, border-color, color | 35 | 120ms | 1ms |
+| `btn--bare` | background-color, border-color, color | 4 | 120ms | 1ms |
+| `btn--ghost` | background-color, border-color, color | 33 | 120ms | 1ms |
+| `btn--icon` | color | 6 | 120ms | 1ms |
+| `cardrow` | background-color | 3 | 120ms | 1ms |
+| `check` | background-color, border-color | 13 | 120ms | 1ms |
+| `check::after` | opacity | 13 | 120ms | 1ms |
+| `chip` | color, border-color, background-color | 10 | 120ms | 1ms |
+| `chip-count` | color | 9 | 120ms | 1ms |
+| `citechip` | background-color, color | 5 | 120ms | 1ms |
+| `input` | border-color | 10 | 120ms | 1ms |
+| `legal-crumb a` | color | 2 | 120ms | 1ms |
+| `legal-toc a` | color | 3 | 120ms | 1ms |
+| `link--action` | color | 5 | 120ms | 1ms |
+| `link--muted` | color | 4 | 120ms | 1ms |
+| `navtabs a` | color | 26 | 120ms | 1ms |
+| `navtabs a.active` | color | 24 | 120ms | 1ms |
+| `selbar` | opacity, transform, display | 5 | 240ms | 1ms |
+| `skel::after` | animation shimmer, infinite | 9 | 1400ms | none (no motion) |
+| `snippet` | background-color | 8 | 120ms | 1ms |
+| `src-row` | background-color | 5 | 120ms | 1ms |
+| `theme` | background-color, box-shadow | 8 | 120ms | 1ms |
+| `theme-drill` | color | 7 | 120ms | 1ms |
+| `mo-bar` (chrome) | opacity, transform, visibility | 1 | 240ms | 1ms |
+| `mo-dot` (chrome) | transform | 1 | 1440ms | 1ms |
+| `mo-dot` (chrome) | left | 1 | 1440ms | 1ms |
+| `mo-tile` (chrome) | background-color, color | 1 | 120ms | 1ms |
+| `nav-link` (chrome) | color, background | 2 | 150ms | none (no motion) |
+| `nav-section a` (chrome) | color | 2 | 150ms | none (no motion) |
+| `nav-top` (chrome) | color, background | 2 | 150ms | none (no motion) |
+
+**Less motion does not cancel a state.** Checked under reduce at 360 and 1280: on 2.2 the selection
+bar appears when a theme is checked (`display: flex`, opacity 1, 110 px tall at 360, 56 at 1280) and
+goes when it is cleared; the checkbox tick is there (opacity 1); on 2.2 loading every bar is there,
+10 px, in `--bg-surface`, with no sheen; on 4.0 the citation chip still lands on its evidence
+(`#e1` in view). Nothing that arrives plainly fails to arrive under reduce.
 
 ---
 

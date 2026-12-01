@@ -246,6 +246,15 @@
                           which a wait deserves a STATUS of its own. No reference gave it: table C never
                           supplies a duration. Read from Step 4 */
 
+  /* ONE PERIOD, and it is not a step of the ladder above. A loop is a cycle for as long as a
+     process lasts, not a change from one state to another, and under less motion it is not
+     shortened (1ms on a loop is flicker): it is replaced by its still state, by the loop's own
+     rule. So the reduce block below does not redefine it. */
+  --loop-period: 1.4s; /* STATUS: one sweep of the skeleton's sheen (S1, S3). The census's number, kept:
+                          slow enough to read as "still working" and not as an alarm. A token, not a
+                          literal, by the owner's decision (Stage 11 Step 5, 2026-12-01): a duration
+                          written in a component is a defect. Read by the skeleton bar only */
+
   /* FOUR CURVES: three for a change of state, one for a loop. No spring and no overshoot by
      default: a bounce reads as "something went wrong"
      in exactly the states where a person least wants that. */
@@ -350,9 +359,10 @@
    NO SAFETY NET ON *, deliberately. The Stage 08 net (transition and animation none !important on
    every element) came out of base.css at this step: placed first, it makes the reduce audit green
    on an empty place, because under it no component that ignores the tokens can be seen. Step 5
-   audits without it, then decides whether it returns, last. What the override does not reach (a
-   @keyframes loop, a literal in a component, a move between documents) is listed in motion.md,
-   section 6. */
+   audited without it (92 pages, 0 rows above 1ms) and the owner decided it does NOT return
+   (2026-12-01): the net as written would turn any future loop into flicker and hide a literal from
+   the check. What the override does not reach (a @keyframes loop, a literal in a component, a move
+   between documents) is listed in motion.md, section 7, every row closed. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur-fast: 1ms;

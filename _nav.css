@@ -178,3 +178,10 @@ a.nav-top:hover { color: var(--nav-fg); background: rgba(255, 255, 255, 0.03); }
 .nav-section.is-current > a { color: var(--nav-active); }
 
 .nav-rule { border: 0; border-top: 1px solid var(--nav-rule); margin: 10px 4px; }
+
+/* Less motion (Stage 11 Step 5). The roadmap chrome is not the product and reads no motion token,
+   so the token override in design/system/tokens.css never reached its three colour fades: under
+   reduce they still ran 150ms. It switches them off itself. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-top, .nav-link, .nav-section > a { transition: none; }
+}

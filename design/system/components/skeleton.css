@@ -1,5 +1,5 @@
 /* design/system/components/skeleton.css - level 1, atom.
-   Reads: --bg-surface, --bg-raised, --ease-loop
+   Reads: --bg-surface, --bg-raised, --loop-period, --ease-loop
    Page:  design/kit/skeleton.html
    Stands on: 2.2 and 4.2.
 
@@ -12,21 +12,35 @@
    loop is the one thing the token override cannot fix: 1ms on a loop turns a sweep into flicker,
    so under reduce the loop is replaced by the still bar, not sped up. The bar itself stays: less
    motion never removes the wait. Its curve is --ease-loop, linear, since Stage 11 Step 4: the tone
-   of loading is an even repeat. Its property and period are Step 5. Not interactive.
+   of loading is an even repeat. Since Step 5 it moves by transform and its period is --loop-period. Not interactive.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 1): FLUID, and it already was. The three bar lengths
    are percentages of whatever holds them (64, 52 and 30), so a loading row keeps its proportions
    at any width with no threshold. Nothing changed here at Stage 10.
    No em dash anywhere in this file.
 */
 
+/* FRAME COST (Stage 11 Step 5). Until this step the loop moved background-position: no layout, but
+   every bar repainted on every frame for as long as the wait lasted, 18 bars at once on the
+   synthesis loading screen. Now the bar is still and only its sheen travels, as a transform on a
+   pseudo-element, which the compositor moves without a repaint. The picture is the same frame for
+   frame: the sheen layer is six bars wide and starts four bars to the left, so its 2-bar tiles sit
+   where the old background tiles sat, and it travels four bars (two tiles, 4/6 of its own width)
+   per period, as the old background-position travelled 200% to -200%. */
 .skel {
+  position: relative; overflow: hidden;
   height: 10px; border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+.skel::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -400%; width: 600%;
   background: linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-raised) 50%, var(--bg-surface) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s var(--ease-loop) infinite;   /* an even repeat, the tone of loading (Stage 11 Step 4); it ran on the ease-out curve until then. Period and property: Step 5 */
+  background-size: calc(100% / 3) 100%;
+  animation: shimmer var(--loop-period) var(--ease-loop) infinite;   /* an even repeat, the tone of loading: linear since Step 4, the period a token since Step 5 */
 }
 .skel.a { width: 52%; }
 .skel.b { width: 30%; height: 7px; }
 .skel.c { width: 64%; }
-@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+@keyframes shimmer { from { transform: translateX(0); } to { transform: translateX(calc(400% / 6)); } }
+/* Less motion: the loop is replaced, not sped up (1ms on a loop is flicker). The sheen layer goes
+   and the bar stays, in one even tone: the wait is still shown, nothing sweeps across it. */
+@media (prefers-reduced-motion: reduce) { .skel::after { animation: none; display: none; } }

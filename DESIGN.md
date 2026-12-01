@@ -376,21 +376,33 @@ theme.
 
 *Stage 11. Source: `design/kit/docs/motion.md`, shown on `design/kit/motion.html`.*
 
-**Three jobs, and no fourth.** A movement exists when it shows where something came from
+**Three jobs.** A movement exists when it shows where something came from
 (CONNECTION), that a process is still working (STATUS), or that an action was taken (RESPONSE).
 A moment with none of the three has no animation. Motion lands on states that exist; it never
 invents one.
 
-**Two durations, not three.** `--dur-fast` 120ms for a response, `--dur-base` 240ms for a change
-inside a component. The slow step for the appearance of a large element is not introduced: every
-such appearance waits for a state that does not exist yet (backlog A11-1, A11-4, A11-5). Three
-curves, no spring: `--ease-standard`, `--ease-enter`, `--ease-exit`. Two distances: `--move-sm`
+**Two durations.** `--dur-fast` 120ms for a response, `--dur-base` 240ms for a change
+inside a component, plus one loop period, `--loop-period` 1.4s, off the ladder. The slow step for the appearance of a large element is not introduced: every
+such appearance waits for a state that does not exist yet (backlog A11-1, A11-4, A11-5). Four
+curves, no spring: `--ease-standard`, `--ease-enter`, `--ease-exit` for a change of state, and
+`--ease-loop` (linear) for a loop only. Two distances: `--move-sm`
 0.25rem and `--move-md` 0.75rem.
 
 **Less motion is a token override.** Under `prefers-reduced-motion: reduce` the durations become
 1ms and the distances 0px in `tokens.css`; every rule that reads them obeys by itself. An element
 still arrives: only the movement goes. The safety net on every element was removed at Stage 11
-Step 2; what the override does not reach is a list in `motion.md`, section 7.
+Step 2 and does not return (the owner's decision, Step 5); what the override does not reach is a list in `motion.md`, section 7, and every row of it
+is closed: a loop is replaced by its still state (the skeleton bar stays, in one even tone), the
+anchor scroll is set to `auto`. Proved at Step 5 by the browser's emulation of the setting on all 92
+pages at 360 and 1280: nothing runs longer than 1ms, and nothing that arrives fails to arrive.
+
+**Frame cost.** Only `transform` and `opacity` travel: they cost the compositor alone and keep
+moving while the script is busy. `width`, `height`, `top`, `left`, `margin` and `padding` are never
+animated (they lay the page out again on every frame), `transition: all` is never written (it
+animates what nobody ordered), and `will-change` never stands. A response changes a colour, a
+ground or a line for 120 ms on the one element under the pointer: paint, no layout, kept by the
+owner's decision (as is the theme card's 2px inset strip). The skeleton's
+sheen moves by `transform` on a layer of its own; the bar under it is still.
 
 ## Elevation & Depth
 
@@ -674,6 +686,7 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--ease-enter` | `cubic-bezier(0.16,1,0.3,1)` | an arrival; table C row C4, perplexity.ai measured |
 | `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure; the mirror of the enter curve |
 | `--ease-loop` | `linear` | a loop only: an even repeat, the tone of loading; the fourth curve, the owner's decision at Stage 11 Step 4 |
+| `--loop-period` | `1.4s` | the period of a loop (the skeleton's sheen), not a step of the duration ladder; not redefined under reduce, where the loop is replaced by its still state. The owner's decision at Stage 11 Step 5 |
 | `--move-sm` | `0.25rem` | an arrival that says "this one"; table C row C4 |
 | `--move-md` | `0.75rem` | the selection bar rising from its edge (C1) |
 | `--shadow-dark` | `0 2px 4px var(--black-a40)` | the one depth, on a dark ground |
