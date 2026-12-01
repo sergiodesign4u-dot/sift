@@ -240,11 +240,12 @@
                           120 (6 slots: the rows). One job, one number: the lower one, because a
                           response slower than about 150 ms no longer reads as an answer, and 150
                           sits on that line with no room for the press. Taken by every component at Step 3 */
-  --dur-base: 240ms;   /* a change inside a component: the selection bar arriving (C1), a band arriving
-                          (C7), a status resolving (S2, S4, S5). Twice the fast step, so the two jobs
-                          read as different when they stand side by side, and under the ~300 ms past
-                          which a wait deserves a STATUS of its own. No reference gave it: table C never
-                          supplies a duration. Read from Step 4 */
+  --dur-base: 240ms;   /* a change inside a component. Twice the fast step, so the two jobs read as
+                          different when they stand side by side, and under the ~300 ms past which a
+                          wait deserves a STATUS of its own. No reference gave it: table C never supplies
+                          a duration. Read by C1 only (the selection bar, and since Step 6 the head
+                          action waiting for it); C7 and S5 wait for their states (A11-6, A11-12), and S2
+                          and S4 arrive with their documents (fork A, Step 4) */
 
   /* ONE PERIOD, and it is not a step of the ladder above. A loop is a cycle for as long as a
      process lasts, not a change from one state to another, and under less motion it is not
@@ -273,11 +274,12 @@
                           loop ran fast, crawled, then jumped back at every cycle. Read by the skeleton
                           loop (S1, S3) only; a transition never reads it */
 
-  /* TWO DISTANCES. A movement longer than about one and a half times the height of its element
-     stops reading as a connection and starts reading as travel. In rem, like every space. */
-  --move-sm: 0.25rem;  /* 4px. An arrival that says "this one": table C, row C4 (a 5px offset or a 5%
-                          scale toward the source), set on the 4px step of the spacing scale. Read by C4
-                          (A11-3) and C7, the band (Step 4) */
+  /* ONE DISTANCE. A movement longer than about one and a half times the height of its element
+     stops reading as a connection and starts reading as travel. In rem, like every space.
+     --move-sm (0.25rem, table C row C4, "this one") is NOT declared: its readers, C4's arrival and
+     C7's band, both wait for a state (A11-3, A11-6), and a token nobody reads fails the idle check.
+     Taken out at Step 6 by the owner's decision (2026-12-02), as --dur-slow was never put in; it is
+     born with the first of those states, with its value from table C. */
   --move-md: 0.75rem;  /* 12px. The selection bar rising from the edge it lives on (C1): about a fifth of its
                           own height (56px at 1280, 110px in two rows at 360, measured), short enough to read as "came from there". Read from Step 4 */
 
@@ -344,7 +346,7 @@
    Stage 11 Step 2. A duty, not an option of the product, and it has ONE mechanism: the motion
    tokens are redefined here, so every rule that reads var(--dur-*) or var(--move-*) obeys by
    itself, the components Stage 12 has not written yet included, without knowing this block exists.
-   Thirty rules are not written; four values are.
+   Thirty rules are not written; three values are.
 
    WHY @media WORKS HERE AND DID NOT WITH var() AT STAGE 10. There we ASKED a media query about the
    value of a custom property (min-width: var(--bp-shell-wide)), and a query is evaluated before the
@@ -367,7 +369,6 @@
   :root {
     --dur-fast: 1ms;
     --dur-base: 1ms;
-    --move-sm: 0px;
     --move-md: 0px;
   }
 }

@@ -385,8 +385,8 @@ invents one.
 inside a component, plus one loop period, `--loop-period` 1.4s, off the ladder. The slow step for the appearance of a large element is not introduced: every
 such appearance waits for a state that does not exist yet (backlog A11-1, A11-4, A11-5). Four
 curves, no spring: `--ease-standard`, `--ease-enter`, `--ease-exit` for a change of state, and
-`--ease-loop` (linear) for a loop only. Two distances: `--move-sm`
-0.25rem and `--move-md` 0.75rem.
+`--ease-loop` (linear) for a loop only. One distance: `--move-md`
+0.75rem; `--move-sm` is not declared until C4 or C7 has its state (A11-3, A11-6).
 
 **Less motion is a token override.** Under `prefers-reduced-motion: reduce` the durations become
 1ms and the distances 0px in `tokens.css`; every rule that reads them obeys by itself. An element
@@ -687,7 +687,7 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure; the mirror of the enter curve |
 | `--ease-loop` | `linear` | a loop only: an even repeat, the tone of loading; the fourth curve, the owner's decision at Stage 11 Step 4 |
 | `--loop-period` | `1.4s` | the period of a loop (the skeleton's sheen), not a step of the duration ladder; not redefined under reduce, where the loop is replaced by its still state. The owner's decision at Stage 11 Step 5 |
-| `--move-sm` | `0.25rem` | an arrival that says "this one"; table C row C4 |
+| `--move-sm` | not declared | an arrival that says "this one" (table C row C4, 0.25rem); born with A11-3 or A11-6. Taken out at Stage 11 Step 6: no reader |
 | `--move-md` | `0.75rem` | the selection bar rising from its edge (C1) |
 | `--shadow-dark` | `0 2px 4px var(--black-a40)` | the one depth, on a dark ground |
 | `--shadow-light` | `0 2px 4px var(--black-a12)` | its light pair: on white a shadow is a hint, not a hole |

@@ -112,3 +112,4 @@ system, not invented by the motion. Priorities proposed at Step 1. Columns as in
 | A11-10 | The CSV uploading state | 3.2: the page draws the file already parsed (moment S8, STATUS) | IA state, one-off | low |
 | A11-11 | The dragging state of the composer row and its handle | 6.1, 6.2: dragging is `[?]` in the register | component state | low |
 | A11-12 | The "Synced" form of a source row | 3.0, 3.5: "Syncing" and "Sync failed" are drawn, the good resolution is not (moment S5, STATUS) | content state (source row, tag) | low |
+| A11-13 | A phase strip that advances inside one document | 2.1 to 2.3: each step is its own page, so the step change (moment S2, STATUS) arrives with its document; a live advance while the page stays is not drawn (Stage 11 Step 6) | component state (phase strip) | low |

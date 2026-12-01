@@ -1331,3 +1331,13 @@ The stage that makes the system move, and only where a movement does a job. The 
 | The loop period is a token, `--loop-period: 1.4s`, off the duration ladder and not redefined under reduce; the owner's decision | A literal in a component is a defect by the stage's rule; the period is not a duration step, and under reduce the loop is replaced, so the reduce block need not touch it. Read by the skeleton only | A third step on the duration ladder |
 | No safety net on `*`; the owner's decision | The sweep is green without it, and the net as written (1ms on animations) would turn any future loop into flicker and hide a literal from the Step 6 and Stage 12 checks | Placing it as the last guard for Stage 12 |
 
+### Step 6: verification and close
+
+| Decision | Why | Rejected |
+|---|---|---|
+| The head action returns only after the selection bar has left: its place at once, its ink after `--dur-base` (a delayed `visibility` from an `@starting-style` hidden pose, scoped to a checkbox in focus or under the pointer) | The Stage 12 reader found two primary actions standing together for 240 ms while the bar faded; the shell forbids it "even for a frame". 0 frames with both, measured | A delayed `display` (Chromium shows the element for the whole delay); an `@starting-style` for every page load (the primary action would wait 240 ms on arrival); dropping the bar's exit motion |
+| `--move-sm` taken out of `tokens.css`; born with C4's or C7's state | No reader in the system; the stand's demo is not a reader. The rule that kept `--dur-slow` out | Keeping it declared for a future reader |
+| S2 has no motion: each phase step is its own document; a live advance is backlog A11-13 | Fork A; the STATUS job on 2.2 is done by the skeleton loop | Animating a step change no page draws |
+| The motion rule written in `architecture.md` (an eighth kind of new), `architecture.html` and `design/system/CLAUDE.md` (line 8, the blank line removed to stay within ten); motion by script and `@view-transition` named as forbidden | The reader could not find it; Stage 12 is where twenty screens would each bring a duration | A note in `motion.md` only |
+| `motion.md` section 8, the screen slice, built mechanically from the 37 pages of the registry | Stage 12 asks by screen; a slice written by hand drifts from the pages | Per-flow lists |
+

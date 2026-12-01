@@ -57,10 +57,10 @@ window.NAV = [
 
   /* A group collects several stages that open into ONE room. Stages 08 to 11 all work on the
      stand design/kit/, which has its own panel, so the roadmap shows them as one item with a
-     counter of its children (group: true). wip sits on the GROUP from Stage 08 until Stage 11
-     closes it; a child gets done:true when the step that builds its page runs. A child with no
+     counter of its children (group: true). wip sat on the GROUP from Stage 08 until Stage 11
+     closed it (Step 6, 2026-12-02); a child gets done:true when the step that builds its page runs. A child with no
      page yet stays visible as a dimmed line, never hidden. */
-  { id: 'design-system', label: 'Design System', group: true, wip: true, pages: [
+  { id: 'design-system', label: 'Design System', group: true, pages: [
     { label: 'Tokens + Components', page: 'design/kit/overview.html', done: true },
     { label: 'System guide',        page: 'design/kit/why.html', done: true },
     { label: 'Responsive',          page: 'design/kit/responsive.html', done: true },

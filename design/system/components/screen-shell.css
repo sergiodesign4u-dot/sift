@@ -1,6 +1,6 @@
 /* design/system/components/screen-shell.css - level 3, organism (shell).
    Reads: --bg-page, --text-primary, --space-6,
-          --space-7, --space-9, --ease-enter, --move-md
+          --space-7, --space-9, --dur-fast, --dur-base, --ease-standard, --ease-enter, --move-md
    Page:  design/kit/screen-shell.html
    Stands on: 27 screens (inventory). In colour .app holds 22: the 20 signed-in screens, plus 0.0
    Home and 6.4 Shared brief under the public bar.
@@ -23,7 +23,8 @@
      and its enter curve, because a transition takes the curve of the state it goes TO, and the
      starting pose the bar rises from, under the same selector so it is not outranked; the
      transition list itself is in selbar.css (moment C1). The head action leaves at once: its place
-     is taken by the bar, and two primary actions must never stand together, even for a frame.
+     is taken by the bar, and two primary actions must never stand together, even for a frame; it
+     returns only after the bar has left (Step 6).
    - a notice in the frame rather than inside a padded main brings the gutter with it, 22px, and
      16px at 360.
    - a state block or a dialog that IS the screen is centred in the canvas. :only-child is
@@ -60,7 +61,21 @@
 .app > .notice { margin: var(--space-6) calc(var(--frame-inset) + var(--gutter-page)); }
 .app:has(.theme .check:checked) .selbar { display: flex; opacity: 1; transform: none; transition-timing-function: var(--ease-enter); }
 @starting-style { .app:has(.theme .check:checked) .selbar { opacity: 0; transform: translateY(var(--move-md)); } }
-.app:has(.theme .check:checked) .head-action { display: none; }
+/* C1 leaving (Stage 11 Step 6, found by the Stage 12 reader): the head action comes back only when
+   the bar has gone, so the two primary actions never stand together, not even while the bar fades.
+   Its place comes back at once and its ink after --dur-base, the bar's exit: it starts hidden
+   (@starting-style, since an element leaving display: none has no style to transition from) and
+   its visibility turns on after a delay, so for those 240 ms the button is in the layout but not
+   seen and not focusable. A delayed display does not hold: Chromium shows the element for the
+   whole delay. The starting pose is scoped to the checkbox under the pointer or in focus, which
+   is where clearing a selection happens (Safari does not focus a clicked checkbox, hence hover),
+   so the head action does not wait on page load. It leaves at once,
+   because the hidden rule carries no transition. The list repeats the button's own three
+   colour transitions from button.css: a transition list cannot be appended to, and the head action
+   is a .btn. Under less motion the wait is 1ms, like the exit it waits for. */
+.app .head-action { transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), visibility 0s var(--ease-standard) var(--dur-base); }   /* a 0s step has no curve; the token is named so no browser default is ever rendered */
+.app:has(.theme .check:checked) .head-action { display: none; transition: none; }
+@starting-style { .app:has(.theme .check:is(:focus, :hover)) .head-action { visibility: hidden; } }
 
 /* a block that IS the screen is centred in the canvas */
 .appmain:has(> .state:only-child) { display: flex; align-items: center; justify-content: center; }

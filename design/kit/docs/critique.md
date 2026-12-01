@@ -475,3 +475,64 @@ One row is "skipped on purpose". The closing ritual was "not done" until the own
 until this step found them: the inventory's Width column had seven verdicts without a reason and
 no column in the browser, and two audit rows had never been built (N3, N4). So this table is not
 green by default.
+
+## Stage 11, Step 6: motion read by the browser, the source and the next stage
+
+### How it was collected
+
+Five sets, collected apart and merged only after all five were in (2026-12-01 to 2026-12-02):
+
+- **The computed-style sweep** (Playwright, the main instrument of the stage): every `design/*.html`
+  (25) and every `design/kit/*.html` (67), 92 pages, at 360 (`clientWidth` 360 on 92 of 92) and
+  1280, plainly and with `prefers-reduced-motion: reduce` emulated. Every element and its
+  `::before` and `::after`: `transitionProperty`, `transitionDuration`,
+  `transitionTimingFunction`, `animationName`, `animationDuration`, `animationIterationCount`,
+  grouped by role. Plus C1 sampled frame by frame at both widths for a side scroll in the middle of
+  the movement.
+- **Codex**, `codex exec --sandbox read-only`, 13 source classes of the pack over `design/system/`,
+  `design/*.html`, `design/kit/`, `design/kit/docs/` and `/_nav.css`. It changed no file.
+- **The reader**, a subagent with a clean context, told to build 2.0, 2.2 and 4.0 at Stage 12 from
+  `motion.md`, `motion.html` and `design/system/` alone, and forbidden session logs, critique
+  tables and git history. It returned 8 "could not understand" and a full "understood as" list for
+  points a) to e) on each screen; the second list was checked against the intent line by line.
+- **Claude**, in the browser and the source: the idle check of every motion token, the B1 and B2
+  statuses against the code, the selection bar at 360 and 1280.
+- **The impeccable detector** on the 25 screens, the four motion pages of the kit and the system
+  css: no finding about motion.
+
+### The defect table
+
+The owner took every proposed choice (2026-12-02, "as you recommend").
+
+| # | Class | File, element | What is wrong | Who found it | Status |
+|---|---|---|---|---|---|
+| D1 | A state shown twice (a rule broken during a movement) | `screen-shell.css`, the head action and the leaving selection bar | Clearing the selection brought the head action back at once while the bar faded for 240 ms: two primary actions stood together, which the shell forbids "even for a frame" | reader, confirmed frame by frame | **fixed**: the head action takes its place at once and its ink after `--dur-base` (`@starting-style` on a checkbox in focus or under the pointer, a delayed `visibility`); 0 frames with both, at 360 and 1280, plain and reduce; no wait on page load |
+| D2 | Token without a reader | `tokens.css`, `--move-sm` | Read by nothing in the system; its readers C4 and C7 wait for states (A11-3, A11-6) | Claude; Codex said "none" for the class (it counted the stand's demo) | **fixed** by the owner's decision: taken out, born with its first state, as `--dur-slow` |
+| D3 | Document disagrees with code | `tokens.css`, `motion.md:248`, `motion.html` | `--dur-base` "read by C1, C7, S2, S4, S5"; only C1 reads it | Claude, reader | **fixed** in three places |
+| D4 | Moment without a verdict | S2, the phase strip | "Step 4" in the inventory, absent from the tone table | reader | **fixed** by the owner's decision: no motion, the step arrives with its document; a live advance is backlog A11-13 |
+| D5 | Document disagrees with code | `motion.html`, 4 lines and the inventory statuses | The loop "on background-position", the button "still 150 ms", "three curves", "every transition reads --dur-fast"; B1 and B2 still "to do, Step 3/4" | Codex (4), reader (1) | **fixed**; the inventory statuses rebuilt to their final state |
+| D6 | Document disagrees with code | `skeleton-card.css:15` | "stops under reduce through base.css" | reader | **fixed** |
+| D7 | Document disagrees with code | `motion.md`, section 7 | The selection bar "checked on 2.2"; it is 2.0 | reader | **fixed** |
+| D8 | Rule absent | `architecture.md`, `design/system/CLAUDE.md` | The ban on motion in a screen file is not written; motion by script and `@view-transition` are not named | reader | **fixed** in Part 4: both files, and `architecture.html` |
+| D9 | Could not understand | `motion.md`, C4 | The anchor scroll's duration: the browser's, never said on purpose | reader | **fixed**: one paragraph in section 4 |
+| D10 | Could not understand | `motion.md` | Which source wins when md and page disagree | reader | **fixed**: the md, said in its header |
+| D11 | Could not understand | `motion.md`, section 8 | The slice by screen is empty | reader | **fixed** in Part 4: 37 pages, built mechanically |
+| W1 | Expensive property | `motion.html`, the frame cost demo | `left` in a transition | Codex | **withdrawn on verification**: the demo of what the system never does, recorded as such in `motion.md`, section 7, and `decisions.md` |
+| W2 | Document disagrees with code | `motion.html`, B2, App header "150, ease" | | Codex | **withdrawn on verification**: that column is the census value by design; the stale status beside it went into D5 |
+| W3 | Detector | "42 em-dashes in body text" | | impeccable | **withdrawn on verification**: grep for the character finds 0 in every file read; the count is the `--` of token names |
+| W4 | Detector, outside the stage | contrast (64), colour off the palette (35), flat type steps (16), and 9 more | | impeccable | **not this stage's**: none is about motion, every one stands as it did at the commit that closed Stage 10 |
+
+**Checked and empty:** animation without a job, a duration or curve beside its token (product: 3
+durations, 4 curves, as many as the tokens), a literal in a component, `transition: all`, a layout
+property in a transition, `will-change`, motion in a screen file (0 by grep), an element above 1ms
+under reduce (0), a loop that flickers under reduce, a state lost under reduce, a spring, focus
+behind the movement (the ring is in no transition list), a side scroll in the middle of C1 at 360
+(0 frames), `wireframes/` changed (0), a reference row without a job, a component with no motion
+verdict (53 of 53 carry one with its reason).
+
+### What the "who found it" column says
+
+The sweep confirmed the numbers and found nothing new: the defects it could find were closed at
+Step 5. The reader found the one real defect of the stage, D1, which neither Codex nor Claude saw,
+because it asked what happens when a person clears a selection, not what the css says. Codex found
+four stale lines in the page and missed the unread token, because the stand's demo reads it.

@@ -24,6 +24,7 @@
     { id: 'patterns',  label: 'Patterns' },
     { id: 'between',   label: 'Between screens' },
     { id: 'cost',      label: 'Frame cost' },
+    { id: 'screens',   label: 'Screen to moments' },
     { id: 'inventory', label: 'Moment inventory' },
     { id: 'refs',      label: 'Character references' },
     { id: 'census',    label: 'Census' },
@@ -39,7 +40,7 @@
      never replaces it, so under less motion the product of 1ms and 6 is still no motion. */
   :root { --mo-k: 1; }
   html.mo-slow { --mo-k: 6; }
-  html.mo-reduce { --dur-fast: 1ms; --dur-base: 1ms; --move-sm: 0px; --move-md: 0px; }
+  html.mo-reduce { --dur-fast: 1ms; --dur-base: 1ms; --move-md: 0px; }
   /* The real components in "Components" read --dur-fast itself, not a demo multiple, so the slow
      switch redefines the token on their scene only: 720ms, six times the fast step, written
      through the base step because a custom property cannot read itself. Under less motion
@@ -96,9 +97,8 @@
   /* the C1 scene: slow mode redefines the bar's own token there, from the fast step, so less motion still wins (12ms) */
   html.mo-slow .mo-c1 { --dur-base: calc(var(--dur-fast) * 12); }
 
-  /* DISTANCES: the same arrival over the two distances */
+  /* DISTANCE: the one arrival distance, and the absent one */
   .mo-arrive { padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-raised); border: 1px solid var(--line-hairline); font-size: var(--type-xs); color: var(--text-primary); opacity: 0; }
-  .mo-arrive.m-sm { transform: translateY(var(--move-sm)); }
   .mo-arrive.m-md { transform: translateY(var(--move-md)); }
   .mo-dist.is-on .mo-arrive { opacity: 1; transform: none; transition: opacity calc(var(--dur-base) * var(--mo-k)) var(--ease-enter), transform calc(var(--dur-base) * var(--mo-k)) var(--ease-enter); }
 
@@ -150,13 +150,13 @@
         <div class="mo-stage mo-stage--mid">
           <div class="mo-skels"><div class="skel c"></div><div class="skel a"></div><div class="skel b"></div></div>
         </div>
-        <p class="mo-cap">Moments <b>S1, S3</b>: the real <a href="skeleton.html">skeleton bar</a>, running. Taken only where a process outlasts about 300 ms (clustering 3,750 items does): a flicker on a fast answer is worse than stillness. Today a 1.4 s loop on <code>background-position</code>; its curve and property are Step 5.</p></div>
+        <p class="mo-cap">Moments <b>S1, S3</b>: the real <a href="skeleton.html">skeleton bar</a>, running. Taken only where a process outlasts about 300 ms (clustering 3,750 items does): a flicker on a fast answer is worse than stillness. A loop of <code>--loop-period</code>, 1.4 s, on <code>--ease-loop</code>, linear; only the sheen moves, by <code>transform</code>.</p></div>
       <div class="scene"><div class="scene-label">Response: was my action taken</div>
         <div class="mo-stage mo-stage--mid">
           <button class="mo-tile" type="button">Point at me, or press</button>
         </div>
         <div class="mo-row"><button class="btn">Build brief</button><button class="chip" type="button" id="mo-chip" aria-pressed="false">Intercom</button></div>
-        <p class="mo-cap">The tile answers on <b>--dur-fast</b> (120 ms). The real <a href="button.html">button</a> and <a href="chip.html">chip</a> still carry the census literals, 150 ms, until Step 3 moves them onto the token: the difference is the drift this stage removes.</p></div>
+        <p class="mo-cap">The tile answers on <b>--dur-fast</b> (120 ms). The real <a href="button.html">button</a> and <a href="chip.html">chip</a> answer on the same token since Step 3; before it they carried the census literal, 150 ms, which is the drift this stage removed.</p></div>
     </div>
     </section>
 
@@ -172,7 +172,7 @@
     </div>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Token</th><th>Value</th><th>Job</th><th>Why this number</th><th>Read by</th></tr></thead><tbody>
       <tr><td><code>--dur-fast</code></td><td><b>120ms</b></td><td>Response: hover, press, a check, a chip turning on</td><td>The census found one job on two numbers: 150 (16 slots, the controls) and 120 (6 slots, the rows). One job, one number, the lower: a response slower than about 150 ms no longer reads as an answer, and 150 sits on that line with no room for the press</td><td>R1 to R22, every component, Step 3</td></tr>
-      <tr><td><code>--dur-base</code></td><td><b>240ms</b></td><td>A change inside a component</td><td>Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a status of its own. No reference gave it: a reference never supplies a duration</td><td>C1, C7, S2, S4, S5, Step 4</td></tr>
+      <tr><td><code>--dur-base</code></td><td><b>240ms</b></td><td>A change inside a component</td><td>Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a status of its own. No reference gave it: a reference never supplies a duration</td><td>C1 only, the bar and the head action waiting for it; C7 and S5 wait for states, S2 and S4 arrive with their documents</td></tr>
       <tr><td><code>--loop-period</code></td><td><b>1.4s</b></td><td>The period of a loop, off the ladder</td><td>The census's number, kept: one sweep of the skeleton's sheen, slow enough to read as "still working". A token since Step 5, by the owner's decision; under less motion not shortened, the loop is replaced</td><td>S1, S3, the skeleton bar</td></tr>
       <tr><td><code>--dur-slow</code></td><td>none</td><td>The appearance of a large element</td><td>No existing moment reads it. Said out loud, not forgotten</td><td>born with A11-1, A11-4 or A11-5</td></tr>
     </tbody></table></div>
@@ -198,11 +198,11 @@
     </tbody></table></div>
     </section>
 
-    <section class="kit-sec" id="distances"><h2 class="kit-h2">Distances: two</h2>
+    <section class="kit-sec" id="distances"><h2 class="kit-h2">Distances: one</h2>
     <p class="kit-lead">A movement longer than about one and a half times the height of its element stops reading as a connection and starts reading as travel. In rem, like every space.</p>
     <div class="scene">
       <div class="mo-opts mo-opts--flush mo-dist" id="mo-dist">
-        <div><div class="mo-arrive m-sm">--move-sm, 0.25rem (4px)</div><p class="mo-cap">An arrival that says "this one": table C, row C4 (a 5px offset or a 5% scale toward the source), set on the 4px step. C4 and C7, the band.</p></div>
+        <div><div class="mo-track is-absent">--move-sm: not declared</div><p class="mo-cap">An arrival that says "this one", 0.25rem from table C, row C4. Its readers, C4's arrival and C7's band, wait for their states (A11-3, A11-6), so the token is not declared: taken out at Step 6, as <code>--dur-slow</code> was never put in.</p></div>
         <div><div class="mo-arrive m-md">--move-md, 0.75rem (12px)</div><p class="mo-cap">The selection bar rising from its edge (C1): about a fifth of its own height (56px at 1280, 110px in two rows at 360, measured), short enough to read as "came from there".</p></div>
       </div>
       <div class="mo-row"><button class="btn--ghost" id="mo-dist-btn" aria-pressed="false">Arrive</button></div>
@@ -218,8 +218,8 @@
     </div>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Token</th><th>Normal</th><th>Under reduce</th><th>Why that value</th></tr></thead><tbody>
       <tr><td><code>--dur-fast</code>, <code>--dur-base</code></td><td>120ms, 240ms</td><td><b>1ms</b></td><td>not 0: a transition of 0s fires no <code>transitionend</code>, and a script waiting for it would wait forever</td></tr>
-      <tr><td><code>--move-sm</code>, <code>--move-md</code></td><td>0.25rem, 0.75rem</td><td><b>0px</b></td><td>the element arrives in place: the state stays, the travel goes</td></tr>
-      <tr><td>curves</td><td>three</td><td>unchanged</td><td>a curve on 1ms moves nothing</td></tr>
+      <tr><td><code>--move-md</code></td><td>0.75rem</td><td><b>0px</b></td><td>the element arrives in place: the state stays, the travel goes</td></tr>
+      <tr><td>curves</td><td>four</td><td>unchanged</td><td>a curve on 1ms moves nothing</td></tr>
     </tbody></table></div>
     <p class="kit-note"><b>Why <code class="kit-mono">@media</code> works here and did not with <code class="kit-mono">var()</code> at Stage 10.</b> There a media query was <b>asked</b> about the value of a custom property, and a query is evaluated before custom properties exist, so it never matched. Here the query asks the system setting, which it can read, and inside it a custom property is <b>redefined</b>, which is ordinary cascade. Asking and redefining are different things.</p>
     <p class="kit-note"><b>Why base.css has no safety net.</b> Since Stage 08 a rule in <code class="kit-mono">base.css</code> switched every transition and animation off on every element. It came out at this step: placed first, it makes the reduce check green on an empty place, because under it no component that ignores the tokens can be seen. Step 5 checked without it, found nothing above 1ms, and the owner decided it does not return: the net as written would turn any future loop into flicker and hide a literal from the check. What the override does not reach is a list, and two of its rows are already closed:</p>
@@ -301,7 +301,7 @@
       <tr><td>Patterns</td><td>2</td><td>0</td><td>2</td></tr>
       <tr><td><b>All</b></td><td><b>53</b></td><td><b>17</b></td><td><b>36</b></td></tr>
     </tbody></table></div>
-    <p class="kit-note">Every transition in the system reads <code class="kit-mono">var(--dur-fast) var(--ease-standard)</code> with its properties by name: 20 declarations, none on <code class="kit-mono">all</code>, no literal duration. The one literal left is the skeleton loop's 1.4 s period, which is Step 5. Nothing travels: colour, ground and line, one <code class="kit-mono">opacity</code> (the checkbox tick) and one <code class="kit-mono">box-shadow</code> approved by the owner by name (the selected strip). Six components wait for Step 4 by their job.</p>
+    <p class="kit-note">At the close of Step 3, every transition in the system read <code class="kit-mono">var(--dur-fast) var(--ease-standard)</code> with its properties by name: 20 declarations, none on <code class="kit-mono">all</code>, no literal duration. The one literal left is the skeleton loop's 1.4 s period, which is Step 5. Nothing travels: colour, ground and line, one <code class="kit-mono">opacity</code> (the checkbox tick) and one <code class="kit-mono">box-shadow</code> approved by the owner by name (the selected strip). Six components wait for Step 4 by their job. Since then C1 reads <code class="kit-mono">--dur-base</code> on <code class="kit-mono">--ease-enter</code> and <code class="kit-mono">--ease-exit</code> (Step 4), and the 1.4 s period is <code class="kit-mono">--loop-period</code> (Step 5): no literal duration is left.</p>
     </section>
 
     <section class="kit-sec" id="states"><h2 class="kit-h2">Screen states</h2>
@@ -360,24 +360,69 @@
     </tbody></table></div>
     </section>
 
+    <section class="kit-sec" id="screens"><h2 class="kit-h2">Screen to moments</h2>
+    <p class="kit-lead">The slice Stage 12 asks for: every page of the product, grey ones included, with what moves on it. Built mechanically from the components standing on each page (the colour page where it exists, the grey wireframe otherwise) and the screen's own moments; the same table is <code class="kit-mono">motion.md</code>, section 8.</p>
+    <p class="kit-note"><b>On every page, so not repeated below:</b> the focus ring is instant; leaving the page and the 37.5rem point move nothing; a response is paint on <code class="kit-mono">--dur-fast</code> and <code class="kit-mono">--ease-standard</code>, written in the component. <b>Forbidden in a screen file:</b> <code class="kit-mono">transition</code>, <code class="kit-mono">animation</code>, <code class="kit-mono">@keyframes</code>, <code class="kit-mono">@starting-style</code>, <code class="kit-mono">@view-transition</code>, motion in <code class="kit-mono">style=</code> or <code class="kit-mono">&lt;style&gt;</code>, and motion by script. What a screen needs and the system lacks is a backlog row.</p>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Node</th><th>Page</th><th>Grey or colour</th><th>Moves on this page</th><th>Named, but does not move here</th><th>Under less motion</th></tr></thead><tbody>
+      <tr><td>0.0</td><td><code>index.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>1.1</td><td><code>auth.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>1.0</td><td><code>auth-signup.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>1.2</td><td><code>auth-reset.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>2.0</td><td><code>synthesis.html</code></td><td>colour</td><td><b>C1</b> CONNECTION: the selection bar rises <code>--move-md</code> over <code>--dur-base</code> on <code>--ease-enter</code>, leaves on <code>--ease-exit</code>; the head action leaves at once and returns when the bar has gone<br>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R6, R7 Checkbox; R8, R9 Filter chip; R11 Inline link; R13, R14 Theme card; R20 App header tabs, from 37.5rem</td><td>C2 (the compact filter panel): waits A11-1; C3 ("Load more" rows): waits A11-2</td><td>every transition 1ms; the bar appears and goes in place</td></tr>
+      <tr><td>2.1</td><td><code>synthesis-empty.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>2.2</td><td><code>synthesis-loading.html</code></td><td>colour</td><td><b>S1</b> STATUS: the skeleton sheen, <code>--loop-period</code> 1.4s on <code>--ease-loop</code>, by <code>transform</code><br>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R20 App header tabs, from 37.5rem</td><td>S2 (the phase step): arrives with its document (A11-13)</td><td>every transition 1ms; the loop is off, the bars stay in one tone</td></tr>
+      <tr><td>2.3</td><td><code>synthesis-error.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>3.0</td><td><code>sources.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R16 Source row; R20 App header tabs, from 37.5rem</td><td>S5 ("Syncing" resolving): waits A11-12</td><td>every transition 1ms</td></tr>
+      <tr><td>3.4</td><td><code>sources-empty.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>3.2</td><td><code>connect-csv.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R6, R7 Checkbox; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>S8 (uploading and parsing): waits A11-10</td><td>every transition 1ms</td></tr>
+      <tr><td>3.3</td><td><code>connect-intercom.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>S7 (the approval wait): waits A11-9</td><td>every transition 1ms</td></tr>
+      <tr><td>3.5</td><td><code>sources-sync-error.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R16 Source row; R20 App header tabs, from 37.5rem</td><td>S5 ("Syncing" resolving to "Sync failed"): waits A11-12</td><td>every transition 1ms</td></tr>
+      <tr><td>3.6</td><td><code>sources-manage.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>C8 (the inline disconnect confirm): waits A11-7; S6 ("Re-import" busy): waits A11-9</td><td>every transition 1ms</td></tr>
+      <tr><td>4.0</td><td><code>theme.html</code></td><td>colour</td><td><b>C4</b> CONNECTION: the citation chip's anchor scroll, the browser's own duration<br>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R8, R9 Filter chip; R10 Citation marker, linked; R15 Evidence snippet; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>C4 arrival form: A11-3; C3 ("Load more" rows): waits A11-2</td><td>every transition 1ms; the scroll jumps (<code>auto</code>)</td></tr>
+      <tr><td>4.1</td><td><code>theme-low-signal.html</code></td><td>colour</td><td><b>C4</b> CONNECTION: the citation chip's anchor scroll, the browser's own duration<br>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R8, R9 Filter chip; R10 Citation marker, linked; R15 Evidence snippet; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>C4 arrival form: A11-3</td><td>every transition 1ms; the scroll jumps (<code>auto</code>)</td></tr>
+      <tr><td>4.2</td><td><code>theme-loading.html</code></td><td>colour</td><td><b>S3</b> STATUS: the skeleton sheen, <code>--loop-period</code> 1.4s on <code>--ease-loop</code>, by <code>transform</code><br>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms; the loop is off, the bars stay in one tone</td></tr>
+      <tr><td>4.0 error</td><td><code>theme-error.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>5.0</td><td><code>evidence.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R15 Evidence snippet; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>5.1</td><td><code>evidence-redacted.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>6.0</td><td><code>briefs.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R17 Saved brief row; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>6.5</td><td><code>briefs-empty.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>6.1</td><td><code>build-brief.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem</td><td>C5 (the share dialog over the brief): waits A11-4 (today 6.3 is its own page); C6 (the theme picker): waits A11-5</td><td>every transition 1ms</td></tr>
+      <tr><td>6.2</td><td><code>build-brief-thin-warning.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem</td><td>C5 (the share dialog): waits A11-4; C6 (the theme picker): waits A11-5; C7 (the warning band arriving): waits A11-6 (the after is drawn)</td><td>every transition 1ms</td></tr>
+      <tr><td>6.3</td><td><code>share-link.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>6.3 generating</td><td><code>share-link-loading.html</code></td><td>colour</td><td><b>STATUS</b> STATUS: the skeleton sheen, <code>--loop-period</code> 1.4s on <code>--ease-loop</code>, by <code>transform</code><br>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>S4 ("Generating" gives way to the link): arrives with its document</td><td>every transition 1ms; the loop is off, the bars stay in one tone</td></tr>
+      <tr><td>6.4</td><td><code>shared-brief.html</code></td><td>colour</td><td><b>nothing moves</b>: a public read-only document; its bar and links are static (Public bar, Public document: do not move). The focus ring only</td><td>-</td><td>nothing to reduce</td></tr>
+      <tr><td>7.0</td><td><code>account.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R12 List row link; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>7.1</td><td><code>account-plan.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>7.2</td><td><code>account-data.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R6, R7 Checkbox; R11 Inline link; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>C9 ("Delete account" confirm): waits A11-8; S9 ("Export data" busy): waits A11-9</td><td>every transition 1ms</td></tr>
+      <tr><td>7.3</td><td><code>account-profile.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>8.0</td><td><code>404.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>8.1</td><td><code>500.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>8.2</td><td><code>maintenance.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>9.0</td><td><code>privacy.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R19 Legal TOC; R22 Legal document links</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>9.1</td><td><code>terms.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R19 Legal TOC; R22 Legal document links</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>9.2</td><td><code>security.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R19 Legal TOC; R22 Legal document links</td><td>-</td><td>every transition 1ms</td></tr>
+    </tbody></table></div>
+    <p class="kit-note">37 pages: 36 carry at least one response, 1 moves nothing (6.4, the public brief). C1 lives on 2.0; the skeleton loop on 2.2, theme loading and 6.3 generating; the anchor scroll on 4.0 and 4.1. 13 moments wait for a state, each a backlog row; S2 and S4 arrive with their documents.</p>
+    </section>
+
     <section class="kit-sec" id="inventory"><h2 class="kit-h2">Moment inventory</h2>
-    <p class="kit-lead">41 moments from two corpora, because the three jobs come from different places: the 37 grey screens and the five flows give connection and status (events on the path); the state register of all 51 components and 2 patterns gives response (a flow map never names the hover of a button). <b>12</b> moments need a state that does not exist; none is drawn at this stage (the owner's decision, 2026-11-28): they are backlog rows A11-1 to A11-12 on <a href="why.html#backlog">the system guide</a>. The slice by screen, for Stage 12, is added at Step 6.</p>
+    <p class="kit-lead">41 moments from two corpora, because the three jobs come from different places: the 37 grey screens and the five flows give connection and status (events on the path); the state register of all 51 components and 2 patterns gives response (a flow map never names the hover of a button). <b>12</b> moments need a state that does not exist; none is drawn at this stage (the owner's decision, 2026-11-28): they are backlog rows A11-1 to A11-12 on <a href="why.html#backlog">the system guide</a>. The slice by screen, for Stage 12, is the section above, <a href="#screens">Screen to moments</a>.</p>
     <h3 class="kit-h3">In-document moments (B1)</h3>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>#</th><th>Screen</th><th>Event</th><th>Job</th><th>Owner</th><th>Dur.</th><th>State</th><th>Status</th></tr></thead><tbody>
-      <tr><td>C1</td><td>2.0</td><td>a theme is checked: the selection bar appears, the head action leaves</td><td>connection</td><td>Selection bar, triggered in Screen shell</td><td>base</td><td>exists</td><td>to do, Step 4</td></tr>
+      <tr><td>C1</td><td>2.0</td><td>a theme is checked: the selection bar appears, the head action leaves</td><td>connection</td><td>Selection bar, triggered in Screen shell</td><td>base</td><td>exists</td><td>done, Step 4: <code>--dur-base</code>, <code>--ease-enter</code> in, <code>--ease-exit</code> out; the head action returns after the bar (Step 6)</td></tr>
       <tr><td>C2</td><td>2.0, narrow</td><td>the compact "Filter" button opens a filter panel</td><td>connection</td><td>Toolbar (compact)</td><td>slow</td><td><b>state needed</b></td><td>deferred, A11-1</td></tr>
       <tr><td>C3</td><td>2.0, 4.0</td><td>"Load 6 more themes": rows arrive below</td><td>connection</td><td>the "Load more" foot</td><td>base</td><td><b>state needed</b></td><td>deferred, A11-2</td></tr>
       <tr><td>C4</td><td>4.0, 4.1</td><td>a citation chip lands on its evidence row</td><td>connection</td><td>Citation, Evidence snippet</td><td>base</td><td>partial: the scroll exists</td><td>scroll done (off under reduce); arrival deferred, A11-3</td></tr>
       <tr><td>C5</td><td>6.1, 6.2</td><td>"Generate share link" opens the dialog over the brief</td><td>connection</td><td>Dialog</td><td>slow</td><td><b>state needed</b></td><td>deferred, A11-4</td></tr>
       <tr><td>C6</td><td>6.1, 6.2</td><td>"Add themes" opens a theme picker</td><td>connection</td><td>none in the register</td><td>slow</td><td><b>state needed</b></td><td>deferred, A11-5</td></tr>
-      <tr><td>C7</td><td>6.2</td><td>a thin theme placed high: the warning band appears</td><td>connection</td><td>Notice band</td><td>base</td><td>partial: the before is missing</td><td>Step 4 decides; A11-6</td></tr>
+      <tr><td>C7</td><td>6.2</td><td>a thin theme placed high: the warning band appears</td><td>connection</td><td>Notice band</td><td>base</td><td>partial: the before is missing</td><td>deferred, A11-6</td></tr>
       <tr><td>C8</td><td>3.6</td><td>"Disconnect Intercom": the inline confirm opens</td><td>connection</td><td>one-off (B-08)</td><td>base</td><td><b>state needed</b></td><td>deferred, A11-7</td></tr>
       <tr><td>C9</td><td>7.2</td><td>"Delete account" asks to confirm</td><td>connection</td><td>undecided (S6-2)</td><td>base</td><td><b>state needed</b></td><td>deferred, A11-8</td></tr>
       <tr><td>S1</td><td>2.2</td><td>skeleton cards while 3,750 items are clustered</td><td>status</td><td>Skeleton card and bar</td><td>loop</td><td>exists</td><td>running; reduce closed at Step 2; linear, Step 4; on <code>transform</code>, Step 5</td></tr>
-      <tr><td>S2</td><td>2.2</td><td>the phase strip: done, current, upcoming</td><td>status</td><td>Phase strip</td><td>base</td><td>exists</td><td>to do, Step 4</td></tr>
+      <tr><td>S2</td><td>2.2</td><td>the phase strip: done, current, upcoming</td><td>status</td><td>Phase strip</td><td>base</td><td>exists</td><td>no motion: each step arrives with its document (Step 6); a live advance is A11-13</td></tr>
       <tr><td>S3</td><td>4.2</td><td>skeletons while 42 items and their citations open</td><td>status</td><td>Skeleton card and bar</td><td>loop</td><td>exists</td><td>as S1</td></tr>
-      <tr><td>S4</td><td>6.3</td><td>"Generating share link" gives way to the live link</td><td>status</td><td>Dialog, generating form</td><td>base</td><td>exists, as two pages</td><td>to do, Step 4 (crosses a document: the fork)</td></tr>
-      <tr><td>S5</td><td>3.0, 3.5</td><td>the Intercom row "Syncing", resolving to "Sync failed"</td><td>status</td><td>Source row, Status tag, Notice band</td><td>base</td><td>partial: "Synced" not drawn</td><td>Step 4; A11-12</td></tr>
+      <tr><td>S4</td><td>6.3</td><td>"Generating share link" gives way to the live link</td><td>status</td><td>Dialog, generating form</td><td>base</td><td>exists, as two pages</td><td>no motion: two documents, fork A</td></tr>
+      <tr><td>S5</td><td>3.0, 3.5</td><td>the Intercom row "Syncing", resolving to "Sync failed"</td><td>status</td><td>Source row, Status tag, Notice band</td><td>base</td><td>partial: "Synced" not drawn</td><td>deferred, A11-12</td></tr>
       <tr><td>S6</td><td>3.6</td><td>"Re-import from Intercom" runs</td><td>status</td><td>Button, busy</td><td>base</td><td><b>state needed</b></td><td>deferred, A11-9</td></tr>
       <tr><td>S7</td><td>3.3</td><td>waiting for the Intercom approval window</td><td>status</td><td>Button, busy</td><td>base</td><td><b>state needed</b></td><td>deferred, A11-9</td></tr>
       <tr><td>S8</td><td>3.2</td><td>uploading and parsing 840 rows</td><td>status</td><td>the file drop, one-off</td><td>base</td><td><b>state needed</b></td><td>deferred, A11-10</td></tr>
@@ -387,46 +432,46 @@
 
     <h3 class="kit-h3">Moves between documents (B1)</h3>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>#</th><th>From</th><th>To</th><th>Job if it could move</th><th>Status</th></tr></thead><tbody>
-      <tr><td>X1</td><td>2.0, a row</td><td>4.0</td><td>connection: the row becomes the theme header</td><td>the fork, Step 4</td></tr>
-      <tr><td>X2</td><td>4.0, a snippet</td><td>5.0</td><td>connection: the snippet becomes the raw item</td><td>the fork, Step 4</td></tr>
-      <tr><td>X3</td><td>5.0, "Back to theme"</td><td>4.0</td><td>connection, reverse</td><td>the fork, Step 4</td></tr>
-      <tr><td>X4</td><td>3.0 and 3.5, "Manage"</td><td>3.6, and back</td><td>connection: the row becomes its detail</td><td>the fork, Step 4</td></tr>
-      <tr><td>X5</td><td>6.1, "Generate share link"</td><td>6.3 generating</td><td>connection (the same moment as C5)</td><td>the fork, Step 4</td></tr>
-      <tr><td>X6</td><td>6.3 generating</td><td>6.3 generated</td><td>status resolving (S4)</td><td>the fork, Step 4</td></tr>
-      <tr><td>X7</td><td>3.2 "Import", 3.3 and 2.3 "Try again"</td><td>2.2</td><td>status begins</td><td>the fork, Step 4</td></tr>
-      <tr><td>X8</td><td>2.2</td><td>2.0, 2.3 or 2.1</td><td>status resolves</td><td>the fork, Step 4</td></tr>
-      <tr><td>X9</td><td>theme error and theme loading, 3.5 "Try again"</td><td>theme loading, 4.0, 3.0</td><td>status begins or resolves</td><td>the fork, Step 4</td></tr>
+      <tr><td>X1</td><td>2.0, a row</td><td>4.0</td><td>connection: the row becomes the theme header</td><td>no motion: fork A</td></tr>
+      <tr><td>X2</td><td>4.0, a snippet</td><td>5.0</td><td>connection: the snippet becomes the raw item</td><td>no motion: fork A</td></tr>
+      <tr><td>X3</td><td>5.0, "Back to theme"</td><td>4.0</td><td>connection, reverse</td><td>no motion: fork A</td></tr>
+      <tr><td>X4</td><td>3.0 and 3.5, "Manage"</td><td>3.6, and back</td><td>connection: the row becomes its detail</td><td>no motion: fork A</td></tr>
+      <tr><td>X5</td><td>6.1, "Generate share link"</td><td>6.3 generating</td><td>connection (the same moment as C5)</td><td>no motion: fork A</td></tr>
+      <tr><td>X6</td><td>6.3 generating</td><td>6.3 generated</td><td>status resolving (S4)</td><td>no motion: fork A</td></tr>
+      <tr><td>X7</td><td>3.2 "Import", 3.3 and 2.3 "Try again"</td><td>2.2</td><td>status begins</td><td>no motion: fork A</td></tr>
+      <tr><td>X8</td><td>2.2</td><td>2.0, 2.3 or 2.1</td><td>status resolves</td><td>no motion: fork A</td></tr>
+      <tr><td>X9</td><td>theme error and theme loading, 3.5 "Try again"</td><td>theme loading, 4.0, 3.0</td><td>status begins or resolves</td><td>no motion: fork A</td></tr>
       <tr><td>X10 to X26</td><td>the shell tabs, 0.0 to auth and the app, the briefs back and forth, the public brief, the error pages, log out</td><td>-</td><td>none named</td><td>no motion</td></tr>
     </tbody></table></div>
 
     <h3 class="kit-h3">The state register: response, every component (B2)</h3>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Level</th><th>Component</th><th>Declared states</th><th>Moment</th><th>Moves today</th><th>Status</th></tr></thead><tbody>
-      <tr><td>1</td><td>Button</td><td>hover, active, focus, disabled, done form</td><td>R1 hover, R2 press, R3 "Copy" to "Quote copied"</td><td>150</td><td>to do, Step 3</td></tr>
-      <tr><td>1</td><td>Input</td><td>hover, focus-visible, error, disabled</td><td>R4 hover, R5 focus border</td><td>150</td><td>to do, Step 3</td></tr>
-      <tr><td>1</td><td>Checkbox</td><td>hover, checked, disabled</td><td>R6 hover, R7 check</td><td>150</td><td>to do, Step 3</td></tr>
-      <tr><td>1</td><td>Filter chip</td><td>hover, on, disabled</td><td>R8 hover, R9 on</td><td>150</td><td>to do, Step 3</td></tr>
-      <tr><td>1</td><td>Citation marker</td><td>hover</td><td>R10 hover</td><td>150</td><td>to do, Step 3</td></tr>
-      <tr><td>1</td><td>Inline text link</td><td>hover</td><td>R11 hover</td><td><b>0</b>, a gap</td><td>to do, Step 3</td></tr>
-      <tr><td>1</td><td>List row link</td><td>hover</td><td>R12 hover</td><td>120</td><td>to do, Step 3</td></tr>
-      <tr><td>1</td><td>Skeleton bar</td><td>the shimmer</td><td>(S1, S3)</td><td>1.4 s loop</td><td>Step 5</td></tr>
+      <tr><td>1</td><td>Button</td><td>hover, active, focus, disabled, done form</td><td>R1 hover, R2 press, R3 "Copy" to "Quote copied"</td><td>150</td><td>done, Step 3, <code>--dur-fast</code>; R3 stays instant (Step 4)</td></tr>
+      <tr><td>1</td><td>Input</td><td>hover, focus-visible, error, disabled</td><td>R4 hover, R5 focus border</td><td>150</td><td>done, Step 3, <code>--dur-fast</code>; focus is the global ring</td></tr>
+      <tr><td>1</td><td>Checkbox</td><td>hover, checked, disabled</td><td>R6 hover, R7 check</td><td>150</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>1</td><td>Filter chip</td><td>hover, on, disabled</td><td>R8 hover, R9 on</td><td>150</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>1</td><td>Citation marker</td><td>hover</td><td>R10 hover</td><td>150</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>1</td><td>Inline text link</td><td>hover</td><td>R11 hover</td><td><b>0</b>, a gap</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>1</td><td>List row link</td><td>hover</td><td>R12 hover</td><td>120</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>1</td><td>Skeleton bar</td><td>the shimmer</td><td>(S1, S3)</td><td>1.4 s loop</td><td>done: <code>--loop-period</code> on <code>--ease-loop</code>, by <code>transform</code> (Steps 4, 5)</td></tr>
       <tr><td>1</td><td>Drag handle</td><td>the cursor only</td><td>dragging</td><td>0</td><td>deferred, A11-11</td></tr>
       <tr><td>1</td><td>Avatar; Field label, Confidence, Status tag, Rank, Icon slot, Scope line, Group heading</td><td>focus only, or not interactive</td><td>none</td><td>0</td><td>do not move (8)</td></tr>
-      <tr><td>2</td><td>Theme card</td><td>hover, selected, drill hover</td><td>R13 row hover, R14 select</td><td>120, 150</td><td>to do, Step 3</td></tr>
-      <tr><td>2</td><td>Evidence snippet</td><td>hover</td><td>R15 hover</td><td>120</td><td>to do, Step 3</td></tr>
-      <tr><td>2</td><td>Source row</td><td>hover, failed</td><td>R16 hover</td><td>120</td><td>to do, Step 3</td></tr>
-      <tr><td>2</td><td>Saved brief row</td><td>row hover, title hover</td><td>R17 hover</td><td>120</td><td>to do, Step 3</td></tr>
-      <tr><td>2</td><td>Breadcrumb</td><td>hover</td><td>R18 hover</td><td><b>0</b>, a gap</td><td>to do, Step 3</td></tr>
-      <tr><td>2</td><td>Legal TOC</td><td>hover</td><td>R19 hover</td><td><b>0</b>, a gap</td><td>to do, Step 3</td></tr>
-      <tr><td>2</td><td>Selection bar, Notice band, Phase strip, Skeleton card, Toolbar, Screen head</td><td>hidden or present; tones; per step; compact</td><td>owners of C1, C7, S2, S1, C2</td><td>0, loop</td><td>Step 4 (C2: A11-1)</td></tr>
+      <tr><td>2</td><td>Theme card</td><td>hover, selected, drill hover</td><td>R13 row hover, R14 select</td><td>120, 150</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>2</td><td>Evidence snippet</td><td>hover</td><td>R15 hover</td><td>120</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>2</td><td>Source row</td><td>hover, failed</td><td>R16 hover</td><td>120</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>2</td><td>Saved brief row</td><td>row hover, title hover</td><td>R17 hover</td><td>120</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>2</td><td>Breadcrumb</td><td>hover</td><td>R18 hover</td><td><b>0</b>, a gap</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>2</td><td>Legal TOC</td><td>hover</td><td>R19 hover</td><td><b>0</b>, a gap</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>2</td><td>Selection bar, Notice band, Phase strip, Skeleton card, Toolbar, Screen head</td><td>hidden or present; tones; per step; compact</td><td>owners of C1, C7, S2, S1, C2</td><td>0, loop</td><td>C1 and S1 done; S2 no motion; C7 A11-6; C2 A11-1</td></tr>
       <tr><td>2</td><td>Composer brief row</td><td>dragging <code>[?]</code></td><td>drag</td><td>0</td><td>deferred, A11-11</td></tr>
       <tr><td>2</td><td>Provenance list, Raw item, Source card, Account row, Form field, Action bar, Auth card, Tier card, Step card</td><td>none of their own</td><td>none</td><td>0</td><td>do not move (9)</td></tr>
-      <tr><td>3</td><td>App header</td><td>tab hover, current</td><td>R20 tab hover</td><td>150, <code>ease</code></td><td>to do, Step 3</td></tr>
-      <tr><td>3</td><td>Account shell</td><td>nav hover, current</td><td>R21 nav hover</td><td>150 and 120, two curves</td><td>to do, Step 3</td></tr>
-      <tr><td>3</td><td>Legal document</td><td>crumb and related links hover</td><td>R22 hover</td><td><b>0</b>, a gap</td><td>to do, Step 3</td></tr>
-      <tr><td>3</td><td>Dialog, Screen shell</td><td>the generating form; the selection trigger</td><td>owners of S4, C5, C1</td><td>0</td><td>Step 4</td></tr>
+      <tr><td>3</td><td>App header</td><td>tab hover, current</td><td>R20 tab hover</td><td>150, <code>ease</code></td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>3</td><td>Account shell</td><td>nav hover, current</td><td>R21 nav hover</td><td>150 and 120, two curves</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>3</td><td>Legal document</td><td>crumb and related links hover</td><td>R22 hover</td><td><b>0</b>, a gap</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>3</td><td>Dialog, Screen shell</td><td>the generating form; the selection trigger</td><td>owners of S4, C5, C1</td><td>0</td><td>C1 done; S4 no motion (fork A); C5 A11-4</td></tr>
       <tr><td>3</td><td>Form</td><td>submitting <code>[?]</code></td><td>submit</td><td>0</td><td>deferred, A11-9</td></tr>
       <tr><td>3</td><td>Bottom tabs, App footer, Public bar, Empty or error state, Public document, Marketing shell</td><td>current only, or none</td><td>none</td><td>0</td><td>do not move (6): a tap leaves the document</td></tr>
-      <tr><td>pattern</td><td>Grouped list, Filtered list</td><td>none of their own</td><td>none</td><td>0</td><td>Step 4 confirms</td></tr>
+      <tr><td>pattern</td><td>Grouped list, Filtered list</td><td>none of their own</td><td>none</td><td>0</td><td>no motion, confirmed at Step 3</td></tr>
       <tr><td>base</td><td>the focus ring</td><td><code>:focus-visible</code>, global</td><td>R23 focus</td><td>instant</td><td>done: stays instant, which is "not slower than fast"</td></tr>
     </tbody></table></div>
     <p class="kit-note"><b>The estimate.</b> 41 moments: connection 9, status 9, response 23. Owners: components 36, base 1, one-off 2, a candidate pattern 1, no owner 1. State needed: 12 moments plus 3 partial (C4, C7, S5), asking for 12 states. At most three moments on one component (Button); nothing reads as decoration.</p>

@@ -130,7 +130,7 @@ stops being true.
 ## Contributing to the system
 
 *Stage 09 Step 4. One rule: anything new appears in `design/system/` FIRST, and on a screen second.
-Never the other way round. Seven kinds of new (the width rule added at Stage 10 Step 4), each with its addresses. A thing with one of its
+Never the other way round. Eight kinds of new (the width rule added at Stage 10 Step 4, the motion rule at Stage 11 Step 6), each with its addresses. A thing with one of its
 addresses missing is not ready, and a screen does not use it yet.*
 
 | What is new | Where it goes, in this order | Ready when |
@@ -141,6 +141,7 @@ addresses missing is not ready, and a screen does not use it yet.*
 | A value | `tokens.css`, at its level | said out loud as "variable, value, why"; a role and a state token arrive with their light pair |
 | A block that stands on one screen | `design/system/one-off.css`, its own group after the organisms, and a row in "One-off blocks" on `overview.html`; no page, no registry entry, no inventory row | the owner said "keep"; a second occurrence moves it to `components/` with the five things |
 | A behaviour at width | a shared value in `tokens.css`; the brick in its place in the component's file through `@container`; a composition in its pattern's file; the shell in the shell's files through `@media`. **In a screen file: forbidden** | the threshold is measured and listed in "Container thresholds" of `responsive.md`; the placer declares `container-type`; 360 does not move |
+| A movement | a shared value (a duration, a curve, a distance, a loop period) in `tokens.css`; the brick's motion in the component's file, next to the state it moves; a composition's motion in its pattern's file. **In a screen file: forbidden** | the moment has a row in the inventory of `motion.md` with one of the three jobs; the state it moves exists; it reads tokens, names its properties, moves only `transform` and `opacity` when it travels, and obeys less motion (1ms, or a loop replaced by its still state) |
 | Something on a screen with none of the five above | **nowhere: forbidden** | never. What the system lacks is a row in `backlog.md`, and the screen waits or ships without it |
 
 ### A component: five things, and the last two are the ones that get forgotten
@@ -231,6 +232,28 @@ Read top down, and take the first rung that works: **fluid** (`clamp()` with a `
 **A new point is the owner's decision**, with an audit row in `responsive.md` saying why the fluid
 and the container could not do it, and a name that says what changes, not which device. The
 product has one point; two is the ceiling; a third is never added in passing.
+
+### A movement
+
+*Stage 11 Step 6. The rule of growth for motion, and the second one Stage 12 is most likely to
+break: twenty screens built in parallel would each bring their own duration.*
+
+- **A job first.** A movement exists only for CONNECTION (where did this come from), STATUS (is it
+  still working) or RESPONSE (was my action taken), with its row in the moment inventory of
+  `design/kit/docs/motion.md`. No job, no movement.
+- **On a state that exists.** Motion never creates a state; a state that is missing is a backlog
+  row (the A11 rows), not a class drawn for the movement.
+- **Where it lives:** a shared value in `tokens.css` (`--dur-fast`, `--dur-base`, `--loop-period`,
+  the four `--ease-*`, `--move-md`); the brick's transition in its own file, next to its state, its
+  properties named (never `all`); a composition's in its pattern's file.
+- **What travels** is `transform` and `opacity`; `width`, `height`, `top`, `left`, `margin`,
+  `padding` never; `will-change` never stands.
+- **Less motion** is the token override in `tokens.css` and nothing else; a loop gets its own rule
+  that replaces it with its still state.
+- **A screen file: never.** No `transition`, `animation`, `@keyframes`, `@starting-style` or
+  `@view-transition`, no motion in `style=` or `<style>`, no motion by script. Checked by grep.
+- **A new duration, curve or distance is the owner's decision**, with an inventory row; the
+  ladder is a ceiling, not a quota.
 
 ### Something new on a screen alone
 

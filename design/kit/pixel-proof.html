@@ -408,6 +408,60 @@
     <p class="kit-note">The stage's contract, every line of its inputs, gates and "done when" answered apart from this table: <code class="kit-mono">design/kit/docs/critique.md</code>, "Stage 10".</p>
     </section>
 
+    <section class="kit-sec" id="s11"><h2 class="kit-h2">Stage 11: motion with a job</h2>
+    <p class="kit-lead">Stage 11 put motion into the system, not onto the screens: every movement does one of three jobs (connection, status, response), reads a token, moves only on a state that exists, and stops under less motion. The proof is the computed style, not a picture: the frames below illustrate, the numbers prove. Source: <a href="motion.html">Motion</a> and <code class="kit-mono">motion.md</code>.</p>
+    </section>
+
+    <section class="kit-sec" id="s11-numbers"><h2 class="kit-h2">Stage 11 in numbers</h2>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>What</th><th>At the start (the census, Step 1)</th><th>At the close</th></tr></thead><tbody>
+      <tr><td>Durations in the product</td><td>3: 150 ms (16 slots), 120 ms (6), a 1.4 s loop, all literals</td><td>3, all tokens: <code>--dur-fast</code> 120, <code>--dur-base</code> 240, <code>--loop-period</code> 1.4s</td></tr>
+      <tr><td>Curves</td><td>2: one token and the browser's <code>ease</code> where a rule left it out</td><td>4 tokens: <code>--ease-standard</code>, <code>--ease-enter</code>, <code>--ease-exit</code>, <code>--ease-loop</code>; no spring</td></tr>
+      <tr><td>Literal durations in component files</td><td>14 transitions</td><td><b>0</b></td></tr>
+      <tr><td>Movements on <code>transform</code> or <code>opacity</code></td><td>0</td><td>4: the selection bar (2), the checkbox tick, the skeleton sheen</td></tr>
+      <tr><td>Movements on an expensive property</td><td>0 on layout; the loop repainting every bar on <code>background-position</code></td><td>0 on layout; the loop on <code>transform</code>. Paint kept by the owner's decision: 26 colour, ground and line responses and one inset strip</td></tr>
+      <tr><td>Obeying less motion</td><td>0 by its own means: a safety net on every element hid everything</td><td>all: 38 kinds of moving element at the close (28 of the product, 10 of the stand's chrome), 0 above 1ms, no net</td></tr>
+      <tr><td>Motion in a screen file</td><td>0</td><td>0, and forbidden in writing</td></tr>
+      <tr><td>Moments</td><td colspan="2">41 in the inventory: 9 connection, 9 status, 23 response. Done: C1, S1, S3, R1 to R22 and R23; arriving with their documents: S2, S4 and every move between screens; waiting for a state: 13, each a backlog row</td></tr>
+    </tbody></table></div>
+    </section>
+
+    <section class="kit-sec" id="s11-roles"><h2 class="kit-h2">One role, one number</h2>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Role</th><th>Before</th><th>Now</th></tr></thead><tbody>
+      <tr><td>Response: button, input, checkbox, chip, citation chip</td><td>150 ms</td><td>120 ms, <code>--ease-standard</code></td></tr>
+      <tr><td>Response: theme card, snippet, source row, brief row, list row link</td><td>120 ms</td><td>120 ms, <code>--ease-standard</code></td></tr>
+      <tr><td>Response: inline link, breadcrumb, legal contents, legal links</td><td>0, a snap</td><td>120 ms, <code>--ease-standard</code></td></tr>
+      <tr><td>Response: header tabs, account navigation</td><td>150 ms on <code>ease</code>; 150 and 120, two curves</td><td>120 ms, <code>--ease-standard</code></td></tr>
+      <tr><td>Response: the focus ring</td><td>instant</td><td>instant</td></tr>
+      <tr><td>Connection: the selection bar (C1)</td><td>0, a snap</td><td>240 ms: rises 12px on <code>--ease-enter</code>, leaves on <code>--ease-exit</code>; the head action waits for it</td></tr>
+      <tr><td>Status: the skeleton loop (S1, S3)</td><td>1.4 s on an ease-out, jolting at every turn</td><td>1.4 s, linear, only the sheen moves</td></tr>
+    </tbody></table></div>
+    </section>
+
+    <section class="kit-sec" id="s11-frames"><h2 class="kit-h2">Start and end, four moments</h2>
+    <p class="kit-lead"><b>An illustration, not a proof:</b> a frame shows a pose, not a movement. The movement is live on <a href="motion.html">Motion</a>. 360 px, dark theme.</p>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment and job</th><th>Start</th><th>End</th></tr></thead><tbody>
+      <tr><td><b>C1</b>, connection: a theme is checked and the selection bar rises from the edge it lives on</td><td><a href="screens/s11/c1-arrive-start.png">the bar's starting pose: 12px down, transparent</a></td><td><a href="screens/s11/c1-arrive-end.png">in place</a></td></tr>
+      <tr><td><b>C1</b>, the other half: while a theme is selected the head action is gone; cleared, it returns only when the bar has left</td><td><a href="screens/s11/c1-head-selected.png">selected: no head action</a></td><td><a href="screens/s11/c1-head-cleared.png">cleared: the head action back</a></td></tr>
+      <tr><td><b>S1</b>, status: the skeleton sheen, two points of one period</td><td><a href="screens/s11/s1-loop-0.png">0 ms</a></td><td><a href="screens/s11/s1-loop-700.png">700 ms</a></td></tr>
+      <tr><td><b>C4</b>, connection: a citation chip carries the eye to its evidence</td><td><a href="screens/s11/c4-before.png">the chip</a></td><td><a href="screens/s11/c4-after.png">the evidence row at the top</a></td></tr>
+    </tbody></table></div>
+    </section>
+
+    <section class="kit-sec" id="s11-critique"><h2 class="kit-h2">Critique by class, Stage 11 Step 6</h2>
+    <p class="kit-lead">Five sets, collected apart and merged after all five were in: the computed-style sweep (92 pages, 360 and 1280, plain and reduce), Codex reading the source read-only, a reader with a clean context building 2.0, 2.2 and 4.0 for Stage 12 from the motion pages alone, Claude in the browser, and the impeccable detector. The full table is <code class="kit-mono">critique.md</code>, "Stage 11".</p>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Class</th><th>Found</th><th>Who found it</th><th>Fixed</th><th>Withdrawn on verification</th><th>Deferred</th></tr></thead><tbody>
+      <tr><td>A state shown twice during a movement</td><td>1</td><td>reader</td><td>1: the head action waits for the leaving bar</td><td>0</td><td>0</td></tr>
+      <tr><td>Token without a reader</td><td>1</td><td>Claude (Codex disagreed)</td><td>1: <code>--move-sm</code> taken out (owner)</td><td>0</td><td>0</td></tr>
+      <tr><td>Moment without a verdict</td><td>1</td><td>reader</td><td>1: S2, no motion; A11-13 (owner)</td><td>0</td><td>0</td></tr>
+      <tr><td>Document disagrees with code</td><td>5</td><td>Codex (4 lines), reader (3), Claude (1)</td><td>5: the base readers, the page's stale lines and statuses, a component comment, a wrong screen</td><td>1: the census column, by design</td><td>0</td></tr>
+      <tr><td>Rule absent, could not understand</td><td>4</td><td>reader</td><td>4: the ban in two files and its page, the browser's scroll, which source wins, the slice by screen</td><td>0</td><td>0</td></tr>
+      <tr><td>Expensive property</td><td>1</td><td>Codex</td><td>0</td><td>1: the frame cost demo, on purpose</td><td>0</td></tr>
+      <tr><td>Detector</td><td>1</td><td>impeccable</td><td>0</td><td>1: em dashes, the <code>--</code> of token names</td><td>0</td></tr>
+      <tr><td>Drift, literal, <code>all</code>, motion in a screen, above 1ms under reduce, flicker, a state lost under reduce, a spring, focus behind motion, side scroll mid-movement, wireframes changed, a component with no verdict</td><td>0</td><td>sweep, Codex, Claude</td><td colspan="3">checked, empty</td></tr>
+    </tbody></table></div>
+    <p class="kit-note"><b>What the "who found it" column says.</b> The reader found the one real defect of the stage, two primary actions standing together while the bar left, by asking what happens when a person clears a selection; the sweep and Codex read what was written and could not see what was missing.</p>
+    </section>
+
     <footer class="kit-foot">
       <span>Design system &middot; overview</span>
       <a href="overview.html">The whole system</a>

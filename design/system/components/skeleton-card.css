@@ -13,7 +13,7 @@
 
    What is known before the wait (the count, the recency, the rank) is shown as itself and never
    as a grey bar. The shimmer belongs to the bar atom, and it stops under prefers-reduced-motion
-   through base.css.
+   by the atom's own rule in skeleton.css (base.css carries no motion rule since Stage 11 Step 2).
    No em dash anywhere in this file.
 */
 

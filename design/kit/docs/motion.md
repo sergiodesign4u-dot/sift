@@ -8,7 +8,8 @@ A moment with none of the three is not here, and has no animation.*
 *Visible place: `design/kit/motion.html`, the fourth child of the Design System group, built at
 Step 2: every section of this file has a section there, with live examples of each token.*
 
-*Internal document, English. No em dash anywhere in this file.*
+*Internal document, English. No em dash anywhere in this file. This file is the source; where
+`motion.html` or a component page disagrees with it, this file wins and the page is rebuilt.*
 
 Sections, in the order the stage fills them:
 
@@ -109,7 +110,7 @@ column is what Step 3 sorts by. "Dur." is the duration the job asks for, not a n
 | C8 | 3.6 | "Disconnect Intercom": the inline confirm opens from the button | CONNECTION | `.src-confirm`, one-off (B-08) | one-off | base | **STATE NEEDED**: the collapsed form (A11-7) |
 | C9 | 7.2 | "Delete account" asks to confirm | CONNECTION | Dialog or inline, undecided (S6-2) | 3 | base | **STATE NEEDED**: the confirm (A11-8) |
 | S1 | 2.2 | skeleton cards while 3,750 items are clustered, far above 300 ms | STATUS | Skeleton card and bar | 2 + 1 | loop | exists |
-| S2 | 2.2 | the phase strip: done, current, upcoming | STATUS | Phase strip | 2 | base | exists (per-step states) |
+| S2 | 2.2 | the phase strip: done, current, upcoming | STATUS | Phase strip | 2 | base | exists (per-step states). **No motion** (Step 6, the owner's decision): each step is drawn as its own document and arrives with it (fork A); a live advance inside one document is a state that does not exist, A11-13 |
 | S3 | 4.2 | skeletons while 42 items and their citations open | STATUS | Skeleton card and bar | 2 + 1 | loop | exists |
 | S4 | 6.3 | "Generating share link" gives way to the live link | STATUS | Dialog, generating form | 3 | base | exists, as two pages |
 | S5 | 3.0, 3.5 | the Intercom row "Syncing", resolving to "Sync failed" | STATUS | Source row, Status tag, Notice band | 2 | base | partial: syncing and failed exist, "Synced" is not drawn (A11-12) |
@@ -197,7 +198,7 @@ TOC each have a stacked form. The default holds: **no motion on the point**.
 | Moments | **41**: CONNECTION 9, STATUS 9, RESPONSE 23 |
 | By corpus | B1 18, B2 23 |
 | By owner | components 36 (C1's trigger sits in Screen shell, itself a component), base 1 (the focus ring), one-off 2 (C8, S8), candidate pattern 1 (C3), no owner 1 (C6); registered patterns 0 |
-| STATE NEEDED | **12** moments plus **3 partial** (C4, C7, S5), asking for **12 states**: rows A11-1 to A11-12 in `backlog.md` (the owner's decision, 2026-11-28: none is drawn at this stage) |
+| STATE NEEDED | **12** moments plus **3 partial** (C4, C7, S5), asking for **12 states**: rows A11-1 to A11-12 (plus A11-13, the live phase step, added at Step 6) in `backlog.md` (the owner's decision, 2026-11-28: none is drawn at this stage) |
 | Atoms, 17 | 9 with a row (7 move today, Inline link is a gap, Drag is STATE NEEDED); 8 do not move, each with its reason |
 | Molecules, 22 | 13 with a row; 9 do not move |
 | Organisms, 12 | 6 with a row; 6 do not move |
@@ -245,7 +246,7 @@ theme, like a width at Stage 10. Shown live on `motion.html#durations`, `#curves
 | Token | Value | Job | Why this number | Read by |
 |---|---|---|---|---|
 | `--dur-fast` | 120ms | RESPONSE | The census found one job on two numbers, 150 (16 slots, the controls) and 120 (6 slots, the rows). One job, one number, the lower: a response slower than about 150 ms no longer reads as an answer, and 150 sits on that line with no room for the press | R1 to R22, Step 3 |
-| `--dur-base` | 240ms | a change inside a component | Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a STATUS of its own. Table C supplies no duration, by rule | C1, C7, S2, S4, S5, Step 4 |
+| `--dur-base` | 240ms | a change inside a component | Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a STATUS of its own. Table C supplies no duration, by rule | **C1 only** (the bar, and the head action waiting for it). C7 and S5 wait for their states (A11-6, A11-12); S2 and S4 arrive with their documents (fork A). Corrected at Step 6 |
 | `--dur-slow` | **not introduced** | the appearance of a large element | Every such appearance (C2, C5, C6) is STATE NEEDED (A11-1, A11-4, A11-5); no existing moment reads it, and a token nobody reads fails the idle check | born with the first of those states |
 
 The skeleton's 1.4 s is the period of a loop, not a step of this ladder: under reduce a loop is not
@@ -262,17 +263,22 @@ off the ladder, not redefined under reduce; the curve linear (Step 4), the prope
 | `--ease-loop` | `linear` | a loop only, never a transition | **the fourth curve, the owner's decision at Step 4** (2026-12-01), from the tone check: loading is "an even repeat" in `voice.md`, and the ease-out loop ran fast, crawled and jumped back at every cycle. Read by the skeleton loop (S1, S3) |
 | ~~`--ease`~~ | ~~`var(--ease-standard)`~~ | - | **removed at Step 3, round 3** (2026-12-01). A temporary alias from Step 2: the name the 14 census transitions read until Step 3 moved them; its last reader was `account-shell.css`. `design/concept/*.html` declare their own `--ease` and never read the system |
 
-### Distances: two
+### Distances: one
 
 | Token | Value | Origin | Read by |
 |---|---|---|---|
-| `--move-sm` | 0.25rem (4px) | **table C, row C4**: a 5px offset or a 5% scale toward the source, set on the 4px step of the spacing scale | C4 (A11-3), C7, Step 4 |
+| `--move-sm` | **not declared** (was 0.25rem, 4px) | **table C, row C4**: a 5px offset or a 5% scale toward the source, set on the 4px step of the spacing scale | nobody: C4 and C7 wait for their states (A11-3, A11-6). Taken out at Step 6 (the owner's decision, 2026-12-02), born with the first of them |
 | `--move-md` | 0.75rem (12px) | the selection bar rising from its edge (C1): about a fifth of its own height (56px at 1280, 110px in two rows at 360, measured) | C1, Step 4 |
+
+**The anchor scroll (C4) has the browser's duration and curve, on purpose.** `scroll-behavior:
+smooth` takes no duration and no curve, so no token can set them; the jump to the evidence is the
+browser's, and under reduce it is `auto` (section 7). Its "arrived" form, the part a token would
+move, is A11-3.
 
 ### Less motion
 
 One mechanism: `@media (prefers-reduced-motion: reduce)` right after the `:root` block of
-`tokens.css` redefines `--dur-fast` and `--dur-base` to 1ms and `--move-sm` and `--move-md` to 0px.
+`tokens.css` redefines `--dur-fast` and `--dur-base` to 1ms and `--move-md` to 0px (`--move-sm` until Step 6).
 Every rule that reads them obeys by itself, the components of Stage 12 included. 1ms, not 0, so
 that `transitionend` still fires; 0px, so that an element still arrives, in place: **less motion
 never cancels a state**. The curves stay: a curve on 1ms moves nothing.
@@ -459,6 +465,23 @@ transition, so the bar finishes its fade before it leaves the layout. Under less
 appears and leaves at once: the state stays, the travel goes. A browser without `@starting-style`
 shows the bar at once, as it did before the stage.
 
+### C1 leaving: the head action waits for the bar (Step 6)
+
+Found by the Stage 12 reader. When the selection is cleared the bar leaves over `--dur-base` on
+`--ease-exit`; the head action used to come back at once, so two primary actions stood together
+for 240 ms. Now it takes its place back at once and its ink only when the bar has gone: an
+`@starting-style` hidden pose and a delayed `visibility` in `screen-shell.css`, scoped to a
+checkbox in focus or under the pointer so the head action never waits on page load. Measured: 0
+frames with both, at 360 and 1280, plain and under reduce (where the wait is 1ms).
+
+### S2 and S4: no motion, their states are documents
+
+Found open by the Stage 12 reader at Step 6 and closed by the owner's decision (2026-12-02). S2,
+the phase strip's step change, and S4, "Generating share link" giving way to the link, are drawn as
+separate documents (2.1 to 2.3; 6.3 in two pages), so each state arrives with its page under fork
+A and nothing moves. A step that advances live inside one document is a state nobody has drawn:
+backlog A11-13. The STATUS job on 2.2 is done by the skeleton loop (S1).
+
 ### Patterns, part B: empty
 
 Patterns: 2 = 0 + 2 (section 5). Neither declares a state, so no composition gets a transition in
@@ -568,7 +591,7 @@ Durations do not change with width: the 360 and 1280 columns are equal on every 
 | `nav-section a` (chrome) | color | 2 | 150ms | none (no motion) |
 | `nav-top` (chrome) | color, background | 2 | 150ms | none (no motion) |
 
-**Less motion does not cancel a state.** Checked under reduce at 360 and 1280: on 2.2 the selection
+**Less motion does not cancel a state.** Checked under reduce at 360 and 1280: on 2.0 the selection
 bar appears when a theme is checked (`display: flex`, opacity 1, 110 px tall at 360, 56 at 1280) and
 goes when it is cleared; the checkbox tick is there (opacity 1); on 2.2 loading every bar is there,
 10 px, in `--bg-surface`, with no sheen; on 4.0 the citation chip still lands on its evidence
@@ -578,4 +601,69 @@ goes when it is cleared; the checkbox tick is there (opacity 1); on 2.2 loading 
 
 ## 8. Screen to moments, the slice for Stage 12
 
-Filled at Step 6.
+The inventory above is sorted by event; Stage 12 asks by screen. This slice is built mechanically,
+not written: every page of the product registry (`wireframes/_nav.js`, 17 screens, 37 pages, grey
+ones included, since those are the ones Stage 12 assembles) was read for the components that stand
+on it (the colour page in `design/` where it exists, the grey page in `wireframes/` otherwise, the
+sidebar left out), each moving component brings its moments (section 2, B2; the verdicts of
+section 5), and the screen's own moments come from B1. 2026-12-02.
+
+**On every page, and so not repeated in the rows:**
+- R23, the focus ring: instant, never in a transition list (`base.css`).
+- Leaving the page moves nothing: every move between documents is fork A (section 6).
+- The viewport point (37.5rem) moves nothing.
+- A RESPONSE is a colour, a ground or a line (paint), on `--dur-fast` 120ms and `--ease-standard`,
+  declared in the component's own file. The screen writes none of it.
+- **Forbidden in a screen file:** `transition`, `animation`, `@keyframes`, `@starting-style`,
+  `@view-transition`, a `style=` or `<style>` carrying motion, and motion by script (Web
+  Animations, a class toggled to start a movement). Motion lives in a token, a component or a
+  pattern (`design/system/CLAUDE.md`, `architecture.md`, "Contributing to the system").
+- Under less motion every duration is 1ms and the distance 0px; a loop is replaced by its still
+  state. Nothing that arrives fails to arrive (section 7).
+- What a screen needs and the system lacks is a backlog row, never a movement written on the page.
+
+| Node | Page | Grey or colour | Moves on this page | Named, but does not move here | Under less motion |
+|---|---|---|---|---|---|
+| 0.0 | `index.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button | - | every transition 1ms |
+| 1.1 | `auth.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input | - | every transition 1ms |
+| 1.0 | `auth-signup.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input | - | every transition 1ms |
+| 1.2 | `auth-reset.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input | - | every transition 1ms |
+| 2.0 | `synthesis.html` | colour | **C1** CONNECTION: the selection bar rises `--move-md` over `--dur-base` on `--ease-enter`, leaves on `--ease-exit`; the head action leaves at once and returns when the bar has gone<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R6, R7 Checkbox; R8, R9 Filter chip; R11 Inline link; R13, R14 Theme card; R20 App header tabs, from 37.5rem | C2 (the compact filter panel): waits A11-1; C3 ("Load more" rows): waits A11-2 | every transition 1ms; the bar appears and goes in place |
+| 2.1 | `synthesis-empty.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 2.2 | `synthesis-loading.html` | colour | **S1** STATUS: the skeleton sheen, `--loop-period` 1.4s on `--ease-loop`, by `transform`<br>RESPONSE on `--dur-fast` and `--ease-standard`: R20 App header tabs, from 37.5rem | S2 (the phase step): arrives with its document (A11-13) | every transition 1ms; the loop is off, the bars stay in one tone |
+| 2.3 | `synthesis-error.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 3.0 | `sources.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R16 Source row; R20 App header tabs, from 37.5rem | S5 ("Syncing" resolving): waits A11-12 | every transition 1ms |
+| 3.4 | `sources-empty.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 3.2 | `connect-csv.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R6, R7 Checkbox; R18 Breadcrumb; R20 App header tabs, from 37.5rem | S8 (uploading and parsing): waits A11-10 | every transition 1ms |
+| 3.3 | `connect-intercom.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem | S7 (the approval wait): waits A11-9 | every transition 1ms |
+| 3.5 | `sources-sync-error.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R16 Source row; R20 App header tabs, from 37.5rem | S5 ("Syncing" resolving to "Sync failed"): waits A11-12 | every transition 1ms |
+| 3.6 | `sources-manage.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem | C8 (the inline disconnect confirm): waits A11-7; S6 ("Re-import" busy): waits A11-9 | every transition 1ms |
+| 4.0 | `theme.html` | colour | **C4** CONNECTION: the citation chip's anchor scroll, the browser's own duration<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R8, R9 Filter chip; R10 Citation marker, linked; R15 Evidence snippet; R18 Breadcrumb; R20 App header tabs, from 37.5rem | C4 arrival form: A11-3; C3 ("Load more" rows): waits A11-2 | every transition 1ms; the scroll jumps (`auto`) |
+| 4.1 | `theme-low-signal.html` | colour | **C4** CONNECTION: the citation chip's anchor scroll, the browser's own duration<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R8, R9 Filter chip; R10 Citation marker, linked; R15 Evidence snippet; R18 Breadcrumb; R20 App header tabs, from 37.5rem | C4 arrival form: A11-3 | every transition 1ms; the scroll jumps (`auto`) |
+| 4.2 | `theme-loading.html` | colour | **S3** STATUS: the skeleton sheen, `--loop-period` 1.4s on `--ease-loop`, by `transform`<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem | - | every transition 1ms; the loop is off, the bars stay in one tone |
+| 4.0 error | `theme-error.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 5.0 | `evidence.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R15 Evidence snippet; R18 Breadcrumb; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 5.1 | `evidence-redacted.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R18 Breadcrumb; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 6.0 | `briefs.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R17 Saved brief row; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 6.5 | `briefs-empty.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 6.1 | `build-brief.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem | C5 (the share dialog over the brief): waits A11-4 (today 6.3 is its own page); C6 (the theme picker): waits A11-5 | every transition 1ms |
+| 6.2 | `build-brief-thin-warning.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem | C5 (the share dialog): waits A11-4; C6 (the theme picker): waits A11-5; C7 (the warning band arriving): waits A11-6 (the after is drawn) | every transition 1ms |
+| 6.3 | `share-link.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 6.3 generating | `share-link-loading.html` | colour | **STATUS** STATUS: the skeleton sheen, `--loop-period` 1.4s on `--ease-loop`, by `transform`<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | S4 ("Generating" gives way to the link): arrives with its document | every transition 1ms; the loop is off, the bars stay in one tone |
+| 6.4 | `shared-brief.html` | colour | **nothing moves**: a public read-only document; its bar and links are static (Public bar, Public document: do not move). The focus ring only | - | nothing to reduce |
+| 7.0 | `account.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R12 List row link; R20 App header tabs, from 37.5rem; R21 Account nav | - | every transition 1ms |
+| 7.1 | `account-plan.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem; R21 Account nav | - | every transition 1ms |
+| 7.2 | `account-data.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R6, R7 Checkbox; R11 Inline link; R20 App header tabs, from 37.5rem; R21 Account nav | C9 ("Delete account" confirm): waits A11-8; S9 ("Export data" busy): waits A11-9 | every transition 1ms |
+| 7.3 | `account-profile.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem; R21 Account nav | - | every transition 1ms |
+| 8.0 | `404.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |
+| 8.1 | `500.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button | - | every transition 1ms |
+| 8.2 | `maintenance.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button | - | every transition 1ms |
+| 9.0 | `privacy.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R19 Legal TOC; R22 Legal document links | - | every transition 1ms |
+| 9.1 | `terms.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R19 Legal TOC; R22 Legal document links | - | every transition 1ms |
+| 9.2 | `security.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R19 Legal TOC; R22 Legal document links | - | every transition 1ms |
+
+**Counted:** 37 pages; 36 carry at least one RESPONSE, 1 moves nothing (6.4, the public brief); C1
+lives on 1 (2.0); the skeleton loop on 3 (2.2, 4.2 theme loading, 6.3 generating); the anchor
+scroll on 2 (4.0, 4.1); 13 moments wait for a state, named on 11 pages, every one a backlog row
+(A11-1 to A11-12); S2 and S4 arrive with their documents (a live S2 is A11-13).
+

@@ -1,5 +1,4 @@
 # design/system: the code of the Sift design system
-
 1. Two levels of tokens, not three: primitive (raw values) and semantic (colour roles). A component reads colour only through a role; geometry comes straight from the primitive, and an off-scale literal is declared on its page and in `DESIGN.md`.
 2. Two roles = two tokens even at one value today; but one single use is not yet a role.
 3. New appears HERE first and on a screen second, never the other way round. A screen carries no style of its own. A block on one screen goes to `one-off.css` (no page); a second occurrence makes it a component.
@@ -7,4 +6,5 @@
 5. A state is a token, never a style in a class, and it never moves the element; a role or state token has a value in BOTH themes (`:root` and `[data-theme="light"]`), or it is a defect.
 6. Adaptation lives in a token, a component (`@container`, its place declared by the placer), a pattern or the shell (`@media`, the one point 37.5rem); `@media` in a screen file is forbidden.
 7. A pattern exists from three grey screens, is built from the components here with no style of its own, lives in `patterns/` and is imported after the components.
+8. Motion lives in a token, a component or a pattern, on a state that exists and for one of three jobs; in a screen file `transition`, `animation`, `@keyframes` and motion by script are forbidden, and a new duration is the owner's decision.
 Details: `design/kit/docs/architecture.md`, "Contributing to the system". No em dash in any file here.
