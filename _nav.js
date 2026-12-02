@@ -66,7 +66,7 @@ window.NAV = [
     { label: 'Responsive',          page: 'design/kit/responsive.html', done: true },
     { label: 'Animation',           page: 'design/kit/motion.html', done: true } ] },
 
-  { id: 'rollout', label: 'Rollout',             pages: [ { label: 'Rollout',             page: null, done: false } ] },
+  { id: 'rollout', label: 'Rollout', wip: true, pages: [ { label: 'Rollout',             page: null, done: false } ] },
   { id: 'handoff', label: 'Handoff',             pages: [ { label: 'Handoff',             page: null, done: false } ] }
 ];
 

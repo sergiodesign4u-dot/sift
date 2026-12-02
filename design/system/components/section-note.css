@@ -1,0 +1,23 @@
+/* design/system/components/section-note.css - level 1, atom.
+   Reads: --text-secondary, --type-xs, --space-4, --container-text
+   Page:  design/kit/section-note.html
+   Stands on: 3.6 Source manage, twice (under "Re-import", and inside the disconnect confirm);
+   7.1 Plan and limits (the "Free plan, for reference" paragraph). All three still in grey.
+
+   A short body paragraph that explains a section, standing directly under a section heading
+   (.group-t--section, or .acct-section-t in the account panel). Backlog S6-1, closed at Stage 12
+   Step 1: no component offered a body paragraph under a section heading. The screen head's .sub
+   belongs to the screen head, the action bar's .actionbar-note to the closing bar.
+   From the grey .src-note (wireframes/sources-manage.html:11): 12px, secondary ink, 1.55, 10px
+   below. 12px maps to --type-xs (12.5px), the secondary line of the scale; 10px is --space-4.
+   KEPT AS A LITERAL: line-height 1.55, the grey's value and the one .acct-row-d already reads
+   (account-row.css); --leading-body is 1.6 and belongs to the rules that drew 1.6.
+   Not interactive, no states: it holds text and nothing to press. A link inside it is the
+   inline link atom and keeps its own states.
+   BEHAVIOUR AT WIDTH: does not adapt. It is one paragraph of continuous text that wraps in the
+   column it stands in, and it stops at --container-text (52ch), the measure of continuous text.
+   MOTION: none, not interactive.
+   No em dash anywhere in this file.
+*/
+
+.section-note { font-size: var(--type-xs); line-height: 1.55; color: var(--text-secondary); margin-bottom: var(--space-4); max-width: var(--container-text); }

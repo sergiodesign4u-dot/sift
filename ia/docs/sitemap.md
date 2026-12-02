@@ -311,10 +311,10 @@ the source-type enum. Recorded in `docs/decisions.md` and in `blocks.md` Type 3.
 - TRANSITIONS: -> 9.2 Security / GDPR.
 - Serves: compliance day-one (GDPR).
 
-#### 7.3 - Profile / sign out
+#### 7.3 - Profile / log out
 - Type: section · Group: pages
-- INCLUDES: name, email, password, sign out.
-- TRANSITIONS: sign out -> 0.0 Home.
+- INCLUDES: name, email, password, log out.
+- TRANSITIONS: log out -> 0.0 Home.
 - Serves: account basics.
 
 ---
@@ -413,7 +413,7 @@ Three primary entries, one per top-level intent cluster. Cluster C (Trace the ev
 
 Plus, in a corner (avatar menu), not a primary tab:
 
-- **Account / Settings** (to P2) - [ORPHAN] vs jtbd. Platform: plan and limits, the PII-scrub default, sign out. Deliberately low-prominence.
+- **Account / Settings** (to P2) - [ORPHAN] vs jtbd. Platform: plan and limits, the PII-scrub default, log out. Deliberately low-prominence.
 
 Order reads input to understanding to output (Sources, Synthesis, Briefs), but the DEFAULT landing is Synthesis (the value surface), not Sources. On first run with no sources, an empty state on Synthesis routes the PM to Connect a source (A2); that routing is a flow state (Step 4), not a nav item.
 

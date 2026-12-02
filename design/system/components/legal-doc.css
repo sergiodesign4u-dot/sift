@@ -1,15 +1,22 @@
 /* design/system/components/legal-doc.css - level 3, organism.
-   Reads: --line-hairline, --text-primary, --text-secondary, --font-mono, --size-target, --space-*, --type-*, --weight-strong, --leading-loose, --tracking-title,
-          --container-text, --dur-fast, --ease-standard
+   Reads: --line-hairline, --text-primary, --text-secondary, --font-mono, --size-target, --space-*, --type-*, --weight-strong, --leading-loose, --leading-tight,
+          --tracking-title, --tracking-display, --container-text
    Page:  design/kit/legal-doc.html
    Stands on: 9.0, 9.1, 9.2. All three are still in grey: no colour screen carries this organism yet.
-   One form: crumb, H1, meta, the TOC (molecule legal-toc), prose, related.
+   One form: title (the H1), meta, the TOC (molecule legal-toc), prose, related.
+   NO CRUMB ZONE since Stage 12 Step 1 (backlog B-10): .legal-crumb did the breadcrumb's job in a
+   second class, so it was removed and 9.x wears the breadcrumb molecule (.breadcrumb), one class
+   for one job. The breadcrumb is not a zone of this organism; the screen places it.
+   THE TITLE (Stage 12 Step 1, backlog B-21): .legal-title, the page h1 of 9.x. It reads the SAME
+   type step as the 6.4 public document title (.pub-h1, public-doc.css): --type-2xl, 24px at 360
+   growing to 29px, the display tracking and the tight leading. No new value; the grey draws it at
+   24px (wireframes/security.html:41, .wf-h1--doc).
 
    A reading column at document scale, not app scale: 14.5px body, 1.75 line, and headings that open
    with a rule so a scanned page still has structure. The prose grows from 14px at 360 to 14.5px
    (--type-legal); until Stage 10 it switched between the two at 820, which the system forbids.
-   The crumb, the meta line, the prose and the related line are the organism's own rules; the TOC is
-   the molecule and is not redeclared here.
+   The title, the meta line, the prose and the related line are the organism's own rules; the TOC
+   is the molecule and is not redeclared here.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 3). The prose reads --container-text (52ch, about
    476px at 14.5px): it is the longest continuous text of the product. .legal-body holds the
    opening, the contents and the prose; from a 46rem place it becomes a grid, the contents a
@@ -19,16 +26,14 @@
    the public column, which declares itself (public-doc.css). In the 45rem column it is 676px, so
    the rail never shows there and the contents stay in flow: 9.x takes the rail by standing in
    the wide column (.public-main--wide), which Stage 12 states on the screen.
-   MOTION (Stage 11 Step 3, round 3): RESPONSE, R22 hover. The crumb link's ink fades over
-   --dur-fast, the breadcrumb's answer; until Stage 11 it changed at once, a gap of the census.
-   The related links underline at once, like the plain link: a yes-or-no mark. The contents keep
-   the legal TOC molecule's own motion.
+   MOTION (Stage 11 Step 3, round 3): RESPONSE. The related links underline at once, like the
+   plain link: a yes-or-no mark. The contents keep the legal TOC molecule's own motion. The crumb
+   link's ink fade (R22) left with the crumb at Stage 12 Step 1; the breadcrumb molecule carries
+   its own fade (R18).
    No em dash anywhere in this file.
 */
 
-.legal-crumb { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: var(--space-8); }
-.legal-crumb a { color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
-.legal-crumb a:hover { color: var(--text-primary); }
+.legal-title { font-size: var(--type-2xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); color: var(--text-primary); }
 .legal-meta { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-3); }
 .legal-prose { font-size: var(--type-legal); line-height: var(--leading-loose); color: var(--text-secondary); max-width: var(--container-text); }
 .legal-prose h2 { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin: 1.875rem 0 var(--space-4); padding-top: 1.25rem; border-top: 1px solid var(--line-hairline); scroll-margin-top: 4rem; }

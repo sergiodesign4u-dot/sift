@@ -92,6 +92,7 @@
             <ul>
               <li><b>R2.</b> One bottom bar per screen: <code>.selbar</code> and <code>.actionbar</code> never stand on the same screen.</li>
               <li><b>R3.</b> A <code>.state</code> never shares a screen with <code>.toolbar</code>, <code>.selbar</code> or <code>.actionbar</code>: there is nothing to filter, select or save on an empty or failed screen.</li>
+              <li><b>B-16.</b> The closing row of a screen, or of a panel or a block inside it: 7.1 Seats ("Compare plans" and "Add seats"), and the 3.6 disconnect confirm ("Cancel" and "Disconnect Intercom").</li>
             </ul>
           </div>
         </div>
@@ -198,6 +199,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-02</td><td>Limits: the action bar also closes a panel or a block inside a screen, on 7.1 Seats and in the 3.6 disconnect confirm (B-16, Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, B-16</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the action bar measures its place. The 820 viewport query became a container query at 29rem (464px): below it the bar wraps, the note takes its own line and the buttons share the next. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The alignment is no longer <code>[?]</code>: the owner kept the start, as the colour layer has drawn it since Stage 07, so no screen moves. The backlog row is closed</td><td><code>docs/decisions.md</code>, "Stage 09 Step 2"</td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R2, R3 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>

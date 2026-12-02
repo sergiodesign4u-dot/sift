@@ -4,6 +4,9 @@
           --space-5, --space-6, --type-xs, --leading-body, --weight-medium, --container-text
    Page:  design/kit/notice.html
    Stands on: 3.5, 4.1, 6.2, 3.2, 7.3, 5.1, 2.3. 7 occurrences: information 5, warning 1, error 1.
+   Since Stage 12 Step 1 the error tone also on 3.3 ("Authorization failed", backlog B-04) and
+   inside the auth card as the form-level message of the 1.1 and 1.2 error states (B-19); the
+   auth card is --bg-surface, not raised, so R5 holds.
 
    Notice band. Three tones, and the tone is the claim: information is neutral, warning is
    amber, error is red and reserved for a failure that blocks or destroys. A recoverable run

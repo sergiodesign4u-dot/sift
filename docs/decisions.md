@@ -1370,3 +1370,69 @@ rule; Codex reads what is written and counted a stand demo as a token's reader; 
 reader, asked the next stage's question, found the one real defect (two primary actions during
 the bar's exit). Keep all three; none replaces another.
 
+
+## Stage 12 - Rollout
+
+### Step 1: the estimate and the debts closed before any fanout (2026-12-02)
+
+**The estimate.** The product is 20 screens and 37 pages; 24 pages were in colour, 13 are rolled
+out here: 1.1, 1.0 and 1.2 (auth), 3.3 Connect Intercom, 3.6 Source manage, 7.1 Plan and limits,
+7.3 Profile, 8.0 to 8.2, 9.0 to 9.2. All 13 are MVP (K = N): `sitemap.md` carries no MVP or LATER
+mark on a node, and line 382 says the deferred jobs got no node, so every node with a grey page
+is in scope. One round, three batches cut by flow and role: (1) Flow 1 remainder (3.3, 3.6) and
+the account sections (7.1, 7.3), the contract gate, all in the app shell; (2) auth, with the three
+error states below; (3) legal (9.x) and system (8.x). Out of the rollout, no grey page: 8.3
+Cookie consent and 8.4 Toast; a separate 03b + 04 pass if the owner wants them (cookie consent is
+GDPR, day one by `CLAUDE.md`).
+
+**The three lists.** "Control without a form" (`census.md`): 0 open. "Needs a state"
+(`motion.md`): 13 rows, all in the backlog with a reason (owner, 2026-11-28); A11-7 and A11-9
+touch rollout pages and stay deferred: the agents draw what the grey draws. The backlog: 30 rows
+meet the rollout; all decided by the owner ("as recommended") and closed in `backlog.md`, except
+B-11 (withdrawn on verification, below), B-15 (closed in part) and B-32 (an owner fact).
+
+**What the owner decided, and why.**
+
+| Row | Decision | Why |
+|---|---|---|
+| Fonts | The typeface loads once, the first `@import` of `design/system/index.css`; the three head lines left all 24 colour screens | The contract forbids a typeface named on a screen; 24 copies would have become 37. One line to change the font |
+| B-31 | The rule follows the file: the screen section row in `microcopy.md` is the current edition, the logs are history; the sections of the 13 pages brought up to date from the grey | The sections were the Voice Step 1 snapshot, so an agent reading them would have taken a pre-rewrite edition (3.3 "Retry authorization" against "Try again") |
+| B-05, B-18, B-19, B-20 | Three auth state pages the grey never drew (`auth-error`, `auth-sso-error`, `auth-reset-expired`), four error strings written by `voice.md`, `.notice--error` in the card, `.auth-title` on the page `h1` | IA names the states; a missing state in the grey is named aloud and fixed in the colour copy. A third page (the SSO failure) was added to the two proposed: IA names it as its own case |
+| B-08, S6-1, S6-2 | 3.6's confirm stays inline (`.src-confirm`, one-off); the destructive action that is the confirm is the plain filled `.btn`; a new atom `.section-note` (3.6 twice, 7.1) | As drawn; calm: no danger tone on a button, the words say what is lost; two screens make a component |
+| B-13 to B-16 | 7.1 from parts that exist: `.acct-row`, a `.provlist` form, the meter as a one-off in its drawn form only, `.actionbar` closing a panel | No new component for one screen; near-limit and over-limit stay open, IA states with no grey page |
+| B-10, B-21, B-22 | `.breadcrumb` on 9.x, `.legal-title` on the 6.4 title step, the 0.0 footer lifted into a component `site-footer` (full and compact forms) | One class for one job; no new value; the second occurrence makes a component |
+| B-24 | The 10px micro step stays | A change of value on every screen the owner chose not to make |
+| B-28, B-09, B-30 | `.state` unchanged on 8.x; "Sections" for the one navigation; "Log out", IA synced | |
+| B-32 | 9.2 says "planned" with no year; the year stays `[?]` | No source in `research/`; the grey said year 2, `CLAUDE.md` year 1 |
+
+**Withdrawn on verification.** B-11, the phase strip's placement: the rule proposed at Step 1
+("under the breadcrumb, otherwise under the app bar") claimed every colour screen already stood
+that way; reading the markup showed 2.1 and 2.2 put the strip after the scope line. The rule was
+not written, the row stays open, and none of the 13 pages carries a strip. The Step 1 report
+also said 3.3 draws a step indicator: its header comment names one, its markup has none.
+
+**Found by the input gate, not in any list.** `design/_nav.js` labelled the auth states with the
+wrong nodes (sign up as 1.1); corrected. A stray screenshot `legal-1600.png` sat in
+`design/system/components/`; removed. 7.2 in colour links its account siblings to `wireframes/`;
+those links move to `design/` when 7.1 and 7.3 are registered.
+
+**What B-31 leaves for later.** Only the sections of the 13 rollout pages (and A, B) were brought to
+the current edition. The rows of the 24 colour pages are still the Voice Step 1 snapshot, and the
+intro of `microcopy.md` says so (for example 7.2 reads "redacted on ingest" there and "scrubbed on
+ingest" on the screen). They are brought up to date at Step 6, the reconcile, or the file stays
+half a source.
+
+**Decided while landing it (the system side, a subagent; checked by the lead).**
+- The seat meter's fill reads `--text-secondary`, not `--line-strong`: measured on the raised
+  track, `--line-strong` gives 1.56 (dark) and 2.65 (light), so the bar would not read; the
+  secondary ink gives 4.73 and 5.31. Still a neutral role, and the full form changes only the width.
+- `.site-footer` stands on its own and no longer rides on `.appfoot`, so 0.0 leaves the app-footer
+  count (21 to 20). 0.0 moved by 0 pixels at 360 and 1280 in both themes. No hover fade on its
+  links: a fade would be a new moment, and a moment needs its row in `motion.md` first.
+- `.section-note` reads `--type-xs`, 12.5px against the grey's 12px, the same step as `.acct-row-d`.
+- 53 components now (18 atoms, 22 molecules, 13 organisms).
+
+**Open for Step 2, found while landing it.** On 9.x the breadcrumb is Home, Legal, page, and
+"Legal" is plain text (there is no Legal node). The breadcrumb's narrow form shows the parent, so
+at 360 the back form would point at a crumb that is not a link. The contract has to say which:
+"Legal" becomes a link to a node that does not exist, or the 9.x chain drops it.

@@ -1,23 +1,32 @@
-# Microcopy inventory - Sift wireframes (Voice, Step 1)
+# Microcopy inventory - Sift (Voice, Step 1; rows kept current from Stage 12)
 
-This is the full text of the wireframe prototype (Stage 04), collected in one place before
-any rewrite. It is the pre-rewrite snapshot: every interface string, by screen, zone, line, and
-line type. From Step 6 on, changed rows gain "was" and "now" columns; by the end of the Voice
-stage this table is the source of truth, and no string may appear in a screen that is not in this
-table.
+This file owns every interface string of the product. The per-screen section row (A, B, 0 to 9) is
+the current edition of a string, and the screens read it from here. A string that shows on several
+screens lives once: in section A (app chrome), in section B (pre-login shell), or in the row of its
+owner screen, with the other screens named in that row's Screen cell. The logs further down ("Rewrite
+log (was / now)", "Stage 04 reopened", "Lines that changed meaning", "Lines with no predecessor",
+"Canonical data corrected", "Strings the inventory was missing", "Two owner decisions") are history,
+a record of what changed and why. They are not a source: when a log and a row disagree, the row wins.
+
+Sections that carry the line "Current edition, checked against the grey pages on 2026-12-02 (Stage 12
+Step 1)." were compared with the grey pages in `wireframes/` on that date and now hold the current
+edition. Sections without that line are still the July snapshot, one row per string as it stood at
+Voice Step 1, and are brought up to date when the rollout reaches their screens.
 
 Scope: product interface text only. The prototype chrome (top bar, left page rail, roadmap
 sidebar) is process scaffolding, not product UI, so it is excluded. The product language is
-English (US and EU market), so the inventory is in English, the language of the strings.
+English (US and EU market), so the inventory is in English, the language of the strings. Long legal
+prose is not microcopy: only the headings, the last-updated line, the contents list, the crumb, the
+footer and the links of the legal pages are listed here.
 
-Nothing here is rewritten yet. The point of one table is to see what the separate screens hide:
-the same thing named differently. Those are marked inline and listed in "Divergences" at the end.
+The same thing named differently across screens is marked inline and listed in "Divergences" at the
+end.
 
 ## Legend
 
 - **Line type:** brand, nav, tab, h1, subhead, h2 (section head), button, ghost-button, link,
   field-label, placeholder, helper, state-title, state-body, notice, breadcrumb, meta, footer,
-  eyebrow, table-label, option.
+  eyebrow, table-label, option, field-error.
 - **`[DIV-n]`** marks a line that is part of divergence n (see the Divergences section).
 - **`[UGC]`** marks user content or synthesis output (customer quotes, theme names, brief titles,
   rationale, profile values, a user's own CSV schema). We do not rewrite these. Voice governs the
@@ -27,28 +36,37 @@ the same thing named differently. Those are marked inline and listed in "Diverge
 
 ## A. Global chrome (rendered once from `_nav.js`, on every app screen)
 
+Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
+
 | Zone | Line | Type |
 |---|---|---|
 | App header | SIFT | brand |
 | App header nav | Synthesis | tab |
 | App header nav | Sources | tab |
 | App header nav | Briefs | tab |
+| App header nav | Sections | nav (aria-label of the header navigation; new, Stage 12 Step 1; one name for one navigation, backlog B-09, the four 2.0 colour screens are corrected from "Primary") |
 | App header | Account (avatar aria-label) | nav |
 | Bottom tabs | Synthesis / Sources / Briefs / Account | tab |
-| App footer | Sift workspace · signal from CSV and Intercom, PII scrubbed by default | footer `[DIV-1]` `[DIV-6]` |
+| Bottom tabs | Sections | nav (aria-label of the bottom tab navigation; new, Stage 12 Step 1; one name for one navigation, backlog B-09, the four 2.0 colour screens are corrected from "Primary") |
+| App footer | Sift workspace · feedback from CSV and Intercom, PII scrubbed by default | footer `[DIV-1]` `[DIV-6]` |
 
 ## B. Pre-login shell text (the light Sift bar and footer on public screens)
+
+Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 
 These are not one shared string; each public screen sets its own tagline and footer. That is the
 problem: the value line and the product one-liner change from screen to screen. `[DIV-8]`
 
 | Screen | Zone | Line | Type |
 |---|---|---|---|
-| Auth (log in / signup / reset) | Public bar | Feedback synthesis for product teams | subhead `[DIV-8]` |
+| Auth (log in / sign up / reset), 500, Maintenance, Privacy, Terms, Security | Public bar | SIFT | brand |
+| Auth (log in / sign up / reset) | Public bar | Turn customer feedback into decisions you can defend. | subhead `[DIV-8]` |
 | Home | Public bar | Turn customer feedback into decisions you can defend | subhead `[DIV-8]` |
-| 500 / Maintenance | Public bar | Customer feedback, synthesized | subhead `[DIV-8]` |
+| 500 / Maintenance | Public bar | Customer feedback synthesis. | subhead `[DIV-8]` |
 | Shared brief | Public bar | Shared evidence brief · read-only | subhead |
-| Privacy / Terms / Security | Public bar | Legal · Privacy Policy / Terms of Service / Security and GDPR | subhead |
+| Privacy (9.0) | Public bar | Legal · Privacy Policy | subhead |
+| Terms (9.1) | Public bar | Legal · Terms of Service | subhead |
+| Security (9.2) | Public bar | Legal · Security and GDPR | subhead |
 | Auth (all) | Footer | Sift · Privacy · Terms | footer |
 | 500 | Footer | Sift · customer feedback synthesis · we are looking into it | footer `[DIV-8]` |
 | Maintenance | Footer | Sift · customer feedback synthesis · back soon | footer `[DIV-8]` |
@@ -97,6 +115,8 @@ problem: the value line and the product one-liner change from screen to screen. 
 
 ## 1 Auth - `auth.html`, `auth-signup.html`, `auth-reset.html`
 
+Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
+
 | Screen | Zone | Line | Type |
 |---|---|---|---|
 | Log in | Card | Log in | h1 `[DIV-7]` |
@@ -105,15 +125,18 @@ problem: the value line and the product one-liner change from screen to screen. 
 | Log in | Field | alex@northwind.io | placeholder `[UGC]` |
 | Log in | Field | Password / Forgot password | field-label / link |
 | Log in | Field | Your password | placeholder |
+| Log in | Field error (password field, tied by aria-describedby) | Email and password do not match. Check both, or reset your password. | field-error (new, Stage 12 Step 1); screen: 1.1 error state (auth-error.html) |
+| Log in | Form notice | Single sign-on did not complete, so you are not logged in. Try SSO again, or log in with your email and password. | notice (new, Stage 12 Step 1); screen: 1.1 SSO error state (auth-sso-error.html) |
 | Log in | Button | Log in | button `[DIV-7]` |
 | Log in | Divider | or | helper |
 | Log in | Button | Continue with SSO | ghost-button |
 | Log in | Switch | New to Sift? Sign up | link `[DIV-7]` |
-| Sign up | Card | Create your account | h1 `[DIV-7]` |
+| Sign up | Card | Create your workspace | h1 `[DIV-7]` |
 | Sign up | Card | Sift turns support tickets, sales calls, reviews, and interviews into themes you can trace back to the customer voices behind them. See which problems have the most signal. | value |
 | Sign up | Field | Work email / alex@northwind.io | field-label / placeholder `[UGC]` |
 | Sign up | Field | Create a password / At least 8 characters | field-label / placeholder |
 | Sign up | Button | Create workspace | button `[DIV-7]` |
+| Sign up | Divider | or | helper |
 | Sign up | Button | Continue with SSO | ghost-button |
 | Sign up | Switch | Already have an account? Log in | link `[DIV-7]` |
 | Reset | Card | Reset password | h1 |
@@ -129,7 +152,9 @@ problem: the value line and the product one-liner change from screen to screen. 
 | Reset | Field | New password / At least 8 characters | field-label / placeholder |
 | Reset | Field | Confirm new password / Re-enter your new password | field-label / placeholder |
 | Reset | Button | Set new password | button |
+| Reset | Form notice (in the step 3 card) | This reset link has expired, since a link lasts 30 minutes. Send yourself a new one with the form above. | notice (new, Stage 12 Step 1); screen: 1.2 expired state (auth-reset-expired.html) |
 | Reset | Switch | Back to log in | link |
+| All auth forms | Field error (email field) | Enter a full email address, like name@company.com. | field-error (new, Stage 12 Step 1); screens: 1.0, 1.1, 1.2 on submit, drawn on no page (named for the field component) |
 
 ---
 
@@ -163,6 +188,8 @@ problem: the value line and the product one-liner change from screen to screen. 
 
 ## 3 Sources / ingestion - `sources.html` (+ empty / manage / sync-error / connect / connect-csv / connect-intercom)
 
+Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1). Brought up to date: the 3.3 and 3.6 rows only. The other rows of this section are still the Step 1 edition.
+
 | Screen | Zone | Line | Type |
 |---|---|---|---|
 | Sources | Toolbar | Status: all / Type: all | filter-chip |
@@ -194,13 +221,15 @@ problem: the value line and the product one-liner change from screen to screen. 
 | CSV (3.2) | Options | Feedback text / Date / Source channel / Contact (PII scrubbed) / Rating / Do not import / Choose a field | option `[DIV-1]` `[DIV-6]` |
 | CSV (3.2) | Notice | 1 column is not mapped. "priority" has no Sift field yet. Map it or set it to Do not import before you import. | notice |
 | CSV (3.2) | Action | 1 column unmapped / Back to chooser / Import 840 items | helper / ghost-button / button `[DIV-1]` |
+| Intercom (3.3), Manage (3.6) | Breadcrumb | Sources › Intercom | breadcrumb |
+| Intercom (3.3), Manage (3.6) | Breadcrumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
 | Intercom (3.3) | Head | Connect Intercom | h1 |
 | Intercom (3.3) | Head | Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in. | subhead `[DIV-6]` |
 | Intercom (3.3) | Notice | Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again. | notice |
 | Intercom (3.3) | Panel | Authorize Sift / When you continue, Intercom opens its approval window. Sift will be allowed to: | h2 / body |
 | Intercom (3.3) | Scopes | Read conversations and their tags / Sync new conversations as they arrive / Scrub names and email addresses before synthesis | list `[DIV-6]` |
-| Intercom (3.3) | Action | Retry authorization | button `[DIV-4]` |
-| Intercom (3.3) | Action | Back to chooser | ghost-button |
+| Intercom (3.3) | Action | Try again | button `[DIV-4]` |
+| Intercom (3.3) | Action | Back to sources | ghost-button |
 | Sync-error (3.5) | Head | Intercom sync failed | h1 |
 | Sync-error (3.5) | Head | Sift could not reach Intercom on the last sync, so new feedback since 2 days ago has not come in. The source may be unavailable, or the connection may need reauthorizing. | subhead `[DIV-2]` |
 | Sync-error (3.5) | Notice | Affected themes: 3 themes cite Intercom evidence, including "Onboarding is confusing" and "Slow export on large accounts". Existing citations still resolve, only new signal is paused until the sync recovers. | notice `[UGC]` |
@@ -214,7 +243,7 @@ problem: the value line and the product one-liner change from screen to screen. 
 | Manage (3.6) | Body | Pull the history from Intercom again. Existing items are de-duplicated and PII is scrubbed on the way in. | body `[DIV-6]` |
 | Manage (3.6) | Button | Re-import from Intercom | ghost-button |
 | Manage (3.6) | Section | Disconnect | h2 |
-| Manage (3.6) | Body | Disconnecting stops the live sync and removes the connection. Imported feedback and existing citations stay, but no new signal comes in. | body `[DIV-2]` |
+| Manage (3.6) | Body | Disconnecting stops the live sync and removes the connection. Imported feedback and existing citations stay, but no new feedback comes in. | body `[DIV-2]` |
 | Manage (3.6) | Buttons | Cancel / Disconnect Intercom | ghost-button / button |
 
 ---
@@ -314,6 +343,8 @@ problem: the value line and the product one-liner change from screen to screen. 
 
 ## 7 Account / settings - `account.html` (+ plan / data / profile)
 
+Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1). Brought up to date: the 7.1 and 7.3 rows only. The 7.0 and 7.2 rows are still the Step 1 edition.
+
 | Screen | Zone | Line | Type |
 |---|---|---|---|
 | Account | Head | Account | h1 |
@@ -322,15 +353,21 @@ problem: the value line and the product one-liner change from screen to screen. 
 | Account | Nav | Account / Plan and limits / Data and privacy / Profile | nav |
 | Account | Card | Plan and limits / Free plan. 3,750 of 5,000 items used this month. Review usage and upgrade. | card-title / body `[DIV-1]` |
 | Account | Card | Data and privacy / PII scrub on by default, EU data residency, export or delete your data. | card-title / body `[DIV-6]` |
-| Account | Card | Profile / Your name, email, and password. Sign out of this workspace. | card-title / body |
+| Account | Card | Profile / Your name, email, and password. Log out of this workspace. | card-title / body |
 | Plan (7.1) | Head | Plan and limits | h1 |
-| Plan (7.1) | Head | Your current plan and this month's signal usage for the Northwind workspace. | subhead `[DIV-1]` `[UGC]` |
-| Plan (7.1) | Section | Current plan / Free | h2 / value |
-| Plan (7.1) | Body | Basic synthesis with theme clusters, one integration source, up to 5,000 signal items a month. | body `[DIV-1]` `[DIV-2]` |
-| Plan (7.1) | Section | Signal volume this month | h2 `[DIV-1]` |
-| Plan (7.1) | Meter | 3,750 of 5,000 items this month. 1,250 remaining. | meta `[DIV-1]` |
-| Plan (7.1) | Notice | You are close to the free monthly limit. Upgrade to keep every source flowing and unlock full evidence traceability. | notice |
-| Plan (7.1) | Action | Free plan / Upgrade plan | helper / button |
+| Plan (7.1) | Head | Your current plan and this month's feedback usage for the Northwind workspace. | subhead `[DIV-1]` `[UGC]` |
+| Plan (7.1), Profile (7.3) | Account nav | Account sections (aria-label of the account navigation) | nav |
+| Plan (7.1), Profile (7.3) | Account nav | Account / Plan and limits / Data and privacy / Profile (prototype node numbers 7.1, 7.2, 7.3 stand before the three section names) | nav |
+| Plan (7.1) | Section | Current plan / Growth | h2 / value |
+| Plan (7.1) | Body | Full synthesis with evidence drill-down, up to 3 sources, team workspace, shareable briefs. 5 seats, billed annually. Renews 1 September 2026. | body `[DIV-2]` `[UGC]` |
+| Plan (7.1) | Section | This month | h2 |
+| Plan (7.1) | Limit labels | Feedback items ingested / Connected sources / Seats used / Evidence drill-down / Shareable briefs | table-label `[DIV-1]` `[DIV-2]` |
+| Plan (7.1) | Limit values | 3,750, unlimited / 2 of 3 / 5 of 5 / Included / Included | value |
+| Plan (7.1) | Section | Seats | h2 |
+| Plan (7.1) | Meter label | All 5 seats are taken. Anyone you invite now needs a seat added first. | meta |
+| Plan (7.1) | Action bar | Compare plans / Add seats | ghost-button / button |
+| Plan (7.1) | Section | Free plan, for reference | h2 |
+| Plan (7.1) | Body | Up to 250 feedback items a month, 1 source, theme names and counts only. Evidence drill-down, shareable briefs and a team workspace are paid. This workspace has been past the free limit since its first import. | body `[DIV-1]` `[DIV-2]` |
 | Data (7.2) | Head | Data and privacy | h1 |
 | Data (7.2) | Head | How Sift handles the feedback you import, and the controls you have over your data. | subhead |
 | Data (7.2) | Section | Privacy | h2 |
@@ -345,28 +382,32 @@ problem: the value line and the product one-liner change from screen to screen. 
 | Profile (7.3) | Head | Your name, email, and password for the Northwind workspace. | subhead `[UGC]` |
 | Profile (7.3) | Fields | Name / Email / Password | field-label |
 | Profile (7.3) | Values | Alex Rivera / alex@northwind.io / (password) | value `[UGC]` |
-| Profile (7.3) | Actions | Sign out / Save changes | ghost-button / button |
+| Profile (7.3) | Actions | Log out / Save changes | ghost-button / button `[DIV-7]` |
 
 ---
 
 ## 8 System - `404.html`, `500.html`, `maintenance.html`
+
+Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 
 | Screen | Zone | Line | Type |
 |---|---|---|---|
 | 404 (8.0) | State | Page not found | state-title |
 | 404 (8.0) | State | The page you are looking for does not exist or has moved. Nothing in your workspace is lost. Head back to your synthesis, or start from home. | state-body |
 | 404 (8.0) | State | Home / Go to Synthesis | ghost-button / button |
-| 500 (8.1) | State | Something went wrong | state-title `[DIV-9]` |
+| 500 (8.1) | State | Could not load this page | state-title `[DIV-9]` |
 | 500 (8.1) | State | A server error stopped this from loading. This is on our side, not yours, and your sources and data are safe. Try again in a moment, or contact us if it keeps happening. | state-body |
 | 500 (8.1) | State | Contact support / Try again | ghost-button / button `[DIV-4]` |
 | Maintenance (8.2) | State | Down for maintenance | state-title |
-| Maintenance (8.2) | State | Sift is briefly offline for planned maintenance. Your workspace and data are safe. We expect to be back shortly, please check again in a few minutes. | state-body |
-| Maintenance (8.2) | Notice | This is planned downtime. Nothing to do on your end, just retry later. | notice |
+| Maintenance (8.2) | State | Sift is briefly offline for planned maintenance. Your workspace and data are safe. We expect to be back shortly. Check back in a few minutes. | state-body |
+| Maintenance (8.2) | Notice | This is planned downtime. Nothing to do on your end, check back shortly. | notice |
 | Maintenance (8.2) | State | Try again | ghost-button `[DIV-4]` |
 
 ---
 
 ## 9 Content / legal - `privacy.html`, `terms.html`, `security.html`
+
+Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 
 These are long-form legal prose. Inventoried at the heading and intro level; the body paragraphs
 are legal content, tuned with counsel, not microcopy the Voice stage rewrites. Voice governs the
@@ -374,17 +415,28 @@ headings, the crumb, the intro line, and the related links.
 
 | Screen | Zone | Line | Type |
 |---|---|---|---|
+| Privacy (9.0), Terms (9.1), Security (9.2) | Crumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
 | Privacy (9.0) | Crumb | Home › Legal › Privacy Policy | breadcrumb |
+| Terms (9.1) | Crumb | Home › Legal › Terms of Service | breadcrumb |
+| Security (9.2) | Crumb | Home › Legal › Security and GDPR | breadcrumb |
 | Privacy (9.0) | Head | Privacy Policy / Last updated 19 July 2026 | h1 / meta |
-| Privacy (9.0) | Intro | This policy explains what data Sift handles when you turn scattered customer feedback into product decisions, how we protect it, and the rights you have over it. ... | intro |
-| Privacy (9.0) | TOC / h2 | Data we handle / PII scrubbing / Cookies / Your rights (GDPR and CCPA) / Contact | h2 `[DIV-6]` |
+| Privacy (9.0) | Intro | This policy explains what data Sift handles when you turn scattered customer feedback into product decisions, how we protect it, and the rights you have over it. Handling feedback responsibly is core to the product, not an afterthought. See our cookies note below and the Security and GDPR page for how the data is stored. | intro |
+| Privacy (9.0), Terms (9.1), Security (9.2) | TOC | On this page (aria-label of the contents navigation, and its visible title) | nav / eyebrow |
+| Privacy (9.0) | TOC | Data we handle / PII scrubbing / Cookies / Your rights / Contact | link |
+| Privacy (9.0) | h2 | Data we handle / PII scrubbing / Cookies / Your rights (GDPR and CCPA) / Contact | h2 `[DIV-6]` |
+| Privacy (9.0), Terms (9.1), Security (9.2) | Related | More: | label |
 | Privacy (9.0) | Related | Terms of Service / Security and GDPR / Home | link |
 | Terms (9.1) | Head | Terms of Service / Last updated 19 July 2026 | h1 / meta |
-| Terms (9.1) | Intro | These terms govern your use of Sift. By creating an account or using the product, you agree to them. ... | intro |
+| Terms (9.1) | Intro | These terms govern your use of Sift. By creating an account or using the product, you agree to them. Please read them alongside our Privacy Policy and Security and GDPR page. | intro |
+| Terms (9.1) | TOC | The agreement / Acceptable use / Liability / Changes / Contact | link |
 | Terms (9.1) | h2 | The agreement / Acceptable use / Liability / Changes / Contact | h2 |
+| Terms (9.1) | Related | Privacy Policy / Security and GDPR / Home | link |
 | Security (9.2) | Head | Security and GDPR / Last updated 19 July 2026 | h1 / meta |
-| Security (9.2) | Intro | How Sift protects your data, where it can be stored, and how to put an agreement in place. ... | intro |
-| Security (9.2) | h2 | Security posture / SOC 2 (planned, year 2) / Data residency (EU option) / Request a DPA / Contact | h2 |
+| Security (9.2) | Intro | How Sift protects your data, where it can be stored, and how to put an agreement in place. Security is a day-one requirement here, because the whole product rests on a trusted link from raw feedback to a decision. For the broader data practices, see the Privacy Policy. | intro |
+| Security (9.2) | TOC | Security posture / SOC 2 / Data residency / Request a DPA / Contact | link |
+| Security (9.2) | h2 | Security posture / SOC 2 (planned) / Data residency (EU option) / Request a DPA / Contact | h2 |
+| Security (9.2) | Body | Formal certification is planned, and we publish the report status here as it progresses. | body (year [?], owner fact open, B-32; the colour 9.2 carries this edition, the grey keeps the old one) |
+| Security (9.2) | Related | Privacy Policy / Terms of Service / Data and privacy / Home | link |
 
 ---
 

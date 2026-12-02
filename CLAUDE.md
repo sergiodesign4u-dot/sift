@@ -143,8 +143,10 @@ page, a named section registered in that page's `NAV_SECTIONS`, or a satellite p
   real set is the States section of the node spec, and each state is its own page. No dead ends.
 - **Text ownership after stage 05.** SEO copy (title, description, H1, the block C body) belongs to the
   IA node and is synced back into `ia/docs/pages/`. Interface strings (buttons, labels, state text,
-  toasts) belong to `voice/docs/microcopy.md`, which holds unique lines with a "screens" column, not
-  one row per occurrence. No product line exists in two editions.
+  toasts) belong to `voice/docs/microcopy.md`: the row in the screen's section is the current
+  edition, a line shared by screens lives once (A, B, or its owner row naming the others), and the
+  was/now logs are history, never a source. The legal body text lives in the grey 9.x pages, as
+  `ia/docs/pages/legal.md` block C says. No product line exists in two editions.
 - **Voice in one line each:** earn the claim, do not assert it; speak the customer's words, not the
   product's; calm, not loud; every state names the next move. Forbidden: "Something went wrong",
   "successfully", exclamation marks and emoji, greetings and celebration, hype adjectives, "just" and

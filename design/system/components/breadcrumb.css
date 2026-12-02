@@ -2,8 +2,9 @@
    Reads: --line-hairline, --text-primary, --text-secondary, --size-target, --space-2, --gutter-page,
           --dur-fast, --ease-standard
    Page:  design/kit/breadcrumb.html
-   Stands on: 9 screens (inventory); in colour 3.2 and the four 4.0 states. The links inside are plain
-   anchors styled by this file, not the atom .link.
+   Stands on: 9 screens (inventory); in colour 3.2 and the four 4.0 states. Since Stage 12 Step 1
+   also 9.0, 9.1, 9.2 (grey), which wore a .legal-crumb of their own until backlog B-10 removed it:
+   12 screens. The links inside are plain anchors styled by this file, not the atom .link.
 
    The way back, one line, never the way forward. The bar carries no vertical padding of its own:
    the link inside it is the target and it is 44px, so the bar is exactly as tall as the thing you

@@ -16,6 +16,10 @@
 */
 
 /* ---------- the ground ---------- */
+/* The typefaces load here and nowhere else (Stage 12 Step 1, decision 1): a product screen names
+   no typeface, so the font is changed in one line and not in every screen. Inter and IBM Plex
+   Mono, the weights tokens.css reads. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;590;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 @import url("tokens.css");
 @import url("base.css");
 
@@ -37,6 +41,7 @@
 @import url("components/drag.css");
 @import url("components/cardrow.css");
 @import url("components/group-heading.css");
+@import url("components/section-note.css");   /* Stage 12 Step 1, backlog S6-1 */
 
 /* ---------- level 2: molecules. Contain atoms. ---------- */
 @import url("components/theme-card.css");
@@ -67,6 +72,7 @@
 @import url("components/app-header.css");
 @import url("components/bottom-tabs.css");
 @import url("components/app-footer.css");
+@import url("components/site-footer.css");   /* Stage 12 Step 1, backlog B-22: the public footer, left one-off.css */
 @import url("components/public-bar.css");
 @import url("components/state.css");
 @import url("components/form.css");

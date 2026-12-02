@@ -55,7 +55,7 @@ Legal pages are indexed. The A-E block is shared; per-page copy comes from the t
 
 - **A. Meta tags (per page):** title like `Privacy Policy - Sift` (under 60), a one-line description under 155, canonical to the slug, `robots: index, follow`, hreflang en / en-GB, OG and Twitter.
 - **B. Headings:** exactly one H1 (the page title), then the H2 list from the section outline.
-- **C. Ready text:** real legal copy (drafted with counsel in production; the wireframe carries representative section text, not lorem). Placeholder specifics (exact retention periods, sub-processor list) are [?] until legal review, not invented.
+- **C. Ready text:** real legal copy (drafted with counsel in production; the wireframe carries representative section text, not lorem). Placeholder specifics (exact retention periods, sub-processor list) are [?] until legal review, not invented. That representative text lives in the grey pages (`wireframes/privacy.html`, `terms.html`, `security.html`) and the colour copies carry it verbatim, with one sentence changed by the owner at Stage 12 Step 1: SOC 2 Type II is "planned" with no year, because the year is an unverified fact (backlog B-32, `[?]`).
 - **D. Structured data:** `WebPage` plus `BreadcrumbList` (Home > Legal > page). No FAQPage unless a page is genuinely Q and A.
 - **E. Checklist:** one H1; crawlable anchor TOC; canonical and hreflang; real text not images; fast, low-CLS; last-updated visible.
 

@@ -48,7 +48,7 @@
             <thead><tr><th>Form</th><th>Specimen</th><th>Note</th></tr></thead>
             <tbody>
               <tr><th>One line<code>.appfoot</code></th><td><footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer></td><td class="kit-cell-none">The only form. Canonical global 0.2.</td></tr>
-              <tr><th>With a link block<code>.appfoot.mk-footer</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">0.0 composes the footer with the marketing link block. That block is a declared one-off, left to Step 6.</td></tr>
+              <tr><th>Public pages<code>.site-footer</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">Not a form of this footer: the public pages (0.0, 9.x, 1.x) wear the <a href="site-footer.html">site footer</a>, a separate organism since Stage 12 Step 1 (B-22).</td></tr>
             </tbody>
           </table>
         </div>
@@ -75,7 +75,7 @@
             <h3>When not</h3>
             <ul>
               <li>As a second action area: principle 4 says the screen has one primary action and the footer does not compete with it.</li>
-              <li>For a marketing link block: 0.0 composes <code>.mk-footer</code> with it, and that block is a one-off, not a variant of this one.</li>
+              <li>On a page read without signing in (0.0, 9.x, 1.x): take the <a href="site-footer.html">site footer</a>, full or compact.</li>
               <li>On the public document: 6.4 has its own closing line, <code>.pubfoot</code>, which belongs to the public document.</li>
             </ul>
           </div>
@@ -84,7 +84,7 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">21 screens in colour carry <code>.appfoot</code>; the inventory counts 27 in grey (the canonical global 0.2). The colour ones:</p>
+        <p class="kit-note">20 screens in colour carry <code>.appfoot</code> (0.0 left it for the site footer at Stage 12 Step 1); the inventory counts 27 in grey (the canonical global 0.2). The colour ones:</p>
         <div class="kit-where">
           <a href="../account.html">7.0 Account</a>
           <a href="../account-data.html">7.2 Data and privacy</a>
@@ -93,8 +93,7 @@
           <a href="../build-brief.html">6.1 Build brief</a>
           <a href="../build-brief-thin-warning.html">6.1 Build brief, thin warning</a>
           <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../index.html">0.0 Home, composed with the marketing footer</a>
-          <a href="../share-link.html">6.3 Share link</a>
+                    <a href="../share-link.html">6.3 Share link</a>
           <a href="../share-link-loading.html">6.3 Share link, loading</a>
           <a href="../sources.html">3.0 Sources</a>
           <a href="../sources-empty.html">3.0 Sources, empty</a>
@@ -128,7 +127,7 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td></td><td><b>no axes</b></td><td>One form, one line, on 27 screens in grey (inventory, "App footer"). The inventory counts 27 in grey; 21 colour screens carry it today</td></tr>
+          <tr><td></td><td><b>no axes</b></td><td>One form, one line, on 27 screens in grey (inventory, "App footer"). The inventory counts 27 in grey; 20 colour screens carry it today</td></tr>
         </tbody></table></div>
         <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> The footer has nothing to press.</p>
       </section>
@@ -163,6 +162,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-02</td><td>0.0 no longer composes this footer with a link block: the public pages wear the <a href="site-footer.html">site footer</a>, a component of its own since Stage 12 Step 1. This footer is unchanged</td><td><code>design/kit/docs/backlog.md</code>, B-22</td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/app-footer.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>
           <tr><td>2026-08-18</td><td>Written into <code>kit.css</code> from the colour layer, and then carried to the 20 colour screens that hold it</td><td>commit <code>d461e12</code>, "UI + Visual Step 3: the kit, grown out of the colour layer rather than written again"; commit <code>41ae8c4</code>, "UI + Visual Step 5: the sample is complete, seven screens plus the two seeds"</td></tr>
         </tbody></table></div>

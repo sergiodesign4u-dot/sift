@@ -277,16 +277,16 @@
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Organism</th><th>States in its css</th><th>Moments</th><th>What moves</th><th>Verdict</th></tr></thead><tbody>
       <tr><td>App header</td><td>tab hover, current, from 37.5rem</td><td>R20</td><td>the tab's ink; it was 150 ms on the browser's curve. The current tab arrives with its document</td><td><b>moves</b></td></tr>
       <tr><td>Account shell</td><td>nav hover, current</td><td>R21</td><td>ink and ground together; they were 150 and 120 ms on two curves. The last reader of <code>--ease</code>, which left with it</td><td><b>moves</b></td></tr>
-      <tr><td>Legal document</td><td>crumb hover, related hover</td><td>R22</td><td>the crumb link's ink; the related underline at once</td><td><b>moves, was 0</b></td></tr>
+      <tr><td>Legal document</td><td>crumb hover (the crumb left at Stage 12 Step 1, B-10: 9.x wears the breadcrumb, R18), related hover</td><td>R22</td><td>the crumb link's ink; the related underline at once</td><td><b>moves, was 0</b></td></tr>
       <tr><td>Screen shell, Dialog</td><td>the C1 trigger; the generating form</td><td>C1, S4, C5</td><td>a connection or a status</td><td>not in Step 3: Step 4</td></tr>
       <tr><td>Form, Bottom tabs</td><td>submitting <code>[?]</code>; current only</td><td>none</td><td>a busy button does not exist (A11-9); the current tab arrives with its document</td><td>does not move</td></tr>
       <tr><td>App footer, Public bar, Empty or error state, Public document, Marketing shell</td><td>none</td><td>none</td><td>not interactive (5)</td><td>does not move</td></tr>
     </tbody></table></div>
     <div class="scene mo-comp">
       <div class="mo-row"><nav class="acct-nav" aria-label="Account sections, live example"><a class="acct-nav-link is-current" href="#components" aria-current="page">Plan and limits</a><a class="acct-nav-link" href="#components">Data and privacy</a><a class="acct-nav-link" href="#components">Members</a></nav></div>
-      <div class="mo-row"><nav class="legal-crumb" aria-label="Legal breadcrumb, live example"><a href="#components">Home</a> <span>&rsaquo;</span> Legal <span>&rsaquo;</span> Terms of Service</nav></div>
+      <div class="mo-row"><nav class="breadcrumb" aria-label="Legal breadcrumb, live example"><a href="#components">Home</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span>Legal</span> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Terms of Service</span></nav></div>
     </div>
-    <p class="mo-cap">The account nav and the legal crumb from <b>index.css</b>. Hover the links that are not current. The header tabs answer the same way on <a href="app-header.html#motion">App header</a>, from 37.5rem, where they are drawn.</p>
+    <p class="mo-cap">The account nav and the breadcrumb the legal screens wear (their own crumb was removed at Stage 12 Step 1, B-10) from <b>index.css</b>. Hover the links that are not current. The header tabs answer the same way on <a href="app-header.html#motion">App header</a>, from 37.5rem, where they are drawn.</p>
     <h3 class="kit-h3">Patterns: 2 = 0 move + 2 do not</h3>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Pattern</th><th>States in its css</th><th>Moments</th><th>Verdict</th></tr></thead><tbody>
       <tr><td><a href="grouped-list.html">Grouped list</a></td><td>none: a heading over a body</td><td>none</td><td>does not move: its rows, cards and empty state move by their own rows</td></tr>

@@ -571,7 +571,7 @@ Durations do not change with width: the 360 and 1280 columns are equal on every 
 | `chip-count` | color | 9 | 120ms | 1ms |
 | `citechip` | background-color, color | 5 | 120ms | 1ms |
 | `input` | border-color | 10 | 120ms | 1ms |
-| `legal-crumb a` | color | 2 | 120ms | 1ms |
+| `legal-crumb a` (removed at Stage 12 Step 1, B-10: 9.x wears `.breadcrumb`) | color | 2 | 120ms | 1ms |
 | `legal-toc a` | color | 3 | 120ms | 1ms |
 | `link--action` | color | 5 | 120ms | 1ms |
 | `link--muted` | color | 4 | 120ms | 1ms |

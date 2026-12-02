@@ -29,8 +29,8 @@ window.DESIGN_NAV = [
   ]},
   { id: '1', title: 'Auth', screens: [
     { key: '1.0', label: 'Auth', file: 'auth.html', state: 'grey', states: [
-      { key: 'base', label: 'log in', file: 'auth.html' },
-      { key: 'signup', label: 'sign up (1.1)', file: 'auth-signup.html' },
+      { key: 'base', label: 'log in (1.1)', file: 'auth.html' },
+      { key: 'signup', label: 'sign up (1.0)', file: 'auth-signup.html' },
       { key: 'reset', label: 'forgot / reset (1.2)', file: 'auth-reset.html' } ] },
   ]},
   { id: '2', title: 'Synthesis', screens: [

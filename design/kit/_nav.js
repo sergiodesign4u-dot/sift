@@ -147,6 +147,9 @@ window.KIT_NAV = {
     { file: 'group-heading.html', css: 'group-heading.css', title: 'Group heading', category: 'content', level: 1, card: true,
       purpose: 'Three forms, and the axis is the neighbour rather than the look.',
       uses: '29', screens: '12 screens', states: 'none, not interactive' },
+    { file: 'section-note.html', css: 'section-note.css', title: 'Section note', category: 'content', level: 1, card: true,
+      purpose: 'One short paragraph under a section heading that says what the section is for. Stage 12, S6-1.',
+      uses: '3', screens: '3.6, 7.1 (grey only)', states: 'none, not interactive' },
 
     /* ---- level 2, molecules: round 2 of Step 5, 2026-11-21 ---- */
     { file: 'selbar.html', css: 'selbar.css', title: 'Selection bar', category: 'actions', level: 2, card: true,
@@ -232,7 +235,7 @@ window.KIT_NAV = {
       purpose: 'The floating sheet for one decision. A destructive action is held apart, never beside the primary.',
       uses: '2', screens: '6.3, 3.6', states: 'rest, generating' },
     { file: 'legal-doc.html', css: 'legal-doc.css', title: 'Legal document', category: 'content', level: 3, card: true,
-      purpose: 'A reading column for policy and terms: crumb, H1, meta, contents, prose, related.',
+      purpose: 'A reading column for policy and terms: title, meta, contents, prose, related. The way back is the breadcrumb.',
       uses: '3', screens: '9.0, 9.1, 9.2 (grey only)', states: 'links: hover, focus-visible' },
     { file: 'public-doc.html', css: 'public-doc.css', title: 'Public document (shared brief)', category: 'content', level: 3, card: true,
       purpose: 'The read-only brief a person outside the workspace reads: one column, no action in it.',
@@ -249,6 +252,9 @@ window.KIT_NAV = {
     { file: 'app-footer.html', css: 'app-footer.css', title: 'App footer', category: 'shell', level: 3, card: true,
       purpose: 'One line at the foot of every frame: where you are, and that PII is scrubbed by default.',
       uses: '27 screens', screens: '27 screens', states: 'none, not interactive' },
+    { file: 'site-footer.html', css: 'site-footer.css', title: 'Site footer', category: 'shell', level: 3, card: true,
+      purpose: 'The footer of the public pages: brand, link columns and a legal row, or one line on the auth pages. Stage 12, B-22.',
+      uses: 'full 1, compact 0 (grey only)', screens: '0.0; 9.0, 9.1, 9.2 and 1.0, 1.1, 1.2 in grey', states: 'per link: rest, hover, focus-visible' },
     { file: 'public-bar.html', css: 'public-bar.css', title: 'Public bar', category: 'shell', level: 3, card: true,
       purpose: 'The top bar of every screen read without signing in: the brand and one line of context.',
       uses: '10 screens', screens: '0.0, 1.x, 6.4, 8.x, 9.x', states: 'none, not interactive' },

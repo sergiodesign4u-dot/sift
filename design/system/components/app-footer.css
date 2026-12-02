@@ -4,9 +4,9 @@
    Stands on: every product screen, canonical global 0.2. 27 screens (inventory). In colour, 20 of them.
 
    One form, one line: where the workspace is and how its data is treated, said at the foot of the
-   frame so the PII default stays visible on every screen and never has to be looked for. It is the
-   component the marketing footer composes with (0.0 sets class="appfoot mk-footer"): the marketing
-   edition adds a link block and is a Step 6 one-off, not part of this file.
+   frame so the PII default stays visible on every screen and never has to be looked for. The
+   footer of the public pages (0.0, 9.x, 1.x) is the separate organism site-footer (Stage 12 Step 1,
+   backlog B-22); until then 0.0 composed this footer with a one-off link block.
    Not interactive: it holds text and nothing to press.
    Coupling to the shell (.app, .appframe, .appmain) is owned by screen-shell, not here.
    No em dash anywhere in this file.

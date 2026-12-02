@@ -30,7 +30,7 @@ Rows are navigation zones; columns are the auth state by device. A cell says wha
 
 Transitional states (both devices unless noted):
 
-- **Account menu open** (logged-in): dropdown from the avatar with Settings (to 7.0), Plan and limits (to 7.1), Sign out (to 0.0).
+- **Account menu open** (logged-in): dropdown from the avatar with Settings (to 7.0), Plan and limits (to 7.1), Log out (to 0.0).
 - **Menu sheet open** (guest, mobile): full-height sheet with the marketing links plus Log in and Sign up.
 - **Scrolled:** navigation is sticky and persists; the mobile bottom tabs are always visible (they never scroll away).
 - **Active destination:** exactly one active per surface, marked with aria-current and, in the wireframe, a bold label with an indicator bar (color comes at the concept stage).
@@ -46,7 +46,7 @@ Transitional states (both devices unless noted):
 | Account (avatar desktop / tab mobile) | desktop opens the menu; mobile opens the account shell | 7.0 and the menu |
 | Account menu: Settings | click | 7.0 |
 | Account menu: Plan and limits | click | 7.1 |
-| Account menu: Sign out | click | 0.0 Home |
+| Account menu: Log out | click | 0.0 Home |
 | Log in (guest) | click | 1.1 |
 | Sign up (guest) | click | 1.0 |
 | Pricing / Product / Security (guest) | click | 0.0 sections and 9.2 Security |

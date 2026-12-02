@@ -2,7 +2,9 @@
    Reads: --line-hairline, --text-primary, --text-secondary, --space-1, --space-5, --space-6,
           --type-sm, --type-xs, --weight-medium
    Page:  design/kit/account-row.html
-   Stands on: 7.1, 7.2. Text only 1, with a checkbox 1 (the inventory count).
+   Stands on: 7.1, 7.2. Text only 1, with a checkbox 1 (the inventory count). On 7.1 the text-only
+   form carries the plan summary: the plan name as the title, the plan sentence as the
+   description (backlog B-13, Stage 12 Step 1).
 
    A row of the account panel: a title and the sentence that says what it does. Its second form
    carries a checkbox (atom .check), and there the whole row is the label, which is correct and

@@ -46,7 +46,7 @@
       <div class="kit-hero">
         <div class="auth-wrap u-full">
           <section class="auth-card">
-            <h2 class="auth-h2">Log in</h2>
+            <h2 class="auth-title">Log in</h2>
             <p class="auth-value">Turn scattered customer feedback into clear, prioritized decisions, with the evidence to defend every call.</p>
             <form class="form">
               <div class="field">
@@ -62,7 +62,7 @@
         </div>
         <p class="kit-hero-note">Live. The log in card, copy from the grey 1.0</p>
       </div>
-      <p class="kit-note">No colour screen carries this molecule yet. The copy is from the grey screens in <code class="kit-mono">wireframes/</code>, and the screens are painted at Stage 12 (<code class="kit-mono">docs/decisions.md</code>, accepted: "Auth card, three forms"; <code class="kit-mono">design/kit/docs/inventory.md</code>). The grey fields and buttons are the system's atoms here: <a href="input.html">Input</a>, <a href="button.html">Button</a>, <a href="field-label.html">Field label</a>, <a href="link.html">Inline text link</a>. The fields stand in <a href="field.html"><code>.field</code></a> inside <a href="form.html"><code>.form</code></a>, which space a label, its control and its error, as on every other form of the product. The heading is <code>.auth-h2</code> because the card sits under the screen's own title; the grey 1.0 sets its title as an <code>h1</code> and the system has no title form for the card yet, which is a backlog row for Stage 12.</p>
+      <p class="kit-note">No colour screen carries this molecule yet. The copy is from the grey screens in <code class="kit-mono">wireframes/</code>, and the screens are painted at Stage 12 (<code class="kit-mono">docs/decisions.md</code>, accepted: "Auth card, three forms"; <code class="kit-mono">design/kit/docs/inventory.md</code>). The grey fields and buttons are the system's atoms here: <a href="input.html">Input</a>, <a href="button.html">Button</a>, <a href="field-label.html">Field label</a>, <a href="link.html">Inline text link</a>. The fields stand in <a href="field.html"><code>.field</code></a> inside <a href="form.html"><code>.form</code></a>, which space a label, its control and its error, as on every other form of the product. The heading is <code>.auth-title</code> because the card sits under the screen's own title; the grey 1.0 sets its title as an <code>h1</code> and the system has no title form for the card yet, which is a backlog row for Stage 12.</p>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
@@ -73,7 +73,7 @@
             <tbody>
               <tr><th>Form card<code>.auth-card</code></th>
                 <td class="kit-cell-fixed"><section class="auth-card">
-                  <h2 class="auth-h2">Reset password</h2>
+                  <h2 class="auth-title">Reset password</h2>
                   <p class="auth-value">Enter the email on your account and we will send a link to set a new password.</p>
                   <span class="auth-step">Step 1 &middot; Request a reset</span>
                   <label class="field-label" for="m-email">Work email</label>
@@ -87,7 +87,7 @@
               <tr><th>Sent confirmation<code>.auth-sent</code></th>
                 <td class="kit-cell-fixed"><section class="auth-card">
                   <span class="auth-step">Step 2 &middot; Reset link sent</span>
-                  <h2 class="auth-h2">Check your inbox</h2>
+                  <h2 class="auth-title">Check your inbox</h2>
                   <p class="auth-sent">If an account exists for that email, we have sent a link to reset your password. Open it to continue. The link expires in 30 minutes.</p>
                 </section></td>
                 <td class="kit-cell-none">1 occurrence (<code>wf-auth-sent</code>): 1.2, after the request.</td></tr>
@@ -102,7 +102,7 @@
           <tr><td>Sheet</td><td>class</td><td><code>.auth-card</code>, a sheet on the surface with the large radius</td><td>required</td></tr>
           <tr><td>Stack</td><td>class</td><td><code>.auth-card + .auth-card</code> puts 16px between sheets on one screen (1.2 stacks three)</td><td>none</td></tr>
           <tr><td>Column</td><td>class</td><td><code>.auth-wrap</code>, 25rem at most (400px at the default size) and centered</td><td>optional</td></tr>
-          <tr><td>Heading</td><td>zone</td><td><code>.auth-h2</code></td><td>required</td></tr>
+          <tr><td>Title</td><td>zone</td><td><code>.auth-title</code> on the page <code>h1</code> inside the card (R6: one <code>h1</code>, and it names the screen; the grey 1.x draws an <code>h1</code> there). A step card stacked under it on 1.2 carries an <code>h2</code> with the same class. The specimens on this page are <code>h2</code> because the page has its own <code>h1</code></td><td>required</td></tr>
           <tr><td>Step marker</td><td>zone</td><td><code>.auth-step</code>, mono uppercase, on the multi-step reset only</td><td>none</td></tr>
           <tr><td>Value line</td><td>zone</td><td><code>.auth-value</code></td><td>none</td></tr>
           <tr><td>Divider</td><td>zone</td><td><code>.auth-or</code>, a rule on each side of the word</td><td>none</td></tr>
@@ -170,7 +170,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the sheet</td><td><code>.auth-card</code></td><td>Surface ground, hairline edge, large radius: it reads as a sheet, like the dialog and the frame</td></tr>
           <tr><td>the step marker</td><td><code>.auth-step</code></td><td>Mono, uppercase, secondary ink. Only on the multi-step reset</td></tr>
-          <tr><td>the heading</td><td><code>.auth-h2</code></td><td>One line, primary ink</td></tr>
+          <tr><td>the heading</td><td><code>.auth-title</code></td><td>One line, primary ink</td></tr>
           <tr><td>the value line</td><td><code>.auth-value</code></td><td>What the product does, secondary ink</td></tr>
           <tr><td>the fields and buttons</td><td><code>.field-label</code>, <code>.input</code>, <code>.btn</code></td><td>Atoms, declared once and not here</td></tr>
           <tr><td>the divider</td><td><code>.auth-or</code></td><td>A hairline on each side of the word, drawn with <code>::before</code> and <code>::after</code></td></tr>
@@ -181,7 +181,7 @@
         <p class="kit-note"><b>A container, already</b>. The sheet stops at <code class="kit-mono">.auth-wrap { max-width: 25rem }</code> (400px at the default font size; a px literal until Stage 10) and shrinks to its place below that: a form does not need width. Nothing switches and there is no query. The same card, live, in two places:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><div class="auth-wrap"><section class="auth-card">
-              <h2 class="auth-h2">Log in</h2>
+              <h2 class="auth-title">Log in</h2>
               <p class="auth-value">Turn scattered customer feedback into clear, prioritized decisions, with the evidence to defend every call.</p>
               <form class="form">
                 <div class="field"><label class="field-label" for="bw-email-1">Work email</label><input class="input" id="bw-email-1" type="email" placeholder="alex@northwind.io"></div>
@@ -192,7 +192,7 @@
               <p class="auth-switch">New to Sift? <a class="link" href="#">Sign up</a></p>
             </section></div></div>
           <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: the wide form</div><div class="auth-wrap"><section class="auth-card">
-              <h2 class="auth-h2">Log in</h2>
+              <h2 class="auth-title">Log in</h2>
               <p class="auth-value">Turn scattered customer feedback into clear, prioritized decisions, with the evidence to defend every call.</p>
               <form class="form">
                 <div class="field"><label class="field-label" for="bw-email-2">Work email</label><input class="input" id="bw-email-2" type="email" placeholder="alex@northwind.io"></div>
@@ -233,7 +233,7 @@
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;section class="auth-card"&gt;
-  &lt;h2 class="auth-h2"&gt;Log in&lt;/h2&gt;
+  &lt;h1 class="auth-title"&gt;Log in&lt;/h1&gt;
   &lt;p class="auth-value"&gt;Turn scattered customer feedback into clear, prioritized decisions, with the evidence to defend every call.&lt;/p&gt;
   &lt;form class="form" action="synthesis.html"&gt;
     &lt;div class="field"&gt;
@@ -258,6 +258,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-02</td><td>Stage 12 Step 1, backlog B-20: the title zone is <code>.auth-title</code>, renamed from <code>.auth-h2</code>. On its screen it is the page <code>h1</code> inside the card (R6), as the grey 1.x draws it; the value did not change</td><td><code>design/kit/docs/backlog.md</code>, B-20</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the auth card column is <code>max-width: 25rem</code>, no longer the px literal. A container already, no query. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/auth-card.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>
           <tr><td>2026-08</td><td>The three content forms were declared and accepted: form card, value card, sent confirmation. The screens 1.x are painted at Stage 12</td><td><code>design/kit/docs/inventory.md</code>, "Auth card, three forms"</td></tr>

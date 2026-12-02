@@ -135,7 +135,7 @@
               </div>
             </section></td><td class="kit-cell-none">The <a href="tier-card.html">tier card</a> molecule in the grid. 0.0 shows four tiers; two are shown here.</td></tr>
               <tr><th>Trust<code>.mk-trust</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">A declared one-off, left to Step 6.</td></tr>
-              <tr><th>Footer link block<code>.mk-footer</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">A declared one-off, composed with the <a href="app-footer.html">app footer</a>. Left to Step 6.</td></tr>
+              <tr><th>Footer<code>.site-footer</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">The <a href="site-footer.html">site footer</a> organism, full form. A one-off until Stage 12 Step 1 (B-22).</td></tr>
             </tbody>
           </table>
         </div>
@@ -193,7 +193,7 @@
           <tr><td>section</td><td><code>.mk-section</code></td><td>A headline, one line of context, then a grid or a list. A hairline edge below</td></tr>
           <tr><td>grid</td><td><code>.mk-grid</code></td><td>Holds the <a href="step-card.html">step card</a> and the <a href="tier-card.html">tier card</a></td></tr>
           <tr><td>trust</td><td><code>.mk-trust</code></td><td>A one-off. Not in this file</td></tr>
-          <tr><td>footer link block</td><td><code>.mk-footer</code></td><td>A one-off. Not in this file</td></tr>
+          <tr><td>footer</td><td><code>.site-footer</code></td><td>The <a href="site-footer.html">site footer</a>, a component of its own. Not in this file</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>The wide column and an auto-fit grid</b> (Stage 10 Step 4, round 3). <code class="kit-mono">.public-main--wide</code> is <code class="kit-mono">--container-page</code> (65rem, the same 1040px). <code class="kit-mono">.mk-grid</code> is auto-fit from a 13.75rem (220px) minimum, guarded by <code class="kit-mono">min(13.75rem, 100%)</code> so a place under the minimum still holds one full column; it reads its place, not the viewport. The census asked for <code class="kit-mono">--grid-col-min</code> (15rem) here and it was withdrawn on verification: at 15rem the fourth tier drops to a row of its own at a 1440 window (4 x 240 + 3 gaps is 996px against a 992px column), so the tier grid keeps the minimum its four cards were drawn at. Three step cards, live, in two places:</p>

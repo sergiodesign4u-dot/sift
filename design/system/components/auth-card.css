@@ -9,6 +9,10 @@
    share it); the sent confirmation is a quiet inset, so it takes --radius-md and the page ground.
    The fields, the buttons and the "or" divider's neighbours are atoms (.field-label, .input, .btn)
    and are not declared here.
+   THE TITLE (Stage 12 Step 1, backlog B-20): .auth-title, renamed from .auth-h2. It is the page h1
+   inside the card (usage rule R6, one h1 on a screen, and it names the screen); the grey 1.x draws
+   an h1 there (wireframes/auth.html:44). The class names the job, the element names the level: a
+   step card stacked under the first one on 1.2 carries an h2 with the same class.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2): a CONTAINER, already. The sheet stops at 25rem
    (400px at the default font size; a px literal until Stage 10): a form does not need width
    (ia/docs/pages/auth.md:41). No query.
@@ -18,7 +22,7 @@
 .auth-wrap { max-width: 25rem; margin: 2.125rem auto; }
 .auth-card { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: var(--space-10); }
 .auth-card + .auth-card { margin-top: var(--space-7); }
-.auth-h2 { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.3125rem; }
+.auth-title { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.3125rem; }
 .auth-step { display: block; font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: var(--space-3); }
 .auth-value { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); margin: var(--space-1) 0 var(--space-8); }
 .auth-or { display: flex; align-items: center; gap: var(--space-4); font-size: 0.71875rem; color: var(--text-secondary); margin: var(--space-7) 0; }

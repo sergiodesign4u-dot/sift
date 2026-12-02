@@ -108,6 +108,7 @@
             <ul>
               <li><b>R4.</b> At most one <code>.notice</code> on a screen.</li>
               <li><b>R5.</b> A <code>.notice--warn</code> or <code>.notice--error</code> never sits on a raised surface such as <code>.dialog</code>: its ink falls under 4.5 there.</li>
+              <li><b>B-04, B-19.</b> <code>.notice--error</code> stands on 3.3 ("Authorization failed") and inside the auth card as the form-level message of the 1.1 and 1.2 error states. The auth card is <code>--bg-surface</code>, not raised, so R5 holds; the contrast of the danger band on <code>--bg-surface</code> is measured at the rollout's first gate.</li>
             </ul>
           </div>
         </div>
@@ -213,6 +214,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-02</td><td>Limits: the error tone on 3.3 and as the form-level message inside the auth card on 1.1 and 1.2 (B-04, B-19, Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, B-04, B-19</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the notice gained <code>max-width: var(--container-text)</code> (52ch). It had no measure, and the warning on 4.1 ran 122 characters a line at 1440. No query. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R4, R5 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>
           <tr><td>2026-11-21</td><td>The warning rule reads the new solid role <code>--line-warning-strong</code> and the error rule is solid <code>--line-danger</code>, as <code>kit.css</code> drew both. The 32 percent edge stays for the alert tag, not for a band</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

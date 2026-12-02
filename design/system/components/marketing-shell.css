@@ -9,7 +9,8 @@
    .public-main--wide widens the public document's column to marketing measure: a shared brief is
    prose at 720px, a landing page carries rows of cards. It modifies .public-main, which belongs to
    the public document organism.
-   NOT in this file, by decision (Step 6 one-offs): .mk-trust*, .mk-footer*, .mk-foot-*.
+   NOT in this file, by decision (Step 6 one-offs): .mk-trust* (one-off.css). The footer is the
+   component site-footer (site-footer.css) since Stage 12 Step 1, backlog B-22.
    The first line and the lead GROW with the page (--type-3xl, --type-lead, fluid since Stage 10
    Step 2); until then they switched to 27px and 14.5px at 820, which the system forbids.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 3). The wide column is --container-page (65rem, the

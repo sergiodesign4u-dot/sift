@@ -39,11 +39,8 @@
 
       <div class="kit-hero">
         <div class="u-full">
-<nav class="legal-crumb" aria-label="Breadcrumb">
-            <a href="#">Home</a> <span>&rsaquo;</span> Legal <span>&rsaquo;</span> Terms of Service
-          </nav>
           <header>
-            <h1 class="h1">Terms of Service</h1>
+            <h1 class="legal-title">Terms of Service</h1>
             <p class="legal-meta">Last updated 19 July 2026</p>
           </header>
           <div class="legal-body">
@@ -89,14 +86,12 @@
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">One form, so there are no variant rows: the rows are the three kinds of link the document holds. The crumb link and the related link have a hover; the prose link paints none, so it has Rest and Focus only. No pressed state: the css does not paint one. The TOC molecule keeps its own states on <a href="legal-toc.html">legal-toc.html</a>, and the 360 step of the prose is in Properties.</p>
+        <p class="kit-note">One form, so there are no variant rows: the rows are the title and the two kinds of link the document holds. The title is not interactive, so it has Rest only. The related link has a hover; the prose link paints none, so it has Rest and Focus only. The way back is the <a href="breadcrumb.html">breadcrumb</a> molecule, which keeps its own states. No pressed state: the css does not paint one. The TOC molecule keeps its own states on <a href="legal-toc.html">legal-toc.html</a>, and the 360 step of the prose is in Properties.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Part</th><th>State</th><th>Specimen</th></tr></thead>
             <tbody>
-              <tr><th rowspan="3">Crumb link<code>.legal-crumb a</code></th><td class="kit-st">Rest</td><td><nav class="legal-crumb" aria-label="Breadcrumb"><a href="#">Home</a> <span>&rsaquo;</span> Legal <span>&rsaquo;</span> Terms of Service</nav></td></tr>
-              <tr><td class="kit-st">Hover</td><td><nav class="legal-crumb" aria-label="Breadcrumb"><a href="#" data-kit-st="hover">Home</a> <span>&rsaquo;</span> Legal <span>&rsaquo;</span> Terms of Service</nav></td></tr>
-              <tr class="kit-group-end"><td class="kit-st">Focus</td><td><nav class="legal-crumb" aria-label="Breadcrumb"><a href="#" data-kit-st="focus">Home</a> <span>&rsaquo;</span> Legal <span>&rsaquo;</span> Terms of Service</nav></td></tr>
+              <tr class="kit-group-end"><th>Title<code>.legal-title</code></th><td class="kit-st">Rest</td><td><h3 class="legal-title">Terms of Service</h3></td></tr>
               <tr><th rowspan="3">Related link<code>.legal-related a</code></th><td class="kit-st">Rest</td><td><div class="legal-related">More: <a href="#">Privacy Policy</a><a href="#">Security and GDPR</a></div></td></tr>
               <tr><td class="kit-st">Hover</td><td><div class="legal-related">More: <a href="#" data-kit-st="hover">Privacy Policy</a><a href="#">Security and GDPR</a></div></td></tr>
               <tr class="kit-group-end"><td class="kit-st">Focus</td><td><div class="legal-related">More: <a href="#" data-kit-st="focus">Privacy Policy</a><a href="#">Security and GDPR</a></div></td></tr>
@@ -106,30 +101,28 @@
           </table>
         </div>
         <h3 class="kit-h3" id="motion">Motion</h3>
-        <p class="kit-note">RESPONSE. The crumb link's ink fades, the breadcrumb's answer; before Stage 11 it changed at once, a gap the census found. The related links underline at once, like the plain link. The contents keep the motion of the <a href="legal-toc.html#motion">Legal TOC</a>.</p>
+        <p class="kit-note">RESPONSE. The related links underline at once, like the plain link. The crumb link's ink fade left with the crumb at Stage 12 Step 1: 9.x wears the breadcrumb, which fades its own (<a href="breadcrumb.html#motion">Breadcrumb</a>). The contents keep the motion of the <a href="legal-toc.html#motion">Legal TOC</a>.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
-          <tr><td>R22 hover, crumb</td><td><code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
           <tr><td>R22 hover, related</td><td>the underline, at once</td><td>none</td><td>none</td><td>the same</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
-        <div class="scene"><nav class="legal-crumb" aria-label="Breadcrumb, live example"><a href="#motion">Home</a> <span>&rsaquo;</span> Legal <span>&rsaquo;</span> Terms of Service</nav><div class="legal-related">More: <a href="#motion">Privacy Policy</a><a href="#motion">Security and GDPR</a></div></div>
-        <p class="kit-note">Live. Hover the crumb link and the related links. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
+        <div class="scene"><div class="legal-related">More: <a href="#motion">Privacy Policy</a><a href="#motion">Security and GDPR</a></div></div>
+        <p class="kit-note">Live. Hover the related links. Every value is a token; the same rows, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="props">
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
-          <tr><td>Crumb</td><td>zone</td><td><code>.legal-crumb</code> on a <code>nav</code> with <code>aria-label="Breadcrumb"</code>: plain links and <code>&amp;rsaquo;</code> separators in 12px secondary ink</td><td>required</td></tr>
-          <tr><td>Title</td><td>zone</td><td>an <code>h1</code>. No class of the organism declares it: see the note below</td><td>required</td></tr>
+          <tr><td>Title</td><td>zone</td><td><code>.legal-title</code> on the page <code>h1</code>: <code>--type-2xl</code>, the same step as the 6.4 title, 24px at 360 growing to 29px</td><td>required</td></tr>
           <tr><td>Meta</td><td>zone</td><td><code>.legal-meta</code>, mono 11px, the last-updated line</td><td>required</td></tr>
           <tr><td>Contents</td><td>molecule</td><td><code>.legal-toc</code>, see <a href="legal-toc.html">legal-toc.html</a></td><td>required</td></tr>
           <tr><td>Prose</td><td>zone</td><td><code>.legal-prose</code> holding <code>h2</code>, <code>p</code>, <code>ul</code>, <code>li</code>, <code>a</code>. Each <code>h2</code> carries an <code>id</code> that the TOC links to</td><td>required</td></tr>
           <tr><td>Related</td><td>zone</td><td><code>.legal-related</code>, a rule above and the other legal pages as links, 44px target</td><td>required</td></tr>
           <tr><td>Size</td><td>responsive</td><td>prose fluid, 14px at 360 growing to 14.5px (<code>--type-legal</code>); measure <code>--container-text</code> (52ch); from a 46rem place the contents become a rail</td><td>14.5px</td></tr>
           <tr><td>Axes</td><td>none</td><td>one form</td><td>n/a</td></tr>
-          <tr><td>State</td><td>variant</td><td>rest &middot; hover (crumb link, related link) &middot; focus-visible</td><td>rest</td></tr>
+          <tr><td>State</td><td>variant</td><td>rest &middot; hover (related link) &middot; focus-visible</td><td>rest</td></tr>
         </tbody></table></div>
-        <p class="kit-note">The H1 of a legal page has no rule in <code class="kit-mono">kit.css</code>: the grey screens set it with <code class="kit-mono">wf-h1--doc</code> (24px), and the colour layer never painted it. This page shows it with the screen head's <code class="kit-mono">.h1</code>. Which title size a document takes is <b>[?]</b> until a colour screen decides it.</p>
+        <p class="kit-note">The H1 of a legal page is <code class="kit-mono">.legal-title</code> since Stage 12 Step 1 (backlog B-21). It reads the SAME type step as the public document title, <code class="kit-mono">.pub-h1</code> on 6.4: <code class="kit-mono">--type-2xl</code> with the display tracking and the tight leading, no new value. The grey draws it at 24px (<code class="kit-mono">wf-h1--doc</code>, <code class="kit-mono">wireframes/security.html:41</code>), which is the step's value at 360. The way back above the document is the <a href="breadcrumb.html">breadcrumb</a> molecule, not a zone of this organism.</p>
       </section>
 
       <section class="kit-sec" id="when">
@@ -170,8 +163,7 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">A reading column, top to bottom. The TOC is a molecule and sits between the opening paragraph and the body; those three stand in <code class="kit-mono">.legal-body</code>.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the crumb</td><td><code>.legal-crumb</code></td><td>12px, secondary ink, links with no underline; hover steps the ink to primary</td></tr>
-          <tr><td>the title and meta</td><td><code>h1</code>, <code>.legal-meta</code></td><td>The H1 is not styled by the organism ([?]). The meta is a mono line under it</td></tr>
+          <tr><td>the title and meta</td><td><code>h1.legal-title</code>, <code>.legal-meta</code></td><td>The title in the display step, primary ink; the meta is a mono line under it</td></tr>
           <tr><td>the body wrapper</td><td><code>.legal-body</code></td><td>Holds the opening, the contents and the body prose. From a 46rem place it is a grid: contents as a sticky 13rem rail on the left, prose beside it (backlog B-27)</td></tr>
           <tr><td>the opening</td><td><code>.legal-prose</code> with one <code>p</code></td><td>Says what the document is and points to its two neighbours</td></tr>
           <tr><td>the contents</td><td><code>.legal-toc</code> (molecule)</td><td>Jumps to the <code>h2</code> ids below</td></tr>
@@ -200,28 +192,27 @@
           <tr><td></td><td><b>no axes</b></td><td>One form: 9.0, 9.1 and 9.2 (inventory, Level 3). Everything that varies is the content</td></tr>
           <tr><td>width</td><td>stacked below a 46rem place; rail beside the prose from it</td><td>The place is the public column. In the 45rem column it is 676px, so the rail never shows there; 9.x takes it in the wide column</td></tr>
         </tbody></table></div>
-        <p class="kit-note"><b>Crumb against the breadcrumb molecule.</b> <code>.legal-crumb</code> and <a href="breadcrumb.html"><code>.breadcrumb</code></a> do the same job in the same 12px and the same two inks. They are different rules: the breadcrumb is a bar (22px side padding, a bottom border, a 44px link target, an opacity on the separator); the legal crumb is a plain line inside the column (a bottom margin, inline links with no target size). They are not merged here, because the rules come over byte for byte. Whether one replaces the other is a Step 6 question.</p>
+        <p class="kit-note"><b>No crumb of its own.</b> Until Stage 12 Step 1 the organism carried a <code>.legal-crumb</code> zone, which did the <a href="breadcrumb.html">breadcrumb</a>'s job in the same 12px and the same two inks with different rules. Backlog B-10 closed it: the zone was removed and 9.x wears <code>.breadcrumb</code>, one class for one job.</p>
       </section>
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code>, <code>--text-primary</code></td><td>tokens.css</td><td>body and meta at rest; headings, prose links, related links; crumb link on hover</td></tr>
+          <tr><td><code>--text-secondary</code>, <code>--text-primary</code></td><td>tokens.css</td><td>body and meta at rest; the title, headings, prose links, related links</td></tr>
           <tr><td><code>--line-hairline</code></td><td><code>--grey-800</code></td><td>the rule above each <code>h2</code> and above the related line</td></tr>
           <tr><td><code>--font-mono</code>, <code>--type-2xs</code></td><td>tokens.css</td><td>the meta line</td></tr>
           <tr><td><code>--type-lg</code>, <code>--weight-strong</code>, <code>--tracking-title</code></td><td>tokens.css</td><td>the prose headings</td></tr>
           <tr><td><code>--type-xs</code>, <code>--type-base</code>, <code>--leading-loose</code></td><td>tokens.css</td><td>the related line; the 14px prose step; the 1.75 line</td></tr>
           <tr><td><code>--size-target</code></td><td>tokens.css</td><td>the 44px target of a related link</td></tr>
-          <tr><td><code>--space-2</code>, <code>--space-3</code>, <code>--space-4</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--space-7</code>, <code>--space-8</code></td><td>tokens.css</td><td>margins and padding of the crumb, meta, headings, paragraphs, lists and the related line</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the crumb link's ink fade on hover; 1ms under less motion</td></tr>
+          <tr><td><code>--space-2</code>, <code>--space-3</code>, <code>--space-4</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--space-7</code>, <code>--space-8</code></td><td>tokens.css</td><td>margins and padding of the meta, headings, paragraphs, lists and the related line</td></tr>
+          <tr><td><code>--type-2xl</code>, <code>--tracking-display</code>, <code>--leading-tight</code></td><td>tokens.css</td><td>the title, the step <code>.pub-h1</code> reads on 6.4</td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
-          <tr><td>hover, crumb link</td><td><code>--text-primary</code></td><td>The ink steps up from secondary. No ground, no underline</td></tr>
           <tr><td>hover, related link</td><td>none</td><td>An underline appears. The ink is already primary</td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The one ring from <code>base.css</code></td></tr>
           <tr><td>active, disabled</td><td><b>absent</b></td><td>The css paints neither</td></tr>
         </tbody></table></div>
-        <p class="kit-note">Kept as literals because no primitive equals them: 12px (the crumb), 14.5px (the prose), 13rem (the rail), 20px and 30px (heading padding and margin), 64px (the scroll margin), 20px (list indent), 7px (list item gap), 30px (the related line's top margin).</p>
+        <p class="kit-note">Kept as literals because no primitive equals them: 14.5px (the prose), 13rem (the rail), 20px and 30px (heading padding and margin), 64px (the scroll margin), 20px (list indent), 7px (list item gap), 30px (the related line's top margin).</p>
         <h3 class="kit-h3">Snapshots</h3>
         <p class="kit-note">No new snapshots this round: the states are shown live in the matrix above. A hover that changes ink or draws an underline, never a ground, so it is not the <code class="kit-mono">--bg-hover</code> of the list row link (<a href="cardrow.html">cardrow.html</a>).</p>
       </section>
@@ -229,11 +220,10 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;nav class="legal-crumb" aria-label="Breadcrumb"&gt;
-  &lt;a href="index.html"&gt;Home&lt;/a&gt; &lt;span&gt;&amp;rsaquo;&lt;/span&gt; Legal &lt;span&gt;&amp;rsaquo;&lt;/span&gt; Terms of Service
-&lt;/nav&gt;
+          <pre class="kit-pre">&lt;!-- the way back is the breadcrumb molecule, placed by the screen, not a zone here --&gt;
+&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt; &lt;span class="bc-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt; &lt;span&gt;Legal&lt;/span&gt; &lt;span class="bc-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt; &lt;span aria-current="page"&gt;Terms of Service&lt;/span&gt;&lt;/nav&gt;
 &lt;header&gt;
-  &lt;h1 class="h1"&gt;Terms of Service&lt;/h1&gt;
+  &lt;h1 class="legal-title"&gt;Terms of Service&lt;/h1&gt;
   &lt;p class="legal-meta"&gt;Last updated 19 July 2026&lt;/p&gt;
 &lt;/header&gt;
 &lt;div class="legal-body"&gt;
@@ -257,6 +247,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-02</td><td>Stage 12 Step 1: the crumb zone was removed, and 9.x wears the breadcrumb molecule (B-10); the title zone <code>.legal-title</code> was added, reading the 6.4 title step <code>--type-2xl</code>, no new value (B-21)</td><td><code>design/kit/docs/backlog.md</code>, B-10 and B-21</td></tr>
           <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 3 round 3: the crumb link's ink fades on <code>--dur-fast</code> and <code>--ease-standard</code>, new (it changed at once); a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. New <code>.legal-body</code> wrapper around the opening, the contents and the prose; from a 46rem place the contents are a sticky 13rem rail on the left (backlog B-27). The prose reads <code>--container-text</code> (52ch). The 820 step on the prose is gone</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/legal-doc.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>

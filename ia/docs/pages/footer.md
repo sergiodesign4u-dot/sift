@@ -13,7 +13,7 @@ The footer carries trust and crawlable internal links. Like the navigation, it h
 
 ## Structure (marketing footer)
 
-1. **Trust strip** (above the footer, recurring on every marketing page). Sift handles sensitive customer feedback with PII, so the recurring trust signal is about data safety, not shipping or returns: GDPR-ready, EU data residency, PII scrubbed by default, SOC 2 Type II (planned year 2). Grounded in the compliance section of the brief, not invented.
+1. **Trust strip** (above the footer, recurring on every marketing page). Sift handles sensitive customer feedback with PII, so the recurring trust signal is about data safety, not shipping or returns: GDPR-ready, EU data residency, PII scrubbed by default, SOC 2 Type II (planned; the year is an owner fact, [?], backlog B-32). Grounded in the compliance section of the brief, not invented.
 2. **Link columns:**
    - **Product:** Synthesis (2.0), Sources (3.0), Briefs (6.0), Pricing (0.0 section).
    - **Resources:** Security and GDPR (9.2), Status [?] (external status page), Docs / Help [?] (support surface).

@@ -1,0 +1,63 @@
+/* design/system/components/site-footer.css - level 3, organism (shell).
+   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --font-ui, --font-mono,
+          --gutter-page, --size-target, --space-2, --space-4, --space-8, --space-9, --space-12,
+          --type-xs, --type-2xs, --type-3xs, --weight-medium
+   Page:  design/kit/site-footer.html
+   Stands on: 0.0 Home (full, in colour); 9.0, 9.1, 9.2 Legal (full, by IA:
+   ia/docs/pages/footer.md:10); 1.0, 1.1, 1.2 Auth (compact, the grey's one line
+   "Sift · Privacy · Terms", wireframes/auth.html:69). Only 0.0 is painted yet.
+
+   The footer of the PUBLIC surface, the second plane of internal links (footer.md:8). Until
+   Stage 12 Step 1 it was the one-off .mk-footer on 0.0, composed with .appfoot; its second and
+   third screens (9.x and 1.x, backlog B-22) made it a component. Moved out of one-off.css with
+   its narrow-width rule, and renamed: .mk-footer is .site-footer, .mk-foot-* is .site-footer-*.
+   It no longer rides on .appfoot: the edge, the ground and the ink .appfoot gave it are declared
+   here (the same three roles), so the app footer stays the one-line footer of the signed-in app.
+   TWO FORMS, one axis (content):
+   - full, .site-footer: the brand and its line, the link columns, the legal row under a rule.
+   - compact, .site-footer--compact: one line, the brand word and the Privacy and Terms links,
+     in the app footer's mono 11px; for the auth pages, where IA asks for a minimal legal line
+     (ia/docs/pages/auth.md:28).
+   THE TARGET (conventions.md section 5: every link that sits in a list of links is 44px, and
+   where a target is EXTENDED rather than enlarged the stylesheet says so). Both forms extend the
+   target and keep the text at its size. Full: each column link is a flex box of min-height
+   --size-target, as the one-off already was, so 0.0 does not move. Compact: each link is an
+   inline-flex box of min-height and min-width --size-target with its text centred, and the
+   footer has no vertical padding, so the 44px link box IS the band's height (the app footer's
+   band is 14 + 16.5 + 14, about the same) and an 11px word gets a 44 by 44 target.
+   KEPT AS LITERALS (from kit.css by way of one-off.css, no primitive equals them): 13px the
+   footer's own size, 28px top padding, 24px and 48px gaps, 12.5rem the brand's minimum width,
+   30ch the tag's measure, 1.55 the tag's line, 0.08em the column heading's tracking; under the
+   threshold 24px top, 28px bottom, 20px and 24px gaps, 28px between the columns.
+   BEHAVIOUR AT WIDTH: container. Threshold 34rem on the frame (.app, declared by the screen
+   shell): below it the full form's gaps tighten. The wide footer puts its columns beside the
+   brand down to a 520px frame (measured at Stage 10), plus a rem. The compact form wraps.
+   MOTION: none. The link ink changes at once on hover, as the one-off did on 0.0; a fade would
+   be a new moment, which needs its row in motion.md first.
+   No em dash anywhere in this file.
+*/
+
+/* ---------- full form ---------- */
+.site-footer { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; padding: 1.75rem var(--gutter-page) var(--space-12); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); color: var(--text-secondary); font-family: var(--font-ui); font-size: 0.8125rem; }
+.site-footer-brand { display: flex; flex-direction: column; gap: var(--space-4); min-width: 12.5rem; flex: 1; }
+.site-footer-tag { font-size: var(--type-xs); color: var(--text-secondary); max-width: 30ch; line-height: 1.55; }
+.site-footer-cols { display: flex; gap: 3rem; flex-wrap: wrap; }
+.site-footer-col { display: flex; flex-direction: column; }
+.site-footer-h { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+/* the target is extended, not enlarged: a 44px flex box around 12.5px text */
+.site-footer-col a { display: flex; align-items: center; min-height: var(--size-target); font-size: var(--type-xs); color: var(--text-secondary); text-decoration: none; }
+.site-footer-col a:hover { color: var(--text-primary); }
+.site-footer-legal { flex-basis: 100%; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); border-top: 1px solid var(--line-hairline); padding-top: var(--space-8); }
+
+/* threshold 34rem on the frame: below it the full form's gaps tighten */
+@container (width < 34rem) {
+  .site-footer { padding-top: 1.5rem; padding-bottom: 1.75rem; gap: 1.25rem 1.5rem; }
+  .site-footer-cols { gap: 1.75rem; }
+}
+
+/* ---------- compact form. After the threshold on purpose: the same specificity, so the later
+   rule wins, and the full form's narrow padding never reaches the one line. ---------- */
+.site-footer--compact { align-items: center; gap: 0 var(--space-2); padding: 0 calc(var(--frame-inset, 0px) + var(--space-9)); font-family: var(--font-mono); font-size: var(--type-2xs); }
+/* the target is extended, not enlarged: a 44 by 44 box around an 11px word */
+.site-footer--compact a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--size-target); min-width: var(--size-target); color: var(--text-secondary); text-decoration: none; }
+.site-footer--compact a:hover { color: var(--text-primary); }

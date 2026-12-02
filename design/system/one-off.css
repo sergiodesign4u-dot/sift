@@ -11,8 +11,12 @@
    row, @import in its level).
 
    Imported in its own group AFTER the organisms in index.css: a one-off composes with the
-   components it sits in (.mk-footer rides on .appfoot) and has to win the tie, which the order
-   gives it without a raised specificity.
+   components it sits in and has to win the tie, which the order gives it without a raised
+   specificity.
+
+   LEFT THIS FILE at Stage 12 Step 1: the marketing footer (.mk-footer, .mk-foot-*) and its
+   narrow-width rule, on a second and third screen (9.x, 1.x); it is the component site-footer
+   (components/site-footer.css), renamed .site-footer and .site-footer-*. Backlog B-22.
 
    Moved from kit.css at Stage 08 Step 6, byte for byte, by the colour mapping of Step 5:
    --porcelain is --text-primary, --ash is --text-secondary, --surface is --bg-surface, --line is
@@ -54,18 +58,6 @@
 .mk-trust-t a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-primary); text-decoration: none; }
 .mk-trust-t a:hover { text-decoration: underline; }
 .mk-trust-d { font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.65; max-width: var(--container-text); }   /* Stage 10 Step 6, N2: one column of the trust grid at a 480 window ran 54ch */
-
-/* The marketing footer. The app footer is the component; this is the one screen that needs a link
-   block under it, and it composes with .appfoot rather than replacing it. kit.css:664 */
-.mk-footer { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; padding: 1.75rem var(--gutter-page) var(--space-12); font-family: var(--font-ui); font-size: 0.8125rem; }
-.mk-foot-brand { display: flex; flex-direction: column; gap: var(--space-4); min-width: 12.5rem; flex: 1; }
-.mk-foot-tag { font-size: var(--type-xs); color: var(--text-secondary); max-width: 30ch; line-height: 1.55; }
-.mk-foot-cols { display: flex; gap: 3rem; flex-wrap: wrap; }
-.mk-foot-col { display: flex; flex-direction: column; }
-.mk-foot-h { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
-.mk-foot-col a { display: flex; align-items: center; min-height: var(--size-target); font-size: var(--type-xs); color: var(--text-secondary); text-decoration: none; }
-.mk-foot-col a:hover { color: var(--text-primary); }
-.mk-foot-legal { flex-basis: 100%; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); border-top: 1px solid var(--line-hairline); padding-top: var(--space-8); }
 
 /* ---------- 6.3 Share link ---------- */
 
@@ -115,16 +107,39 @@
 .src-review li:last-child { border-bottom: 0; }
 .src-review b { margin-left: auto; font-family: var(--font-mono); font-weight: var(--weight-medium); color: var(--text-primary); white-space: nowrap; }
 
+/* ---------- 3.6 Source manage ---------- */
+
+/* The disconnect confirm, inline on the page as the grey draws it (Stage 12 Step 1: backlog B-08
+   closed, it stays inline and is not a dialog content form). The grey .src-confirm
+   (wireframes/sources-manage.html:13): a 1px control-line border, an 8px radius, the surface,
+   16px padding. 8px maps to --radius-md (6px), as the grey 8px of .src-review did; the edge reads
+   --line-control because the grey drew it in its control line. The ground is --bg-surface and
+   NOT raised: usage rule R5, a notice never sits on a raised surface, and this box is where a
+   warning about the disconnect would stand. It holds a .section-note and the closing row
+   (.actionbar, "Cancel" and "Disconnect Intercom"); it has no style for either. */
+.src-confirm { border: 1px solid var(--line-control); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-7); }
+
+/* ---------- 7.1 Plan and limits ---------- */
+
+/* The seat meter and its label (backlog B-15, only the drawn form). From the grey
+   (wireframes/_wf.css:521-525): a 10px track with a 5px radius, the skeleton ground and the
+   control line around it, 8px above and 6px below; the fill full height. The owner's colour
+   decision, calm and not punitive at the limit: the track reads the raised ground (the grey's
+   skeleton ground) with a hairline edge; the fill reads --text-secondary, a neutral strong role,
+   measured 4.73:1 on the raised track dark and 5.31:1 light (--line-strong read 1.56 dark, too
+   faint to see). The full form changes ONLY the width, never the colour: the words in the label
+   say the seats are taken. The meter is aria-hidden; the label carries the meaning.
+   The fill has no width of its own: the only drawn form is full. A partial width, near-limit
+   and over-limit stay in the backlog (B-15). KEPT AS A LITERAL: the 5px radius, half the 10px
+   track, so the ends are round; no radius primitive equals it. The label reads like .acct-row-d
+   (account-row.css), including its 1.55 line. */
+.acct-meter { height: var(--space-4); border-radius: 5px; background: var(--bg-raised); border: 1px solid var(--line-hairline); overflow: hidden; margin: var(--space-3) 0 var(--space-2); }
+.acct-meter-fill { height: 100%; background: var(--text-secondary); }
+.acct-meter-fill--full { width: 100%; }
+.acct-meter-label { font-size: var(--type-xs); color: var(--text-secondary); line-height: 1.55; }
+
 /* ---------- behaviour at width (Stage 10 Step 4, round 3). Until Stage 10 all of it was one
    @media at an 820 viewport, kit.css:750-772. Each block now measures its own place. ---------- */
-
-/* 0.0 footer. Threshold 34rem on the frame (.app): below it the gaps tighten. The wide footer
-   puts its columns beside the brand down to a 520px frame (measured), plus a rem. The side
-   gutter is --gutter-page in both forms. */
-@container (width < 34rem) {
-  .mk-footer { padding-top: 1.5rem; padding-bottom: 1.75rem; gap: 1.25rem 1.5rem; }
-  .mk-foot-cols { gap: 1.75rem; }
-}
 
 /* 3.2 column map. Threshold 41rem on the page column: below it four columns would cut a field's
    value (measured: the widest select clips under a 636px column, plus a rem), so the row becomes

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sift design system - Site footer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;590;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  design/kit/site-footer.html - a component page in the card format of 2026-11-20, laid after app-footer.html.
+  Level 3, an organism of the shell. Its links have hover and focus-visible; the footer itself has none.
+  The page links ../system/index.css, the SAME entry point a product screen links.
+  No em dash anywhere.
+-->
+<body>
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M6 18v-3.5M12 18v-8M18 18v-12.5"/></symbol>
+</defs></svg>
+<div class="kit-shell">
+  <div id="kit-panel"></div>
+  <main class="kit-main">
+
+    <div id="kit-crumbs"></div>
+    <div id="kit-head"></div>
+
+    <div class="kit-tabs" role="tablist" aria-label="Site footer page">
+      <button class="kit-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+      <button class="kit-tab" role="tab" id="tab-tech" aria-controls="tech" aria-selected="false" tabindex="-1">Technical</button>
+      <button class="kit-tab" role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+    </div>
+
+    <!-- ================================================================ OVERVIEW -->
+    <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+
+      <div class="kit-hero">
+        <div class="u-full">
+          <footer class="site-footer">
+            <div class="site-footer-brand">
+              <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+              <span class="site-footer-tag">Turn scattered customer feedback into decisions you can defend.</span>
+            </div>
+            <nav class="site-footer-cols" aria-label="Footer, live example">
+              <div class="site-footer-col">
+                <span class="site-footer-h">Product</span>
+                <a href="#">Start free</a>
+                <a href="#">Log in</a>
+              </div>
+              <div class="site-footer-col">
+                <span class="site-footer-h">Legal</span>
+                <a href="#">Privacy policy</a>
+                <a href="#">Terms of service</a>
+                <a href="#">Security and GDPR</a>
+              </div>
+            </nav>
+            <div class="site-footer-legal">Sift &middot; feedback from CSV and Intercom, PII scrubbed by default &middot; GDPR-ready, EU data residency</div>
+          </footer>
+        </div>
+        <p class="kit-hero-note">Live. The full form, copy from 0.0. Hover a link, tab to it</p>
+      </div>
+
+      <section class="kit-sec" id="variants">
+        <h2 class="kit-h2">Variants and states</h2>
+        <p class="kit-note">Two content forms: full and compact. The footer itself is not interactive; its links are, and each has rest, hover and focus-visible. No pressed row: the css paints none. Every link here sits in a list of links, so every one is a 44px target, extended around the text rather than enlarged.</p>
+        <div class="kit-matrix-wrap">
+          <table class="kit-matrix" inert>
+            <thead><tr><th>Form</th><th>State</th><th>Specimen</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="3">Full, column link<code>.site-footer-col a</code></th><td class="kit-st">Rest</td><td><footer class="site-footer"><nav class="site-footer-cols" aria-label="Footer, rest"><div class="site-footer-col"><span class="site-footer-h">Legal</span><a href="#">Privacy policy</a><a href="#">Terms of service</a></div></nav></footer></td></tr>
+              <tr><td class="kit-st">Hover</td><td><footer class="site-footer"><nav class="site-footer-cols" aria-label="Footer, hover"><div class="site-footer-col"><span class="site-footer-h">Legal</span><a href="#" data-kit-st="hover">Privacy policy</a><a href="#">Terms of service</a></div></nav></footer></td></tr>
+              <tr class="kit-group-end"><td class="kit-st">Focus</td><td><footer class="site-footer"><nav class="site-footer-cols" aria-label="Footer, focus"><div class="site-footer-col"><span class="site-footer-h">Legal</span><a href="#" data-kit-st="focus">Privacy policy</a><a href="#">Terms of service</a></div></nav></footer></td></tr>
+              <tr><th rowspan="3">Compact, one line<code>.site-footer--compact</code></th><td class="kit-st">Rest</td><td><footer class="site-footer site-footer--compact"><span>Sift</span><span aria-hidden="true">&middot;</span><a href="#">Privacy</a><span aria-hidden="true">&middot;</span><a href="#">Terms</a></footer></td></tr>
+              <tr><td class="kit-st">Hover</td><td><footer class="site-footer site-footer--compact"><span>Sift</span><span aria-hidden="true">&middot;</span><a href="#" data-kit-st="hover">Privacy</a><span aria-hidden="true">&middot;</span><a href="#">Terms</a></footer></td></tr>
+              <tr><td class="kit-st">Focus</td><td><footer class="site-footer site-footer--compact"><span>Sift</span><span aria-hidden="true">&middot;</span><a href="#" data-kit-st="focus">Privacy</a><span aria-hidden="true">&middot;</span><a href="#">Terms</a></footer></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="kit-h3" id="motion">Motion</h3>
+        <p class="kit-note">None. The link ink changes at once on hover, as it did on 0.0 when this was a one-off. A fade would be a new moment, and a new moment needs its row in the inventory of <a href="motion.html">Motion</a> first.</p>
+      </section>
+
+      <section class="kit-sec" id="props">
+        <h2 class="kit-h2">Properties</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
+          <tr><td>Footer</td><td>class</td><td><code>.site-footer</code> on a <code>&lt;footer&gt;</code>. It does not compose with <code>.appfoot</code>: the edge, ground and ink are its own</td><td>required</td></tr>
+          <tr><td>Content</td><td>variant</td><td>full 1 (0.0; 9.x by IA) &middot; compact <code>.site-footer--compact</code> (1.x by the grey)</td><td>full</td></tr>
+          <tr><td>Brand</td><td>zone</td><td><code>.site-footer-brand</code> holding <code>.brand</code> and <code>.site-footer-tag</code></td><td>full form only</td></tr>
+          <tr><td>Link columns</td><td>zone</td><td><code>.site-footer-cols</code> on a <code>nav</code>, each <code>.site-footer-col</code> a <code>.site-footer-h</code> and its links</td><td>full form only</td></tr>
+          <tr><td>Legal row</td><td>zone</td><td><code>.site-footer-legal</code>, a rule above, mono 11px</td><td>full form only</td></tr>
+          <tr><td>Target</td><td>fixed</td><td>44px, extended: a full-form link is a flex box of 44px height; a compact link a 44 by 44 inline box</td><td>44px</td></tr>
+          <tr><td>State</td><td>variant</td><td>per link: rest &middot; hover &middot; focus-visible</td><td>rest</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="kit-sec" id="when">
+        <h2 class="kit-h2">How to use it</h2>
+        <div class="kit-when">
+          <div>
+            <h3>When</h3>
+            <p>At the foot of a page read without signing in. The full form on the marketing home and the legal pages, where IA asks for the footer as the second plane of internal links (<code>ia/docs/pages/footer.md</code>). The compact form on the auth pages, where IA asks for a minimal legal line, Privacy and Terms (<code>ia/docs/pages/auth.md</code>).</p>
+          </div>
+          <div>
+            <h3>When not</h3>
+            <ul>
+              <li>Inside the signed-in app: that is the one-line <a href="app-footer.html">app footer</a>, the data promise and nothing to press.</li>
+              <li>On the public shared brief: 6.4 has its own closing line, <code>.pubfoot</code>, and no site footer (<code>footer.md</code>: absent on 6.4).</li>
+              <li>As a second action area: principle 4, the footer does not compete with the screen's one primary action. It holds links, never buttons.</li>
+            </ul>
+          </div>
+          <div class="kit-limits">
+            <h3>Limits</h3>
+            <p>Decided at Stage 12 Step 1 with the component (backlog B-22); this is the short copy.</p>
+            <ul>
+              <li>Every link in it sits in a list of links and meets the 44px floor (<code>wireframes/docs/conventions.md</code>, section 5), by extending the target, never by enlarging the text.</li>
+              <li>Two forms only. A third (the trust strip, the SEO link block IA sketches) is a backlog row first.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="kit-sec" id="where">
+        <h2 class="kit-h2">Where it stands</h2>
+        <p class="kit-note">One colour screen today, 0.0, in the full form. 9.0 to 9.2 take the full form and 1.0 to 1.2 the compact form when they are painted at Stage 12.</p>
+        <div class="kit-where">
+          <a href="../index.html">0.0 Home</a>
+          <span>9.0, 9.1, 9.2 Legal (grey, full form by IA)</span>
+          <span>1.0, 1.1, 1.2 Auth (grey, compact form)</span>
+          <a href="../../wireframes/overview.html">the rest, in grey</a>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================================================================ TECHNICAL -->
+    <div class="kit-tabpanel" role="tabpanel" id="tech" aria-labelledby="tab-tech">
+
+      <section class="kit-sec" id="anatomy">
+        <h2 class="kit-h2">Anatomy</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
+          <tr><td>the box</td><td><code>.site-footer</code></td><td>Surface ground, a hairline edge on top, 28px above and 32px below, the page gutter at the sides. A wrapping row</td></tr>
+          <tr><td>the brand</td><td><code>.site-footer-brand</code>, <code>.site-footer-tag</code></td><td>The brand mark and one line, 12.5px secondary ink, 30ch measure</td></tr>
+          <tr><td>the columns</td><td><code>.site-footer-cols</code>, <code>.site-footer-col</code>, <code>.site-footer-h</code></td><td>A mono micro heading over a column of links, 48px between columns</td></tr>
+          <tr><td>a column link</td><td><code>.site-footer-col a</code></td><td>12.5px secondary ink, no underline, a 44px flex box; hover steps the ink to primary</td></tr>
+          <tr><td>the legal row</td><td><code>.site-footer-legal</code></td><td>Full width under a hairline, mono 11px</td></tr>
+          <tr><td>the compact line</td><td><code>.site-footer--compact</code></td><td>One line, mono 11px, no vertical padding: the 44px link boxes are the band's height. Side gutter: the frame inset plus 22px, the app footer's</td></tr>
+        </tbody></table></div>
+        <h3 class="kit-h3">Behaviour at width</h3>
+        <p class="kit-note"><b>Container, on the frame.</b> Under a 34rem frame (<code class="kit-mono">.app</code>, declared by the screen shell) the full form's gaps tighten: 24px top, 28px bottom, 20px and 24px between the blocks, 28px between the columns. The columns stand beside the brand down to a 520px frame. The compact form wraps and has no threshold.</p>
+      </section>
+
+      <section class="kit-sec" id="axes">
+        <h2 class="kit-h2">Axes, with the rule that chooses</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
+          <tr><td>content</td><td>full &middot; compact</td><td><b>The surface chooses.</b> A page that is a door into the product (0.0) or a document a stranger reads (9.x) carries the full footer; a page whose one job is to get the person in (1.x) carries the line</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="kit-sec" id="tokens">
+        <h2 class="kit-h2">Tokens it reads</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--grey-900</code> dark, <code>--grey-025</code> light</td><td>the ground</td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--grey-800</code></td><td>the edge above, the rule over the legal row</td></tr>
+          <tr><td><code>--text-secondary</code>, <code>--text-primary</code></td><td>tokens.css</td><td>every line at rest; a link on hover</td></tr>
+          <tr><td><code>--font-ui</code>, <code>--font-mono</code>, <code>--type-xs</code>, <code>--type-2xs</code>, <code>--type-3xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the faces and steps of each zone</td></tr>
+          <tr><td><code>--gutter-page</code>, <code>--space-2</code>, <code>--space-4</code>, <code>--space-8</code>, <code>--space-9</code>, <code>--space-12</code></td><td>tokens.css</td><td>sides, gaps and padding</td></tr>
+          <tr><td><code>--size-target</code></td><td>tokens.css</td><td>the 44px target of every link</td></tr>
+        </tbody></table></div>
+        <p class="kit-note">Kept as literals, carried from <code class="kit-mono">kit.css</code> by way of the one-off: 13px the footer's own size, 28px top padding, 24px and 48px gaps, 12.5rem the brand's minimum width, 30ch the tag's measure, 1.55 its line, 0.08em the heading's tracking; under the threshold 24px, 28px, 20px and 24px.</p>
+        <h3 class="kit-h3">Snapshots</h3>
+        <p class="kit-note">No new snapshots: the link states are drawn live in the matrix above from the product's own rules.</p>
+      </section>
+
+      <section class="kit-sec" id="markup">
+        <h2 class="kit-h2">Copy this</h2>
+        <div class="scene">
+          <pre class="kit-pre">&lt;footer class="site-footer"&gt;
+  &lt;div class="site-footer-brand"&gt;
+    &lt;span class="brand"&gt;...&lt;/span&gt;
+    &lt;span class="site-footer-tag"&gt;Turn scattered customer feedback into decisions you can defend.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;nav class="site-footer-cols" aria-label="Footer"&gt;
+    &lt;div class="site-footer-col"&gt;
+      &lt;span class="site-footer-h"&gt;Legal&lt;/span&gt;
+      &lt;a href="privacy.html"&gt;Privacy policy&lt;/a&gt;
+      &lt;a href="terms.html"&gt;Terms of service&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+  &lt;div class="site-footer-legal"&gt;Sift &amp;middot; feedback from CSV and Intercom, PII scrubbed by default&lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;footer class="site-footer site-footer--compact"&gt;
+  &lt;span&gt;Sift&lt;/span&gt;&lt;span aria-hidden="true"&gt;&amp;middot;&lt;/span&gt;&lt;a href="privacy.html"&gt;Privacy&lt;/a&gt;&lt;span aria-hidden="true"&gt;&amp;middot;&lt;/span&gt;&lt;a href="terms.html"&gt;Terms&lt;/a&gt;
+&lt;/footer&gt;</pre>
+        </div>
+        <p class="kit-note">File: <code class="kit-mono">design/system/components/site-footer.css</code>, imported in the organisms group of <code class="kit-mono">design/system/index.css</code>, after the app footer.</p>
+      </section>
+
+    </div>
+
+    <!-- ================================================================ HISTORY -->
+    <div class="kit-tabpanel" role="tabpanel" id="history" aria-labelledby="tab-history">
+      <section class="kit-sec">
+        <h2 class="kit-h2">Changes, newest first</h2>
+        <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-02</td><td>Entered the system as a component: the one-off marketing footer of 0.0 left <code>one-off.css</code> with its narrow-width rule, on its second and third screens (9.x, 1.x), and gained the compact form. Renamed from <code>.mk-footer</code> and <code>.mk-foot-*</code>; 0.0 moved by 0 pixels at 360 and 1280 in both themes</td><td><code>design/kit/docs/backlog.md</code>, B-22, closed at Stage 12 Step 1</td></tr>
+          <tr><td>2026-08-18</td><td>Written into <code>kit.css</code> as a one-off block of 0.0, composed with the app footer</td><td><code>design/kit/docs/inventory.md</code>, "What screens four to seven added"</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+
+    <div id="kit-pager"></div>
+
+  </main>
+</div>
+
+<script src="_nav.js"></script>
+<script src="_states.js"></script>
+</body>
+</html>

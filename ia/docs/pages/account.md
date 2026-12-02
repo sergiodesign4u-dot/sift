@@ -19,7 +19,7 @@ Account is a single shell with a section list that mirrors the account areas, no
 - **7.0 Shell:** the frame, a section list (Plan and limits, Data and privacy, Profile) and the content area.
 - **7.1 Plan and limits (billing):** current plan, the signal-volume usage against the limit, and upgrade. **The free-to-paid conversion surface**: the PM hits the volume wall here, at a moment of real need (aarrr conversion hypothesis).
 - **7.2 Data and privacy:** the PII-scrub default toggle (on by default), the data-residency note (EU), and export or delete of data (GDPR and CCPA). Links to 9.2 Security and GDPR.
-- **7.3 Profile / sign out:** name, email, password, and sign out (to 0.0).
+- **7.3 Profile / log out:** name, email, password, and log out (to 0.0).
 
 ## Content blocks (priority, mobile-first)
 
@@ -45,7 +45,7 @@ Account is a single shell with a section list that mirrors the account areas, no
 
 ## Primary CTA
 
-- 7.1: Upgrade (the conversion action). 7.2: Save data settings. 7.3: Sign out.
+- 7.1: Upgrade (the conversion action). 7.2: Save data settings. 7.3: Log out (the string `microcopy.md` owns; synced at Stage 12 Step 1, backlog B-30).
 
 ## Adaptive
 
@@ -60,4 +60,4 @@ Account is a single shell with a section list that mirrors the account areas, no
 
 ## Mockup notes (ia/account.html)
 
-Black and white, wireframe level, desktop and mobile (360px). Shows the shell with the three sections: plan and limits with the seat meter at its limit (7.1), data and privacy with the PII-scrub toggle (7.2), and profile with sign out (7.3). Color, brand, real data arrive at the concept stage (06).
+Black and white, wireframe level, desktop and mobile (360px). Shows the shell with the three sections: plan and limits with the seat meter at its limit (7.1), data and privacy with the PII-scrub toggle (7.2), and profile with log out (7.3). Color, brand, real data arrive at the concept stage (06).
