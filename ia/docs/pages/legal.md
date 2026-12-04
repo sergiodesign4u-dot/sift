@@ -12,7 +12,7 @@ Legal pages are near-identical in structure, so they are a template map, not thr
 Every legal page (9.0 to 9.2) has:
 
 1. **Marketing Navigation** (0.1, guest variant) and **Footer** (0.2, marketing).
-2. **Breadcrumb:** Home > Legal > <page> (a real BreadcrumbList).
+2. **Breadcrumb:** Home > <page> (a real BreadcrumbList). Until Stage 12 Step 2 the chain read Home > Legal > <page>; "Legal" was plain text, because no Legal node exists, and the breadcrumb's narrow form shows the parent, so it would have pointed at a step with no page behind it. The grey 9.x pages still draw the old chain and stay frozen; the colour copies carry this one.
 3. **H1** (the page title) and a **last-updated date**.
 4. **A table of contents** for the sections (anchor links, crawlable).
 5. **The content sections** (real headings, real text).
@@ -53,10 +53,17 @@ Section outlines (H2 lists):
 
 Legal pages are indexed. The A-E block is shared; per-page copy comes from the template map.
 
-- **A. Meta tags (per page):** title like `Privacy Policy - Sift` (under 60), a one-line description under 155, canonical to the slug, `robots: index, follow`, hreflang en / en-GB, OG and Twitter.
+- **A. Meta tags (per page):** title like `Privacy Policy - Sift` (under 60), a one-line description under 155, canonical to the slug, `robots: index, follow`, hreflang en / en-GB, OG and Twitter. The ready copy, synced back from the grey heads at Stage 12 Step 2 (until then it lived only there):
+
+| Node | title | description | canonical |
+|---|---|---|---|
+| 9.0 | Privacy Policy - Sift | How Sift handles customer feedback data: what we collect, PII scrubbing by default, cookies, and your rights under GDPR and CCPA. | https://sift.app/privacy |
+| 9.1 | Terms of Service - Sift | The terms for using Sift: the agreement, acceptable use, liability, and how we notify you of changes. | https://sift.app/terms |
+| 9.2 | Security and GDPR - Sift | How Sift protects your data: security posture, SOC 2 (planned), EU data residency, and how to request a DPA. | https://sift.app/security |
+
 - **B. Headings:** exactly one H1 (the page title), then the H2 list from the section outline.
 - **C. Ready text:** real legal copy (drafted with counsel in production; the wireframe carries representative section text, not lorem). Placeholder specifics (exact retention periods, sub-processor list) are [?] until legal review, not invented. That representative text lives in the grey pages (`wireframes/privacy.html`, `terms.html`, `security.html`) and the colour copies carry it verbatim, with one sentence changed by the owner at Stage 12 Step 1: SOC 2 Type II is "planned" with no year, because the year is an unverified fact (backlog B-32, `[?]`).
-- **D. Structured data:** `WebPage` plus `BreadcrumbList` (Home > Legal > page). No FAQPage unless a page is genuinely Q and A.
+- **D. Structured data:** `WebPage` plus `BreadcrumbList` (Home > page, two items, both with a URL). No FAQPage unless a page is genuinely Q and A.
 - **E. Checklist:** one H1; crawlable anchor TOC; canonical and hreflang; real text not images; fast, low-CLS; last-updated visible.
 
 ## Mockup notes (ia/legal.html)

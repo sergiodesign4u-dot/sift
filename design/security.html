@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="How Sift protects your data: security posture, SOC 2 (planned), EU data residency, and how to request a DPA.">
+<link rel="canonical" href="https://sift.app/security">
+<title>Security and GDPR - Sift</title>
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_panel.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  9.2 Security and GDPR. COLOUR COPY of wireframes/security.html. Stage 12 Rollout, batch 3.
+
+  Decided as the agent contract says (design/kit/docs/rollout.md, section 4):
+  - Public shell from design/kit/shell.html: .public-bar with the section tag, the document in
+    .public-main--wide so the contents stand as the left rail from a 46rem place (B-27), and the
+    full .site-footer (IA, B-22), not the grey's one line.
+  - Breadcrumb is Home, then the page, two steps (Stage 12 Step 2), as .breadcrumb, not .legal-crumb.
+  - Body text is the grey's, verbatim, with the one owner change: SOC 2 Type II is planned with no
+    year (B-32). The h2 "SOC 2 (planned)" and the sentence "Formal certification is planned" come
+    from microcopy.md section 9; the grey kept "year 2".
+  - SEO: title, description and canonical from ia/docs/pages/legal.md block A, robots index, follow.
+    No other SEO tags.
+  - Internal links point at design/ names, whether or not the page exists yet.
+  - Nothing animated, no width written here: both come from the system.
+-->
+<body>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M6 18v-3.5M12 18v-8M18 18v-12.5"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5.5h18l-7 8v5l-4 2v-7z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 3v18"/><path d="M6 4h12l-2.5 4L18 12H6"/></symbol>
+  <symbol id="i-evidence" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 10.5h7M8.5 13h4"/></symbol>
+  <!-- added at Step 3 for the components that had never been in colour -->
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.2M12 17.1v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+</defs></svg>
+
+<div class="ds-shell">
+  <aside id="ds-panel" data-node="9.2" data-state="base"></aside>
+
+  <div class="ds-stage">
+    <div class="ds-canvas">
+      <div class="app">
+
+        <header class="public-bar">
+          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <span class="spacer"></span>
+          <span class="public-tag">Legal &middot; Security and GDPR</span>
+        </header>
+
+        <main class="public-main public-main--wide">
+
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Security and GDPR</span></nav>
+
+          <header>
+            <h1 class="legal-title">Security and GDPR</h1>
+            <p class="legal-meta">Last updated 19 July 2026</p>
+          </header>
+
+          <div class="legal-body">
+            <div class="legal-prose">
+              <p>How Sift protects your data, where it can be stored, and how to put an agreement in place. Security is a day-one requirement here, because the whole product rests on a trusted link from raw feedback to a decision. For the broader data practices, see the <a href="privacy.html">Privacy Policy</a>.</p>
+            </div>
+
+            <nav class="legal-toc" aria-label="On this page">
+              <div class="legal-toc-t">On this page</div>
+              <ul>
+                <li><a href="#posture">Security posture</a></li>
+                <li><a href="#soc2">SOC 2</a></li>
+                <li><a href="#residency">Data residency</a></li>
+                <li><a href="#dpa">Request a DPA</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </nav>
+
+            <div class="legal-prose">
+
+              <h2 id="posture">Security posture</h2>
+              <p>Data is encrypted in transit and at rest. Access is scoped to your workspace, with role-based permissions, and our own team works under least-privilege access. Feedback content has PII scrubbed by default before synthesis, so personal identifiers are removed early in the pipeline. You can review scrubbing and other controls under <a href="account-data.html">Data and privacy</a> in your account.</p>
+
+              <h2 id="soc2">SOC 2 (planned)</h2>
+              <p>Sift is built to the controls a SOC 2 Type II audit expects: access control, change management, monitoring, and incident response. Formal certification is planned, and we publish the report status here as it progresses. The exact audit window is confirmed as the program matures.</p>
+
+              <h2 id="residency">Data residency (EU option)</h2>
+              <p>Our primary markets are the United States and Europe. EU workspaces can have their data stored in the EU to meet residency requirements under GDPR. Choose your region at workspace setup, or contact us to move an existing workspace.</p>
+
+              <h2 id="dpa">Request a DPA</h2>
+              <p>If your organization requires a Data Processing Agreement, we are ready to sign one. A DPA covers roles, sub-processors, security measures, and breach notification under GDPR. Request one at <a href="mailto:dpa@sift.app">dpa@sift.app</a> and we will send our standard agreement. Our current sub-processor list is available on request and finalized before launch.</p>
+
+              <h2 id="contact">Contact</h2>
+              <p>For security questions or a DPA, contact <a href="mailto:security@sift.app">security@sift.app</a>. To manage scrubbing and export or delete your data, open <a href="account-data.html">Data and privacy</a> in your account.</p>
+
+            </div>
+          </div>
+
+          <div class="legal-related">
+            More: <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="account-data.html">Data and privacy</a><a href="index.html">Home</a>
+          </div>
+
+        </main>
+
+        <footer class="site-footer">
+          <div class="site-footer-brand">
+            <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+            <span class="site-footer-tag">Turn scattered customer feedback into decisions you can defend.</span>
+          </div>
+          <nav class="site-footer-cols" aria-label="Footer">
+            <div class="site-footer-col">
+              <span class="site-footer-h">Product</span>
+              <a href="auth-signup.html">Start free</a>
+              <a href="auth.html">Log in</a>
+            </div>
+            <div class="site-footer-col">
+              <span class="site-footer-h">Legal</span>
+              <a href="privacy.html">Privacy policy</a>
+              <a href="terms.html">Terms of service</a>
+              <a href="security.html">Security and GDPR</a>
+            </div>
+          </nav>
+          <div class="site-footer-legal">Sift &middot; feedback from CSV and Intercom, PII scrubbed by default &middot; GDPR-ready, EU data residency</div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="_nav.js"></script>
+</body>
+</html>

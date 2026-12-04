@@ -41,14 +41,14 @@
 
       <div class="kit-hero">
         <div class="kit-cell-fixed"><span class="field-label">Work email</span><input class="input" type="email" aria-label="Work email"></div>
-        <div class="kit-cell-fixed"><span class="field-label field-label-row">Password <a class="link--muted" href="#">Forgot?</a></span><input class="input" type="password" aria-label="Password"></div>
-        <p class="kit-hero-note">Not interactive: the label has no states of its own</p>
+        <div class="kit-cell-fixed"><div class="field-label-row"><label class="field-label" for="fl-h1">Password</label><a class="field-label-link" href="#">Forgot password</a></div><input class="input" id="fl-h1" type="password"></div>
+        <p class="kit-hero-note">The label has no states of its own; the trailing link has hover and focus</p>
       </div>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
         <p class="kit-note">Three content forms and no other axis. One of them stands exactly once in the whole product, and it is kept as a variant anyway, because it is a form of the label and a one-off would put the same anatomy in two places.
-          <b>Not interactive: no hover, focus or pressed state.</b> No states, and that is a decision rather than an omission. A label is text attached to a control. The control has the states; the label follows it and has none of its own.</p>
+          <b>The label is not interactive: no hover, focus or pressed state.</b> No states, and that is a decision rather than an omission. A label is text attached to a control. The control has the states; the label follows it and has none of its own. The one interactive part is the trailing link, <code>.field-label-link</code>: it takes the ink on hover and the system focus ring, and its target is 44px tall.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Content</th><th>Over a text field</th><th>Over the title-inline field</th></tr></thead>
@@ -57,7 +57,7 @@
                 <td><div class="kit-cell-fixed"><span class="field-label">Work email</span><input class="input" type="email" aria-label="Work email"></div></td>
                 <td class="kit-cell-none">Not used: the title is typed at heading size where it will be read, so it takes the hidden form.</td></tr>
               <tr><th>With a trailing link<code>.field-label-row</code></th>
-                <td><div class="kit-cell-fixed"><span class="field-label field-label-row">Password <a class="link--muted" href="#">Forgot?</a></span><input class="input" type="password" aria-label="Password"></div></td>
+                <td><div class="kit-cell-fixed"><div class="field-label-row"><label class="field-label" for="fl-m1">Password</label><a class="field-label-link" href="#">Forgot password</a></div><input class="input" id="fl-m1" type="password"></div></td>
                 <td class="kit-cell-none">Not used: a trailing shortcut belongs to one field, the password on the login screen.</td></tr>
               <tr><th>Visually hidden<code>.field-label.vh</code></th>
                 <td class="kit-cell-none">Not shown here: off screen, so a specimen would be an empty cell. Used where the name is carried by the surroundings.</td>
@@ -71,7 +71,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Content</td><td>variant</td><td>plain 12 <code>.field-label</code> &middot; with a trailing link 1 <code>.field-label-row</code> &middot; visually hidden 4 <code>.vh</code></td><td>plain</td></tr>
-          <tr><td>Trailing link</td><td>slot</td><td><code>a.link--muted</code> inside <code>.field-label-row</code>, pushed to the far edge on the label baseline</td><td>empty</td></tr>
+          <tr><td>Trailing link</td><td>slot</td><td><code>a.field-label-link</code> inside <code>.field-label-row</code>, pushed to the far edge on the label baseline: the label's 12px and ink, a 44px target</td><td>empty</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>not applicable</td></tr>
         </tbody></table></div>
       </section>
@@ -126,6 +126,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the label</td><td><code>.field-label</code></td><td>Secondary ink, above the field. Never inside it: a placeholder is an example, not a name</td></tr>
           <tr><td>the row</td><td><code>.field-label-row</code></td><td>Pushes a trailing link to the far edge, on the label baseline</td></tr>
+          <tr><td>the trailing link</td><td><code>.field-label-link</code></td><td>The label's 12px and secondary ink, the primary ink on hover (faded, R11), a 44px target. Quieter than the label's neighbours, never louder than the label it follows. <code>.link</code> here gives 14px primary ink at a 21px target: not this</td></tr>
           <tr><td>the hidden form</td><td><code>.vh</code> from base.css</td><td>Off screen, still announced. A field named by its surroundings still owes a screen reader its name</td></tr>
         </tbody></table></div>
       </section>
@@ -147,16 +148,20 @@
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code></td><td>the label ink</td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code></td><td>the label ink, and the trailing link at rest</td></tr>
+          <tr><td><code>--text-primary</code></td><td>the ink role</td><td>the trailing link on hover</td></tr>
         </tbody></table></div>
-        <p class="kit-note">The CSS also reads <code class="kit-mono">--space-2</code> and <code class="kit-mono">--space-5</code> for spacing. The size is the literal 12px of <code class="kit-mono">kit.css</code>: no type step is 12.</p>
+        <p class="kit-note">The CSS also reads <code class="kit-mono">--space-2</code> and <code class="kit-mono">--space-5</code> for spacing, <code class="kit-mono">--size-target</code> for the link's height, and <code class="kit-mono">--dur-fast</code> with <code class="kit-mono">--ease-standard</code> for its hover. The size is the literal 12px of <code class="kit-mono">kit.css</code>: no type step is 12.</p>
       </section>
 
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;span class="field-label"&gt;Work email&lt;/span&gt;
-&lt;span class="field-label field-label-row"&gt;Password &lt;a class="link--muted" href="#"&gt;Forgot?&lt;/a&gt;&lt;/span&gt;
+&lt;div class="field-label-row"&gt;
+  &lt;label class="field-label" for="login-password"&gt;Password&lt;/label&gt;
+  &lt;a class="field-label-link" href="auth-reset.html"&gt;Forgot password&lt;/a&gt;
+&lt;/div&gt;
 &lt;span class="field-label vh"&gt;Brief title&lt;/span&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/field-label.css</code>. Stands on: <a href="../connect-csv.html">3.2 Import a CSV</a>, <a href="../build-brief.html">6.1 Build brief</a></p>
@@ -168,6 +173,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-03</td><td>The trailing link got its own class, <code>.field-label-link</code>: the label's 12px and ink, a 44px target, as the grey <code>wf-auth-forgot</code>. Before, this page showed <code>.link--muted</code> and <code>field.html</code> showed <code>.link</code>; the 1.1 agent took <code>.link</code> and its target was 21px. The specimens now carry a real <code>label</code> with <code>for</code></td><td><code>docs/decisions.md</code>, "Step 4, batch 2"; backlog R12-6</td></tr>
           <tr><td>2026-11-21</td><td>The label is 12px again, as in <code>kit.css</code>, instead of <code>--type-xs</code> (12.5px). Drift nobody approved, reverted</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The matrix became the content forms against a field, with no forced states, because the label is not interactive</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>
           <tr><td>2026-08-19</td><td>Split out of the flat kit into <code>components/field-label.css</code>, with a page of its own at Step 5</td><td>commit <code>2353608</code></td></tr>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Sift - 7.1 Plan and limits (in colour)</title>
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_panel.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  7.1 Plan and limits. COLOUR COPY of wireframes/account-plan.html. Stage 12, batch 1 (the contract gate).
+
+  Assembled from the system, no style of its own. Decisions taken by this contract:
+  the shell comes from design/kit/shell.html and design/kit/account-shell.html, not from a sibling
+  screen. Active tab: none in the header (the header has no Account tab, the avatar is the way
+  in), Account in the bottom tabs, as on 7.2. The plan summary is the text-only .acct-row, plan
+  name as its title (B-13). The limits are the label-then-value form of .provlist (B-14). The seat
+  meter is the drawn full form of .acct-meter (B-15), hidden from assistive technology as in the
+  grey; its label says the seats are taken. "Compare plans" and "Add seats" stand in .actionbar,
+  closing the Seats block where the grey puts them (B-16), the ghost first and the one filled
+  button last. The free plan note is .section-note under its heading (S6-1). The prototype node
+  numbers the grey draws before the account nav names are not drawn: no class in the system
+  carries them and 7.0 and 7.2 in colour omit them (a question to the parent). The identity
+  block is not on 7.1 in the grey, so it is not here. Text from voice/docs/microcopy.md, section 7.
+  No em dash anywhere.
+-->
+<body>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M6 18v-3.5M12 18v-8M18 18v-12.5"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5.5h18l-7 8v5l-4 2v-7z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 3v18"/><path d="M6 4h12l-2.5 4L18 12H6"/></symbol>
+  <symbol id="i-evidence" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 10.5h7M8.5 13h4"/></symbol>
+  <!-- added at Step 3 for the components that had never been in colour -->
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.2M12 17.1v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+</defs></svg>
+
+<div class="ds-shell">
+  <aside id="ds-panel" data-node="7.0" data-state="plan"></aside>
+
+  <div class="ds-stage">
+    <div class="ds-canvas">
+      <div class="app">
+
+        <header class="appbar">
+          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <nav class="navtabs" aria-label="Sections">
+            <a href="synthesis.html">Synthesis</a>
+            <a href="sources.html">Sources</a>
+            <a href="briefs.html">Briefs</a>
+          </nav>
+          <span class="spacer"></span>
+          <a class="avatar" href="account.html" aria-label="Account"></a>
+        </header>
+
+        <main class="appmain">
+          <div class="main-head">
+            <h1 class="h1">Plan and limits</h1>
+            <p class="sub">Your current plan and this month's feedback usage for the Northwind workspace.</p>
+          </div>
+
+          <div class="acct-layout">
+            <nav class="acct-nav" aria-label="Account sections">
+              <a class="acct-nav-home" href="account.html">Account</a>
+              <a class="acct-nav-link is-current" href="account-plan.html" aria-current="page">Plan and limits</a>
+              <a class="acct-nav-link" href="account-data.html">Data and privacy</a>
+              <a class="acct-nav-link" href="account-profile.html">Profile</a>
+            </nav>
+
+            <div class="acct-panel">
+              <div class="acct-section-t">Current plan</div>
+              <div class="acct-row">
+                <span class="acct-row-main">
+                  <span class="acct-row-t">Growth</span>
+                  <span class="acct-row-d">Full synthesis with evidence drill-down, up to 3 sources, team workspace, shareable briefs. 5 seats, billed annually. Renews 1 September 2026.</span>
+                </span>
+              </div>
+
+              <div class="acct-section-t">This month</div>
+              <ul class="provlist">
+                <li><b>Feedback items ingested</b> 3,750, unlimited</li>
+                <li><b>Connected sources</b> 2 of 3</li>
+                <li><b>Seats used</b> 5 of 5</li>
+                <li><b>Evidence drill-down</b> Included</li>
+                <li><b>Shareable briefs</b> Included</li>
+              </ul>
+
+              <div class="acct-section-t">Seats</div>
+              <div class="acct-meter" aria-hidden="true"><div class="acct-meter-fill acct-meter-fill--full"></div></div>
+              <p class="acct-meter-label">All 5 seats are taken. Anyone you invite now needs a seat added first.</p>
+
+              <div class="actionbar">
+                <button class="btn--ghost" type="button">Compare plans</button>
+                <button class="btn" type="button">Add seats</button>
+              </div>
+
+              <div class="acct-section-t">Free plan, for reference</div>
+              <p class="section-note">Up to 250 feedback items a month, 1 source, theme names and counts only. Evidence drill-down, shareable briefs and a team workspace are paid. This workspace has been past the free limit since its first import.</p>
+            </div>
+          </div>
+        </main>
+
+        <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
+
+        <nav class="bottomtabs" aria-label="Sections">
+          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-signal"></use></svg></span>Synthesis</a>
+          <a href="sources.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-source"></use></svg></span>Sources</a>
+          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-brief"></use></svg></span>Briefs</a>
+          <a href="account.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-user"></use></svg></span>Account</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="_nav.js"></script>
+</body>
+</html>

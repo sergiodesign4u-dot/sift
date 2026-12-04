@@ -190,6 +190,7 @@ line down; every other screen 0.
 | evidence snippet | container (measure) | `--measure-prose` (92ch) to `--container-text` (52ch), `snippet.css` |
 | raw item | container (measure) | the same, `rawitem.css`. `--measure-prose` has no reader left and is deleted from `tokens.css` |
 | notice band | container (measure) | `max-width: var(--container-text)`, `notice.css`; it had none |
+| panel (Stage 12 Step 4, the owner) | container (measure) | `max-width: var(--container-text)` on its own `--type-xs` face, `panel.css`, so its 52ch is the notice's: 410px at 1280 instead of the full 984px column, one right edge with the notice on 3.3; the 3.6 action bar inside it keeps its wide form, because it queries the page column and the panel declares no container (its two buttons take 251 of the 376px inside). 360 moved by 0 px (the `.app` screenshots of 3.3 and 3.6 byte-identical, both themes) |
 | breadcrumb | fluid (gutter token) | 22 switching to 16 at 820 becomes `--gutter-page`, `breadcrumb.css`; its `@media` is gone. Its narrow form S5-5 is not built: see below |
 | source card | fluid (grid) | `.src-avail` reads `--grid-col-min` and `--grid-gap` (the same 240 and 10px), `source-card.css` |
 | auth card | container, already | `400px` to `25rem`, `auth-card.css` |

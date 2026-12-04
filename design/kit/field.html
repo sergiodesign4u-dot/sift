@@ -43,7 +43,7 @@
 
       <div class="kit-hero">
         <div class="kit-cell-fixed"><div class="field"><label class="field-label" for="f1">Work email</label><input class="input" id="f1" type="email" placeholder="alex@northwind.io"></div></div>
-        <div class="kit-cell-fixed"><div class="field"><div class="field-label-row"><label class="field-label" for="f2">Password</label><a class="link" href="#">Forgot password</a></div><input class="input" id="f2" type="password" placeholder="Your password"></div></div>
+        <div class="kit-cell-fixed"><div class="field"><div class="field-label-row"><label class="field-label" for="f2">Password</label><a class="field-label-link" href="#">Forgot password</a></div><input class="input" id="f2" type="password" placeholder="Your password"></div></div>
         <p class="kit-hero-note">Live. Label, control, trailing link, error</p>
       </div>
       <p class="kit-note">Text and the trailing link come from the log in card (1.0) in the grey wireframe. No colour screen carries this wrapper yet, so the specimen is the molecule on its own.</p>
@@ -59,7 +59,7 @@
               <tr><td class="kit-st">Hover</td><td><div class="kit-cell-fixed"><div class="field"><label class="field-label" for="f4">Work email</label><input class="input" id="f4" type="email" placeholder="alex@northwind.io" data-kit-st="hover"></div></div></td></tr>
               <tr><td class="kit-st">Focus</td><td><div class="kit-cell-fixed"><div class="field"><label class="field-label" for="f5">Work email</label><input class="input" id="f5" type="email" placeholder="alex@northwind.io" data-kit-st="focus"></div></div></td></tr>
               <tr><td class="kit-st">Error</td><td><div class="kit-cell-fixed"><div class="field"><label class="field-label" for="f6">Work email</label><input class="input" id="f6" type="email" placeholder="alex@northwind.io"><span class="field-err">[?] No screen paints an error line yet, so there is no copy to take</span></div></div></td></tr>
-              <tr><th>With trailing link<code>.field-label-row</code></th><td class="kit-st">Rest</td><td><div class="kit-cell-fixed"><div class="field"><div class="field-label-row"><label class="field-label" for="f7">Password</label><a class="link" href="#">Forgot password</a></div><input class="input" id="f7" type="password" placeholder="Your password"></div></div></td></tr>
+              <tr><th>With trailing link<code>.field-label-row</code></th><td class="kit-st">Rest</td><td><div class="kit-cell-fixed"><div class="field"><div class="field-label-row"><label class="field-label" for="f7">Password</label><a class="field-label-link" href="#">Forgot password</a></div><input class="input" id="f7" type="password" placeholder="Your password"></div></div></td></tr>
             </tbody>
           </table>
         </div>
@@ -171,13 +171,13 @@
           <pre class="kit-pre">&lt;div class="field"&gt;
   &lt;div class="field-label-row"&gt;
     &lt;label class="field-label" for="login-password"&gt;Password&lt;/label&gt;
-    &lt;a class="link" href="auth-reset.html"&gt;Forgot password&lt;/a&gt;
+    &lt;a class="field-label-link" href="auth-reset.html"&gt;Forgot password&lt;/a&gt;
   &lt;/div&gt;
   &lt;input class="input" id="login-password" type="password" placeholder="Your password"&gt;
   &lt;span class="field-err"&gt;...&lt;/span&gt;   &lt;!-- optional --&gt;
 &lt;/div&gt;</pre>
         </div>
-        <p class="kit-note">File: <code class="kit-mono">design/system/components/field.css</code>. The trailing link is <code class="kit-mono">.link</code> here; on the grey login it is <code class="kit-mono">wf-auth-forgot</code> and no colour screen settles its class [?].</p>
+        <p class="kit-note">File: <code class="kit-mono">design/system/components/field.css</code>. The trailing link is <code class="kit-mono">.field-label-link</code>, a part of the field label (<code class="kit-mono">field-label.css</code>): the label's 12px and ink, a 44px target, as the grey <code class="kit-mono">wf-auth-forgot</code>. Settled by the owner at Stage 12 Step 4 (R12-6); <code class="kit-mono">.link</code> here gave a 21px target.</p>
       </section>
 
     </div>

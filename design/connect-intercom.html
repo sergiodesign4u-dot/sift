@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Sift - 3.3 Intercom connect (in colour)</title>
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_panel.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  3.3 Intercom connect. COLOUR COPY of wireframes/connect-intercom.html. Stage 12, batch 1.
+
+  The page is the state the grey draws: the authorization-failed notice above the authorize panel
+  (sources.md lists authorize, auth-failed, then sync loading; one grey page, so one colour page).
+  Decided as the contract says: the notice is .notice--error (backlog B-04, notice.html Limits);
+  the frame is the .panel component with its title inside (.panel-t); the scope list is the
+  one-off .src-scopes with the i-check mark from the sprite; "Try again" leads where the grey
+  leads, to synthesis-loading.html. The wireframe's placeholder squares become the tick, which is
+  the owner's decision recorded in one-off.css. Header tabs and bottom tabs: Sources is current.
+  No step indicator: the grey does not draw one. Text from microcopy.md, section 3 (Intercom 3.3).
+-->
+<body>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M6 18v-3.5M12 18v-8M18 18v-12.5"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5.5h18l-7 8v5l-4 2v-7z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 3v18"/><path d="M6 4h12l-2.5 4L18 12H6"/></symbol>
+  <symbol id="i-evidence" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 10.5h7M8.5 13h4"/></symbol>
+
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.2M12 17.1v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+</defs></svg>
+
+<div class="ds-shell">
+  <aside id="ds-panel" data-node="3.3" data-state="base"></aside>
+
+  <div class="ds-stage">
+    <div class="ds-canvas">
+      <div class="app">
+
+        <header class="appbar">
+          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <nav class="navtabs" aria-label="Sections">
+            <a href="synthesis.html">Synthesis</a>
+            <a href="sources.html" class="active" aria-current="page">Sources</a>
+            <a href="briefs.html">Briefs</a>
+          </nav>
+          <span class="spacer"></span>
+          <a class="avatar" href="account.html" aria-label="Account"></a>
+        </header>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="sources.html">Sources</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Intercom</span></nav>
+
+        <main class="appmain">
+          <header class="main-head">
+            <h1 class="h1">Connect Intercom</h1>
+            <p class="sub">Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in.</p>
+          </header>
+
+          <div class="notice notice--error">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
+
+          <section class="panel">
+            <h2 class="panel-t">Authorize Sift</h2>
+            <p class="section-note">When you continue, Intercom opens its approval window. Sift will be allowed to:</p>
+            <ul class="src-scopes">
+              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Read conversations and their tags</li>
+              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Sync new conversations as they arrive</li>
+              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Scrub names and email addresses before synthesis</li>
+            </ul>
+            <a class="btn" href="synthesis-loading.html">Try again</a>
+          </section>
+
+          <div class="actionbar">
+            <a class="btn--ghost" href="sources.html">Back to sources</a>
+          </div>
+        </main>
+
+        <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
+
+        <nav class="bottomtabs" aria-label="Sections">
+          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-signal"></use></svg></span>Synthesis</a>
+          <a href="sources.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-source"></use></svg></span>Sources</a>
+          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-brief"></use></svg></span>Briefs</a>
+          <a href="account.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-user"></use></svg></span>Account</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="_nav.js"></script>
+</body>
+</html>

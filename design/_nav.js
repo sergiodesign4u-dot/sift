@@ -28,10 +28,13 @@ window.DESIGN_NAV = [
       { key: 'base', label: 'landing', file: 'index.html' } ] },
   ]},
   { id: '1', title: 'Auth', screens: [
-    { key: '1.0', label: 'Auth', file: 'auth.html', state: 'grey', states: [
+    { key: '1.0', label: 'Auth', file: 'auth.html', state: 'colour', states: [
       { key: 'base', label: 'log in (1.1)', file: 'auth.html' },
+      { key: 'error', label: 'log in, no match', file: 'auth-error.html' },
+      { key: 'sso-error', label: 'log in, SSO failed', file: 'auth-sso-error.html' },
       { key: 'signup', label: 'sign up (1.0)', file: 'auth-signup.html' },
-      { key: 'reset', label: 'forgot / reset (1.2)', file: 'auth-reset.html' } ] },
+      { key: 'reset', label: 'forgot / reset (1.2)', file: 'auth-reset.html' },
+      { key: 'reset-expired', label: 'reset, link expired', file: 'auth-reset-expired.html' } ] },
   ]},
   { id: '2', title: 'Synthesis', screens: [
     { key: '2.0', label: 'Synthesis view', file: 'synthesis.html', state: 'colour', seed: true, states: [
@@ -47,9 +50,9 @@ window.DESIGN_NAV = [
       { key: 'sync-error', label: 'sync error (3.5)', file: 'sources-sync-error.html' } ] },
     { key: '3.2', label: 'Connect CSV', file: 'connect-csv.html', state: 'colour', states: [
       { key: 'base', label: 'upload and mapping', file: 'connect-csv.html' } ] },
-    { key: '3.3', label: 'Connect Intercom', file: 'connect-intercom.html', state: 'grey', states: [
+    { key: '3.3', label: 'Connect Intercom', file: 'connect-intercom.html', state: 'colour', states: [
       { key: 'base', label: 'authorize', file: 'connect-intercom.html' } ] },
-    { key: '3.6', label: 'Source manage', file: 'sources-manage.html', state: 'grey', states: [
+    { key: '3.6', label: 'Source manage', file: 'sources-manage.html', state: 'colour', states: [
       { key: 'base', label: 'detail and disconnect', file: 'sources-manage.html' } ] },
   ]},
   { id: '4', title: 'Theme detail', screens: [
@@ -80,7 +83,9 @@ window.DESIGN_NAV = [
   { id: '7', title: 'Account / settings', screens: [
     { key: '7.0', label: 'Account', file: 'account.html', state: 'colour', states: [
       { key: 'base', label: 'shell', file: 'account.html' },
-      { key: 'data', label: 'data and privacy (7.2)', file: 'account-data.html' } ] },
+      { key: 'plan', label: 'plan and limits (7.1)', file: 'account-plan.html' },
+      { key: 'data', label: 'data and privacy (7.2)', file: 'account-data.html' },
+      { key: 'profile', label: 'profile (7.3)', file: 'account-profile.html' } ] },
   ]},
   { id: '8', title: 'System', screens: [
     { key: '8.0', label: '404 not found', file: '404.html', state: 'grey', states: [ { key: 'base', label: '404', file: '404.html' } ] },

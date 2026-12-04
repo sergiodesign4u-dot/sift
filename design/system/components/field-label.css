@@ -1,7 +1,9 @@
 /* design/system/components/field-label.css - level 1, atom.
-   Reads: --text-secondary
+   Reads: --text-secondary, --text-primary, --space-2, --space-5, --size-target, --dur-fast,
+          --ease-standard
    Page:  design/kit/field-label.html
-   Stands on: 6 screens. 14 labels: plain 12, with a trailing link 1, visually hidden 4.
+   Stands on: 6 screens. 14 labels: plain 12, with a trailing link 1 (1.1 log in and its two error
+   states, .field-label-link), visually hidden 4.
 
    Three content forms and no other axis. The trailing-link form stands EXACTLY ONCE in the whole
    product, on the login screen ("Forgot?"), and it is kept as a variant rather than moved to
@@ -9,8 +11,21 @@
 
    The visually hidden form is not decoration either. A field whose meaning is carried by its
    surroundings still owes a screen reader its name. Not interactive.
+
+   THE TRAILING LINK, .field-label-link (Stage 12 Step 4, batch 2, backlog R12-6, the owner). The
+   row's link had no class of its own: field.html showed .link (14px, primary ink, a 21px target,
+   louder than the 12px label beside it) and this page showed .link--muted (no target). The grey
+   draws it as wf-auth-forgot (wireframes/_wf.css:555): the label's size, the secondary ink, a 44px
+   target, the ink on hover. So it takes the label's 12px and ink, and --size-target as its height,
+   centred, so the row stands 44 tall and the field below it moves down as it does in the grey.
+   The ink fades on hover as .link--muted does (motion rule R11: a form whose ink changes fades
+   it), on the existing tokens: no new duration or curve. Focus is base.css's.
+   It is the only interactive part of this component; the label itself stays without states.
+
    No em dash anywhere in this file.
 */
 
 .field-label { display: block; font-size: 0.75rem; /* kit.css:372. Reverted at Step 6 */ color: var(--text-secondary); margin-bottom: var(--space-2); }
 .field-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5); }
+.field-label-link { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: 0.75rem; /* the label's own size, as the grey */ color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+.field-label-link:hover { color: var(--text-primary); }

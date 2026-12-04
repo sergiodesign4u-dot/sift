@@ -76,6 +76,7 @@
 @import url("components/public-bar.css");
 @import url("components/state.css");
 @import url("components/form.css");
+@import url("components/panel.css");   /* Stage 12 Step 3, the 3.3 order: was the one-off .src-confirm */
 @import url("components/dialog.css");
 @import url("components/legal-doc.css");
 @import url("components/account-shell.css");

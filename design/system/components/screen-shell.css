@@ -50,6 +50,11 @@
    A NOTICE IN THE FRAME (round 3) takes --gutter-page: 16px at a 360 window, 22px from 1040.
    Until Stage 10 it switched from 22 to 16 at an 820 viewport; the shell now holds no @media of
    its own (the shell swap lives in app-header.css and bottom-tabs.css).
+   THE PUBLIC MAIN GROWS TOO (Stage 12 Step 4, batch 2). The grey gives every main, the public one
+   included, flex:1 (wireframes/_wf.css:158), so a short public page keeps its footer at the
+   bottom of the window. Only .appmain carried it here, and the 1.x footer stood 67px above the
+   bottom at 1280. .app > .public-main takes the same flex:1; 0.0 and 6.4, taller than a window,
+   moved by 0 px.
    No em dash anywhere in this file.
 */
 
@@ -57,7 +62,7 @@
 
 /* the screen edition: a screen that is the page */
 .app { --frame-inset: max(0px, (100% - var(--container-page)) / 2); container-type: inline-size; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg-page); color: var(--text-primary); }
-.app > .appmain { flex: 1; }
+.app > .appmain, .app > .public-main { flex: 1; }
 .app > .notice { margin: var(--space-6) calc(var(--frame-inset) + var(--gutter-page)); }
 .app:has(.theme .check:checked) .selbar { display: flex; opacity: 1; transform: none; transition-timing-function: var(--ease-enter); }
 @starting-style { .app:has(.theme .check:checked) .selbar { opacity: 0; transform: translateY(var(--move-md)); } }
@@ -77,6 +82,8 @@
 .app:has(.theme .check:checked) .head-action { display: none; transition: none; }
 @starting-style { .app:has(.theme .check:is(:focus, :hover)) .head-action { visibility: hidden; } }
 
-/* a block that IS the screen is centred in the canvas */
-.appmain:has(> .state:only-child) { display: flex; align-items: center; justify-content: center; }
+/* a block that IS the screen is centred in the canvas, under the public bar too (Stage 12 Step 4,
+   batch 3: the grey centres the only-child state of every main, wireframes/_wf.css:162, and 8.1
+   and 8.2 stand in .public-main; the 8.1 block stood at the top, 74px down and 359px clear below) */
+.appmain:has(> .state:only-child), .public-main:has(> .state:only-child) { display: flex; align-items: center; justify-content: center; }
 .appmain:has(> .dialog:only-child) { display: flex; align-items: center; justify-content: center; }

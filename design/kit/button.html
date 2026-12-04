@@ -194,7 +194,7 @@
             <h3>Limits</h3>
             <p>Usage rules that name this component. Each is written once, on <a href="architecture.html#usage">Architecture, the usage rules</a>, with where it was taken from; this is the short copy.</p>
             <ul>
-              <li><b>R1.</b> At most one filled <code>.btn</code> visible on a screen; every other real action takes <code>.btn--ghost</code>. An action at rest and an action on selection are exclusive in CSS: a ticked theme card shows <code>.selbar</code> and hides <code>.head-action</code>. On 0.0 Home the count is per section.</li>
+              <li><b>R1.</b> At most one filled <code>.btn</code> visible on a screen; every other real action takes <code>.btn--ghost</code>. An action at rest and an action on selection are exclusive in CSS: a ticked theme card shows <code>.selbar</code> and hides <code>.head-action</code>. On 0.0 Home the count is per section; on 1.2 Reset, three step cards of one flow, it is per <code>.auth-card</code>.</li>
               <li><b>S6-2.</b> A destructive action that is itself the confirm (3.6 "Disconnect Intercom") is the plain filled <code>.btn</code>, the one filled action of the screen (R1). Sift has no danger tone on a button: the words say what is lost.</li>
             </ul>
           </div>
@@ -344,6 +344,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-03</td><td>Limits, R1: on 1.2 Reset the count is per step card, as on 0.0 it is per section (the owner, Stage 12 Step 4, Q-21)</td><td><code>design/kit/docs/rollout.md</code>, Q-21</td></tr>
           <tr><td>2026-12-02</td><td>Limits: a destructive action that is itself the confirm is the plain filled button; no danger tone on a button (S6-2, decided with B-08 at Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, S6-2</td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-26</td><td>A content form, <b>Done, after a copy</b>: the check icon, the past tense, and the sentence in a status region. No new style. From backlog row S5-2, closed by the owner, after the first screen built from the system had a copy action that said nothing</td><td><code>docs/decisions.md</code>, "Stage 09 Step 5"</td></tr>

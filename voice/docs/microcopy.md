@@ -357,7 +357,7 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Plan (7.1) | Head | Plan and limits | h1 |
 | Plan (7.1) | Head | Your current plan and this month's feedback usage for the Northwind workspace. | subhead `[DIV-1]` `[UGC]` |
 | Plan (7.1), Profile (7.3) | Account nav | Account sections (aria-label of the account navigation) | nav |
-| Plan (7.1), Profile (7.3) | Account nav | Account / Plan and limits / Data and privacy / Profile (prototype node numbers 7.1, 7.2, 7.3 stand before the three section names) | nav |
+| Plan (7.1), Profile (7.3) | Account nav | Account / Plan and limits / Data and privacy / Profile. No node numbers: the grey sets the prototype numbers 7.1, 7.2, 7.3 before the three names, the colour copies do not (the owner, Stage 12 Step 3; the number of a node is in the panel) | nav |
 | Plan (7.1) | Section | Current plan / Growth | h2 / value |
 | Plan (7.1) | Body | Full synthesis with evidence drill-down, up to 3 sources, team workspace, shareable briefs. 5 seats, billed annually. Renews 1 September 2026. | body `[DIV-2]` `[UGC]` |
 | Plan (7.1) | Section | This month | h2 |
@@ -416,9 +416,11 @@ headings, the crumb, the intro line, and the related links.
 | Screen | Zone | Line | Type |
 |---|---|---|---|
 | Privacy (9.0), Terms (9.1), Security (9.2) | Crumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
-| Privacy (9.0) | Crumb | Home › Legal › Privacy Policy | breadcrumb |
-| Terms (9.1) | Crumb | Home › Legal › Terms of Service | breadcrumb |
-| Security (9.2) | Crumb | Home › Legal › Security and GDPR | breadcrumb |
+| Privacy (9.0) | Crumb | Home › Privacy Policy | breadcrumb |
+| Terms (9.1) | Crumb | Home › Terms of Service | breadcrumb |
+| Security (9.2) | Crumb | Home › Security and GDPR | breadcrumb |
+
+The crumb lost its middle step "Legal" at Stage 12 Step 2 (no Legal node exists; `ia/docs/pages/legal.md`, item 2); the grey 9.x pages still draw it and stay frozen.
 | Privacy (9.0) | Head | Privacy Policy / Last updated 19 July 2026 | h1 / meta |
 | Privacy (9.0) | Intro | This policy explains what data Sift handles when you turn scattered customer feedback into product decisions, how we protect it, and the rights you have over it. Handling feedback responsibly is core to the product, not an afterthought. See our cookies note below and the Security and GDPR page for how the data is stored. | intro |
 | Privacy (9.0), Terms (9.1), Security (9.2) | TOC | On this page (aria-label of the contents navigation, and its visible title) | nav / eyebrow |

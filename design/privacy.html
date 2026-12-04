@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="How Sift handles customer feedback data: what we collect, PII scrubbing by default, cookies, and your rights under GDPR and CCPA.">
+<link rel="canonical" href="https://sift.app/privacy">
+<title>Privacy Policy - Sift</title>
+<link rel="stylesheet" href="system/index.css">
+<link rel="stylesheet" href="_panel.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  9.0 Privacy policy. COLOUR COPY of wireframes/privacy.html. Stage 12 Rollout, batch 3 (public and system).
+  Decided by the subagent contract (design/kit/docs/rollout.md, section 4): shell from design/kit/shell.html
+  (sprite whole, public bar); full .site-footer from design/kit/site-footer.html, strings from the 0.0 footer
+  rows of microcopy.md; the breadcrumb is Home then page, two steps (Step 2), on .breadcrumb; the title is
+  .legal-title; the body and the contents sit in .legal-body so the contents become the sticky rail from a 46rem
+  place, and the column is .public-main--wide for that. Body text is the grey text verbatim; the one
+  paragraph that named SOC 2 does not exist on the grey 9.0, so nothing changes there. SEO head from
+  ia/docs/pages/legal.md block A, verbatim.
+-->
+<body>
+
+<!-- THE ICON SPRITE, whole, from design/kit/shell.html -->
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M6 18v-3.5M12 18v-8M18 18v-12.5"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5.5h18l-7 8v5l-4 2v-7z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 3v18"/><path d="M6 4h12l-2.5 4L18 12H6"/></symbol>
+  <symbol id="i-evidence" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 10.5h7M8.5 13h4"/></symbol>
+  <!-- added at Step 3 for the components that had never been in colour -->
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.2M12 17.1v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+</defs></svg>
+
+<div class="ds-shell">
+  <aside id="ds-panel" data-node="9.0" data-state="base"></aside>
+
+  <div class="ds-stage">
+    <div class="ds-canvas">
+      <div class="app">
+
+        <header class="public-bar">
+          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <span class="spacer"></span>
+          <span class="public-tag">Legal &middot; Privacy Policy</span>
+        </header>
+
+        <main class="public-main public-main--wide">
+
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Privacy Policy</span></nav>
+
+          <header>
+            <h1 class="legal-title">Privacy Policy</h1>
+            <p class="legal-meta">Last updated 19 July 2026</p>
+          </header>
+
+          <div class="legal-body">
+            <div class="legal-prose">
+              <p>This policy explains what data Sift handles when you turn scattered customer feedback into product decisions, how we protect it, and the rights you have over it. Handling feedback responsibly is core to the product, not an afterthought. See our <a href="#cookies">cookies note</a> below and the <a href="security.html">Security and GDPR</a> page for how the data is stored.</p>
+            </div>
+
+            <nav class="legal-toc" aria-label="On this page">
+              <div class="legal-toc-t">On this page</div>
+              <ul>
+                <li><a href="#data">Data we handle</a></li>
+                <li><a href="#pii">PII scrubbing</a></li>
+                <li><a href="#cookies">Cookies</a></li>
+                <li><a href="#rights">Your rights</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </nav>
+
+            <div class="legal-prose">
+
+              <h2 id="data">Data we handle</h2>
+              <p>Sift handles three kinds of data:</p>
+              <ul>
+                <li><b>Account data.</b> Your name, work email, and workspace details, used to run your account and sign you in.</li>
+                <li><b>Feedback content.</b> The support tickets, reviews, calls, and interview notes you import from CSV or connect through Intercom. This is the raw feedback Sift clusters into themes and evidence.</li>
+                <li><b>Usage data.</b> How you interact with Sift, used to keep the service reliable and to improve synthesis quality.</li>
+              </ul>
+              <p>We do not sell your data. Feedback content is processed only to produce themes, evidence, and briefs for your own workspace. Where the data lives depends on your region; EU workspaces can be stored in the EU. See <a href="security.html">Security and GDPR</a> for data residency.</p>
+
+              <h2 id="pii">PII scrubbing</h2>
+              <p>Customer feedback often carries personal data: names, email addresses, and phone numbers pasted into a support ticket. Sift scrubs this by default before feedback is stored for synthesis, so a theme or an evidence quote does not surface a customer's identity. Scrubbing is on for every source and can be reviewed under Data and privacy in your account. Exact detection categories and retention periods are confirmed with counsel and published here before launch.</p>
+
+              <h2 id="cookies">Cookies</h2>
+              <p>Sift uses a small number of cookies: strictly necessary cookies to sign you in and keep your session, and optional analytics cookies to understand product usage. On your first visit in the EU, a cookie consent banner lets you accept or decline the optional ones, and you can change that choice at any time. We do not use advertising cookies.</p>
+
+              <h2 id="rights">Your rights (GDPR and CCPA)</h2>
+              <p>Under GDPR (EU and UK) and CCPA (California) you can:</p>
+              <ul>
+                <li>access the personal data we hold about you,</li>
+                <li>correct or delete it,</li>
+                <li>export a copy,</li>
+                <li>object to or restrict certain processing,</li>
+                <li>opt out of the sale of personal data (Sift does not sell personal data).</li>
+              </ul>
+              <p>To exercise any right, contact us using the details below or manage your data directly under Data and privacy in your account. We respond within the timelines the law requires.</p>
+
+              <h2 id="contact">Contact</h2>
+              <p>Questions about this policy or a data request can go to <a href="mailto:privacy@sift.app">privacy@sift.app</a>. For security specifics and a Data Processing Agreement, see the <a href="security.html">Security and GDPR</a> page.</p>
+
+            </div>
+          </div>
+
+          <div class="legal-related">
+            More: <a href="terms.html">Terms of Service</a><a href="security.html">Security and GDPR</a><a href="index.html">Home</a>
+          </div>
+
+        </main>
+
+        <footer class="site-footer">
+          <div class="site-footer-brand">
+            <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+            <span class="site-footer-tag">Turn scattered customer feedback into decisions you can defend.</span>
+          </div>
+          <nav class="site-footer-cols" aria-label="Footer">
+            <div class="site-footer-col">
+              <span class="site-footer-h">Product</span>
+              <a href="auth-signup.html">Start free</a>
+              <a href="auth.html">Log in</a>
+            </div>
+            <div class="site-footer-col">
+              <span class="site-footer-h">Legal</span>
+              <a href="privacy.html">Privacy policy</a>
+              <a href="terms.html">Terms of service</a>
+              <a href="security.html">Security and GDPR</a>
+            </div>
+          </nav>
+          <div class="site-footer-legal">Sift &middot; feedback from CSV and Intercom, PII scrubbed by default &middot; GDPR-ready, EU data residency</div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="_nav.js"></script>
+</body>
+</html>

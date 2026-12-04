@@ -198,3 +198,17 @@ table.inv td:first-child { color: var(--pf-text); white-space: nowrap; }
 table.inv td b { color: var(--pf-text); font-weight: 500; }
 table.inv code { font-family: var(--font-mono); font-size: 11.5px; color: var(--grey-050); }
 table.inv tbody tr:last-child td { border-bottom: none; }
+
+/* the rollout file rendered on the hub (Stage 12 Step 2): design/kit/docs/rollout.md, whole.
+   Headings, paragraphs, lists and the contract's command blocks; the tables are table.inv above. */
+.ov-h3 { font-size: 15px; font-weight: 590; letter-spacing: -0.01em; color: var(--pf-text); margin: 36px 0 8px; }
+.ov-h4 { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pf-text-3); margin: 24px 0 4px; }
+.ov-md p:not(.ov-lead) { font-size: 13px; color: var(--pf-text-3); line-height: 1.7; max-width: 82ch; margin-top: 10px; }
+.ov-md ul, .ov-md ol { margin: 8px 0 0 20px; padding: 0; font-size: 13px; color: var(--pf-text-3); line-height: 1.7; max-width: 82ch; }
+.ov-md ul { list-style: disc; }
+.ov-md ol { list-style: decimal; }
+.ov-md li + li { margin-top: 4px; }
+.ov-md p b, .ov-md li b { color: var(--pf-text); font-weight: 500; }
+.ov-md p code, .ov-md li code { font-family: var(--font-mono); font-size: 11.5px; color: var(--grey-050); }
+.ov-md pre { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--pf-border-light); border-radius: 10px; background: var(--pf-bg-3); overflow-x: auto; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; color: var(--grey-050); white-space: pre; }
+.ov-md .tbl-wrap { margin-top: 14px; }

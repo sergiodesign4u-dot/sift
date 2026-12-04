@@ -1436,3 +1436,197 @@ half a source.
 "Legal" is plain text (there is no Legal node). The breadcrumb's narrow form shows the parent, so
 at 360 the back form would point at a crumb that is not a link. The contract has to say which:
 "Legal" becomes a link to a node that does not exist, or the 9.x chain drops it.
+
+### Step 2: the rollout file and the subagent contract (2026-12-03)
+
+`design/kit/docs/rollout.md`, six sections: the estimate for all 40 pages with the IA node of each
+(the one place the page to node link is written down; Stage 13 reads it), the 16 pages with the
+values each agent is given, the batches, the canonical data, the contract in the session language,
+the additions log (A-1 to A-10, the Step 1 additions, each with why the Stage 07 inventory did not
+see it) and an empty "Questions from subagents". Shown whole on `design/overview.html#rollout`
+(a `NAV_SECTIONS` entry); the hub's chrome got the few rules a rendered md needs (`.ov-h3`,
+`.ov-h4`, `.ov-md`), in `_panel.css`, on `--pf-*`.
+
+**Decided at this step, and why.**
+
+| Question | Decision | Why |
+|---|---|---|
+| The 9.x breadcrumb ("Legal" was plain text) | The chain is Home › page; "Legal" is dropped. Synced: `ia/docs/pages/legal.md` (items 2 and D), `ia/legal.html` (callout, both mockups, D), `microcopy.md` section 9, the live example on `kit/motion.html`. The grey keeps the old chain (frozen), named aloud in the contract as a known difference | No Legal node exists, so the middle step had no page behind it; the breadcrumb's narrow form shows the parent, and would have pointed at it. A link to a page that does not exist was the other option, and it is worse. Two items, both with a URL, is also the BreadcrumbList block D asks for. Recommended, not asked: one line to revert if the owner wants a Legal hub instead |
+| The 9.x title and description | Synced back from the grey heads into `legal.md` block A (a table) and `ia/legal.html` | SEO copy belongs to the IA node; the three descriptions lived only in the grey `<head>`, so an agent told "SEO copy from the node" would not have found them. The IA page said "Security & GDPR"; the grey and now both say "Security and GDPR" |
+| robots on the 16 pages | The value of the page's IA node: auth `noindex, nofollow`, sources and account `noindex, follow`, system `noindex`, legal `index, follow` | The source wins. The 24 colour screens carry `noindex, nofollow` everywhere except 0.0; that mismatch is Step 6's, not a reason to copy it into 16 more pages |
+| title on the noindex pages | `Sift - <node> <name> (in colour)`; a state page keeps its base page's title | No IA node of the 16 gives a title except 9.x; the colour screens already use this form (18 of 23 spell "colour", 5 "color") |
+| Fonts | The contract forbids any font link or preconnect on a page | The typeface is the first `@import` of `system/index.css` since Step 1 |
+| The example screen | `design/evidence.html`, one for the stage, for the head, the panel wrapper and the closing script only | The only assembled screen built from the finished system with no `wireframes/` link in its body and no stale `kit.css` line; 7.2 and 3.0 still link the grey, which an agent would copy |
+| Links to pages not yet built | An agent links to the `design/` name; the parent moves the grey links of the already-coloured screens after each batch's gate (a table in section 2) | 26 links on 6 colour screens point at `wireframes/` today because their targets were grey; a batch that waited for its targets would wait for batch 3 |
+| The self-check | Written as four commands in the contract, tried on 3.2, 5.0, 7.2 and 0.0 before it was handed out: 0 on the first three. 0.0 gives one `px`, in its header comment ("36px") | The instrument is mechanical, so the contract tells an agent to keep those words out of its comment too. The 0.0 hit is Step 6's to reword |
+
+**Found on the way, left for Step 6.** 0.0 in colour has no `<meta name="description">`, though
+`home.md` block A gives one (147 characters); the grey 0.0 has none either. The robots mismatch
+above.
+
+### Step 3: batch 1 and the contract gate (2026-12-03)
+
+Four agents (Sonnet, one page each, the contract read from `rollout.md` section 4, not retold).
+Three pages accepted (3.6, 7.1, 7.3); 3.3 stopped on an order and wrote nothing to `design/`, which
+is the contract working: the agent did not draw the three classes it lacked. The gate, the
+roll-calls and the 16 questions are in `rollout.md` sections 6 and 7.
+
+**Contract defects fixed in the wording before batch 2.** (1) "tab Account": the header has three
+tabs, so an account page has no current header tab, only the bottom one. (2) robots and title come
+from row 1b, not from the example, whose `noindex, nofollow` three agents had to argue past. (3) A
+page is the state its grey draws (3.3 draws auth-failed). None of the three produced a wrong page;
+each cost an agent a guess.
+
+**Found by the gate, missed by the Step 1 debt list.** The OAuth scope list was a one-off in the
+Stage 07 inventory and never declared; the 3.3 panel has no inventory row at all. The Step 1 list was
+read from the backlog, and neither was ever a backlog row.
+
+**`/impeccable critique`, two isolated assessments** (A, a design review; B, the detector and the
+screenshots; no live overlay, a local server is refused). Every finding re-read against the file:
+
+| Finding | Verdict |
+|---|---|
+| A: the disconnect is a filled teal button, a destructive action in the primary colour | Withdrawn on verification: the owner's S6-2 (Step 1), "no danger tone on a button, the words say what is lost" |
+| A: the confirm is open on arrival | Withdrawn: the grey draws it open; the toggle is C8, waiting on A11-7 (deferred by the owner) |
+| A: the full seat meter is grey and hidden from assistive technology | Withdrawn: the owner's B-15, the width changes and the words carry the state; the label is real text |
+| A: Log out stands in the form's action bar | Withdrawn: drawn so in the grey (`account-profile.html:56`) |
+| A: the password field is prefilled | Kept as a question (Q-8): the grey's masked value |
+| A: "renews 1 September 2026" reads lapsed | Withdrawn: the prototype's today is August 2026 (canonical data) |
+| A: 7.1 and 7.3 carry `data-node="7.0"` | Withdrawn: the registry files them as pages of 7.0 |
+| B: flat type hierarchy on 3.6 (h1 = h2 = body = 16px) | Withdrawn: measured h1 24px at 1280 and 22px at 360, h2 the 10px section eyebrow |
+| B: dim section labels and footer in dark | Withdrawn: every text run measured, ink times opacity, none under 4.5 |
+| B: the brand span reads rgb(0,0,0) | Withdrawn: the same on the accepted 3.0 and 7.2, the detector's unresolved colour |
+| B: the head-to-content gap differs, 3.6 against 7.x | Withdrawn: measured 36 from the bar to the h1 on all six pages compared; 3.6's extra 24 is the section heading's own margin |
+
+Batch score from A: 24/36 (heuristic 9 not applicable). Kept for the owner: A's question whether a
+disconnect confirm should name what cites the source (themes, briefs); that is a new block, so IA,
+not the rollout.
+
+**The owner's answers ("as you recommend") and the end of batch 1.**
+
+| Question | Decided | Rejected, and why |
+|---|---|---|
+| The 3.3 order: the authorize panel | A component, `panel` (level 3, `components/panel.css`, `kit/panel.html`, registry, inventory row, `@import` after the form). `.src-confirm` left `one-off.css` and 3.6 wears `.panel`; the 3.6 `.app` renders byte-identical at 360 and 1280 in both themes. One padding, 16px: the grey drew 16 on 3.6 and 18 on 3.3 | Two one-offs (`.src-panel` beside `.src-confirm`): the same anatomy under two names is how the Stage 07 inventory missed it |
+| The scope list | One-off on 3.3 (`.src-scopes`, `.src-scope-ic`); the mark is `i-check`, secondary ink | An empty square as the grey draws it: a placeholder, not a glyph |
+| Node numbers in the account nav | None; the microcopy row says so | Numbers as the grey draws them: prototype labels, and the panel already shows the node |
+
+A NEW agent (Sonnet) built 3.3 with the same contract plus "the component is now in the system": no
+order, gate 0 everywhere, 18 text runs all in `microcopy.md`, 360 = 360, no contrast run under its
+floor, 0 console errors, R1 to R9 kept. Registered (`_nav.js`: 3.3 `colour`); the three "Connect"
+links moved onto `design/`. Batch 1 closed: N 4 = M 4, K 0.
+
+**3.3 critique, two isolated assessments.** A (design review, Opus): 24/36, heuristic 7 not
+applicable. B (detector, Sonnet, a static run): the same two false positives as batch 1 (the brand
+colour, a flat hierarchy; h1 measured 24px at 1280, 22px at 360).
+
+| Finding | Verdict |
+|---|---|
+| A, B: the panel fills the column while the notice and the note stop at the measure | Kept for the owner. The panel takes its column by design (`panel.html`), as on 3.6; the notice's measure is Stage 10's. The 3.3 width row says "form measure" |
+| A: the error notice is not announced (no `role`) | Real and system-wide: `notice.html` has no rule, no colour notice has a role. Backlog R12-4 |
+| A: decorative shell icons are not hidden from assistive technology | Real and system-wide: `kit/shell.html`. Backlog R12-5 |
+| A: "When you continue" over a "Try again" button | Kept for the owner as text: both lines are `microcopy.md`'s and the grey's |
+| A: "Scrub names and email addresses" is a promise, not a permission, under "will be allowed to" | Kept for the owner as IA and text (`sources.md`, microcopy) |
+| A: no way out of a repeated failure; PII said three times | Kept for the owner as IA, low |
+| A: the ghost button's edge competes with the panel's in dark | Withdrawn: the control line is the identifying role (Stage 08 Step 4), and the grey places Back below |
+| B: uneven rhythm, 14 between notice and panel against a larger gap above | Withdrawn: measured, the notice keeps 14 above and below on all six colour screens that carry one |
+| B: "Back to sources" alone below the panel; a rule under the last scope line | Withdrawn: both drawn so in the grey |
+
+
+### Step 4, batch 2: auth (2026-12-03)
+
+One agent (Sonnet) built the screen 1.0 Auth with its six pages, three of them states the grey
+never drew. The contract gate is 0 on all six; the B-19 gate item holds (the error notice inside the
+card reads 5.34 in dark and 5.66 in light, ink times opacity). The roll-call and the checks are in
+`rollout.md` section 7, the seven questions (Q-20 to Q-26) in section 6.
+
+**Fixed in the system at the gate.** `.public-main` did not take `flex: 1` inside `.app`, though the
+grey gives it to every main, so the 1.x footer stood 67px above the window at 1280. One selector in
+`screen-shell.css`; 0.0 and 6.4 moved by 0 px, proved by `.app` screenshots at 360 and 1280 in both
+themes. A first proof run showed one difference on 6.4 at 360 light; a rerun with the old rule in
+place showed it was the screenshot, not the page.
+
+**`/impeccable critique`, two isolated assessments.** A (design review, Opus): 29/40, all ten
+heuristics apply. B (the detector, Sonnet, static, plus the screenshots). Every finding re-read
+against the file or measured:
+
+| Finding | Who | Verdict |
+|---|---|---|
+| "Forgot password" is louder than its label (14px primary ink beside a 12px secondary label) and its target is 21px | A, B, and the agent's order | Real; one decision with Q-20, backlog R12-6, for the owner |
+| The expired reset notice says "the form above", which a person arriving from the email does not have; the set-new form stays live under it | A (high) | Kept for the owner: the page draws the grey's three stacked steps, so the form is above here; the product's expired state is IA (R12-9) |
+| A link inside a sentence is told apart by colour alone | A | Real and system-wide, measured 2.81:1 between the inks in dark: R12-7, Step 5 |
+| The password rule lives only in the placeholder | A | Real, the grey draws it so: R12-8, low |
+| No consent line on sign up, no busy state, no SSO help, no resend | A | IA, not the rollout: R12-9, for the owner after the handoff |
+| The compact footer's gap after the last dot is wider | A | Real, small: R12-10 |
+| The footer floats above the bottom of a short page | A, B | Real; fixed in the system above |
+| Two fills on 1.2 | the agent | Kept for the owner (Q-21) |
+| The step h2 headings on 1.2 are the size of the h1 (17px; the detector's flat hierarchy) | B | Withdrawn: one class for the card title at every level is B-20's decision, written in `auth-card.css`; the grey drew the step heading smaller, said aloud here |
+| The notice text reads about 4:1 | B | Withdrawn on measurement: 5.34 and 5.66 |
+| The field error sits tight above the button | B | Withdrawn on measurement: 18 against the 14 between fields |
+| The step label stands in a different place on step 1 | A | Withdrawn: drawn so in the grey |
+| "Check your inbox" is a box inside a card | A | Withdrawn: the grey's `wf-auth-sent`, the auth card's sent form |
+| The error is not focused and not announced alike | A | Folded into R12-4: two of the eight notices now carry `role="alert"`, added by the agent |
+| The brand span reads rgb(0,0,0) | B | Withdrawn: the detector's unresolved colour, as in batch 1 |
+| The three states are missing from the panel | A | Expected: registration waits on the gate |
+
+**The owner's answers ("as you recommend", 2026-12-04) and the end of batch 2.** Five questions
+were open: two from this batch and three from batch 1.
+
+| Question | Decided | Rejected, and why |
+|---|---|---|
+| Q-20, R12-6: the trailing link of the password label | A part of the field label, `.field-label-link` in `field-label.css`: the label's 12px and secondary ink, `--size-target` tall, the primary ink on hover, faded as `.link--muted` (R11) on the existing tokens. Shown on `field-label.html` (which now carries a real `label` with `for`), `field.html`, `form.html` and `kit.html`; inventory register row, kit registry states line, A-14. A NEW agent rebuilt 1.1, 1.1 error and 1.1 SSO error: gate 0, no order, the link 44px, the row 44, label to field 13, exactly the grey's numbers | `.link--action`: its permanent underline and 12px secondary ink are a text action's, not a label's shortcut, and the agent was right to call taking it an undeclared variant. `.link--muted` as `field-label.html` drew it: the right ink and no target. `.link` with a padding on the page: appearance written on a screen |
+| Q-21: two fills on 1.2 | R1 counts per step card on 1.2, as it counts per section on 0.0: the page stacks three moments of one flow, and the product shows one at a time. Written into R1 (`architecture.md`, `architecture.html`), the Limits of `button.html`, and new Limits on `auth-card.html` (R1 now names the auth card). The pages do not change | Ghosting the step 3 button: the page would then show no primary action for the moment a person actually lands on from the email |
+| The expired line "the form above" (critique A, high) | Kept in the rollout: on 1.2 expired the form is above, because the page draws the grey's three steps. The product's expired state (a "Send a new link" action in place of the step 3 form) stays IA work in R12-9 | Rewriting the line now: a text change with no IA behind it, and a page that no longer matches the grey |
+| Batch 1: the panel against the measure on 3.3 | The panel stops at the measure: `max-width: var(--container-text)` read on its own `--type-xs` face, because a ch is the width of the element's own face and the notice's 52ch is a 12.5px 52ch; at 14px the panel stopped at 459 against the notice's 410. Now both end at 410 (684px from the left at 1280); nothing inside inherits the size. 3.3 and 3.6 `.app` screenshots byte-identical at 360 in both themes; at 1280 3.6's confirm is 410 wide and its action bar keeps the wide form (it queries the page column). `panel.html`, inventory, `responsive.md` measure rows | Leaving the panel full width (984px at 1280): three right edges in a row and a lone button in an empty frame. A query on the panel: a width rule where a measure answers |
+| Batch 1: the two 3.3 lines ("Scrub names..." under "will be allowed to"; "When you continue" over "Try again") | Kept in the rollout, both are `microcopy.md`'s and the grey's; backlog R12-11 for Stage 13, IA and voice, the scope line before a customer sees the product: it is where a person consents under GDPR | Editing `microcopy.md` inside the rollout: the rollout dresses, it does not rewrite text the voice stage owns |
+
+The second agent left the email empty on the two error states where the first had filled it (Q-24):
+one contract, one `auth.md`, two readings, so the gap is the document's. Not critiqued again: the
+rebuild changed the label row and the email value only, both measured above; the batch 2 critique
+stands for the rest of the screen.
+
+Registered: 1.0 `colour` with six states in `design/_nav.js`; the five links of `index.html` to the
+grey 1.x moved onto `design/`. Coverage map 14 in colour, 6 grey. Batch 2 closed: N 6 = M 6, K 0.
+
+
+### Step 4, batch 3: public and system (2026-12-04, waiting on the owner)
+
+Six agents (Sonnet), one screen each, in parallel. Five built their page; 8.2 Maintenance stopped on
+an order (the state glyph, Q-27; the notice inside the state block, Q-28) and wrote nothing. The
+contract gate is 0 on all five; the legal prose is the grey's verbatim but for the owner's SOC 2
+lines. The roll-call and the checks are in `rollout.md` section 7, the questions Q-27 to Q-36 in
+section 6.
+
+**Fixed in the system at the gate.** A lone state block was centred only in `.appmain`; 8.1 stands in
+`.public-main` and its block stood at the top of the canvas. One selector in `screen-shell.css`,
+which matches only 8.1 (and 8.2 when built): 74 above and 359 below became 212 and 222 at 1280.
+
+**`/impeccable critique`, two isolated assessments.** A (design review, Opus): 26/36, heuristic 5
+does not apply. B (the detector, Sonnet, plus ten screenshots). Every finding re-read or measured:
+
+| Finding | Who | Verdict |
+|---|---|---|
+| The breadcrumb on 9.x: 22px right of the title (16 at 360), the title on its hairline, and at 360 it collapses to "Home" | A, B, and the parent's measure | Real; Q-33 for the owner. Measured: inside the column its query meets 328px, so the narrow form fires at a 360 window. A trial copy with the crumb in the frame (deleted after) put the crumb text, the title and the brand on one line, 274px at 1280 and 16 at 360, with 34px under the crumb |
+| No way back to cookie consent | A | Real, upstream in IA and the grey: R12-12, high, compliance |
+| "Try again" on 8.1 leaves for 2.0 | A | Real, drawn so in the grey: R12-13, low |
+| The SEO head of 9.x lacks hreflang, OG and JSON-LD | A | Real against `legal.md`; the contract excluded them because the grey has none: R12-16, the handoff |
+| 8.0 and 8.1 narrate their buttons; "we are looking into it"; the footer's EU claim; "Privacy policy" against "Privacy Policy" | A | Real, text: R12-14, Stage 13 |
+| No current section in the contents rail | A | Real, small: R12-15 |
+| Two documents still call 9.x grey (`public-bar.html`, the `breadcrumb.css` header) | A | Real; corrected when 9.x is registered |
+| The meta line runs into the intro at 360 | A, B | Withdrawn on measurement: 0px in the grey too; the 18px at 1280 is the rail's margin |
+| The app ends above the window at 360 | A (unverified) | Withdrawn: the stand sets `.app { min-height: 0 }` at narrow widths (`_panel.css:116`), on every screen; prototype chrome |
+| Flat type hierarchy on 9.x (16, 16, 16) | B (detector) | Withdrawn on measurement: title 29, section 17, body 14.5 at 1280; the detector reads sizes without the system's css. The 17 to 14.5 step (1.17) is the system's scale, not the page's |
+| The brand reads rgb(0,0,0) | B (detector) | Withdrawn, as batches 1 and 2 |
+| Footer and "Last updated" contrast looks weak | B | Withdrawn on measurement: no run under its floor |
+| The footer columns' rows do not line up, 44px apart | B | Withdrawn: each link holds a 44px target by the rule; the columns hold different counts |
+| 404 and 500 headers differ | B | Withdrawn: 8.0 is in the app shell, 8.1 under the public bar, as 1b and R8 say |
+
+**Waiting on the owner** (recommendations in `rollout.md` section 7): Q-27, a clock glyph for 8.2
+and `i-alert` kept on 8.0 and 8.1; Q-28, the notice allowed inside the state block on 8.2; Q-33, the
+breadcrumb of 9.x placed in the frame under the public bar, then 9.0 to 9.2 rebuilt by a new agent.
+Nothing of batch 3 is registered and no link has moved until then.
+
+**The acceptance instruments moved into the repo,** `scripts/rollout/` (gate, browser, text, legal
+prose, hub). They lived in the session's scratch folder through batches 1 to 3; a cleared scratch
+would have left the next batch to rebuild its own gate, and a gate rebuilt per batch is not the
+same gate. The scripts are the same ones, with paths taken from the repo instead of the machine and
+the screenshots sent to a temp folder.

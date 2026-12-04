@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sift design system - Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;590;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  design/kit/panel.html - a component page in the card format of 2026-11-20 (template: section-note.html).
+
+  Overview for the person placing the component, Technical for the person changing it, History
+  for the record. The page links ../system/index.css, the SAME entry point a product screen links.
+  Not interactive: the matrix is the two screens it stands on, with no forced states.
+  No em dash anywhere.
+-->
+<body>
+<div class="kit-shell">
+  <div id="kit-panel"></div>
+  <main class="kit-main">
+
+    <div id="kit-crumbs"></div>
+    <div id="kit-head"></div>
+
+    <div class="kit-tabs" role="tablist" aria-label="Panel page">
+      <button class="kit-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+      <button class="kit-tab" role="tab" id="tab-tech" aria-controls="tech" aria-selected="false" tabindex="-1">Technical</button>
+      <button class="kit-tab" role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+    </div>
+
+    <!-- ================================================================ OVERVIEW -->
+    <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+
+      <div class="kit-hero">
+        <div class="u-full">
+          <section class="panel">
+            <h2 class="panel-t">Authorize Sift</h2>
+            <p class="section-note">When you continue, Intercom opens its approval window. Sift will be allowed to:</p>
+            <ul class="src-scopes">
+              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Read conversations and their tags</li>
+              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Sync new conversations as they arrive</li>
+              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Scrub names and email addresses before synthesis</li>
+            </ul>
+            <button class="btn" type="button">Try again</button>
+          </section>
+        </div>
+        <p class="kit-hero-note">Not interactive: the panel has no states of its own; the controls in it keep theirs. Copy from the grey 3.3</p>
+      </div>
+
+      <section class="kit-sec" id="variants">
+        <h2 class="kit-h2">Variants and states</h2>
+        <p class="kit-note">One form, and the rows are the two screens it stands on: with its title inside, and with the section heading above it. <b>Not interactive: no hover, focus or pressed state.</b> No states, and that is a decision rather than an omission: the panel is a frame, and the buttons in it keep their own states.</p>
+        <div class="kit-matrix-wrap">
+          <table class="kit-matrix" inert>
+            <thead><tr><th>Form</th><th>Specimen</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr><th>Title inside<code>.panel-t</code></th>
+                <td><div class="kit-cell-fixed"><section class="panel"><h3 class="panel-t">Authorize Sift</h3><p class="section-note">When you continue, Intercom opens its approval window.</p><button class="btn" type="button">Try again</button></section></div></td>
+                <td class="kit-cell-none">3.3 Intercom connect: the authorize step, with the scope list (a one-off) between the note and the button.</td></tr>
+              <tr><th>Heading above<code>.group-t--section</code></th>
+                <td><div class="kit-cell-fixed"><h3 class="group-t group-t--section">Disconnect</h3><div class="panel"><p class="section-note">Disconnecting stops the live sync and removes the connection. Imported feedback and existing citations stay, but no new feedback comes in.</p><div class="actionbar"><button class="btn--ghost" type="button">Cancel</button><button class="btn" type="button">Disconnect Intercom</button></div></div></div></td>
+                <td class="kit-cell-none">3.6 Source manage: the inline disconnect confirm, closed by an action bar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="kit-sec" id="props">
+        <h2 class="kit-h2">Properties</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
+          <tr><td>Panel</td><td>class</td><td><code>.panel</code> on a <code>section</code> (with a title) or a <code>div</code> (under a heading)</td><td>required</td></tr>
+          <tr><td>Title</td><td>slot, optional</td><td><code>.panel-t</code> on the heading of the next level</td><td>absent</td></tr>
+          <tr><td>Content</td><td>slot</td><td>a <code>.section-note</code>, then what the step needs, then its action: a button, or an <code>.actionbar</code></td><td>none</td></tr>
+          <tr><td>State</td><td>none</td><td>not interactive</td><td>not applicable</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="kit-sec" id="when">
+        <h2 class="kit-h2">How to use it</h2>
+        <div class="kit-when">
+          <div>
+            <h3>When</h3>
+            <p>Around one step the person takes as a whole, inline on the page: what it does, and the button that does it. On 3.3 it is the authorize step and what Sift will be allowed to read; on 3.6 it is the disconnect, what is lost, and the confirm.</p>
+          </div>
+          <div>
+            <h3>When not</h3>
+            <ul>
+              <li>For a decision that has to stop the page: that is <a href="dialog.html">the dialog</a>, a sheet over it.</li>
+              <li>For a statement about the whole screen in a tone: take <a href="notice.html">the notice band</a>; it stands beside a panel, never inside one as decoration.</li>
+              <li>Around a list of rows or a reading block: rows carry their own hairlines, and a box around a list claims it is a different kind of thing.</li>
+            </ul>
+          </div>
+          <div class="kit-limits">
+            <h3>Limits</h3>
+            <p>Decided at Stage 12 Step 3 with the component (the 3.3 order, rollout additions log A-11); this is the short copy.</p>
+            <ul>
+              <li>One panel per step, and no panel inside a panel.</li>
+              <li>On the surface, never raised (R5): a notice about its step can stand next to it.</li>
+              <li>Its paragraph is the <a href="section-note.html">section note</a>; the panel styles nothing inside it and has no outer margin of its own.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="kit-dodont">
+          <div class="kit-dd kit-dd--do">
+            <div class="kit-dd-c" inert><div class="panel"><p class="section-note">Disconnecting stops the live sync and removes the connection.</p><div class="actionbar"><button class="btn--ghost" type="button">Cancel</button><button class="btn" type="button">Disconnect Intercom</button></div></div></div>
+            <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Frame the step with its consequence and its action</div>
+              <div class="kit-dd-d">The person reads what happens inside the same edge as the button that makes it happen.</div></div>
+          </div>
+          <div class="kit-dd kit-dd--dont">
+            <div class="kit-dd-c" inert><div class="panel"><div class="panel"><p class="section-note">Disconnecting stops the live sync.</p></div></div></div>
+            <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A panel in a panel</div>
+              <div class="kit-dd-d">Two edges say two steps. One step, one edge.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kit-sec" id="where">
+        <h2 class="kit-h2">Where it stands</h2>
+        <p class="kit-note">Two screens, one panel each.</p>
+        <div class="kit-where">
+          <a href="../connect-intercom.html">3.3 Intercom connect</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ TECHNICAL -->
+    <div class="kit-tabpanel" role="tabpanel" id="tech" aria-labelledby="tab-tech">
+
+      <section class="kit-sec" id="anatomy">
+        <h2 class="kit-h2">Anatomy</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
+          <tr><td>the frame</td><td><code>.panel</code></td><td>a 1px control-line edge, a 6px radius, the surface ground, 16px inside, no outer margin. From the grey <code>.src-confirm</code> (3.6, 16px) and <code>.src-panel</code> (3.3, 18px): one value, 16</td></tr>
+          <tr><td>the title</td><td><code>.panel-t</code>, optional</td><td>14px, the one strong weight, primary ink, 4px below. From the grey <code>.src-panel h2</code></td></tr>
+          <tr><td>the note</td><td><code>.section-note</code></td><td>its own atom, unchanged</td></tr>
+          <tr><td>the action</td><td><code>.btn</code>, or <code>.actionbar</code></td><td>their own components, unchanged</td></tr>
+        </tbody></table></div>
+        <h3 class="kit-h3">Behaviour at width</h3>
+        <p class="kit-note"><b>Does not adapt; it stops at the measure.</b> <code>max-width: var(--container-text)</code>, read on its own <code>--type-xs</code> face, so its 52ch is the notice's 52ch: 410px at 1280, one right edge with a notice above it. Nothing inside inherits that size: the title, the note, the scope lines, the buttons and the action bar set their own. At 360 the column is narrower than the measure and the panel fills it. What is inside adapts by its own rules: the action bar at its 29rem place, which is the page column and not the panel (the panel declares no container), the text by wrapping.</p>
+      </section>
+
+      <section class="kit-sec" id="axes">
+        <h2 class="kit-h2">Axes, with the rule that chooses</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
+          <tr><td>title</td><td>inside (<code>.panel-t</code>) or above (<code>.group-t--section</code>)</td><td>Inside when the panel is the step itself (3.3); above when the page is a list of sections and the panel is one of them (3.6)</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="kit-sec" id="states">
+        <h2 class="kit-h2">States</h2>
+        <p class="kit-lead"><b>No states, and that is a decision rather than an omission.</b> A frame has nothing to press. Its collapsed form on 3.6 (moment C8) waits for backlog A11-7.</p>
+      </section>
+
+      <section class="kit-sec" id="tokens">
+        <h2 class="kit-h2">Tokens it reads</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
+          <tr><td><code>--line-control</code></td><td><code>--grey-600</code> dark, <code>--grey-450</code> light</td><td>the edge: the grey drew it in its control line</td></tr>
+          <tr><td><code>--bg-surface</code></td><td><code>--grey-900</code> dark, <code>--grey-025</code> light</td><td>the ground, not raised (R5)</td></tr>
+          <tr><td><code>--radius-md</code></td><td>tokens.css</td><td>6px, the grey's 8px</td></tr>
+          <tr><td><code>--space-7</code>, <code>--space-1</code></td><td>tokens.css</td><td>16px inside, 4px under the title</td></tr>
+          <tr><td><code>--type-base</code>, <code>--weight-strong</code>, <code>--text-primary</code></td><td>tokens.css</td><td>the title</td></tr>
+        </tbody></table></div>
+        <h3 class="kit-h3">Snapshots</h3>
+        <p class="kit-note">No snapshots: the panel has no interactive state.</p>
+      </section>
+
+      <section class="kit-sec" id="markup">
+        <h2 class="kit-h2">Copy this</h2>
+        <div class="scene">
+          <pre class="kit-pre">&lt;section class="panel"&gt;
+  &lt;h2 class="panel-t"&gt;Authorize Sift&lt;/h2&gt;
+  &lt;p class="section-note"&gt;When you continue, Intercom opens its approval window. Sift will be allowed to:&lt;/p&gt;
+  &lt;!-- what the step needs: on 3.3 the scope list, a one-off --&gt;
+  &lt;a class="btn" href="synthesis-loading.html"&gt;Try again&lt;/a&gt;
+&lt;/section&gt;</pre>
+        </div>
+        <p class="kit-note">File: <code class="kit-mono">design/system/components/panel.css</code>, imported in the organisms group of <code class="kit-mono">design/system/index.css</code>, after the form and before the dialog.</p>
+      </section>
+    </div>
+
+    <!-- ================================================================ HISTORY -->
+    <div class="kit-tabpanel" role="tabpanel" id="history" aria-labelledby="tab-history">
+      <section class="kit-sec">
+        <h2 class="kit-h2">Changes, newest first</h2>
+        <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-03</td><td>The panel stops at the measure (<code>--container-text</code> on its <code>--type-xs</code> face) instead of filling the column: on 3.3 at 1280 it ran to 984px while the notice above it and the note inside it stopped at 410, three right edges in a row (batch 1 critique). The owner chose the measure. 360 moved by 0 px</td><td><code>docs/decisions.md</code>, "Step 4, batch 2"; <code>responsive.md</code>, the measure rows</td></tr>
+          <tr><td>2026-12-03</td><td>Entered the system: <code>components/panel.css</code>, level 3, and this page. The 3.3 agent stopped on the authorize panel; it was the one-off <code>.src-confirm</code> on 3.6, so its second screen made it a component, and 3.6 was renamed to <code>.panel</code> (moved by 0 px)</td><td><code>design/kit/docs/rollout.md</code>, Q-1 and A-11; <code>backlog.md</code> R12-1</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+
+    <div id="kit-pager"></div>
+
+  </main>
+</div>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<script src="_nav.js"></script>
+<script src="_states.js"></script>
+</body>
+</html>

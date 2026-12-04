@@ -17,6 +17,9 @@
    LEFT THIS FILE at Stage 12 Step 1: the marketing footer (.mk-footer, .mk-foot-*) and its
    narrow-width rule, on a second and third screen (9.x, 1.x); it is the component site-footer
    (components/site-footer.css), renamed .site-footer and .site-footer-*. Backlog B-22.
+   LEFT THIS FILE at Stage 12 Step 3: the disconnect confirm .src-confirm (3.6), on its second
+   screen as the 3.3 authorize panel; it is the component panel (components/panel.css), renamed
+   .panel. 3.6 moved by 0 px: same edge, radius, ground and padding. Rollout additions log A-11.
 
    Moved from kit.css at Stage 08 Step 6, byte for byte, by the colour mapping of Step 5:
    --porcelain is --text-primary, --ash is --text-secondary, --surface is --bg-surface, --line is
@@ -107,17 +110,27 @@
 .src-review li:last-child { border-bottom: 0; }
 .src-review b { margin-left: auto; font-family: var(--font-mono); font-weight: var(--weight-medium); color: var(--text-primary); white-space: nowrap; }
 
-/* ---------- 3.6 Source manage ---------- */
+/* ---------- 3.3 Intercom connect ---------- */
 
-/* The disconnect confirm, inline on the page as the grey draws it (Stage 12 Step 1: backlog B-08
-   closed, it stays inline and is not a dialog content form). The grey .src-confirm
-   (wireframes/sources-manage.html:13): a 1px control-line border, an 8px radius, the surface,
-   16px padding. 8px maps to --radius-md (6px), as the grey 8px of .src-review did; the edge reads
-   --line-control because the grey drew it in its control line. The ground is --bg-surface and
-   NOT raised: usage rule R5, a notice never sits on a raised surface, and this box is where a
-   warning about the disconnect would stand. It holds a .section-note and the closing row
-   (.actionbar, "Cancel" and "Disconnect Intercom"); it has no style for either. */
-.src-confirm { border: 1px solid var(--line-control); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-7); }
+/* The OAuth scope list: what Sift will be allowed to read, said on our page BEFORE the redirect
+   (ia/docs/blocks.md Type 4, block 10). A one-off since the Stage 07 inventory (its one-off list,
+   "OAuth scope list (src-scopes), 3.3"), declared here only at Stage 12 Step 3, when the 3.3 agent
+   stopped on it (rollout.md Q-1, additions log A-12): the Step 1 debt list read the backlog, and
+   this block was never a backlog row. It stands inside the .panel, between its .section-note and
+   the retry button.
+   From the grey (wireframes/connect-intercom.html:14-16): 12px secondary ink, 8px above and below
+   each line, a hairline under it, a 10px gap to the mark, the mark aligned to the first line;
+   the list 12px below the note and 16px above the button. 12px maps to --type-xs (12.5px), 8px
+   to --space-3, 10px to --space-4, 12px to --space-5, 16px to --space-7.
+   The mark: the grey draws an empty 16px square (--w-fill, a 4px radius), a placeholder for a
+   glyph. It takes i-check from the sprite (the owner, Stage 12 Step 3): each line is access the
+   person grants, and the tick says "Sift will be allowed this". 16px, the size .btn--icon .ic
+   reads; secondary ink, because the words carry the meaning and the tick only marks the line.
+   aria-hidden on the page: the list is read by its words. KEPT AS A LITERAL: the 1px drop that
+   sits the mark on the first line's cap height, as the grey's margin-top: 1px did. */
+.src-scopes { list-style: none; margin: var(--space-5) 0 var(--space-7); }
+.src-scopes li { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-3) 0; border-bottom: 1px solid var(--line-hairline); font-size: var(--type-xs); line-height: 1.55; color: var(--text-secondary); }
+.src-scope-ic { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--text-secondary); }
 
 /* ---------- 7.1 Plan and limits ---------- */
 

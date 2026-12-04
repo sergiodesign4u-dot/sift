@@ -1,0 +1,49 @@
+/* design/system/components/panel.css - level 3, organism.
+   Reads: --line-control, --radius-md, --bg-surface, --space-7, --space-1, --type-base,
+          --weight-strong, --text-primary, --container-text, --type-xs
+   Page:  design/kit/panel.html
+   Stands on: 3.6 Source manage (the disconnect confirm, holding a .section-note and the closing
+   .actionbar); 3.3 Intercom connect (the authorize step, holding a title, a .section-note, the
+   scope list and the retry button).
+
+   A bordered surface around one part of a screen that the person has to act on as a whole: the
+   step they are about to take, with what it does and the button that does it. Added at Stage 12
+   Step 3 on the order of the 3.3 agent (rollout.md Q-1, additions log A-11). It was the one-off
+   .src-confirm until then (Stage 12 Step 1, B-08); 3.3 is its second screen, and a second
+   occurrence makes a block a component, so .src-confirm LEFT one-off.css and 3.6 wears .panel.
+   Level 3 because the 3.6 panel holds a molecule (.actionbar); it contains no organism, so it
+   stands before the dialog in its group.
+
+   From the grey: .src-confirm (wireframes/sources-manage.html:13) and .src-panel
+   (wireframes/connect-intercom.html:11), both a 1px --w-line-2 edge, an 8px radius and the
+   surface. The padding differs by 2px (16 on 3.6, 18 on 3.3): a drawing variance, not a role, so
+   it takes one value, 16px (--space-7), the one 3.6 already wears in colour (accepted at Step 3,
+   batch 1). The edge reads --line-control, as the one-off did: the grey drew it in its control
+   line. 8px maps to --radius-md (6px), as the grey 8px of .src-review and .src-confirm did. The
+   ground is --bg-surface and NOT raised: usage rule R5, a notice never sits on a raised surface,
+   and a panel is where a warning about its step stands.
+   The title zone, .panel-t, from the grey .src-panel h2 (14px, the ink, 600, 4px below): the body
+   size, the one strong weight (600 folded into 590 at Stage 07), the primary ink, --space-1 below.
+   Optional: 3.6 puts its heading above the panel (.group-t--section "Disconnect"), 3.3 inside.
+   The paragraph inside is the .section-note atom, and the actions are the button and the action
+   bar, each with its own page: the panel styles none of them.
+   No outer margin: its neighbours give the gap (the notice band above it on 3.3, the action bar
+   below it), as the grey's 4px and 12px were the notice's and the bar's spacing redrawn.
+   Not interactive, no states: it holds controls that keep their own.
+   BEHAVIOUR AT WIDTH: does not adapt; it stops at the measure. Until Stage 12 Step 4 it filled the
+   column (984px at 1280) while the notice above it and the note inside it stopped at the measure,
+   so 3.3 showed three right edges in a row and a lone button in an empty frame (batch 1 critique,
+   A and B; the owner chose the measure). It takes max-width: --container-text, the measure the
+   note and the notice already read. A ch is the width of the element's own face, so the panel
+   sets its face to --type-xs, the face of its running text (the note, the scope lines, the
+   notice beside it): its 52ch is then the notice's 52ch and one right edge runs down the step
+   (410px at 1280). Nothing inside inherits the size: the title, the note, the scope lines, the
+   buttons and the action bar each set their own. At 360 the column is narrower than the measure
+   and nothing moves. What is inside wraps or adapts by its own rules
+   (the action bar's 29rem place).
+   MOTION: none, not interactive. Its collapsed form on 3.6 (C8) waits for A11-7.
+   No em dash anywhere in this file.
+*/
+
+.panel { max-width: var(--container-text); font-size: var(--type-xs); border: 1px solid var(--line-control); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-7); }
+.panel-t { font-size: var(--type-base); font-weight: var(--weight-strong); color: var(--text-primary); margin-bottom: var(--space-1); }
