@@ -174,7 +174,11 @@ A number, a name or a date an agent needs and this list lacks is an order to the
 
 ---
 
-## 4. Контракт субагента
+## 4. The subagent contract (Контракт субагента)
+
+*Kept in the language the agents received it in: the text below is the contract handed verbatim to
+every rollout agent at Stage 12 (from the course pack), so translating it would change the record of
+what they were told. Every other section of this file is English.*
 
 Текст нижче отримує КОЖЕН агент розкотки дослівно, з пʼятьма підстановками батька зверху. Не
 переказується і не скорочується: двадцять агентів з різними інструкціями збирають двадцять різних
