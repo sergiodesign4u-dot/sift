@@ -54,7 +54,7 @@
               <a class="acct-nav-link" href="#">Profile</a>
             </nav>
             <div class="acct-panel">
-              <div class="acct-section-t">Privacy</div>
+              <h2 class="acct-section-t">Privacy</h2>
               <label class="acct-row">
                 <input type="checkbox" class="check" checked>
                 <span class="acct-row-main">
@@ -68,7 +68,7 @@
                   <span class="acct-row-d">Your workspace data is stored in the United States. EU data residency is available for European teams.</span>
                 </span>
               </div>
-              <div class="acct-section-t">Your data</div>
+              <h2 class="acct-section-t">Your data</h2>
               <div class="acct-row">
                 <span class="acct-row-main">
                   <span class="acct-row-t">Export data</span>
@@ -129,7 +129,7 @@
           </div>
           <div>
             <div class="kit-form-c" inert>
-              <div class="kit-cell-fixed"><div class="acct-section-t">Privacy</div><div class="acct-section-t">Your data</div></div>
+              <div class="kit-cell-fixed"><h2 class="acct-section-t">Privacy</h2><h2 class="acct-section-t">Your data</h2></div>
             </div>
             <div class="kit-form-t">Section title</div>
             <div class="kit-form-d"><code>.acct-section-t</code>, mono uppercase. The first one in the panel drops its top margin (<code>:first-child</code>).</div>
@@ -167,6 +167,7 @@
             <h3>When</h3>
             <p>On the four account screens, 7.0 to 7.3: the same nav and the same panel on all of them, so the place you are is always the same shape. The panel is where the account rows live.</p>
             <p>The nav sits above the panel when there is no room and beside it from a 35rem place, the page column (<code>account-shell.css</code>). The current item is marked by ink, ground and strip together, never by colour alone.</p>
+            <p>A section title in the panel is an <code>h2</code>, <code>&lt;h2 class="acct-section-t"&gt;</code>, under the panel's <code>h1</code>, as <code>microcopy.md</code> types the lines (backlog R12-3). The class sets face, size, weight and margins, so the element changes nothing seen.</p>
           </div>
           <div>
             <h3>When not</h3>
@@ -181,11 +182,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">7.0, 7.1, 7.2, 7.3. The nav links: 13 occurrences on 4 screens (inventory). In colour:</p>
+        <p class="kit-note">4 of the 40 pages, measured in a browser at Stage 12 Step 5: 4 screens linked below. 4 layouts (<code class="kit-mono">.acct-layout</code> 4), 4 side navs, <code class="kit-mono">.acct-nav-link</code> 12 links and <code class="kit-mono">.acct-nav-home</code> 4. The identity block stands above the layout on 7.0 only (1 <code class="kit-mono">.acct-id</code>), recounted after the Step 5 rebuild of 7.2.</p>
         <div class="kit-where">
           <a href="../account.html">7.0 Account</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
           <a href="../account-plan.html">7.1 Plan and limits</a>
+          <a href="../account-data.html">7.2 Data and privacy</a>
           <a href="../account-profile.html">7.3 Profile</a>
         </div>
       </section>
@@ -196,7 +197,7 @@
 
       <section class="kit-sec" id="anatomy">
         <h2 class="kit-h2">Anatomy</h2>
-        <p class="kit-note">Four screens share it. The identity block stands above the layout on 7.0 and 7.2; the layout is the nav and the panel.</p>
+        <p class="kit-note">Four screens share it. The identity block stands above the layout on 7.0 (the Stage 07 7.2 carried one too, which its grey does not draw; the Step 5 rebuild dropped it); the layout is the nav and the panel.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>identity</td><td><code>.acct-id</code></td><td>Disc, name, one meta line, a rule below</td></tr>
           <tr><td>the layout</td><td><code>.acct-layout</code></td><td>Column first; a row from a 35rem place</td></tr>
@@ -217,7 +218,7 @@
                 <a class="acct-nav-link is-current" href="#" aria-current="page">Data and privacy</a>
               </nav>
               <div class="acct-panel">
-                <div class="acct-section-t">Privacy</div>
+                <h2 class="acct-section-t">Privacy</h2>
                 <label class="acct-row"><input type="checkbox" class="check" checked><span class="acct-row-main"><span class="acct-row-t">Scrub PII by default</span><span class="acct-row-d">Names and email addresses are scrubbed on ingest.</span></span></label>
               </div>
             </div></div>
@@ -229,7 +230,7 @@
                 <a class="acct-nav-link is-current" href="#" aria-current="page">Data and privacy</a>
               </nav>
               <div class="acct-panel">
-                <div class="acct-section-t">Privacy</div>
+                <h2 class="acct-section-t">Privacy</h2>
                 <label class="acct-row"><input type="checkbox" class="check" checked><span class="acct-row-main"><span class="acct-row-t">Scrub PII by default</span><span class="acct-row-d">Names and email addresses are scrubbed on ingest.</span></span></label>
               </div>
             </div></div>
@@ -281,7 +282,7 @@
     &lt;a class="acct-nav-link" href="account-profile.html"&gt;Profile&lt;/a&gt;
   &lt;/nav&gt;
   &lt;div class="acct-panel"&gt;
-    &lt;div class="acct-section-t"&gt;Privacy&lt;/div&gt;
+    &lt;h2 class="acct-section-t"&gt;Privacy&lt;/h2&gt;
     &lt;!-- account rows --&gt;
     &lt;p class="acct-seclink"&gt;...&lt;/p&gt;
   &lt;/div&gt;
@@ -296,6 +297,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>The section title is an <code>h2</code>, not a <code>div</code> (the owner, Stage 12 Step 5): every specimen and the markup on this page; 7.1 and 7.2 rebuilt by new agents to carry it. Nothing seen moves</td><td><code>design/kit/docs/backlog.md</code>, R12-3</td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 4 pages, measured in a browser. Corrected: the nav-link count (13 in the inventory, 12 plus 4 homes measured).</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 3 round 3: the nav link's ink and ground read <code>--dur-fast</code> and <code>--ease-standard</code> instead of 150 and 120 ms on two curves; the last reader of the <code>--ease</code> alias, which left tokens.css; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. The 821px viewport query became a container query at 35rem on the page column; the rail is 13rem. Live pair under Behaviour at width</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>The nav hover and current ground on <code>--bg-page</code> is accepted, no longer pending</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

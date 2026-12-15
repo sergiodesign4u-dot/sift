@@ -1,7 +1,7 @@
 /* design/system/components/step-card.css - level 2, molecule.
    Reads: --bg-surface, --line-hairline, --line-control, --text-primary, --text-secondary, --radius-md, --radius-pill, --font-mono, --space-*, --weight-strong, --tracking-title, --leading-body
    Page:  design/kit/step-card.html
-   Stands on: 0.0 Home (design/index.html). Three steps.
+   Stands on: 1 page (measured at Stage 12 Step 5): 0.0. 3 steps (.mk-step 3).
 
    The marketing step card: the numbered circle, the promise, and a real confidence indicator as
    the proof. The product's own component is the evidence for the claim. The circle's edge is

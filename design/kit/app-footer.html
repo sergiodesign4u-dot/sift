@@ -84,29 +84,34 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">20 screens in colour carry <code>.appfoot</code> (0.0 left it for the site footer at Stage 12 Step 1); the inventory counts 27 in grey (the canonical global 0.2). The colour ones:</p>
+        <p class="kit-note">29 of the 40 pages, measured in a browser at Stage 12 Step 5: 26 screens linked below, plus the loading and error states of 4.0 and the generating state of 6.3. 29 <code class="kit-mono">.appfoot</code>, canonical global 0.2. 0.0 left it for the site footer at Stage 12 Step 1.</p>
         <div class="kit-where">
-          <a href="../account.html">7.0 Account</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../briefs.html">6.0 Briefs</a>
-          <a href="../briefs-empty.html">6.0 Briefs, empty</a>
-          <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.1 Build brief, thin warning</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
-                    <a href="../share-link.html">6.3 Share link</a>
-          <a href="../share-link-loading.html">6.3 Share link, loading</a>
-          <a href="../sources.html">3.0 Sources</a>
-          <a href="../sources-empty.html">3.0 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.0 Sources, sync error</a>
           <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../synthesis-empty.html">2.0 Synthesis, empty</a>
-          <a href="../synthesis-loading.html">2.0 Synthesis, loading</a>
-          <a href="../synthesis-error.html">2.0 Synthesis, error</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis, loading</a>
+          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
+          <a href="../sources.html">3.0 Sources</a>
+          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
+          <a href="../sources-empty.html">3.4 Sources, empty</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../sources-manage.html">3.6 Source: manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-error.html">4.0 Theme, error</a>
-          <a href="../theme-loading.html">4.0 Theme, loading</a>
-          <a href="../theme-low-signal.html">4.0 Theme, low signal</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
+          <a href="../evidence.html">5.0 Evidence</a>
+          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
+          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../build-brief.html">6.1 Build brief</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
+          <a href="../share-link.html">6.3 Share link</a>
+          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../account.html">7.0 Account</a>
+          <a href="../account-plan.html">7.1 Plan and limits</a>
+          <a href="../account-data.html">7.2 Data and privacy</a>
+          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../404.html">8.0 Not found</a>
+          <a href="../500.html">8.1 Server error</a>
+          <a href="../maintenance.html">8.2 Maintenance</a>
         </div>
       </section>
 
@@ -127,7 +132,7 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td></td><td><b>no axes</b></td><td>One form, one line, on 27 screens in grey (inventory, "App footer"). The inventory counts 27 in grey; 20 colour screens carry it today</td></tr>
+          <tr><td></td><td><b>no axes</b></td><td>One form, one line, on 29 pages (measured at Stage 12 Step 5; the inventory counted 27 screens in grey)</td></tr>
         </tbody></table></div>
         <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> The footer has nothing to press.</p>
       </section>
@@ -162,6 +167,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 29 pages, measured in a browser. Corrected: the grey count 27 and the 20 colour screens in the matrix row.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-02</td><td>0.0 no longer composes this footer with a link block: the public pages wear the <a href="site-footer.html">site footer</a>, a component of its own since Stage 12 Step 1. This footer is unchanged</td><td><code>design/kit/docs/backlog.md</code>, B-22</td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/app-footer.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>
           <tr><td>2026-08-18</td><td>Written into <code>kit.css</code> from the colour layer, and then carried to the 20 colour screens that hold it</td><td>commit <code>d461e12</code>, "UI + Visual Step 3: the kit, grown out of the colour layer rather than written again"; commit <code>41ae8c4</code>, "UI + Visual Step 5: the sample is complete, seven screens plus the two seeds"</td></tr>

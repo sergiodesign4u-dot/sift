@@ -117,17 +117,19 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">34 screens in the grey product. The ones already in colour:</p>
+        <p class="kit-note">11 pages, measured in a browser at Stage 12 Step 5: 2.1, 2.3, 3.0, 3.2, 3.4, 3.5, 4.0 (error state only), 6.5, 8.0, 8.1, 8.2. 13 <code class="kit-mono">.iconslot</code>: 5 <code class="kit-mono">.iconslot--row</code> (the 34px source row) and 8 <code class="kit-mono">.iconslot--card</code> (the 28px source card); 8 <code class="kit-mono">.state-ic</code> (the 44px state block). The screens:</p>
         <div class="kit-where">
-          <a href="../synthesis-empty.html">2.1 Synthesis first-run empty</a>
-          <a href="../synthesis-error.html">2.3 Synthesis error</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
+          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
           <a href="../sources.html">3.0 Sources</a>
           <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../sources-empty.html">3.4 Sources, none connected</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
-          <a href="../theme-error.html">4.0 Theme detail, error</a>
-          <a href="../briefs-empty.html">6.5 Briefs, none yet</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../sources-empty.html">3.4 Sources, empty</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../theme-error.html">4.0 Theme, error</a>
+          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../404.html">8.0 Not found</a>
+          <a href="../500.html">8.1 Server error</a>
+          <a href="../maintenance.html">8.2 Maintenance</a>
         </div>
       </section>
 
@@ -204,6 +206,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 11 pages, measured in a browser. Corrected: the screen count (34 in grey, now 11 pages) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The three sizes became a matrix of form by shape, with the not-interactive rule stated; the old anatomy, rule and anti-rule and states blocks were folded into Overview and Technical</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>
           <tr><td>2026-08-19</td><td>Level 1 atom page and <code>components/iconslot.css</code> written in the Tokens + Components round of all 17 atoms</td><td>commit <code>2353608</code></td></tr>
           <tr><td>2026-08-19</td><td>The two tables of facts, read and measured: the component's counts were taken from the rendered product</td><td>commit <code>2aa7baa</code></td></tr>

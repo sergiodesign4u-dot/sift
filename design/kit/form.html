@@ -45,7 +45,7 @@
         <div class="kit-cell-fixed"><form class="form"><div class="field"><label class="field-label" for="f1">Work email</label><input class="input" id="f1" name="email" type="email" placeholder="alex@northwind.io"></div><div class="field"><div class="field-label-row"><label class="field-label" for="f2">Password</label><a class="field-label-link" href="#">Forgot password</a></div><input class="input" id="f2" name="password" type="password" placeholder="Your password"></div><button class="btn u-full" type="submit">Log in</button></form></div>
         <p class="kit-hero-note">Live. Rhythm only: fields, labels, buttons are theirs</p>
       </div>
-      <p class="kit-note">Text from the log in card (1.0) in the grey wireframe, built from the system's own field, field label, input and button. No colour screen carries <code class="kit-mono">.form</code> yet [?]: the grey screens use a bare <code class="kit-mono">&lt;form&gt;</code>, and a colour screen that holds a form (connect-csv, build-brief) puts the fields in its own wrappers. The form declares only the gap under its last field.</p>
+      <p class="kit-note">Text from the log in card (1.0) in the grey wireframe, built from the system's own field, field label, input and button. <code class="kit-mono">.form</code> stands on 7 colour pages: 1.0, 1.1 and 1.2 with their states, and 7.3 (Stage 12 Step 5 census). The grey screens use a bare <code class="kit-mono">&lt;form&gt;</code>, and a colour screen that holds a form without the class (connect-csv, build-brief) puts the fields in its own wrappers. The form declares only the gap under its last field.</p>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
@@ -108,12 +108,12 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Nine screens in the inventory, all of them grey: auth 3, connect 2, settings 2 and composer 2 occurrences. No colour screen carries the class [?].</p>
+        <p class="kit-note">7 of the 40 pages, measured in a browser at Stage 12 Step 5: 4 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 9 <code class="kit-mono">.form</code> on these pages, the logged-out screens and 7.3.</p>
         <div class="kit-where">
-          <a href="../../wireframes/auth.html">1.0 Log in, grey</a>
-          <a href="../../wireframes/account-profile.html">7.3 Profile, grey</a>
-          <a href="../../wireframes/build-brief.html">6.1 Build, grey</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
+          <a href="../account-profile.html">7.3 Profile</a>
         </div>
       </section>
 
@@ -181,6 +181,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 7 pages, measured in a browser. Corrected: no colour screen carries the class.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. The form is a container with a measure, <code>max-width: var(--container-text)</code> (52ch); it had none before. Live pair under Behaviour at width</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/form.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>
           <tr><td>2026-08-18</td><td>Declared in the flat kit: four purposes, one appearance, rhythm only</td><td>commit <code>d461e12</code></td></tr>

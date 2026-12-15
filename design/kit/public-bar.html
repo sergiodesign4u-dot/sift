@@ -36,8 +36,8 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <div class="u-full"><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Shared evidence brief &middot; read-only</span></header></div>
-        <div class="u-full"><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Turn customer feedback into decisions you can defend</span></header></div>
+        <div class="u-full"><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Shared evidence brief &middot; read-only</span></header></div>
+        <div class="u-full"><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Turn customer feedback into decisions you can defend</span></header></div>
         <p class="kit-hero-note">Live. Copy from 6.4 and 0.0</p>
       </div>
 
@@ -48,9 +48,9 @@
           <table class="kit-matrix" inert>
             <thead><tr><th>Content</th><th>Specimen</th><th>Where</th></tr></thead>
             <tbody>
-              <tr><th>Read-only tag<code>.public-tag</code></th><td><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Shared evidence brief &middot; read-only</span></header></td><td class="kit-cell-none">6.4 Shared brief. The one occurrence in the inventory.</td></tr>
-              <tr><th>Product line<code>.public-tag</code></th><td><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Turn customer feedback into decisions you can defend</span></header></td><td class="kit-cell-none">0.0 Home, in colour. The grey 1.0 auth screens carry the same line.</td></tr>
-              <tr><th>Section name<code>.public-tag</code></th><td><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Legal &middot; Privacy Policy</span></header></td><td class="kit-cell-none">9.0 Privacy, in grey only: no colour copy exists yet.</td></tr>
+              <tr><th>Read-only tag<code>.public-tag</code></th><td><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Shared evidence brief &middot; read-only</span></header></td><td class="kit-cell-none">6.4 Shared brief. The one occurrence in the inventory.</td></tr>
+              <tr><th>Product line<code>.public-tag</code></th><td><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Turn customer feedback into decisions you can defend</span></header></td><td class="kit-cell-none">0.0 Home, in colour. The grey 1.0 auth screens carry the same line.</td></tr>
+              <tr><th>Section name<code>.public-tag</code></th><td><header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">Legal &middot; Privacy Policy</span></header></td><td class="kit-cell-none">9.0 Privacy, in colour since Stage 12 Step 4; 9.1 and 9.2 carry the same form.</td></tr>
             </tbody>
           </table>
         </div>
@@ -94,11 +94,18 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Two screens in colour. The inventory counts 10 in grey: 0.0, 1.0 (three screens), 6.4, 8.1, 8.2, 9.0, 9.1, 9.2.</p>
+        <p class="kit-note">13 of the 40 pages, measured in a browser at Stage 12 Step 5: 10 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 13 <code class="kit-mono">.public-bar</code>, each with its tag (<code class="kit-mono">.public-tag</code> 13).</p>
         <div class="kit-where">
-          <a href="../shared-brief.html">6.4 Shared brief</a>
           <a href="../index.html">0.0 Home</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
+          <a href="../shared-brief.html">6.4 Shared brief</a>
+          <a href="../500.html">8.1 Server error</a>
+          <a href="../maintenance.html">8.2 Maintenance</a>
+          <a href="../privacy.html">9.0 Privacy Policy</a>
+          <a href="../terms.html">9.1 Terms of Service</a>
+          <a href="../security.html">9.2 Security and GDPR</a>
         </div>
       </section>
 
@@ -144,7 +151,7 @@
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;header class="public-bar"&gt;
-  &lt;span class="brand"&gt;&lt;svg class="ic mark"&gt;&lt;use href="#i-signal"&gt;&lt;/use&gt;&lt;/svg&gt; Sift&lt;/span&gt;
+  &lt;span class="brand"&gt;&lt;svg class="ic mark" aria-hidden="true"&gt;&lt;use href="#i-signal"&gt;&lt;/use&gt;&lt;/svg&gt; Sift&lt;/span&gt;
   &lt;span class="spacer"&gt;&lt;/span&gt;
   &lt;span class="public-tag"&gt;Shared evidence brief &amp;middot; read-only&lt;/span&gt;
 &lt;/header&gt;</pre>
@@ -160,6 +167,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>The brand mark carries aria-hidden="true": it stands beside its word (R12-5, the owner at Stage 12 Step 5). Markup on this page updated; nothing seen moves</td><td><code>design/kit/docs/backlog.md</code>, R12-5</td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 13 pages, measured in a browser. Corrected: the screen list now counts pages with their states.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R8 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/public-bar.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>
           <tr><td>2026-08-18</td><td>Carried from the colour layer into <code>kit.css</code> as the public bar</td><td>commit <code>d461e12</code>, "UI + Visual Step 3: the kit, grown out of the colour layer rather than written again"</td></tr>

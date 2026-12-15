@@ -2,11 +2,13 @@
    Reads: --line-hairline, --text-primary, --text-secondary, --font-mono, --size-target, --space-*, --type-*, --weight-strong, --leading-loose, --leading-tight,
           --tracking-title, --tracking-display, --container-text
    Page:  design/kit/legal-doc.html
-   Stands on: 9.0, 9.1, 9.2. All three are still in grey: no colour screen carries this organism yet.
+   Stands on: 3 pages (measured at Stage 12 Step 5): 9.0, 9.1, 9.2. Per class: legal-title 3,
+          legal-meta 3, legal-body 3, legal-prose 6, legal-related 3.
    One form: title (the H1), meta, the TOC (molecule legal-toc), prose, related.
    NO CRUMB ZONE since Stage 12 Step 1 (backlog B-10): .legal-crumb did the breadcrumb's job in a
    second class, so it was removed and 9.x wears the breadcrumb molecule (.breadcrumb), one class
-   for one job. The breadcrumb is not a zone of this organism; the screen places it.
+   for one job. The breadcrumb is not a zone of this organism; the screen places it, in the frame
+   between .public-bar and .public-main, never in this column (Stage 12 Step 4, rollout Q-33).
    THE TITLE (Stage 12 Step 1, backlog B-21): .legal-title, the page h1 of 9.x. It reads the SAME
    type step as the 6.4 public document title (.pub-h1, public-doc.css): --type-2xl, 24px at 360
    growing to 29px, the display tracking and the tight leading. No new value; the grey draws it at

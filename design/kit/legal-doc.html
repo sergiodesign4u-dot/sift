@@ -17,7 +17,8 @@
   The page follows design/kit/button.html. It links ../system/index.css, the same entry point a
   product screen links, so the specimen is the component itself. The matrix is drawn by
   _states.js from the product's own rules.
-  The three screens (9.0, 9.1, 9.2) are still in grey, so the copy is from wireframes/terms.html.
+  The copy was taken from wireframes/terms.html while 9.x was grey; 9.0 to 9.2 are in colour since
+  Stage 12 Step 4.
   No em dash anywhere.
 -->
 <body>
@@ -101,7 +102,7 @@
           </table>
         </div>
         <h3 class="kit-h3" id="motion">Motion</h3>
-        <p class="kit-note">RESPONSE. The related links underline at once, like the plain link. The crumb link's ink fade left with the crumb at Stage 12 Step 1: 9.x wears the breadcrumb, which fades its own (<a href="breadcrumb.html#motion">Breadcrumb</a>). The contents keep the motion of the <a href="legal-toc.html#motion">Legal TOC</a>.</p>
+        <p class="kit-note">RESPONSE. The related links underline at once on hover, as the plain link did until Stage 12 Step 5 (it is underlined at rest since, R12-7; the related links stand in a list of links, not in a sentence). The crumb link's ink fade left with the crumb at Stage 12 Step 1: 9.x wears the breadcrumb, which fades its own (<a href="breadcrumb.html#motion">Breadcrumb</a>). The contents keep the motion of the <a href="legal-toc.html#motion">Legal TOC</a>.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
           <tr><td>R22 hover, related</td><td>the underline, at once</td><td>none</td><td>none</td><td>the same</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
@@ -146,12 +147,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">9.0, 9.1, 9.2, one form. <b>No colour screen carries this organism yet:</b> none of <code class="kit-mono">design/*.html</code> holds it, and the copy on this page is from the grey screens in <code class="kit-mono">wireframes/</code> (the <code class="kit-mono">wf-legal</code> family, here 9.1). The grey screens, by node:</p>
+        <p class="kit-note">3 of the 40 pages, measured in a browser at Stage 12 Step 5: 3 screens linked below. One form: <code class="kit-mono">.legal-title</code> 3, <code class="kit-mono">.legal-meta</code> 3, <code class="kit-mono">.legal-prose</code> 6, <code class="kit-mono">.legal-related</code> 3, <code class="kit-mono">.legal-body</code> 3. The copy on this page is from the grey 9.1 (the <code class="kit-mono">wf-legal</code> family).</p>
         <div class="kit-where">
-          <span>9.0 Privacy policy (wireframes/privacy.html)</span>
-          <span>9.1 Terms of service (wireframes/terms.html)</span>
-          <span>9.2 Security and GDPR (wireframes/security.html)</span>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../privacy.html">9.0 Privacy Policy</a>
+          <a href="../terms.html">9.1 Terms of Service</a>
+          <a href="../security.html">9.2 Security and GDPR</a>
         </div>
       </section>
     </div>
@@ -192,7 +192,7 @@
           <tr><td></td><td><b>no axes</b></td><td>One form: 9.0, 9.1 and 9.2 (inventory, Level 3). Everything that varies is the content</td></tr>
           <tr><td>width</td><td>stacked below a 46rem place; rail beside the prose from it</td><td>The place is the public column. In the 45rem column it is 676px, so the rail never shows there; 9.x takes it in the wide column</td></tr>
         </tbody></table></div>
-        <p class="kit-note"><b>No crumb of its own.</b> Until Stage 12 Step 1 the organism carried a <code>.legal-crumb</code> zone, which did the <a href="breadcrumb.html">breadcrumb</a>'s job in the same 12px and the same two inks with different rules. Backlog B-10 closed it: the zone was removed and 9.x wears <code>.breadcrumb</code>, one class for one job.</p>
+        <p class="kit-note"><b>No crumb of its own.</b> Until Stage 12 Step 1 the organism carried a <code>.legal-crumb</code> zone, which did the <a href="breadcrumb.html">breadcrumb</a>'s job in the same 12px and the same two inks with different rules. Backlog B-10 closed it: the zone was removed and 9.x wears <code>.breadcrumb</code>, one class for one job. <b>The screen places it in the frame,</b> between <code>.public-bar</code> and <code>.public-main</code>, not inside this document's column: there the crumb, the title and the brand share one left edge, and the full chain holds at 360 (Stage 12 Step 4, rollout Q-33; see <a href="breadcrumb.html">Breadcrumb</a>, When).</p>
       </section>
 
       <section class="kit-sec" id="tokens">
@@ -220,8 +220,9 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;!-- the way back is the breadcrumb molecule, placed by the screen, not a zone here --&gt;
-&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt; &lt;span class="bc-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt; &lt;span&gt;Legal&lt;/span&gt; &lt;span class="bc-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt; &lt;span aria-current="page"&gt;Terms of Service&lt;/span&gt;&lt;/nav&gt;
+          <pre class="kit-pre">&lt;!-- the way back is the breadcrumb molecule, placed by the screen in the frame:
+     after &lt;header class="public-bar"&gt;, before &lt;main class="public-main public-main--wide"&gt; --&gt;
+&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt; &lt;span class="bc-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt; &lt;span aria-current="page"&gt;Terms of Service&lt;/span&gt;&lt;/nav&gt;
 &lt;header&gt;
   &lt;h1 class="legal-title"&gt;Terms of Service&lt;/h1&gt;
   &lt;p class="legal-meta"&gt;Last updated 19 July 2026&lt;/p&gt;
@@ -247,6 +248,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: no colour screen carries this organism.</td><td><code>design/kit/docs/census.md</code></td></tr>
+          <tr><td>2026-12-04</td><td>Stage 12 Step 4: the breadcrumb's place on 9.x written down, in the frame between the public bar and the main, not in the column (the owner, Q-33); Copy this shows it</td><td><code>design/kit/docs/rollout.md</code>, Q-33</td></tr>
           <tr><td>2026-12-02</td><td>Stage 12 Step 1: the crumb zone was removed, and 9.x wears the breadcrumb molecule (B-10); the title zone <code>.legal-title</code> was added, reading the 6.4 title step <code>--type-2xl</code>, no new value (B-21)</td><td><code>design/kit/docs/backlog.md</code>, B-10 and B-21</td></tr>
           <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 3 round 3: the crumb link's ink fades on <code>--dur-fast</code> and <code>--ease-standard</code>, new (it changed at once); a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. New <code>.legal-body</code> wrapper around the opening, the contents and the prose; from a 46rem place the contents are a sticky 13rem rail on the left (backlog B-27). The prose reads <code>--container-text</code> (52ch). The 820 step on the prose is gone</td><td><code>design/kit/docs/responsive.md</code></td></tr>

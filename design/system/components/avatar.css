@@ -1,7 +1,10 @@
 /* design/system/components/avatar.css - level 1, atom.
    Reads: --bg-raised, --line-control (.avatar), --line-hairline (.acct-id-avatar)
    Page:  design/kit/avatar.html
-   Stands on: 28 screens: the app bar on 27, plus the identity block on 7.0.
+   Stands on: 27 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5,
+          3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its
+          generating state, 6.5, 7.0, 7.1, 7.2, 7.3, 8.0. The app bar on each of the 27 (.avatar
+          27), plus the identity block (.acct-id-avatar 1, on 7.0).
 
    IT READS AT 28px AND IS HIT AT 44, through a transparent overlay. The visual and the target may
    differ, and where they do the component says so rather than leaving a 28px target.

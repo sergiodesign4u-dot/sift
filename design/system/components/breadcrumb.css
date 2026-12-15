@@ -2,9 +2,14 @@
    Reads: --line-hairline, --text-primary, --text-secondary, --size-target, --space-2, --gutter-page,
           --dur-fast, --ease-standard
    Page:  design/kit/breadcrumb.html
-   Stands on: 9 screens (inventory); in colour 3.2 and the four 4.0 states. Since Stage 12 Step 1
-   also 9.0, 9.1, 9.2 (grey), which wore a .legal-crumb of their own until backlog B-10 removed it:
-   12 screens. The links inside are plain anchors styled by this file, not the atom .link.
+   Stands on: 12 pages (measured at Stage 12 Step 5): 3.2, 3.3, 3.6, 4.0 with its loading and error
+          states, 4.1, 5.0, 5.1, 9.0, 9.1, 9.2. 12 breadcrumbs. 9.0, 9.1 and 9.2 wore a .legal-crumb
+          of their own until backlog B-10 removed it. The links inside are plain anchors styled by
+          this file, not the atom .link.
+   WHERE IT STANDS (Stage 12 Step 4, the owner, rollout Q-33): in the frame, right under the bar
+   and before the main (.appmain on 3.2 and 4.0, .public-main on 9.x), never inside a column. Its
+   gutter and its narrow form are both the frame's: in a 328px column at 360 the chain collapses
+   and its text stands 16px right of the title.
 
    The way back, one line, never the way forward. The bar carries no vertical padding of its own:
    the link inside it is the target and it is 44px, so the bar is exactly as tall as the thing you
@@ -23,6 +28,11 @@
    only a narrower window collapses. The query reads the frame (.app), where the bar stands. The
    separators are spans (.bc-sep, aria-hidden), so the form can hide them; the parent is the third
    child from the end in every chain the product has (link, separator, current page).
+   .bc-sep HAS ITS RULE (Stage 12 Step 5, census list 3, the owner). The ink of the separators and
+   the current page was one rule on every span in the crumb, so .bc-sep, worn on all 12 crumbs, was
+   named only in this comment, and the contract gate read the comment as a declaration. The rule
+   now names its two parts; the census counted 26 spans in the 12 crumbs, every one of them a
+   separator or the current page, so no pixel moves.
    MOTION (Stage 11 Step 3, round 2): RESPONSE, R18 hover. The link's ink fades over --dur-fast,
    the same answer as the muted link atom. Until Stage 11 it changed at once, a gap of the census.
    No em dash anywhere in this file.
@@ -31,7 +41,7 @@
 .breadcrumb { display: flex; align-items: center; gap: var(--space-2); font-size: 0.75rem; color: var(--text-secondary); padding: 0 calc(var(--frame-inset, 0px) + var(--gutter-page)); border-bottom: 1px solid var(--line-hairline); }
 .breadcrumb a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
 .breadcrumb a:hover { color: var(--text-primary); }
-.breadcrumb span { color: var(--text-secondary); }
+.breadcrumb .bc-sep, .breadcrumb [aria-current] { color: var(--text-secondary); }
 
 /* threshold 22.5rem, the 360 frame itself: below it the chain becomes a back chevron plus the parent */
 @container (width < 22.5rem) {

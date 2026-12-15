@@ -1,9 +1,10 @@
 /* design/system/components/public-doc.css - level 3, organism.
    Reads: --line-hairline, --bg-surface, --text-primary, --text-secondary, --font-mono, --radius-md, --space-*, --type-*, --weight-*, --leading-*, --tracking-*, --container-text
    Page:  design/kit/public-doc.html
-   Stands on: 6.4 Shared brief, design/shared-brief.html; .public-main and .public-eyebrow also on
-   0.0 Home. One form: eyebrow, H1, lede, meta, key
-   takeaways, rationale, themes, citations, sources, method.
+   Stands on: 1 page (measured at Stage 12 Step 5): 6.4. Shared brief, design/shared-brief.html, 1
+          .pub-h1; .public-main (13 occurrences) and .public-eyebrow (2) are shared parts, also on
+          0.0 Home. One form: eyebrow, H1, lede, meta, key takeaways, rationale, themes, citations,
+          sources, method.
 
    The same language at a completely different density: no app chrome, no actions, one column of
    reading. The accent appears here on the citation markers (atom .cite) and nowhere else: on a

@@ -3,7 +3,7 @@
           --type-base, --type-xs, --type-2xs, --weight-medium, --space-2, --space-3, --space-4,
           --space-6, --size-target, --dur-fast, --ease-standard
    Page:  design/kit/theme-card.html
-   Stands on: 2.0 Synthesis, 6 rows. Canonical, owner 2.0.
+   Stands on: 1 page (measured at Stage 12 Step 5): 2.0. 6 rows (.theme 6). Canonical, owner 2.0.
    Contains: .check, .rank, .conf and .badge-low, which are atoms with their own files.
 
    The ranked row, and the signature row of the product: the component the whole visual language

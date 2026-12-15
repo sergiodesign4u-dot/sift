@@ -3,7 +3,10 @@
           --size-bar, --size-target, --type-sm, --weight-strong, --space-3, --space-5, --space-6,
           --space-8, --radius-md, --dur-fast, --ease-standard
    Page:  design/kit/app-header.html
-   Stands on: 27 screens, canonical global 0.1 (inventory). In colour, 20 of them.
+   Stands on: 27 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5,
+          3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its
+          generating state, 6.5, 7.0, 7.1, 7.2, 7.3, 8.0. 27 bars (.appbar 27), canonical global
+          0.1.
    Contains: .avatar, an atom with its own file (avatar.css).
 
    The top bar of every signed-in screen: the brand, the three sections, the account. Three

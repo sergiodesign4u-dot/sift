@@ -2,8 +2,9 @@
    Reads: --text-secondary, --text-primary, --space-2, --space-5, --size-target, --dur-fast,
           --ease-standard
    Page:  design/kit/field-label.html
-   Stands on: 6 screens. 14 labels: plain 12, with a trailing link 1 (1.1 log in and its two error
-   states, .field-label-link), visually hidden 4.
+   Stands on: 9 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
+          with its expired state, 6.1, 6.2, 7.3. 21 labels, 3 label rows with the trailing link
+          (.field-label-link, 3), on 1.1 and its two error states.
 
    Three content forms and no other axis. The trailing-link form stands EXACTLY ONCE in the whole
    product, on the login screen ("Forgot?"), and it is kept as a variant rather than moved to

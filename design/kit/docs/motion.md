@@ -314,7 +314,7 @@ the full level from `inventory.md` and closed by N = M + K.
 | Checkbox | hover, checked, disabled | R6, R7 | hover: `border-color`; check: `background-color`, `border-color`, and the tick by `opacity` 0 to 1, **new**: the tick is drawn at rest and hidden, so it fades with the fill instead of popping at the first frame | moves |
 | Filter chip | hover, on, disabled | R8, R9 | `color`, `border-color`, `background-color`, and the count's `color`, **new**: it snapped on "on" while the chip faded | moves |
 | Citation marker | hover (linked form) | R10 | `background-color`, `color`. The static index is a mark | moves |
-| Inline text link | hover | R11 | muted and text action: `color`. The plain underline appears at once: a yes-or-no mark, a fade on it reads as lag. Was 0 before the stage | moves |
+| Inline text link | hover | R11 | text action: `color`. The plain link is underlined at rest since Stage 12 Step 5 (R12-7) and does not change on hover; the muted form was removed then (census list 3). Was 0 before the stage | moves |
 | List row link | hover | R12 | `background-color`; was 120 ms | moves |
 | Skeleton bar | the loop | S1, S3 | STATUS: the curve moved off the `--ease` alias to `--ease-standard`, the same curve; period and curve are Step 5; still under reduce since Step 2 | moves |
 | Drag handle | the cursor only | none | a cursor does not animate; the dragging state is A11-11 in the backlog | does not move: no animatable state |
@@ -574,7 +574,7 @@ Durations do not change with width: the 360 and 1280 columns are equal on every 
 | `legal-crumb a` (removed at Stage 12 Step 1, B-10: 9.x wears `.breadcrumb`) | color | 2 | 120ms | 1ms |
 | `legal-toc a` | color | 3 | 120ms | 1ms |
 | `link--action` | color | 5 | 120ms | 1ms |
-| `link--muted` | color | 4 | 120ms | 1ms |
+| `link--muted` (removed at Stage 12 Step 5, census list 3: worn by no page) | color | 4 | 120ms | 1ms |
 | `navtabs a` | color | 26 | 120ms | 1ms |
 | `navtabs a.active` | color | 24 | 120ms | 1ms |
 | `selbar` | opacity, transform, display | 5 | 240ms | 1ms |

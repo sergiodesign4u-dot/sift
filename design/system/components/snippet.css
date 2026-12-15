@@ -1,8 +1,9 @@
 /* design/system/components/snippet.css - level 2, molecule.
-   Reads: --line-hairline, --bg-hover, --bg-raised, --text-primary, --text-secondary, --font-mono,
-          --type-sm, --type-2xs, --space-3, --space-4, --container-text, --radius-sm, --dur-fast, --ease-standard
+   Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --font-mono,
+          --type-sm, --type-2xs, --space-3, --space-4, --container-text, --dur-fast, --ease-standard
    Page:  design/kit/snippet.html
-   Stands on: 4.0 Theme detail and 4.1 low signal, 12 snippets. Canonical, owner 4.0.
+   Stands on: 2 pages (measured at Stage 12 Step 5): 4.0, 4.1. 12 snippets (.snippet 12,
+          .snippet-quote 12, .snippet-meta 12). Canonical, owner 4.0.
    Contains: .cite, the static citation index, an atom in components/citation.css.
 
    The customer's words at reading size and in primary ink; everything about the words is
@@ -10,9 +11,10 @@
    product's. The whole snippet is the link to the item in context (5.0), so the strip is the
    target and the hover lifts the whole of it.
 
-   Redacted: PII is scrubbed by default and the product says so where it happened, rather than
-   silently showing a gap. .redacted takes its appearance from its nearest relative, the mono
-   meta line of the same snippet, on the raised surface.
+   NO REDACTED MARK (Stage 12 Step 5, the owner, backlog B-06). PII is scrubbed by default and the
+   product says so where it happened, rather than silently showing a gap; 5.1 says it with a notice
+   and a reason line, as its grey draws it. The .redacted mark in the meta line was worn by no page,
+   and B-06 set the condition at Stage 08: if 5.1 keeps the notice, the mark is deleted. Deleted.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2): a CONTAINER. The quote stops at --container-text
    (52ch, about 70 characters) and wraps; until Stage 10 it read --measure-prose, 92ch. No query.
    MOTION (Stage 11 Step 3, round 2): RESPONSE, R15 hover. The ground fades over --dur-fast (was
@@ -25,5 +27,3 @@
 .snippet:hover { background: var(--bg-hover); }
 .snippet-quote { font-size: var(--type-sm); color: var(--text-primary); line-height: 1.65; max-width: var(--container-text); }
 .snippet-meta { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-3); }
-
-.redacted { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); background: var(--bg-raised); border-radius: var(--radius-sm); padding: 0 0.3125rem; }

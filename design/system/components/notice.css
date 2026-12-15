@@ -3,10 +3,11 @@
           --line-hairline, --line-control, --line-warning-strong, --line-danger, --radius-md,
           --space-5, --space-6, --type-xs, --leading-body, --weight-medium, --container-text
    Page:  design/kit/notice.html
-   Stands on: 3.5, 4.1, 6.2, 3.2, 7.3, 5.1, 2.3. 7 occurrences: information 5, warning 1, error 1.
-   Since Stage 12 Step 1 the error tone also on 3.3 ("Authorization failed", backlog B-04) and
-   inside the auth card as the form-level message of the 1.1 and 1.2 error states (B-19); the
-   auth card is --bg-surface, not raised, so R5 holds.
+   Stands on: 9 pages (measured at Stage 12 Step 5): the SSO state of 1.1, the expired state of 1.2,
+          3.2, 3.3, 3.5, 4.1, 5.1, 6.2, 8.2. 9 notices: 4 warning (.notice--warn), 3 error
+          (.notice--error), the other 2 information. The error tone stands on 3.3 ("Authorization
+          failed", backlog B-04) and inside the auth card as the form-level message of the 1.1 and
+          1.2 error states (B-19); the auth card is --bg-surface, not raised, so R5 holds.
 
    Notice band. Three tones, and the tone is the claim: information is neutral, warning is
    amber, error is red and reserved for a failure that blocks or destroys. A recoverable run
@@ -19,6 +20,9 @@
    (52ch of its own 12.5px face) and its text wraps inside; it had no measure, and at a 1440
    window the warning on 4.1 ran 122 characters a line (B-25). Below the measure, as at 360, the
    band fills its place exactly as before. No query.
+   ANNOUNCED (Stage 12 Step 5, the owner, backlog R12-4): a .notice--error carries role="alert",
+   so a screen reader says the failure when the page shows it; the warning and information tones
+   carry no role and are read in place. A markup rule, no style.
    No em dash anywhere in this file.
 */
 

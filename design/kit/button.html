@@ -240,19 +240,36 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Every screen of the product: 67 filled, 33 outlined, 4 bare, 13 icon-only, 11 large across the 38
-          wireframes. The ones already in colour:</p>
+        <p class="kit-note">34 pages, measured in a browser at Stage 12 Step 5: 0.0, 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 2.0, 2.1, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5, 3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its generating state, 6.5, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2. 37 filled (<code class="kit-mono">.btn</code>), 42 outlined (<code class="kit-mono">.btn--ghost</code>), 2 bare (<code class="kit-mono">.btn--bare</code>), 7 icon-only (<code class="kit-mono">.btn--icon</code>), 6 large (<code class="kit-mono">.btn--lg</code>). The screens:</p>
         <div class="kit-where">
           <a href="../index.html">0.0 Home</a>
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
           <a href="../synthesis.html">2.0 Synthesis</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
+          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
           <a href="../sources.html">3.0 Sources</a>
           <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
+          <a href="../sources-empty.html">3.4 Sources, empty</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../sources-manage.html">3.6 Source: manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
+          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
+          <a href="../evidence.html">5.0 Evidence</a>
+          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
           <a href="../briefs.html">6.0 Briefs</a>
           <a href="../build-brief.html">6.1 Build brief</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
           <a href="../share-link.html">6.3 Share link</a>
+          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../account-plan.html">7.1 Plan and limits</a>
           <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../404.html">8.0 Not found</a>
+          <a href="../500.html">8.1 Server error</a>
+          <a href="../maintenance.html">8.2 Maintenance</a>
         </div>
       </section>
     </div>
@@ -344,6 +361,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 34 pages, measured in a browser. Corrected: the wireframe count and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>Limits, R1: on 1.2 Reset the count is per step card, as on 0.0 it is per section (the owner, Stage 12 Step 4, Q-21)</td><td><code>design/kit/docs/rollout.md</code>, Q-21</td></tr>
           <tr><td>2026-12-02</td><td>Limits: a destructive action that is itself the confirm is the plain filled button; no danger tone on a button (S6-2, decided with B-08 at Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, S6-2</td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>

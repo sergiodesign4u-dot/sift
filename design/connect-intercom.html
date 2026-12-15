@@ -10,16 +10,16 @@
 <script src="_theme.js"></script>
 </head>
 <!--
-  3.3 Intercom connect. COLOUR COPY of wireframes/connect-intercom.html. Stage 12, batch 1.
+  3.3 Intercom connect. COLOUR COPY of wireframes/connect-intercom.html. Stage 12, batch 1, rebuilt at Step 5.
 
   The page is the state the grey draws: the authorization-failed notice above the authorize panel
-  (sources.md lists authorize, auth-failed, then sync loading; one grey page, so one colour page).
-  Decided as the contract says: the notice is .notice--error (backlog B-04, notice.html Limits);
-  the frame is the .panel component with its title inside (.panel-t); the scope list is the
-  one-off .src-scopes with the i-check mark from the sprite; "Try again" leads where the grey
-  leads, to synthesis-loading.html. The wireframe's placeholder squares become the tick, which is
-  the owner's decision recorded in one-off.css. Header tabs and bottom tabs: Sources is current.
-  No step indicator: the grey does not draw one. Text from microcopy.md, section 3 (Intercom 3.3).
+  (one grey page, so one colour page). Decided as the contract says: the notice is .notice--error
+  and carries role="alert" (backlog R12-4); the brand mark and the four bottom-tab glyphs carry
+  aria-hidden="true" (R12-5, the shell as it stands in kit/shell.html); the frame is the .panel
+  with its title inside; the scope list is .src-scopes with the i-check mark; "Try again" leads
+  where the grey leads, to synthesis-loading.html. The shell is the app shell with Sources current
+  in the header tabs and the bottom tabs. No step indicator: the grey does not draw one. Text from
+  microcopy.md, section 3 (Intercom 3.3) and section A. No em dash anywhere.
 -->
 <body>
 
@@ -31,7 +31,7 @@
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5.5h18l-7 8v5l-4 2v-7z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 3v18"/><path d="M6 4h12l-2.5 4L18 12H6"/></symbol>
   <symbol id="i-evidence" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 10.5h7M8.5 13h4"/></symbol>
-
+  <!-- added at Step 3 for the components that had never been in colour -->
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.2M12 17.1v.1"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -39,6 +39,7 @@
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
 <div class="ds-shell">
@@ -49,7 +50,7 @@
       <div class="app">
 
         <header class="appbar">
-          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
           <nav class="navtabs" aria-label="Sections">
             <a href="synthesis.html">Synthesis</a>
             <a href="sources.html" class="active" aria-current="page">Sources</a>
@@ -67,7 +68,7 @@
             <p class="sub">Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in.</p>
           </header>
 
-          <div class="notice notice--error">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
+          <div class="notice notice--error" role="alert">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
 
           <section class="panel">
             <h2 class="panel-t">Authorize Sift</h2>
@@ -88,10 +89,10 @@
         <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
 
         <nav class="bottomtabs" aria-label="Sections">
-          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-signal"></use></svg></span>Synthesis</a>
-          <a href="sources.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-source"></use></svg></span>Sources</a>
-          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-brief"></use></svg></span>Briefs</a>
-          <a href="account.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-user"></use></svg></span>Account</a>
+          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+          <a href="sources.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+          <a href="account.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
         </nav>
 
       </div>

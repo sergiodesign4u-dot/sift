@@ -51,10 +51,10 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-signal"></use></svg></span>Synthesis</a>
-        <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>Sources</a>
-        <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-brief"></use></svg></span>Briefs</a>
-        <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"></use></svg></span>Account</a>
+        <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+        <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+        <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+        <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
         <p class="kit-hero-note">Live. The four tabs; the bar itself is drawn only below 600px</p>
       </div>
       <p class="kit-note"><b>What stands here is the tabs, not the bar.</b> <code class="kit-mono">.bottomtabs</code> is <code class="kit-mono">display: none</code> from 37.5rem (600px) by its own rule, and this page is wider than that, so the four <code class="kit-mono">.btab</code> links sit on the hero's own row, with the hero's 12px gap, which the bar does not have. The bar with its hairline, its surface ground and its sticky bottom edge is under <a href="#forms">Other forms</a> and appears when the window is narrowed below 600. In place: <a href="../synthesis.html">2.0 Synthesis</a> at 360, or the frame on <a href="screen-shell.html">Screen shell</a>.</p>
@@ -67,11 +67,11 @@
             <thead><tr><th>Part</th><th>State</th><th>Bottom tabs</th></tr></thead>
             <tbody>
               <tr><th rowspan="3">Tab<code>.btab</code></th><td class="kit-st">Rest</td>
-                <td><div class="kit-cell-fixed"><a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>Sources</a></div></td></tr>
+                <td><div class="kit-cell-fixed"><a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a></div></td></tr>
               <tr><td class="kit-st">Focus</td>
-                <td><div class="kit-cell-fixed"><a href="#" class="btab" data-kit-st="focus"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>Sources</a></div></td></tr>
+                <td><div class="kit-cell-fixed"><a href="#" class="btab" data-kit-st="focus"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a></div></td></tr>
               <tr class="kit-group-end"><td class="kit-st">Current<code>.active</code></td>
-                <td><div class="kit-cell-fixed"><a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>Sources</a></div></td></tr>
+                <td><div class="kit-cell-fixed"><a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a></div></td></tr>
 
               <tr><th>Bar<code>.bottomtabs</code></th><td class="kit-st">Below 37.5rem</td>
                 <td><p class="kit-cell-none">Not drawn here. It is a viewport rule, not a state: the page is wider than 600 and the rule cannot be forced in a cell without a class the product does not carry. See Other forms, and narrow the window.</p></td></tr>
@@ -86,10 +86,10 @@
           <div>
             <div class="kit-form-c">
               <nav class="bottomtabs u-full" aria-label="Sections">
-                <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-signal"></use></svg></span>Synthesis</a>
-                <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>Sources</a>
-                <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-brief"></use></svg></span>Briefs</a>
-                <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"></use></svg></span>Account</a>
+                <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+                <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+                <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+                <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
               </nav>
             </div>
             <div class="kit-form-t">The bar, below 37.5rem</div>
@@ -137,19 +137,19 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-signal"></use></svg></span>Synthesis</a>
-              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>Sources</a>
-              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-brief"></use></svg></span>Briefs</a>
-              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"></use></svg></span>Account</a>
+              <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Four destinations, on every screen</div>
               <div class="kit-dd-d">Synthesis, Sources, Briefs, Account, in that order: one form of the bar, whatever the screen.</div></div>
           </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
-              <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-signal"></use></svg></span>Synthesis</a>
-              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-brief"></use></svg></span>Briefs</a>
-              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"></use></svg></span>Account</a>
+              <a href="#" class="btab active" aria-current="page"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+              <a href="#" class="btab"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A bar that changes with the screen</div>
               <div class="kit-dd-d">The inventory gives the bar one form and four destinations. The set is fixed; only the current tab moves.</div></div>
@@ -160,29 +160,32 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">27 screens in the inventory, canonical global 0.1, injected into the grey layer by <code class="kit-mono">wireframes/_nav.js</code>; in grey only: 3.3, 3.6, 5.0, 5.1, 7.1, 7.3, 8.0. The 20 already in colour, where it shows at 360:</p>
+        <p class="kit-note">27 of the 40 pages, measured in a browser at Stage 12 Step 5: 24 screens linked below, plus the loading and error states of 4.0 and the generating state of 6.3. 27 <code class="kit-mono">.bottomtabs</code> with 108 <code class="kit-mono">.btab</code>, canonical global 0.1, where it shows at 360.</p>
         <div class="kit-where">
           <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../synthesis-empty.html">2.1 Synthesis empty</a>
-          <a href="../synthesis-loading.html">2.2 Synthesizing</a>
-          <a href="../synthesis-error.html">2.3 Synthesis error</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis, loading</a>
+          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
           <a href="../sources.html">3.0 Sources</a>
           <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../sources-empty.html">3.4 No sources</a>
-          <a href="../sources-sync-error.html">3.5 Sync error</a>
+          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
+          <a href="../sources-empty.html">3.4 Sources, empty</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../sources-manage.html">3.6 Source: manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Low signal</a>
-          <a href="../theme-loading.html">4.0 loading</a>
-          <a href="../theme-error.html">4.0 error</a>
+          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
+          <a href="../evidence.html">5.0 Evidence</a>
+          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
           <a href="../briefs.html">6.0 Briefs</a>
-          <a href="../briefs-empty.html">6.5 No briefs</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Thin warning</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
           <a href="../share-link.html">6.3 Share link</a>
-          <a href="../share-link-loading.html">6.3 generating</a>
+          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
           <a href="../account.html">7.0 Account</a>
+          <a href="../account-plan.html">7.1 Plan and limits</a>
           <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../404.html">8.0 Not found</a>
         </div>
       </section>
     </div>
@@ -207,10 +210,10 @@
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
           <tr><td>viewport</td><td>a sticky bar below 37.5rem &middot; not drawn from it</td><td>The bar and the header tabs are one navigation in two widths, swapped at <code>--bp-shell-wide</code>, the one breakpoint of the product (Stage 10 Step 3; reason on <a href="responsive.html#points">Responsive</a>). Until Stage 10 the swap was at 820px with no reason stated</td></tr>
-          <tr><td>current tab</td><td>Synthesis 8 &middot; Sources 4 &middot; Briefs 6 &middot; Account 2, across the 20 colour screens</td><td>Chosen by the section the screen belongs to. On the account screens this bar has a current tab and the header has none</td></tr>
+          <tr><td>current tab</td><td>Synthesis 10 &middot; Sources 6 &middot; Briefs 6 &middot; Account 4 &middot; none 1 (8.0), across the 27 pages that carry it (measured, Stage 12 Step 5)</td><td>Chosen by the section the screen belongs to. On the account screens this bar has a current tab and the header has none</td></tr>
           <tr><td>state, per tab</td><td>rest &middot; focus-visible &middot; current</td><td>The inventory names rest and active; focus-visible is the ring from base.css on every link</td></tr>
         </tbody></table></div>
-        <p class="kit-note">The counts are read from the markup of <code class="kit-mono">design/*.html</code>, and they agree with the census: 80 tabs at 360, 60 at rest and 20 current (<code class="kit-mono">design/kit/docs/census.md</code>). <b>Height:</b> 54px measured in the kit at Stage 07, against 29px in the grey layer (inventory, Finding 3). The body line height in <code class="kit-mono">base.css</code> is 1.5 again, as in <code class="kit-mono">kit.css</code>, so the label line no longer differs from <code class="kit-mono">kit.css</code>; the height on the system itself is not measured here [?].</p>
+        <p class="kit-note">The counts are read from the markup of <code class="kit-mono">design/*.html</code>, and they agree with the census (the third measurement, Stage 12 Step 5): 108 tabs at 360 on 27 pages, 82 at rest and 26 current (<code class="kit-mono">design/kit/docs/census.md</code>). <b>Height:</b> 54px measured in the kit at Stage 07, against 29px in the grey layer (inventory, Finding 3). The body line height in <code class="kit-mono">base.css</code> is 1.5 again, as in <code class="kit-mono">kit.css</code>, so the label line no longer differs from <code class="kit-mono">kit.css</code>; the height on the system itself is not measured here [?].</p>
       </section>
 
       <section class="kit-sec" id="tokens">
@@ -239,10 +242,10 @@
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;nav class="bottomtabs" aria-label="Sections"&gt;
-  &lt;a href="synthesis.html" class="btab active" aria-current="page"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic"&gt;&lt;use href="#i-signal"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Synthesis&lt;/a&gt;
-  &lt;a href="sources.html" class="btab"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic"&gt;&lt;use href="#i-source"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Sources&lt;/a&gt;
-  &lt;a href="briefs.html" class="btab"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic"&gt;&lt;use href="#i-brief"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Briefs&lt;/a&gt;
-  &lt;a href="account.html" class="btab"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic"&gt;&lt;use href="#i-user"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Account&lt;/a&gt;
+  &lt;a href="synthesis.html" class="btab active" aria-current="page"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic" aria-hidden="true"&gt;&lt;use href="#i-signal"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Synthesis&lt;/a&gt;
+  &lt;a href="sources.html" class="btab"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic" aria-hidden="true"&gt;&lt;use href="#i-source"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Sources&lt;/a&gt;
+  &lt;a href="briefs.html" class="btab"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic" aria-hidden="true"&gt;&lt;use href="#i-brief"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Briefs&lt;/a&gt;
+  &lt;a href="account.html" class="btab"&gt;&lt;span class="ico"&gt;&lt;svg viewBox="0 0 24 24" class="ic" aria-hidden="true"&gt;&lt;use href="#i-user"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;Account&lt;/a&gt;
 &lt;/nav&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/bottom-tabs.css</code>, imported in the organisms group of <code class="kit-mono">design/system/index.css</code>. The <code class="kit-mono">.ic</code> base rule (stroke, no fill) now lives in <code class="kit-mono">design/system/base.css</code>, and the glyphs on this page draw from it with no inline style. On the four 2.0 screens the current tab carries <code class="kit-mono">.active</code> without <code class="kit-mono">aria-current</code>, and the nav is labelled "Primary" rather than "Sections" [?].</p>
@@ -254,6 +257,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>The four glyphs carry aria-hidden="true": each stands beside its word (R12-5, the owner at Stage 12 Step 5). Markup on this page updated; nothing seen moves</td><td><code>design/kit/docs/backlog.md</code>, R12-5</td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 27 pages, measured in a browser. Corrected: the list of screens still in grey only (all are in colour). The current-tab counts in the matrix are the earlier 20-screen reading, not recounted here.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R8 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>
           <tr><td>2026-11-21</td><td><code>--text-accent</code> is accepted as a role. The body line height is 1.5 again, as in <code>kit.css</code>, and the <code>.ic</code> base rule now lives in <code>base.css</code></td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/bottom-tabs.css</code>, on semantic roles, and this page in the card format. The current tab reads <code>--text-accent</code>, pending the owner</td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>

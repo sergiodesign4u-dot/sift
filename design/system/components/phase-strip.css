@@ -2,7 +2,9 @@
    Reads: --line-hairline, --line-control, --step-current-line, --bg-raised, --text-primary,
           --text-secondary, --font-mono, --type-3xs, --space-3, --radius-pill
    Page:  design/kit/phase-strip.html
-   Stands on: 2.1, 2.2, 3.2, 3.3, 6.1, 6.2 (inventory). Not interactive.
+   Stands on: 7 pages (measured at Stage 12 Step 5): 2.1, 2.2, 3.2, 6.1, 6.2, 6.3 with its
+          generating state. 7 strips (.steps 7), 21 steps (.step 21), 14 separators (.step-sep). 3.3
+          carries none. Not interactive.
 
    The phases of a process, named before the user commits. The As-Is barrier is that ingestion is
    a black box, and this is the answer in visual form. It never takes the accent: a phase is

@@ -1,7 +1,8 @@
 /* design/system/components/cardrow.css - level 1, atom.
    Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --type-sm, --type-xs, --weight-medium, --space-1, --dur-fast, --ease-standard
    Page:  design/kit/cardrow.html
-   Stands on: 7.0 Account. 3 occurrences, and the rollout needs it.
+   Stands on: 1 page (measured at Stage 12 Step 5): 7.0. 3 rows (.cardrow 3, with .cardrow-t 3 and
+          .cardrow-d 3).
 
    A row that IS the link: the whole strip is the target, not a word inside it. It is kept apart
    from the six other row-shaped components in this product because its zone set is different, and

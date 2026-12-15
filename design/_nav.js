@@ -88,14 +88,14 @@ window.DESIGN_NAV = [
       { key: 'profile', label: 'profile (7.3)', file: 'account-profile.html' } ] },
   ]},
   { id: '8', title: 'System', screens: [
-    { key: '8.0', label: '404 not found', file: '404.html', state: 'grey', states: [ { key: 'base', label: '404', file: '404.html' } ] },
-    { key: '8.1', label: '500 server error', file: '500.html', state: 'grey', states: [ { key: 'base', label: '500', file: '500.html' } ] },
-    { key: '8.2', label: 'Maintenance (503)', file: 'maintenance.html', state: 'grey', states: [ { key: 'base', label: '503', file: 'maintenance.html' } ] },
+    { key: '8.0', label: '404 not found', file: '404.html', state: 'colour', states: [ { key: 'base', label: '404', file: '404.html' } ] },
+    { key: '8.1', label: '500 server error', file: '500.html', state: 'colour', states: [ { key: 'base', label: '500', file: '500.html' } ] },
+    { key: '8.2', label: 'Maintenance (503)', file: 'maintenance.html', state: 'colour', states: [ { key: 'base', label: '503', file: 'maintenance.html' } ] },
   ]},
   { id: '9', title: 'Content / legal', screens: [
-    { key: '9.0', label: 'Privacy policy', file: 'privacy.html', state: 'grey', states: [ { key: 'base', label: 'policy', file: 'privacy.html' } ] },
-    { key: '9.1', label: 'Terms of service', file: 'terms.html', state: 'grey', states: [ { key: 'base', label: 'terms', file: 'terms.html' } ] },
-    { key: '9.2', label: 'Security / GDPR', file: 'security.html', state: 'grey', states: [ { key: 'base', label: 'security', file: 'security.html' } ] },
+    { key: '9.0', label: 'Privacy policy', file: 'privacy.html', state: 'colour', states: [ { key: 'base', label: 'policy', file: 'privacy.html' } ] },
+    { key: '9.1', label: 'Terms of service', file: 'terms.html', state: 'colour', states: [ { key: 'base', label: 'terms', file: 'terms.html' } ] },
+    { key: '9.2', label: 'Security / GDPR', file: 'security.html', state: 'colour', states: [ { key: 'base', label: 'security', file: 'security.html' } ] },
   ]},
 ];
 

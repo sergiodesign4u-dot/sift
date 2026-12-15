@@ -3,38 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, follow">
 <title>Sift - 3.5 Sources, sync error (in colour)</title>
 <link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_panel.css">
 <script src="_theme.js"></script>
 </head>
 <!--
-  3.5 Sources with a failed sync. COLOUR COPY of wireframes/sources-sync-error.html.
+  3.5 Sources, sync error. COLOUR COPY of wireframes/sources-sync-error.html. A state of node 3.0.
+  Stage 12, Step 5 rebuild, assembled under the agent contract (design/kit/docs/rollout.md, section 4).
 
-  Amber and not red, and that is a decision the language makes explicit: red is reserved for a
-  failure that blocks or destroys. Here the previous import survives, every citation still
-  opens, and what is paused is new feedback arriving. Overstating a failure is the same defect
-  as understating one.
+  Rebuilt whole because the Stage 07 page was assembled before the contract existed and offered
+  "Connect" on an Intercom card while the same page shows Intercom failing. The grey 3.5 draws no
+  Intercom card in Available to connect, and neither does this page: Intercom is connected, so the
+  group holds the CSV card and the Zendesk card.
 
-  This copy owns the visual layer and nothing else. Structure, text and the set of states stay
-  the property of the grey original, which is frozen. Every class below comes from
-  design/system/index.css (until Stage 08 Step 8, design/kit/kit.css); there is no style on this page.
-
-  What the kit had to gain before this screen could be assembled, both added to kit.css,
-  kit.html and inventory.md first and used second:
-    .group-t   the heading that names a group inside a list (Connected, Available to connect).
-               The Step 2 census counted it inside its screens and never gave it a row.
-    .app       the screen shell. .appframe is the same organism with a border and a shadow, and
-               that is for a STAND, where a screen is an exhibit. This screen IS the page.
-
-  Class translation from the grey layer, all of it already declared in the kit:
-    src-status -> tag / tag--alert    src-manage -> btn--ghost     wf-btn -> btn
-    src-ic     -> iconslot--row       src-card-ic -> iconslot--card
-    wf-evi-group -> group-t           wf-rowalert -> rowalert      wf-notice -> notice
-
-  Links to screens that are still grey point back at wireframes/. That is the coverage map
-  telling the truth from inside the product, not a broken link.
+  Decisions, as the contract names them:
+    shell      from design/kit/shell.html, Sources current in the header tabs and the bottom tabs.
+    pattern    the grouped-list wrapper carries both groups (Connected, Available to connect); the
+               notice stands above it, outside the pattern, as in the grey main.
+    notice     the warning tone: a recoverable run failure is amber, not red (notice.html, When).
+               One notice on the screen (R4).
+    failed row Intercom carries the alert tag, the row alert in words and its own retry. Try again
+               is the one filled button of the screen (R1); Manage is the outline.
+    data       the failure data is named in the grey header comment: Intercom last reached 2 days
+               ago, 3,750 items, 2,910 Intercom, 840 CSV, 3 themes cite Intercom evidence.
+    text       the grey text. Section 3 of microcopy.md still carries the Step 1 edition of the
+               3.5 rows (h1 "Intercom sync failed", "Retry sync"); the grey and the 3.5 lines of
+               its Stage 04 reopened log agree with each other, so the grey text stands. Raised as
+               a divergence in the hand-in.
+    links      to design/ names only.
+  No em dash anywhere.
 -->
 <body>
 
@@ -54,6 +53,7 @@
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
 <div class="ds-shell">
@@ -64,7 +64,7 @@
       <div class="app">
 
         <header class="appbar">
-          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
           <nav class="navtabs" aria-label="Sections">
             <a href="synthesis.html">Synthesis</a>
             <a href="sources.html" class="active" aria-current="page">Sources</a>
@@ -76,17 +76,17 @@
 
         <main class="appmain">
           <header class="screenhead">
-          <div class="screenhead-row">
-            <div class="head-text">
-              <h1 class="h1">Sources</h1>
-              <p class="sub">Where your feedback comes from. Every source is scrubbed of personal details on the way in.</p>
+            <div class="screenhead-row">
+              <div class="head-text">
+                <h1 class="h1">Sources</h1>
+                <p class="sub">Where your feedback comes from. Every source is scrubbed of personal details on the way in.</p>
+              </div>
             </div>
-          </div>
-          <p class="scope">
-            <b>2</b> sources connected, <b>3,750</b> items in. Intercom was last reached
-            <b>2 days ago</b>, so nothing new has been added since then and today's ranking is
-            counted from the same corpus as two days ago.
-          </p>
+            <p class="scope">
+              <b>2</b> sources connected, <b>3,750</b> items in. Intercom was last reached
+              <b>2 days ago</b>, so nothing new has been added since then and today's ranking is
+              counted from the same corpus as two days ago.
+            </p>
           </header>
 
           <div class="notice notice--warn">Intercom sync failed. 3 themes cite Intercom evidence, including "Onboarding is confusing" and "Slow export on large accounts". Those citations still open, because the items already ingested are stored in Sift. What is paused is new feedback arriving.</div>
@@ -136,12 +136,6 @@
               </div>
               <div class="src-card">
                 <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic"><use href="#i-source"></use></svg></span>
-                <span class="src-card-name">Intercom</span>
-                <span class="src-card-d">Sift reads conversations, not contacts. New conversations arrive on their own once connected.</span>
-                <a class="btn--ghost" href="connect-intercom.html">Connect</a>
-              </div>
-              <div class="src-card">
-                <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic"><use href="#i-source"></use></svg></span>
                 <span class="src-card-name">Zendesk</span>
                 <span class="src-card-d">Sift will read tickets and their replies, the same way it reads Intercom conversations.</span>
                 <span class="src-card-note">Not connectable yet. Import your tickets as a CSV in the meantime.</span>
@@ -153,10 +147,10 @@
         <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
 
         <nav class="bottomtabs" aria-label="Sections">
-          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-signal"></use></svg></span>Synthesis</a>
-          <a href="sources.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-source"></use></svg></span>Sources</a>
-          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-brief"></use></svg></span>Briefs</a>
-          <a href="account.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-user"></use></svg></span>Account</a>
+          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+          <a href="sources.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+          <a href="account.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
         </nav>
 
       </div>

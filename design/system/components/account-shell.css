@@ -1,8 +1,14 @@
 /* design/system/components/account-shell.css - level 3, organism.
    Reads: --line-hairline, --bg-surface, --bg-page, --bg-action, --text-primary, --text-secondary, --font-mono, --radius-md, --radius-sm, --size-target, --space-*, --type-*, --weight-*, --tracking-caps, --dur-fast, --ease-standard
    Page:  design/kit/account-shell.html
-   Stands on: 7.0, 7.1, 7.2, 7.3. In colour: account.html (7.0) and account-data.html (7.2).
+   Stands on: 4 pages (measured at Stage 12 Step 5): 7.0, 7.1, 7.2, 7.3. 4 layouts (.acct-layout 4)
+          with 4 side navs (.acct-nav 4, 12 .acct-nav-link), 4 panels (.acct-panel), 1 identity
+          block (.acct-id 1, on 7.0; the Stage 07 7.2 carried a second, which its grey does not
+          draw, and the Step 5 rebuild dropped it).
    One form: side nav plus panel. Per nav item: rest, hover, current.
+   THE SECTION TITLE IS AN h2 (Stage 12 Step 5, the owner, backlog R12-3): <h2 class="acct-section-t">,
+   under the panel's h1, as microcopy.md types the lines. It was a div, so the panel had no heading
+   structure. The rule sets face, size, weight and both margins, so the element changes nothing seen.
 
    The nav sits above the panel and is a column first; it becomes a rail of 13rem (208px) beside
    the panel when the PLACE has room for both. BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 3): the

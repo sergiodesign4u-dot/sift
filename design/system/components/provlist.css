@@ -1,11 +1,10 @@
 /* design/system/components/provlist.css - level 2, molecule.
    Reads: --text-secondary, --text-primary, --line-hairline, --weight-strong, --space-1, --space-2, --space-5
    Page:  design/kit/provlist.html
-   Stands on: 5.0 Evidence source, 5.1 Evidence redacted, 3.6 Source detail in grey
-              (wireframes/evidence.html, evidence-redacted.html, sources-manage.html, class
-              wf-prov-list). In colour on 5.0 and 5.1 since Stage 09 Step 5; 3.6 waits for Stage 12.
-              Since Stage 12 Step 1 also 7.1 Plan and limits, the used-against-limit list
-              (backlog B-14), in the label-then-value form.
+   Stands on: 4 pages (measured at Stage 12 Step 5): 3.6, 5.0, 5.1, 7.1. 4 occurrences. 5.0 and 5.1
+          carry the prose line with a link and a citation index; 7.1 Plan and limits carries the
+          used-against-limit list (backlog B-14), in the label-then-value form. Grey source:
+          wireframes/evidence.html, evidence-redacted.html, sources-manage.html, class wf-prov-list.
    Contains: .cite, the static citation index, an atom in components/citation.css.
 
    Where one item came from, a line per fact. Promoted from the one-off wf-prov-list at Step 2

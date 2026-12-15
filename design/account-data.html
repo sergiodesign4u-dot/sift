@@ -3,22 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, follow">
 <title>Sift - 7.2 Data and privacy (in colour)</title>
 <link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_panel.css">
 <script src="_theme.js"></script>
 </head>
 <!--
-  7.2 Data and privacy. COLOUR COPY of wireframes/account-data.html.
+  7.2 Data and privacy. COLOUR COPY of wireframes/account-data.html. Stage 12, Step 5 rebuild
+  (one page, rebuilt to the contract; the Stage 07 file was replaced whole).
 
-  The screen where a compliance promise becomes a visible default. PII scrubbing is on, it says
-  so with a checked box rather than in a paragraph, and the row underneath says where the data
-  physically lives. Compliance is day one in this product, not a later page, and this is where
-  it is legible.
-
-  The two destructive-adjacent actions (export, delete) are outlined, never filled: the filled
-  button is the next move, and neither of these is one.
+  Assembled from the system, no style of its own. Decisions taken by this contract:
+  the shell comes from design/kit/shell.html and design/kit/account-shell.html. Active tab: none
+  in the header, Account in the bottom tabs. The brand mark and the bottom-tab glyphs carry
+  aria-hidden (R12-5). The section titles are h2 under the h1 (R12-3). The scrub row is a
+  label around the checkbox, so the whole strip is the target. The account nav carries no node
+  numbers (the owner, Step 3). The identity block is not drawn: the grey 7.2 has none. The row
+  text says "scrubbed on ingest" as the grey does; the 7.2 row in microcopy.md still says
+  "redacted" (a question to the parent). "Export data" and "Delete account" are ghost buttons in
+  their rows, "Save data settings" is the one filled button, closing the panel in .actionbar. The
+  delete confirm and the export busy form are states the system does not have yet and the grey
+  does not draw, so neither is drawn. The link to the Security and GDPR page is an inline link
+  in its sentence. Text from voice/docs/microcopy.md, section 7.
+  No em dash anywhere.
 -->
 <body>
 
@@ -38,6 +45,7 @@
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
 <div class="ds-shell">
@@ -48,7 +56,7 @@
       <div class="app">
 
         <header class="appbar">
-          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
           <nav class="navtabs" aria-label="Sections">
             <a href="synthesis.html">Synthesis</a>
             <a href="sources.html">Sources</a>
@@ -60,28 +68,20 @@
 
         <main class="appmain">
           <div class="main-head">
-            <h1 class="h1">Account</h1>
-            <p class="sub">Your plan, your data controls, and your profile for the Northwind workspace.</p>
-          </div>
-
-          <div class="acct-id">
-            <span class="acct-id-avatar" aria-hidden="true"></span>
-            <div>
-              <div class="acct-id-name">Alex Rivera</div>
-              <div class="acct-id-meta">alex@northwind.io &middot; Northwind workspace</div>
-            </div>
+            <h1 class="h1">Data and privacy</h1>
+            <p class="sub">How Sift handles the feedback you import, and the controls you have over your data.</p>
           </div>
 
           <div class="acct-layout">
             <nav class="acct-nav" aria-label="Account sections">
               <a class="acct-nav-home" href="account.html">Account</a>
               <a class="acct-nav-link" href="account-plan.html">Plan and limits</a>
-              <a class="acct-nav-link is-current" href="account-data.html">Data and privacy</a>
+              <a class="acct-nav-link is-current" href="account-data.html" aria-current="page">Data and privacy</a>
               <a class="acct-nav-link" href="account-profile.html">Profile</a>
             </nav>
 
             <div class="acct-panel">
-              <div class="acct-section-t">Privacy</div>
+              <h2 class="acct-section-t">Privacy</h2>
               <label class="acct-row">
                 <input type="checkbox" class="check" checked>
                 <span class="acct-row-main">
@@ -97,7 +97,7 @@
                 </span>
               </div>
 
-              <div class="acct-section-t">Your data</div>
+              <h2 class="acct-section-t">Your data</h2>
               <div class="acct-row">
                 <span class="acct-row-main">
                   <span class="acct-row-t">Export data</span>
@@ -113,7 +113,7 @@
                 <button class="btn--ghost" type="button">Delete account</button>
               </div>
 
-              <p class="acct-seclink">Read how Sift stores and protects your data on the <a class="link" href="../wireframes/security.html">Security and GDPR</a> page.</p>
+              <p class="acct-seclink">Read how Sift stores and protects your data on the <a class="link" href="security.html">Security and GDPR</a> page.</p>
 
               <div class="actionbar">
                 <button class="btn" type="button">Save data settings</button>
@@ -125,10 +125,10 @@
         <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
 
         <nav class="bottomtabs" aria-label="Sections">
-          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-signal"></use></svg></span>Synthesis</a>
-          <a href="sources.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-source"></use></svg></span>Sources</a>
-          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-brief"></use></svg></span>Briefs</a>
-          <a href="account.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-user"></use></svg></span>Account</a>
+          <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+          <a href="sources.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+          <a href="briefs.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+          <a href="account.html" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
         </nav>
 
       </div>

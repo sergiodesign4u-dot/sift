@@ -40,6 +40,9 @@
   The public document (6.4) uses .public-bar instead of .appbar and no tabs at all: it is a
   read-only artifact with no navigation to offer. Its markup is at the bottom of this file.
 
+  The brand mark and the four bottom-tab glyphs carry aria-hidden="true": each stands beside its
+  word, so a screen reader would only say it twice (Stage 12 Step 5, the owner, backlog R12-5).
+
   Structure and text stay the property of wireframes/. This file owns nothing but the skeleton
   the colour layer needs in order to be applied.
 
@@ -66,6 +69,7 @@
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
 <div class="page">
@@ -76,11 +80,13 @@
 <p class="shell-cap">The same markup in a 1280 window: the header carries the sections and is sticky; the bars run the full width, their content stands over one 65rem column</p>
 <div data-shell-live="1280" data-h="300"></div>
 
-<!-- ==== 2 + 3. THE APPLICATION SHELL. Every product screen except 1.x, 6.4, 9.x and 0.0. ==== -->
+<!-- ==== 2 + 3. THE APPLICATION SHELL. Every product screen except 1.x, 6.4, 9.x and 0.0. ====
+     .appframe is this stand's exhibit frame (design/kit/_page.css); on a product page the same
+     zones stand in <div class="app">. Copy what is inside the frame, not the frame (rollout Q-39). -->
 <div class="appframe">
 
   <header class="appbar">
-    <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+    <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
     <nav class="navtabs" aria-label="Sections">
       <a href="#" class="active" aria-current="page">Synthesis</a>
       <a href="#">Sources</a>
@@ -98,20 +104,21 @@
 
   <!-- ==== 4. BOTTOM TABS. Below 37.5rem only; bottom-tabs.css swaps them for the header tabs. ==== -->
   <nav class="bottomtabs" aria-label="Sections">
-    <a href="#" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-signal"></use></svg></span>Synthesis</a>
-    <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-source"></use></svg></span>Sources</a>
-    <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-brief"></use></svg></span>Briefs</a>
-    <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-user"></use></svg></span>Account</a>
+    <a href="#" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+    <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+    <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+    <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
   </nav>
 
 </div>
 
 <!-- ==== THE PUBLIC SHELL. 6.4 Shared brief, and the same bar carries 0.0 and 9.x. ====
      No tabs and no account: the reader of a shared brief has no session and nothing to
-     navigate to. The read-only tag is the first thing the bar says. -->
+     navigate to. The read-only tag is the first thing the bar says. On a product page the root
+     is <div class="app">, not .appframe (rollout Q-39). -->
 <div class="appframe appframe--next">
   <header class="public-bar">
-    <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+    <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
     <span class="spacer"></span>
     <span class="public-tag">read only</span>
   </header>

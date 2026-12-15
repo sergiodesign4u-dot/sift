@@ -258,14 +258,14 @@
           <tr><td>Icon slot</td><td class="cls">.iconslot--row .iconslot--card .state-ic .step-n</td><td>34</td><td>rest, current</td></tr>
           <tr><td>Scope line</td><td class="cls">.scope</td><td>13</td><td>populated, zero, filtered, stale</td></tr>
           <tr><td>Skeleton bar</td><td class="cls">.skel</td><td>2.2, 4.2</td><td>animating</td></tr>
-          <tr><td>Inline text link</td><td class="cls">.link .link--muted .link--action</td><td>18</td><td>rest, hover</td></tr>
+          <tr><td>Inline text link</td><td class="cls">.link .link--action</td><td>18</td><td>rest, hover</td></tr>
           <tr><td>Drag handle</td><td class="cls">.drag</td><td>6.1, 6.2</td><td>rest, grab</td></tr>
           <tr><td>List row link</td><td class="cls">.cardrow</td><td>7.0</td><td>rest, hover</td></tr>
           <tr><td>List group heading</td><td class="cls">.group-t .group-t--section</td><td>3.0, 3.2, 3.4, 3.5, 4.0</td><td>rest</td></tr>
 
           <tr class="inv-group"><td colspan="4">Level 2 &middot; molecules &middot; contains atoms, contains no molecule</td></tr>
           <tr><td>Theme card</td><td class="cls">.theme .theme-main .theme-quote .theme-drill</td><td>2.0</td><td>rest, hover, selected, low signal, clamped</td></tr>
-          <tr><td>Evidence snippet</td><td class="cls">.snippet .snippet-quote .snippet-meta</td><td>4.0, 4.1</td><td>rest, hover, redacted</td></tr>
+          <tr><td>Evidence snippet</td><td class="cls">.snippet .snippet-quote .snippet-meta</td><td>4.0, 4.1</td><td>rest, hover</td></tr>
           <tr><td>Source row</td><td class="cls">.src-row .src-stats .rowalert</td><td>3.0, 3.5, 3.6</td><td>connected, syncing, failed</td></tr>
           <tr><td>Source card</td><td class="cls">.src-card .src-card-note</td><td>3.0, 3.4, 3.5</td><td>available, unavailable</td></tr>
           <tr><td>Saved brief row</td><td class="cls">.brief-row .brief-title</td><td>6.0</td><td>shared, draft</td></tr>
@@ -386,14 +386,12 @@
     </div>
 
     <div class="spec">
-      <div class="spec-head"><span class="spec-name">Inline text link</span><span class="spec-cls">.link &middot; .link--muted &middot; .link--action</span><span class="spec-where">18 screens, 88 occurrences</span></div>
+      <div class="spec-head"><span class="spec-name">Inline text link</span><span class="spec-cls">.link &middot; .link--action</span><span class="spec-where">18 screens, 88 occurrences</span></div>
       <div class="spec-body">
         <p style="font-size:14px;color:var(--ash);max-width:70ch">Every conclusion here traces to
           the items behind it. Read how synthesis works in <a class="link" href="#">Security and GDPR</a>,
           or go straight to <a class="link" href="#">Sources</a>.</p>
         <div class="row" style="margin-top:14px">
-          <a class="link--muted" href="#">Privacy</a>
-          <a class="link--muted" href="#">Terms</a>
           <button class="link--action">Clear filters</button>
         </div>
       </div>
@@ -505,7 +503,7 @@
       <div class="spec-body" style="padding:0 16px">
         <a class="snippet" href="#">
           <div class="snippet-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</div>
-          <div class="snippet-meta"><span class="cite">1</span> Intercom &middot; 2 days ago &middot; <span class="redacted">name removed</span></div>
+          <div class="snippet-meta"><span class="cite">1</span> Intercom &middot; 2 days ago</div>
         </a>
         <a class="snippet" href="#">
           <div class="snippet-quote">"The first run took me twenty minutes and I still was not sure it worked."</div>
@@ -690,7 +688,7 @@
           </nav>
           <div class="acct-panel">
             <div class="acct-id"><span class="acct-id-avatar"></span><div><div class="acct-id-name">Dana Ruiz</div><div class="acct-id-meta">Product manager &middot; Northwind</div></div></div>
-            <div class="acct-section-t">Workspace</div>
+            <h2 class="acct-section-t">Workspace</h2>
             <div class="acct-row"><div class="acct-row-main"><span class="acct-row-t">Northwind</span><span class="acct-row-d">4 seats used of 5.</span></div><a class="btn--ghost" href="#">Add seats</a></div>
           </div>
         </div>
@@ -738,7 +736,7 @@
       <div class="spec-body" style="padding:16px">
         <div class="appframe" style="min-height:0">
           <header class="appbar">
-            <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+            <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
             <nav class="navtabs"><a href="#" class="active">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav>
             <span class="spacer"></span>
             <span class="avatar"></span>
@@ -746,10 +744,10 @@
           <main class="appmain" style="min-height:80px;display:flex;align-items:center;justify-content:center;color:var(--ash);font-size:12.5px">the screen goes here</main>
           <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
           <nav class="bottomtabs">
-            <a href="#" class="btab active"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-signal"></use></svg></span>Synthesis</a>
-            <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-source"></use></svg></span>Sources</a>
-            <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-brief"></use></svg></span>Briefs</a>
-            <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic"><use href="#i-user"></use></svg></span>Account</a>
+            <a href="#" class="btab active"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+            <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
+            <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
+            <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>
           </nav>
         </div>
       </div>
@@ -763,7 +761,7 @@
       <div class="spec-head"><span class="spec-name">Public shell</span><span class="spec-cls">.public-bar &middot; .public-main &middot; .pubfoot</span><span class="spec-where">10 screens</span></div>
       <div class="spec-body" style="padding:16px">
         <div class="appframe" style="min-height:0">
-          <header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">read only</span></header>
+          <header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">read only</span></header>
           <main class="public-main" style="padding:22px 24px"><div class="public-eyebrow">Evidence brief</div><h1 class="pub-h1">Q3 onboarding themes</h1><p class="pub-lede">Six themes from 2,904 feedback items, each traceable to the customers behind it.</p></main>
           <footer class="pubfoot">Shared with Sift &middot; read-only, no login required &middot; PII scrubbed</footer>
         </div>

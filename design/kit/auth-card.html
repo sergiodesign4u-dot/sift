@@ -157,12 +157,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">1.0, 1.1, 1.2. No colour screen carries this molecule yet: none of <code class="kit-mono">design/*.html</code> holds it, and the grey screens are the only place it stands. The grey screens, by node:</p>
+        <p class="kit-note">6 of the 40 pages, measured in a browser at Stage 12 Step 5: 3 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 6 <code class="kit-mono">.auth-wrap</code> holding 10 <code class="kit-mono">.auth-card</code>, 6 <code class="kit-mono">.auth-value</code>, 2 <code class="kit-mono">.auth-sent</code>.</p>
         <div class="kit-where">
-          <span>1.0 Log in (wireframes/auth.html)</span>
-          <span>1.1 Sign up (wireframes/auth-signup.html)</span>
-          <span>1.2 Reset (wireframes/auth-reset.html)</span>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
         </div>
       </section>
 
@@ -255,7 +254,7 @@
 &lt;/section&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/auth-card.css</code>, imported in the molecules group of
-          <code class="kit-mono">design/system/index.css</code>. Stands on: the grey 1.0, 1.1 and 1.2 only: <code class="kit-mono">wireframes/auth.html</code>, <code class="kit-mono">auth-signup.html</code>, <code class="kit-mono">auth-reset.html</code>.</p>
+          <code class="kit-mono">design/system/index.css</code>. Stands on: 1.0, 1.1 and 1.2 with their states, in colour (<code class="kit-mono">design/auth-signup.html</code>, <code class="kit-mono">auth.html</code>, <code class="kit-mono">auth-reset.html</code>).</p>
       </section>
 
     </div>
@@ -265,6 +264,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 6 pages, measured in a browser. Corrected: the grey-only Stands on line.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>The rule block gained <b>Limits</b>: R1 counts one filled button per step card on 1.2 Reset (the owner, Stage 12 Step 4, Q-21)</td><td><code>design/kit/docs/rollout.md</code>, Q-21</td></tr>
           <tr><td>2026-12-02</td><td>Stage 12 Step 1, backlog B-20: the title zone is <code>.auth-title</code>, renamed from <code>.auth-h2</code>. On its screen it is the page <code>h1</code> inside the card (R6), as the grey 1.x draws it; the value did not change</td><td><code>design/kit/docs/backlog.md</code>, B-20</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the auth card column is <code>max-width: 25rem</code>, no longer the px literal. A container already, no query. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>

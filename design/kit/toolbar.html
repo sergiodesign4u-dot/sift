@@ -190,15 +190,13 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Inventory lists 2.0, 3.0, 4.0, 5.0, 6.0, 6.1 [?]. The grey wireframes carry a toolbar on 2.0, 4.0 (three states), 4.1, 6.1 and 6.2; the colour files that hold it are:</p>
+        <p class="kit-note">6 of the 40 pages, measured in a browser at Stage 12 Step 5: 5 screens linked below, plus the loading state of 4.0. 6 <code class="kit-mono">.toolbar</code>, 7 <code class="kit-mono">.sortnote</code>, 1 <code class="kit-mono">.toolbar-full</code>, 1 <code class="kit-mono">.toolbar-compact</code>, 4 <code class="kit-mono">.toolbar-row</code>. The inventory's 3.0, 5.0 and 6.0 were a register error: the grey draws no toolbar there either.</p>
         <div class="kit-where">
           <a href="../synthesis.html">2.0 Synthesis</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
-          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
         </div>
       </section>
 
@@ -209,7 +207,7 @@
 
       <section class="kit-sec" id="anatomy">
         <h2 class="kit-h2">Anatomy</h2>
-        <p class="kit-note">The filter and sort row. Canonical, owner 2.0, with a lighter variant on 3.0 as the inventory has it.</p>
+        <p class="kit-note">The filter and sort row. Canonical, owner 2.0. The inventory's lighter variant on 3.0 was a register error: no screen draws a toolbar there.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
 <tr><td>the bar</td><td><code>.toolbar</code></td><td>Wrapping flex row, 8px gap, 14px below, a hairline rule. The 6px from the rule to the list below belongs to the <b>Filtered list</b> pattern since Stage 09, not to the bar</td></tr>
 <tr><td>the heading</td><td><code>.group-t--inline</code></td><td>Optional. Inside the toolbar the heading adds no rhythm of its own</td></tr>
@@ -304,6 +302,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 6 pages, measured in a browser. Corrected: the location claim 3.0, 5.0, 6.0 (a register error) and the lighter variant on 3.0.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the toolbar measures its place. The 820 viewport query became a container query at 39rem (624px): below it the full row hides and one Filter button with the count shows. The compact form is now drawn in the matrix and live under Behaviour at width</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R3 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>
           <tr><td>2026-11-25</td><td>The 6px of margin under the rule left <code>components/toolbar.css</code> for the <b>Filtered list</b> pattern, <code>design/system/patterns/filtered-list.css</code>: it is the distance from the filter row to the list it filters, a composition. Cut, not copied; the padding and the hairline stayed. The examples on this page show the bar alone, so each is 6px shorter than before; on the 22 colour screens the difference is 0 pixels</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1: patterns"</td></tr>

@@ -1,7 +1,8 @@
 /* design/system/components/scope.css - level 1, atom.
    Reads: --text-secondary, --text-primary, --font-mono, --type-xs, --leading-body, --space-4, --container-text
    Page:  design/kit/scope.html
-   Stands on: 13 screens. Owned by 2.0, referenced by 3.0 and 6.1.
+   Stands on: 13 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.4, 3.5, 4.0 with
+          its loading and error states, 4.1, 6.0, 6.5. 13 occurrences. Owned by 2.0.
 
    The denominator of the ranking, and the reason it exists is one sentence: A RANKING WITH NO
    DENOMINATOR CANNOT BE CHECKED. Attributes A2 and A4 both land here.

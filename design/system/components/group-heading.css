@@ -1,7 +1,9 @@
 /* design/system/components/group-heading.css - level 1, atom.
    Reads: --text-secondary, --font-mono
    Page:  design/kit/group-heading.html
-   Stands on: 3.0, 3.2, 3.4, 3.5, 4.0. 29 occurrences across 12 screens.
+   Stands on: 14 pages (measured at Stage 12 Step 5): 3.0, 3.2, 3.4, 3.5, 3.6, 4.0 with its loading
+          state, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.5. Per class: group-t 26, group-t--section 6,
+          group-t--inline 5.
 
    THREE DECLARED FORMS, and the axis is the NEIGHBOUR rather than the look: over a list, over a
    block, inside a toolbar. It is the only three-form atom in the system and the axis is named,

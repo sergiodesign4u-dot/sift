@@ -3,9 +3,8 @@
      a .list of .theme rows, or a .grouped-list (pattern) of .snippet rows, or an ol.list of
      .briefrow. An optional .notice and the .screenhead stand above it; they are slots of the
      screen shell and stay outside the wrapper.
-   Stands on, in the grey corpus (the count): 2.0 Synthesis, 4.0 Theme, 6.1 Build a brief.
-     In colour (the proof): synthesis, theme, theme-loading, theme-low-signal, build-brief,
-     build-brief-thin-warning. 6 pages.
+   Stands on: 6 pages (measured at Stage 12 Step 5): 2.0, 4.0 with its loading state, 4.1, 6.1, 6.2.
+          6 wrappers (.filtered-list 6).
    Page:  design/kit/filtered-list.html (Stage 09 Step 2).
 
    What moved here: the 6px between the toolbar's hairline and the first line of the list. It sat

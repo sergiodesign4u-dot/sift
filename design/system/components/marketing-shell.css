@@ -1,7 +1,8 @@
 /* design/system/components/marketing-shell.css - level 3, organism (shell).
    Reads: --text-primary, --text-secondary, --line-hairline, --font-mono, --type-3xl, --type-lead, --type-xl, --type-2xs, --type-sm, --weight-strong, --tracking-head, --leading-body, --space-*, --container-text
    Page:  design/kit/marketing-shell.html
-   Stands on: 0.0 Home (design/index.html). One screen.
+   Stands on: 1 page (measured at Stage 12 Step 5): 0.0. design/index.html. 1 hero (.mk-hero), 7
+          sections (.mk-section 7), 2 card grids (.mk-grid 2), 4 .public-main--wide. One screen.
 
    The only place in the product read by somebody who has not signed in, so it is the one screen
    with a wider measure and a larger first line. One form: hero, steps, trust, pricing, footer

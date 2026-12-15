@@ -12,20 +12,16 @@
 <script src="_theme.js"></script>
 </head>
 <!--
-  9.2 Security and GDPR. COLOUR COPY of wireframes/security.html. Stage 12 Rollout, batch 3.
+  9.2 Security and GDPR. COLOUR COPY of wireframes/security.html. Stage 12, batch 3, Step 5 rebuild.
 
-  Decided as the agent contract says (design/kit/docs/rollout.md, section 4):
-  - Public shell from design/kit/shell.html: .public-bar with the section tag, the document in
-    .public-main--wide so the contents stand as the left rail from a 46rem place (B-27), and the
-    full .site-footer (IA, B-22), not the grey's one line.
-  - Breadcrumb is Home, then the page, two steps (Stage 12 Step 2), as .breadcrumb, not .legal-crumb.
-  - Body text is the grey's, verbatim, with the one owner change: SOC 2 Type II is planned with no
-    year (B-32). The h2 "SOC 2 (planned)" and the sentence "Formal certification is planned" come
-    from microcopy.md section 9; the grey kept "year 2".
-  - SEO: title, description and canonical from ia/docs/pages/legal.md block A, robots index, follow.
-    No other SEO tags.
-  - Internal links point at design/ names, whether or not the page exists yet.
-  - Nothing animated, no width written here: both come from the system.
+  Decided verbatim by the rollout contract: the shell from design/kit/shell.html (public bar) and the
+  full footer from design/kit/site-footer.html, whose Security link carries aria-current="page"
+  (R12-15) and whose brand mark is hidden from assistive technology (R12-5). The breadcrumb stands in
+  the frame between the public bar and the main, Home to this page with no Legal step (Q-33). The
+  column is the wide one, so the contents list takes the rail. Title, description and canonical are
+  legal.md block A; robots is index, follow. The body text is the grey's, except the SOC 2 section:
+  heading "SOC 2 (planned)" and the sentence "planned" with no year (B-32).
+  No em dash anywhere.
 -->
 <body>
 
@@ -37,14 +33,14 @@
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5.5h18l-7 8v5l-4 2v-7z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 3v18"/><path d="M6 4h12l-2.5 4L18 12H6"/></symbol>
   <symbol id="i-evidence" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 10.5h7M8.5 13h4"/></symbol>
-  <!-- added at Step 3 for the components that had never been in colour -->
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.2M12 17.1v.1"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10v4.2M12 17.1v.1"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
 <div class="ds-shell">
@@ -55,14 +51,14 @@
       <div class="app">
 
         <header class="public-bar">
-          <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+          <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
           <span class="spacer"></span>
           <span class="public-tag">Legal &middot; Security and GDPR</span>
         </header>
 
-        <main class="public-main public-main--wide">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Security and GDPR</span></nav>
 
-          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Security and GDPR</span></nav>
+        <main class="public-main public-main--wide">
 
           <header>
             <h1 class="legal-title">Security and GDPR</h1>
@@ -86,7 +82,6 @@
             </nav>
 
             <div class="legal-prose">
-
               <h2 id="posture">Security posture</h2>
               <p>Data is encrypted in transit and at rest. Access is scoped to your workspace, with role-based permissions, and our own team works under least-privilege access. Feedback content has PII scrubbed by default before synthesis, so personal identifiers are removed early in the pipeline. You can review scrubbing and other controls under <a href="account-data.html">Data and privacy</a> in your account.</p>
 
@@ -101,7 +96,6 @@
 
               <h2 id="contact">Contact</h2>
               <p>For security questions or a DPA, contact <a href="mailto:security@sift.app">security@sift.app</a>. To manage scrubbing and export or delete your data, open <a href="account-data.html">Data and privacy</a> in your account.</p>
-
             </div>
           </div>
 
@@ -113,7 +107,7 @@
 
         <footer class="site-footer">
           <div class="site-footer-brand">
-            <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+            <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
             <span class="site-footer-tag">Turn scattered customer feedback into decisions you can defend.</span>
           </div>
           <nav class="site-footer-cols" aria-label="Footer">
@@ -126,7 +120,7 @@
               <span class="site-footer-h">Legal</span>
               <a href="privacy.html">Privacy policy</a>
               <a href="terms.html">Terms of service</a>
-              <a href="security.html">Security and GDPR</a>
+              <a href="security.html" aria-current="page">Security and GDPR</a>
             </div>
           </nav>
           <div class="site-footer-legal">Sift &middot; feedback from CSV and Intercom, PII scrubbed by default &middot; GDPR-ready, EU data residency</div>

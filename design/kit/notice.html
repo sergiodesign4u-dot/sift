@@ -47,7 +47,7 @@
         <div class="notice notice--error">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
         <p class="kit-hero-note">Live. Three tones, and the tone is the claim</p>
       </div>
-      <p class="kit-note">Text from the grey screens 2.4 Maintenance and 3.1 Connect Intercom, and from 3.2 Import a CSV. No colour screen paints the information or the error tone yet [?]: the four colour screens that carry a notice all carry the warning. Which grey notice is the error is not marked in the wireframes [?]; the Intercom one is used because it blocks.</p>
+      <p class="kit-note">Text from the grey screens 2.4 Maintenance and 3.1 Connect Intercom, and from 3.2 Import a CSV. The colour screens carry the warning on 4 notices and the error on 3 (Stage 12 Step 5 census). Which grey notice is the error is not marked in the wireframes [?]; the Intercom one is used because it blocks.</p>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
@@ -94,6 +94,7 @@
           <div>
             <h3>When</h3>
             <p>When the screen has one thing to tell the person that the rest of the screen does not. The tone is the claim: information is neutral, warning is amber, and error is red and reserved for a failure that blocks or destroys. A recoverable run failure is a warning, not an error, and that is why the sync error screen is amber.</p>
+            <p>Inside a centred state block too, between its explanation and its exits, when the state has a second claim of another kind: on 8.2 Maintenance, "nothing to do on your end" beside the explanation of the downtime (Stage 12 Step 4, rollout Q-28). It keeps its own band and measure there; R4 and R5 hold as anywhere.</p>
           </div>
           <div>
             <h3>When not</h3>
@@ -108,6 +109,7 @@
             <ul>
               <li><b>R4.</b> At most one <code>.notice</code> on a screen.</li>
               <li><b>R5.</b> A <code>.notice--warn</code> or <code>.notice--error</code> never sits on a raised surface such as <code>.dialog</code>: its ink falls under 4.5 there.</li>
+              <li><b>R12-4.</b> A <code>.notice--error</code> carries <code>role="alert"</code>: a screen reader says the failure when the page shows it. The warning and information tones carry no role and are read in place; an alert on every notice would make each of them an interruption.</li>
               <li><b>B-04, B-19.</b> <code>.notice--error</code> stands on 3.3 ("Authorization failed") and inside the auth card as the form-level message of the 1.1 and 1.2 error states. The auth card is <code>--bg-surface</code>, not raised, so R5 holds; the contrast of the danger band on <code>--bg-surface</code> is measured at the rollout's first gate.</li>
             </ul>
           </div>
@@ -136,13 +138,15 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Seven occurrences across 3.5, 4.1, 6.2, 3.2, 7.3, 5.1 and 2.3 in the inventory. Four are in colour, and all four are the warning. The grey screens carry the rest: 3.1 Connect Intercom, 5.1 Evidence redacted and 2.4 Maintenance.</p>
+        <p class="kit-note">9 of the 40 pages, measured in a browser at Stage 12 Step 5: 7 screens linked below, plus the SSO state of 1.1 and the expired state of 1.2. 9 notices: 4 <code class="kit-mono">.notice--warn</code> and 3 <code class="kit-mono">.notice--error</code>.</p>
         <div class="kit-where">
-          <a href="../build-brief-thin-warning.html">6.2 thin warning</a>
-          <a href="../sources-sync-error.html">3.5 Sync error</a>
-          <a href="../theme-low-signal.html">4.1 Low signal</a>
           <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
+          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
+          <a href="../maintenance.html">8.2 Maintenance</a>
         </div>
       </section>
 
@@ -202,7 +206,9 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;div class="notice notice--warn"&gt;"priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off.&lt;/div&gt;</pre>
+          <pre class="kit-pre">&lt;div class="notice notice--warn"&gt;"priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off.&lt;/div&gt;
+
+&lt;div class="notice notice--error" role="alert"&gt;Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.&lt;/div&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/notice.css</code>. Not in the file: <code class="kit-mono">.app &gt; .notice</code> with its 360 margin, and the stand twin <code class="kit-mono">.appframe &gt; .notice</code> in <code class="kit-mono">design/kit/_page.css</code>. They bring the screen gutter and belong to the shell.</p>
       </section>
@@ -214,6 +220,9 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>Limits and Copy this: the error tone carries <code>role="alert"</code>, the other tones no role (the owner, Stage 12 Step 5). 3.3 rebuilt by a new agent to carry it; 1.1 SSO and 1.2 expired already did</td><td><code>design/kit/docs/backlog.md</code>, R12-4</td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 9 pages, measured in a browser. Corrected: the claim that no colour screen paints the error tone.</td><td><code>design/kit/docs/census.md</code></td></tr>
+          <tr><td>2026-12-04</td><td>When: inside a centred state block, between the explanation and the exits, on 8.2 (the owner, Q-28). No css</td><td><code>design/kit/docs/rollout.md</code>, Q-28, A-16</td></tr>
           <tr><td>2026-12-02</td><td>Limits: the error tone on 3.3 and as the form-level message inside the auth card on 1.1 and 1.2 (B-04, B-19, Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, B-04, B-19</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the notice gained <code>max-width: var(--container-text)</code> (52ch). It had no measure, and the warning on 4.1 ran 122 characters a line at 1440. No query. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R4, R5 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>

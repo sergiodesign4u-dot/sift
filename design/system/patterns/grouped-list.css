@@ -2,9 +2,8 @@
    Composed of: .group-t (atom, group-heading.css) over the body of its group, repeated: a
      .list of rows (.src-row, .snippet, .skelcard, .briefrow), a .src-avail grid of .src-card,
      an inline .state, or a .listnote. No component is new and no value is new.
-   Stands on, in the grey corpus (the count): 3.0 Sources, 4.0 Theme, 6.0 Briefs.
-     In colour (the proof): sources, sources-sync-error, sources-empty, theme, theme-loading,
-     theme-low-signal, briefs, briefs-empty. 8 pages.
+   Stands on: 8 pages (measured at Stage 12 Step 5): 3.0, 3.4, 3.5, 4.0 with its loading state, 4.1,
+          6.0, 6.5. 8 wrappers (.grouped-list 8).
    Page:  design/kit/grouped-list.html (Stage 09 Step 2).
 
    What moved here: the padding of the bare .group-t, the space that separates one group from the

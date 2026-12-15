@@ -2,8 +2,8 @@
    Reads: --bg-page, --text-primary, --space-6,
           --space-7, --space-9, --dur-fast, --dur-base, --ease-standard, --ease-enter, --move-md
    Page:  design/kit/screen-shell.html
-   Stands on: 27 screens (inventory). In colour .app holds 22: the 20 signed-in screens, plus 0.0
-   Home and 6.4 Shared brief under the public bar.
+   Stands on: 40 pages (measured at Stage 12 Step 5): every page of the product. .app 40, .appmain
+          27, .public-main 13.
    Contains: the app header, the main region, the app footer and the bottom tabs, each with its own
    file (app-header.css, app-footer.css, bottom-tabs.css), plus whatever molecules the screen holds.
 

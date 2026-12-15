@@ -2,8 +2,9 @@
    Reads: --bg-raised, --line-hairline, --radius-lg, --shadow-sheet, --text-primary, --text-secondary,
           --space-4, --space-7, --type-lg, --type-xs, --weight-strong, --tracking-title, --leading-body
    Page:  design/kit/dialog.html
-   Stands on: 6.3 (share-link, share-link-loading in colour) and 3.6 in grey. Link row plus actions 1,
-   confirm with a destructive action held apart 1.
+   Stands on: 2 pages (measured at Stage 12 Step 5): 6.3 with its generating state. 2 dialogs
+          (.dialog 2, .dialog-actions 2), on the share-link page and its generating state. 3.6 is
+          not on it: its disconnect confirm is the panel (panel.css).
 
    Dialog. It floats, so it is the one surface besides the frame that carries the shadow, and it
    takes the frame's radius so the two read as the same material. A destructive action is held apart

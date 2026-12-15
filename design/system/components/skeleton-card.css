@@ -1,7 +1,9 @@
 /* design/system/components/skeleton-card.css - level 2, molecule.
    Reads: --line-hairline, --bg-surface, --radius-sm, --space-2, --space-3, --space-6
    Page:  design/kit/skeleton-card.html
-   Stands on: 2.2 (shaped like the theme card), 4.2 and 6.3 (generic). Not interactive.
+   Stands on: 3 pages (measured at Stage 12 Step 5): 2.2, the loading state of 4.0, the generating
+          state of 6.3. 6 .skelrow (the theme-card shape), 7 .skelcard (the generic shape). Not
+          interactive.
    Contains: .skel and its widths .a .b .c, the skeleton bar atom in components/skeleton.css.
 
    The wait, laid out as what arrives. Two shapes:

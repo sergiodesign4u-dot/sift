@@ -2,8 +2,9 @@
    Reads: --text-primary, --text-secondary, --line-strong, --font-mono, --type-md, --type-2xs,
           --leading-loose, --container-text, --space-4, --space-5, --space-6
    Page:  design/kit/rawitem.html
-   Stands on: 5.0 Evidence source (meta and quote), 5.1 Evidence redacted (meta over the state's
-              title). In grey: wireframes/evidence.html, evidence-redacted.html, class wf-raw.
+   Stands on: 2 pages (measured at Stage 12 Step 5): 5.0, 5.1. 5.0 carries meta and quote, 5.1 the
+          meta over the state's title (.rawitem-meta 2, .rawitem-quote 1). Grey source:
+          wireframes/evidence.html, evidence-redacted.html, class wf-raw.
    Contains: .cite, the static citation index, an atom in components/citation.css.
 
    ONE FEEDBACK ITEM, IN FULL, STANDING ALONE. The end of the chain claim, evidence, raw source,

@@ -2,7 +2,7 @@
    Reads: --bg-raised, --line-control, --line-hover, --bg-action, --text-on-action, --opacity-disabled,
           --dur-fast, --ease-standard
    Page:  design/kit/checkbox.html
-   Stands on: 2.0 Synthesis and 7.2 Data and privacy. 11 occurrences.
+   Stands on: 3 pages (measured at Stage 12 Step 5): 2.0, 3.2, 7.2. 12 occurrences.
 
    24px, not 44, and it is one of the three named exceptions in wireframes/docs/conventions.md: a
    44px checkbox would double the height of every row in a ranked list. The AA floor for a control

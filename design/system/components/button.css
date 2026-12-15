@@ -4,8 +4,10 @@
           --line-control, --line-hover, --bg-hover, --opacity-disabled, --line-hairline,
           --dur-fast, --ease-standard
    Page:  design/kit/button.html
-   Stands on: every screen of the product. 67 filled, 33 outlined, 4 bare, 13 icon-only, 11 large,
-          counted across all 38 wireframes.
+   Stands on: 34 pages (measured at Stage 12 Step 5): 0.0, 1.0, 1.1 with its mismatch and SSO
+          states, 1.2 with its expired state, 2.0, 2.1, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5, 3.6, 4.0 with
+          its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its generating state,
+          6.5, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2. 37 filled, 42 outlined, 2 bare, 7 icon-only, 6 large.
 
    THE CLOSED SET: three emphases by two sizes, plus one content variant. Six declared forms,
    against two declarations and four contextual overrides before the Stage 07 census. Width is

@@ -46,7 +46,7 @@
         <div class="kit-cell-fixed"><div class="field"><div class="field-label-row"><label class="field-label" for="f2">Password</label><a class="field-label-link" href="#">Forgot password</a></div><input class="input" id="f2" type="password" placeholder="Your password"></div></div>
         <p class="kit-hero-note">Live. Label, control, trailing link, error</p>
       </div>
-      <p class="kit-note">Text and the trailing link come from the log in card (1.0) in the grey wireframe. No colour screen carries this wrapper yet, so the specimen is the molecule on its own.</p>
+      <p class="kit-note">Text and the trailing link come from the log in card (1.0) in the grey wireframe. The wrapper now stands on 1.0, 1.1, 1.2 and 7.3 and their states (see Where it stands); the specimen here is the molecule on its own.</p>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
@@ -113,11 +113,12 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Five screens in the inventory: 1.0, 1.1, 1.2, 3.2 and 6.1. The two in colour, 3.2 and 6.1, carry the label and the control but not yet the <code class="kit-mono">.field</code> wrapper, so the wrapper itself stands in no colour screen [?]. The grey screens with the wrapper (as <code class="kit-mono">wf-field</code>): 1.0 Log in, 1.1 Sign up, 1.2 Reset, 7.1 Profile.</p>
+        <p class="kit-note">7 pages, measured in a browser at Stage 12 Step 5: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 7.3. 17 <code class="kit-mono">.field</code>, 1 <code class="kit-mono">.field-err</code>. The screens:</p>
         <div class="kit-where">
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../build-brief.html">6.1 Build a brief</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
+          <a href="../account-profile.html">7.3 Profile</a>
         </div>
       </section>
 
@@ -187,6 +188,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 7 pages, measured in a browser. Corrected: the 'wrapper stands in no colour screen' claim (here and in the Technical tab note), the screen list and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/field.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>
           <tr><td>2026-08-18</td><td><code>.field</code> and <code>.field-err</code> were touched again while the kit was proved on the seed screens</td><td>commit <code>2461d5a</code></td></tr>
           <tr><td>2026-08-18</td><td>Declared in the flat kit: the wrapper and its error line</td><td>commit <code>d461e12</code></td></tr>

@@ -2,8 +2,9 @@
    Reads: --text-primary, --text-secondary, --line-hairline, --space-2, --space-3, --space-4, --space-6,
           --space-9, --type-sm, --weight-strong, --tracking-head, --leading-body
    Page:  design/kit/state.html
-   Stands on: 8 screens. Centred on the canvas 6, inline as an empty first group 2 (3.4, 6.5).
-   Colour screens: synthesis-empty, synthesis-error, theme-error (centred), sources-empty, briefs-empty (inline).
+   Stands on: 8 pages (measured at Stage 12 Step 5): 2.1, 2.3, 3.4, the error state of 4.0, 6.5,
+          8.0, 8.1, 8.2. 8 blocks (.state 8): 6 centred on the canvas, 2 inline as an empty first
+          group (.state--inline 2).
 
    Empty / error state block. It always carries an icon, a title, ONE explanation and at least one
    exit, because every state names the next move; the inline form may hand that exit to the list
@@ -19,6 +20,12 @@
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 3): a CONTAINER, 27.5rem (440px until Stage 10, so the
    same pixels at the default font size, and it grows with the reader's). The inline description
    keeps its 60ch: one or two sentences, not continuous text.
+   THE GLYPH AND THE NOTE (Stage 12 Step 4, the owner, rollout Q-27 and Q-28). The glyph names the
+   kind of state: i-alert a failure (2.3, 4.0, 8.0, 8.1), i-clock a planned wait (8.2), the
+   section's own glyph an empty state. In the centred form a .notice may stand between the
+   explanation and the exits (8.2 only: "nothing to do on your end"). Nothing here styles it: the
+   notice keeps its band, its measure and its margin, and takes the centred text from the block,
+   as the grey draws it. R4 and R5 still hold: one notice, on the page ground.
    No em dash anywhere in this file.
 */
 

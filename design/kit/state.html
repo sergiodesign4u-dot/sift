@@ -62,7 +62,7 @@
             </tbody>
           </table>
         </div>
-        <p class="kit-note"><b>The inline form may hand its exit to the list right below it.</b> On 3.0 with no source yet (sources-empty, the inventory's "first run"), the block explains and the list of sources under it is the way forward, so the block carries no button of its own. That is the rule, decided at Stage 08 Step 9: every state names the next move, and here the next move is already on the screen, one line down. A centred block never does this, because nothing stands below it. The plain 404, 500 and maintenance screens exist in grey only; whether they take <code class="kit-mono">.state</code> unchanged is decided when they are painted, at Stage 12 (backlog).</p>
+        <p class="kit-note"><b>The inline form may hand its exit to the list right below it.</b> On 3.0 with no source yet (sources-empty, the inventory's "first run"), the block explains and the list of sources under it is the way forward, so the block carries no button of its own. That is the rule, decided at Stage 08 Step 9: every state names the next move, and here the next move is already on the screen, one line down. A centred block never does this, because nothing stands below it. The 404, 500 and maintenance screens take <code class="kit-mono">.state</code> unchanged (Stage 12 Step 4): centred, the title their <code class="kit-mono">h1</code>; 8.1 and 8.2 under the public bar, where the screen shell centres a lone state too. 8.2 holds the one optional zone, a notice between the explanation and the exits.</p>
       </section>
 
       <section class="kit-sec" id="props">
@@ -70,10 +70,11 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Block</td><td>own class</td><td><code>.state</code> on a <code>div</code>: a column, centred, 27.5rem (440px) at most, 40px above and below</td><td>none: the class is required</td></tr>
           <tr><td>Placement</td><td>variant</td><td><code>.state</code> takes the canvas &middot; <code>.state--inline</code> sits in the flow of a populated list, left aligned, a hairline under it</td><td>takes the canvas</td></tr>
-          <tr><td>Icon</td><td>zone</td><td><code>.state-ic</code> with an <code>svg.ic</code>. Owned by the icon slot atom</td><td>required</td></tr>
+          <tr><td>Icon</td><td>zone</td><td><code>.state-ic</code> with an <code>svg.ic</code>. Owned by the icon slot atom. The glyph names the kind of state: <code>i-alert</code> a failure (2.3, 4.0, 8.0, 8.1), <code>i-clock</code> a planned wait (8.2), the section's own glyph an empty state (<code>i-source</code>, <code>i-brief</code>)</td><td>required</td></tr>
           <tr><td>Title</td><td>zone</td><td><code>.state-t</code>, 19px, strong weight. An <code>h2</code> whenever the screen has its own <code>h1</code>, which every colour screen does (in the screen head, or visually hidden); an <code>h1</code> only on a screen where the block is all there is and nothing else names the page, such as a 404</td><td>required</td></tr>
           <tr><td>Explanation</td><td>zone</td><td><code>.state-d</code>, one paragraph, secondary ink. Inline it stops at 60ch</td><td>required</td></tr>
           <tr><td>Exits</td><td>zone</td><td><code>.state-actions</code> with one or two buttons. Wraps, and centres or left-aligns with the placement. With two, the way out comes first as <code>.btn--ghost</code> and the next move comes last as the one filled <code>.btn</code> ("Go to Sources", then "Try again" on 2.3)</td><td>at least one; the inline form may hand it to the list below (see the note above)</td></tr>
+          <tr><td>Note</td><td>zone</td><td>A <code>.notice</code> between the explanation and the exits, in the centred form only, when the state has a second claim of another kind than its explanation: on 8.2 the explanation says what happens, the notice says the person has nothing to do. The notice keeps its own band, measure and margin; this block styles nothing in it. At most one notice on the screen (R4), on the page ground (R5)</td><td>optional; 8.2 only (Stage 12 Step 4, rollout Q-28)</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>n/a</td></tr>
         </tbody></table></div>
       </section>
@@ -126,14 +127,15 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Eight screens in the inventory: centred 6, inline 2 (3.4 and 6.5, in colour as sources-empty and briefs-empty). The other grey screens are 404, 500 and maintenance, which have no colour copy yet.</p>
+        <p class="kit-note">8 of the 40 pages, measured in a browser at Stage 12 Step 5: 7 screens linked below, plus the error state of 4.0. 8 <code class="kit-mono">.state</code>: 2 inline (<code class="kit-mono">.state--inline</code>, on 3.4 and 6.5), the other 6 centred on the canvas; 7 carry exits (<code class="kit-mono">.state-actions</code>). 8.0, 8.1 and 8.2 are each the block alone on the screen; maintenance (8.2) holds the note zone.</p>
         <div class="kit-where">
-          <a href="../synthesis-empty.html">2.0 empty</a>
-          <a href="../synthesis-error.html">2.0 error</a>
-          <a href="../theme-error.html">4.0 error</a>
-          <a href="../sources-empty.html">3.0 empty, inline</a>
-          <a href="../briefs-empty.html">6.0 empty, inline</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
+          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
+          <a href="../sources-empty.html">3.4 Sources, empty</a>
+          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../404.html">8.0 Not found</a>
+          <a href="../500.html">8.1 Server error</a>
+          <a href="../maintenance.html">8.2 Maintenance</a>
         </div>
       </section>
 
@@ -150,6 +152,7 @@
           <tr><td>the title</td><td><code>.state-t</code></td><td>19px, strong weight, primary ink, a heading element</td></tr>
           <tr><td>the explanation</td><td><code>.state-d</code></td><td>13.5px, secondary ink, 1.6 line height. One paragraph</td></tr>
           <tr><td>the exits</td><td><code>.state-actions</code></td><td>A wrapping row of buttons, 10px apart, 6px above</td></tr>
+          <tr><td>the note, optional</td><td><code>.notice</code>, before the exits</td><td>The notice molecule as it is: its band, its 52ch measure, its 14px margin, centred text inherited from the block as the grey draws it. Measured on a trial at 1280: 400 wide, 28 below the explanation, 34 above the exits; at 360, 288 wide</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A container with a cap</b> (Stage 10 Step 4, round 3). <code class="kit-mono">.state</code> stops at <code class="kit-mono">max-width: 27.5rem</code> (440px until Stage 10: the same pixels at the default font size, and it grows with the reader's) and shrinks to its place below that. Nothing switches and there is no query. The inline form keeps <code class="kit-mono">.state-d { max-width: 60ch }</code>: it is one or two sentences, not continuous text. The same block, live, in two places:</p>
@@ -207,6 +210,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 8 pages, measured in a browser. Corrected: the screen labels (2.0 empty, 3.0 empty and the like) now follow the register.</td><td><code>design/kit/docs/census.md</code></td></tr>
+          <tr><td>2026-12-04</td><td>Stage 12 Step 4: the glyph rule (<code>i-alert</code> a failure, <code>i-clock</code> a planned wait, Q-27) and the optional note zone, a notice between the explanation and the exits, on 8.2 only (Q-28). No css: the notice keeps its own. The 8.x screens take the block unchanged</td><td><code>design/kit/docs/rollout.md</code>, Q-27, Q-28, A-15, A-16</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. The block is a container, <code>max-width: 27.5rem</code> (440px until Stage 10); the inline description keeps 60ch. Live pair under Behaviour at width</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Limits, R6: the exception now names 5.1, the redacted item, beside 8.0 to 8.2. The first screen built from the system met a page whose whole content is the state, and the rule was too narrow for it</td><td><code>docs/decisions.md</code>, "Stage 09 Step 5"</td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R3, R6 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>

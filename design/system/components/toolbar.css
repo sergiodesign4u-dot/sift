@@ -2,10 +2,12 @@
    Reads: --line-hairline, --text-primary, --text-secondary, --type-xs, --weight-medium,
           --space-3, --space-6
    Page:  design/kit/toolbar.html
-   Stands on: 2.0, 3.0, 4.0, 5.0, 6.0, 6.1 (inventory); in colour 2.0, 4.0, 4.1, 6.1, 6.2. 6 colour files.
-   Canonical, owner 2.0. Lighter variant on 3.0. Atoms inside it keep their own files: .chip and
-   .chip-count (chip.css), .link--action (link.css), .group-t--inline (group-heading.css), and
-   on 6.1 and 6.2 the "Add themes" .btn--ghost (button.css).
+   Stands on: 6 pages (measured at Stage 12 Step 5): 2.0, 4.0 with its loading state, 4.1, 6.1, 6.2.
+          6 toolbars (.toolbar 6, .toolbar-row 4, .sortnote 7), 1 full form and 1 compact form. The
+          grey draws no toolbar on 3.0, 5.0 or 6.0 either. Canonical, owner 2.0. Atoms inside it
+          keep their own files: .chip and .chip-count (chip.css), .link--action (link.css),
+          .group-t--inline (group-heading.css), and on 6.1 and 6.2 the "Add themes" .btn--ghost
+          (button.css).
 
    Since Stage 09 Step 1 the 6px under the rule is not here: it is the distance from the filter
    row to the list it filters, a composition, and it moved to design/system/patterns/

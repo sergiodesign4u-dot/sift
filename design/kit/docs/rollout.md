@@ -95,9 +95,16 @@ in `motion.md` section 8; a new state page takes its base page's row.
 | `404.html` | `404.html` | 8.0 / base | app, no tab current | 8.0 Not found | noindex | Sift - 8.0 Page not found (in colour) |
 | `500.html` | `500.html` | 8.1 / base | public bar; app footer | 8.1 Server error | noindex | Sift - 8.1 Server error (in colour) |
 | `maintenance.html` | `maintenance.html` | 8.2 / base | public bar; app footer | 8.2 Maintenance | noindex | Sift - 8.2 Maintenance (in colour) |
-| `privacy.html` | `privacy.html` | 9.0 / base | public bar; legal document; full site footer | 9.0 Privacy | index, follow | from `legal.md` block A |
+| `privacy.html` | `privacy.html` | 9.0 / base | public bar; the breadcrumb in the frame, after the public bar and before `.public-main` (Q-33); `.public-main--wide` (Q-35); legal document; full site footer | 9.0 Privacy | index, follow | from `legal.md` block A |
 | `terms.html` | `terms.html` | 9.1 / base | as 9.0 | 9.1 Terms | index, follow | from `legal.md` block A |
 | `security.html` | `security.html` | 9.2 / base | as 9.0 | 9.2 Security and GDPR | index, follow | from `legal.md` block A |
+| `sources-sync-error.html` | `sources-sync-error.html` | 3.0 / sync-error | app: Sources current in the header tabs and the bottom tabs | 3.5 Sync error | noindex, follow | Sift - 3.5 Sources, sync error (in colour) |
+| `account-data.html` | `account-data.html` | 7.0 / data | app: Account current in the bottom tabs, no header tab current; account shell | 7.0 Data and privacy | noindex, follow | Sift - 7.2 Data and privacy (in colour) |
+
+The last two rows were added at Step 5, by the owner's decision: 3.5 and 7.2 were assembled at
+Stage 07, before the contract, and are rebuilt under it (3.5 kept a card its grey drops; 7.2 wears
+the account section titles that became `h2`). Their robots value is the IA node's, `noindex, follow`
+(`sources.md:74`, `account.md:57`); the Stage 07 pages carried `noindex, nofollow`.
 
 Only 9.x carry a `description` and a `canonical`, both from `legal.md` block A; no other IA node of
 the 16 gives one. The three new state pages draw what `auth.md` (States) and `microcopy.md` section
@@ -221,8 +228,8 @@ A number, a name or a date an agent needs and this list lacks is an order to the
 
 **ОБОЛОНКУ БЕРЕШ З `design/kit/shell.html`, а не з прикладу і не з сусіднього екрана:**
 - блок 1, спрайт іконок, цілим, як там стоїть; бракує іконки, це замовлення;
-- блоки 2-4, app shell (`.app`, `.appbar`, `.appmain`, `.appfoot`, `.bottomtabs`): на 3.3, 3.6, 7.1,
-  7.3, 8.0. Розмітка ОДНА: дві форми (таби в шапці від 37.5rem, нижні таби вужче) це та сама розмітка
+- блоки 2-4, app shell (`.app`, `.appbar`, `.appmain`, `.appfoot`, `.bottomtabs`): на 3.3, 3.5, 3.6,
+  7.1, 7.2, 7.3, 8.0. Розмітка ОДНА: дві форми (таби в шапці від 37.5rem, нижні таби вужче) це та сама розмітка
   на двох ширинах, адаптація живе в css. Активна вкладка за сірим (`data-active`), на 8.0 жодної. У
   шапці лише три вкладки (Synthesis, Sources, Briefs): на сторінках акаунта поточна тільки нижня
   вкладка Account, у шапці жодна (`app-header.html`);
@@ -234,8 +241,10 @@ A number, a name or a date an agent needs and this list lacks is an order to the
 **ЯК ЗБИРАЄШ:**
 - структура і склад блоків з сірого; вигляд тільки класами системи; сторінка компонента каже, яка
   розмітка в нього правильна, і ти її не переписуєш;
-- стала композиція підключається патерном, а не збирається з деталей. На твоїх сторінках патернів
-  немає (`filtered-list`, `grouped-list` тут не стоять), тому не збирай їх і не вигадуй нових;
+- стала композиція підключається патерном, а не збирається з деталей. На 16 сторінках партій 1-3
+  патернів немає (`filtered-list`, `grouped-list` там не стоять), тому там їх не збираєш і не
+  вигадуєш нових. На 3.5 стоїть `grouped-list`, як на 3.0 і 3.4 (`design/kit/grouped-list.html`):
+  його підключаєш обгорткою патерну, а не складаєш з групи заголовків і списків;
 - ширину не вирішуєш: рядок `responsive.md` каже, що відбувається, і це вже робить система;
 - рух не вирішуєш: рядок `motion.md` розділу 8 каже, що рухається, і це вже робить система. Нічого
   не анімуєш і не додаєш;
@@ -285,7 +294,7 @@ sed -E 's/<svg[^>]*>//g; s/<symbol[^>]*>.*<\/symbol>//g; s/<path[^>]*>//g' "$F" 
 і порожній вивід цього (клас поза системою):
 ```
 comm -23 <(grep -oE 'class="[^"]*"' "$F" | sed 's/class="//;s/"$//' | tr ' ' '\n' | grep . | sort -u) \
-  <(cat design/system/*.css design/system/components/*.css design/system/patterns/*.css | grep -oE '\.[A-Za-z][A-Za-z0-9_-]*' | sed 's/^\.//' | sort -u) \
+  <(cat design/system/*.css design/system/components/*.css design/system/patterns/*.css | perl -0777 -pe 's{/\*.*?\*/}{}gs' | grep -oE '\.[A-Za-z][A-Za-z0-9_-]*' | sed 's/^\.//' | sort -u) \
   | grep -vxE 'ds-(shell|stage|canvas)'
 ```
 Плюс: `grep -c 'wireframes/' "$F"` рахує лише рядок коментаря-шапки, жодного `href`; `grep -c "$(printf '\342\200\224')" "$F"` = 0 (em dash, записаний байтами, щоб його не було в цьому файлі).
@@ -325,8 +334,10 @@ parent at Step 1, before any agent ran, from the backlog rows the rollout met.
 | A-12 | `.src-scopes`, `.src-scope-ic` (mark `i-check`) | `one-off.css` | Batch 1, the 3.3 agent: the scope list (`connect-intercom.html:14-16`); backlog R12-2 | It did see it: "OAuth scope list, 3.3, one screen" is in its one-off list. It was never declared, and the Step 1 debt list was read from the backlog, where it never had a row. The same hole as A-4, the seat meter |
 | A-13 | The account nav without node numbers | `microcopy.md`, Account nav row | Batch 1, the 7.1 and 7.3 agents (Q-5) | Not the inventory's: text. The grey sets the prototype's node numbers into the nav, the kit and the colour 7.0 and 7.2 left them out, and the microcopy row kept them. The owner: no numbers |
 | A-14 | `.field-label-link` | part of `field-label` (level 1, atom): css, `field-label.html`, the `field.html`, `form.html` and `kit.html` specimens, the inventory register row; `_nav.js` states line | Batch 2, the 1.1 agent: "Forgot password" (`wireframes/auth.html:55`, `wf-auth-forgot`); backlog R12-6, Q-20 | It did see it: "label plus a trailing link" is a content form of Field label in the inventory, with `wf-auth-forgot` mapped to that family. It counted the form and never put the link inside it to a class, an ink or a target; `field.html` marked the class `[?]` and `field-label.html` drew `.link--muted`, two answers and no decision |
+| A-15 | `i-clock` | the icon sprite (`shell.html`, `icons.html`), carried by every screen: one line added to 37 colour pages, moved by 0 px (the sprite is hidden) | Batch 3, the 8.2 agent: the state glyph (`wireframes/maintenance.html:40`, an empty `wf-state-ic`); Q-27 | The grey draws every state glyph as the same empty circle, so the inventory counted one icon zone and never asked which glyph each state carries; the sprite was sized to the colour sample, which had no planned wait |
+| A-16 | the note zone of the state block, a `.notice` before the exits | usage, no css: `state.html` (Properties, Anatomy), `notice.html` (When), the `state.css` header, the inventory register row | Batch 3, the 8.2 agent: "This is planned downtime..." (`wireframes/maintenance.html:43`); Q-28 | The inventory's content form for the state block is "icon, title, one explanation, at least one exit"; 8.2 was the one grey screen that put a notice inside it, and it was never in colour before |
 
-Rows from the batches are added here as they are made, A-15 onwards, by the parent only.
+Rows from the batches are added here as they are made, A-17 onwards, by the parent only.
 
 ---
 
@@ -355,7 +366,7 @@ half of its `onboarding-gaps.md`; it keeps its own name for that reason.
 | Q-14 | 1, 3.6 | The brand: "SIFT" in `microcopy.md` A, "Sift" in the shell markup | `microcopy.md` A | The component sets the word in capitals; the screen shows SIFT, no difference | text |
 | Q-15 | 1, 3.6 | Breadcrumb markup taken from the sample screens rather than `breadcrumb.html` | the contract's reading order | The same markup; no defect | contract reading |
 | Q-16 | 1, 7.1 | `microcopy.md:354` (the 7.0 card) reads "Free plan. 3,750 of 5,000", against the canonical Growth plan | `microcopy.md` | The Voice Step 1 snapshot rows of the colour pages; Step 6 (B-31 remainder) | text, stale |
-| Q-17 | 1, 3.3 (second agent) | No phase strip: `blocks.md` Type 4 names a step indicator, the grey draws none | `sources.md`, the grey | As the grey. The register in `inventory.md` lists the phase strip on 3.3, and the grey 3.3 carries no `.steps`: a register row that says more than the grey, for the Step 5 census | inventory against the grey |
+| Q-17 | 1, 3.3 (second agent) | No phase strip: `blocks.md` Type 4 names a step indicator, the grey draws none | `sources.md`, the grey | As the grey. The register in `inventory.md` lists the phase strip on 3.3, and the grey 3.3 carries no `.steps`: a register row that says more than the grey, for the Step 5 census. **Settled at Step 5 by measurement:** neither corpus draws a strip on 3.3; the register now reads 2.1, 2.2, 3.2, 6.1, 6.2 and 6.3 with its generating state (`census.md`, the third measurement) | inventory against the grey |
 | Q-18 | 1, 3.3 (second agent) | The order inside the panel: note, scope list, button | `panel.html` "Copy this", the one-off comment | Answered by the documents; no defect | none, the documents answered |
 | Q-19 | 1, 3.3 (second agent) | "Try again" as a link (`a.btn`), not a button | the grey, `button.html` | As the grey: it leads to a page | none |
 | Q-20 | 2, 1.0 Auth | ORDER. "Forgot password" has no 44px target: `.link` as `field.html` shows it gives 21px; the grey's `wf-auth-forgot` is 44 (`_wf.css:555`). It did not take `.link--action` (a permanent underline and another ink: an undeclared variant) | `field.html` (marks the class `[?]`), `field-label.html` (shows `.link--muted`), `conventions.md` section 5 | The owner, Step 4: a part of the field label, `.field-label-link` (A-14; backlog R12-6 closed). A NEW agent rebuilt 1.1, 1.1 error and 1.1 SSO error on it. The first agent built the page rather than stopping, because `field.html` named a class; the order came with it | system gap the kit had already marked `[?]` |
@@ -365,16 +376,23 @@ half of its `onboarding-gaps.md`; it keeps its own name for that reason.
 | Q-24 | 2, 1.1 error and SSO error | The email field keeps `alex@northwind.io` as a value on the error states, so the form reads as a retry; the grey draws no value | `auth.md` States | A guess the critique called right (the password is cleared, the email kept); `auth.md` should say it. The second agent on 1.1 (Step 4) left the field empty: the same document read two ways | IA |
 | Q-25 | 2, the three states | Added `role="alert"` on the two notices and `aria-invalid` on the mismatched field: `notice.html` and `field.html` say nothing | `notice.html`, `field.html` | Left on the pages; now two notices of eight carry a role. Settled with R12-4 at Step 5 | system, accessibility |
 | Q-26 | 2, all six | The brand: "SIFT" in `microcopy.md` B, "Sift" in the shell markup | `microcopy.md` B | As Q-14 | text |
-| Q-27 | 3, 8.0 and 8.1; STOP on 8.2 | The state block requires a glyph; the grey draws an empty circle on all three. 8.0 and 8.1 took `i-alert` (as 2.3); 8.2 stopped: `i-alert` paints a planned stop as a failure, and the sprite has no neutral glyph | `state.html` (icon zone "required", no rule for which), `icons.html` | Waits on the owner | system gap (icon) |
-| Q-28 | 3, 8.2 (with the STOP) | The grey puts the notice "This is planned downtime..." inside the state block, between the explanation and the button; `state.html` names four zones and no notice | `state.html`, `notice.html` Limits | Waits on the owner | kit |
+| Q-27 | 3, 8.0 and 8.1; STOP on 8.2 | The state block requires a glyph; the grey draws an empty circle on all three. 8.0 and 8.1 took `i-alert` (as 2.3); 8.2 stopped: `i-alert` paints a planned stop as a failure, and the sprite has no neutral glyph | `state.html` (icon zone "required", no rule for which), `icons.html` | The owner, Step 4 ("as you recommend"): `i-alert` stays on 8.0 and 8.1; `i-clock` enters the sprite for 8.2 (A-15), and `state.html` names the glyph by the kind of state | system gap (icon) |
+| Q-28 | 3, 8.2 (with the STOP) | The grey puts the notice "This is planned downtime..." inside the state block, between the explanation and the button; `state.html` names four zones and no notice | `state.html`, `notice.html` Limits | The owner, Step 4: allowed, as the optional note zone of the centred block, 8.2 only, no css (A-16); written as a zone on `state.html` and a When line on `notice.html`, since Limits carry usage rules only | kit |
 | Q-29 | 3, 8.2 and 8.1 | Which main stands under the public bar for a lone state, `.appmain` or `.public-main`: only `.appmain` centred its only-child state | `shell.html`, `rollout.md` 1b | `.public-main`, as 8.1 built it; the screen shell now centres a lone state in either main (fixed in the system at the gate) | contract, system |
 | Q-30 | 3, 8.0 to 8.2 | robots `noindex` in the 1b row against `noindex, nofollow` in the grey and the example | `rollout.md` 1b, `system.md` | 1b, which is what `system.md` asks | contract |
 | Q-31 | 3, 8.0 and 8.1 | `system.md` names a search or four quick links on 8.0, an apology and a status link on 8.1; the grey and `microcopy.md` give two exits and no apology | `system.md` | As the grey and `microcopy.md`; the voice forbids the apology. The `system.md` lines are stale | IA, stale |
 | Q-32 | 3, 9.0 to 9.2 | The footer: `microcopy.md` B keeps the grey one-liner ("Sift · Privacy · Terms · Security and GDPR · Home"), IA and 1b ask for the full site footer, whose strings live only on 0.0; Home has no slot in the full form | `microcopy.md` B, `footer.md` | The full form with the 0.0 strings; Home stays in the related line. The B row is stale, Step 6 | text, stale |
-| Q-33 | 3, 9.0 to 9.2 (not asked: found at acceptance) | Where the breadcrumb stands on 9.x. All three agents put it inside the column; the crumb is a frame band with its own gutter, so in a column its text stands 22px right of the title (16 at 360), the title sits on its hairline with no gap, and at 360 it collapses to "Home" because its query meets the column (328px) instead of the frame | `legal-doc.html` ("placed by the screen"), `breadcrumb.html` | Waits on the owner | kit, placement |
+| Q-33 | 3, 9.0 to 9.2 (not asked: found at acceptance) | Where the breadcrumb stands on 9.x. All three agents put it inside the column; the crumb is a frame band with its own gutter, so in a column its text stands 22px right of the title (16 at 360), the title sits on its hairline with no gap, and at 360 it collapses to "Home" because its query meets the column (328px) instead of the frame | `legal-doc.html` ("placed by the screen"), `breadcrumb.html` | The owner, Step 4: in the frame, between `.public-bar` and `.public-main`, never in a column; written on `breadcrumb.html` (When), `legal-doc.html`, both css headers and the 9.x rows of 1b; 9.0 to 9.2 rebuilt by a new agent | kit, placement |
 | Q-34 | 3, 9.1 and 9.2 | The IA section outlines (`legal.md`: "Plans and billing", "Sub-processors") differ from the grey text, which the pages carry verbatim | `legal.md` | The grey, as block C says; the outline lines are stale | IA, stale |
 | Q-35 | 3, 9.0 to 9.2 | The wide column `.public-main--wide` is stated only in a `legal-doc.css` comment, nowhere in the contract | `legal-doc.html`, `rollout.md` 1b | As `legal-doc.css`; the three agents agreed | contract |
 | Q-36 | 3, 9.2 | The 0.0 footer legal row in `microcopy.md` reads "signal from CSV and Intercom" (DIV-1) against "feedback" on the kit and on 0.0 | `microcopy.md` 0 | As the kit and 0.0; the row is stale, Step 6 | text, stale |
+| Q-37 | 3, 9.0 and 9.2 (second round) | Where to copy the full site footer from: `site-footer.html` "Copy this" shows the full form elided and without its Product column, so one agent copied a sibling page and the other wrote it from the 0.0 strings | `site-footer.html` (Copy this) | The markup came out the same on all three (one hash), by luck of the siblings; the kit page should write the full form out. **Closed at Step 5:** "Copy this" writes the full form out, both columns, the three legal links and the `aria-current` rule; the three rebuild agents copied it from there | kit |
+| Q-38 | Step 5 rebuild, 3.5 | `microcopy.md` section 3 still holds the Step 1 edition of the 3.5 rows (h1 "Intercom sync failed", "Retry sync"); the grey has h1 "Sources", "Try again", as the "Stage 04 reopened" log rows. The contract says a grey against `microcopy.md` difference is a stop; the agent built from the grey, because the section's own head says those rows are not brought up to date | `microcopy.md` section 3 head; contract section 4 | The grey, which the Stage 07 page already carried: the rebuilt 3.5 has the same text, word for word, but for the card it dropped. The rows are a known debt (B-31), brought up at Step 6. The stop rule should name the sections `microcopy.md` itself marks stale | text, stale; contract |
+| Q-39 | Step 5 rebuild, 9.1 | The public block of `shell.html` stands in `.appframe`; the agent copied it, and its own self-check caught the class | `shell.html` | `.app`, as every product page; `shell.html` now says in both block comments that `.appframe` is the stand's exhibit frame | kit |
+| Q-40 | Step 5 rebuild, 9.1 | `legal-doc.html` "Copy this" showed the crumb as Home › Legal › page, against the Step 2 decision (Home › page) | `legal-doc.html` | Home › page; the sample corrected | kit, stale |
+| Q-41 | Step 5 rebuild, 7.2 | `account-shell.html` put the identity block on 7.0 and 7.2; the grey 7.2 draws none | `account-shell.html` | As the grey: 7.0 only. The Stage 07 7.2 carried one; the kit page, the css header and the register recounted | kit, stale |
+| Q-42 | Step 5 rebuild, 7.2 | `microcopy.md` 7.2 reads "redacted on ingest", the grey "scrubbed on ingest" | `microcopy.md` section 7 head | The grey, as the screen already said; a known debt (B-31), Step 6 | text, stale |
+| Q-43 | Step 5 rebuild, 9.0 to 9.2 | `microcopy.md` B still lists the grey one-line legal footer and a "SIFT" bar brand in capitals; the kit draws the full footer and "Sift" | `microcopy.md` B | As the kit (Q-32); B is brought up at Step 6 | text, stale |
 
 **What the parent fixed after an agent at the gate: nothing by hand.** The one page that needed
 something stopped and ordered it instead of guessing. One line of an accepted page changed afterwards,
@@ -391,7 +409,9 @@ forbidden signs, `px` and hex outside `<svg>`, classes outside the system, `wire
 em dash, missing `design/` targets), `accept.js` the browser half (360 and 1280, both themes:
 overflow, targets, contrast as ink times opacity, h1, robots, console, shots), `textcheck.js` the
 text against `microcopy.md`, `lg.js` the legal prose against the grey, `md2ov.py` plus
-`ovcheck.js` the hub section. Batches 1 to 3 were accepted with these same scripts.
+`ovcheck.js` the hub section. Batches 1 to 3 were accepted with these same scripts. Since Step 5,
+`census.js` (the control census over a corpus, `design` or `wireframes`) and `census-fold.js` (its
+folding into the three lists and the class count).
 
 ### Batch 1, the contract gate (2026-12-03)
 
@@ -471,12 +491,12 @@ reset-expired beside base, signup and reset. The home page's five links to the g
 (`index.html`, "Start free" and "Log in", hero, closing band and footer) moved onto `design/`.
 Coverage map: 14 screens in colour, 6 grey.
 
-### Batch 3, public and system (2026-12-04, waiting on the owner)
+### Batch 3, public and system (2026-12-04)
 
-Six agents (Sonnet), one screen each, in parallel. **Roll-call, screens:** N 6 = M 5 built (8.0, 8.1,
-9.0, 9.1, 9.2) + K 1 stopped on an order (8.2, Q-27 and Q-28). Of the five built, 8.0 and 8.1 pass
-every check; 9.0 to 9.2 wait on Q-33 (the breadcrumb's place). Nothing is registered and no link has
-moved. **Roll-call, components placed in the product for the first time:** Legal document, Legal
+Six agents (Sonnet), one screen each, in parallel. **First round, roll-call:** N 6 = M 5 built (8.0,
+8.1, 9.0, 9.1, 9.2) + K 1 stopped on an order (8.2, Q-27 and Q-28). Of the five built, 8.0 and 8.1
+passed every check; 9.0 to 9.2 failed on the breadcrumb's place (Q-33). The table below is that
+round; the second round follows it. **Roll-call, components placed in the product for the first time:** Legal document, Legal
 TOC (the sticky rail from 46rem), the full form of Site footer, the state block under the public
 bar.
 
@@ -500,22 +520,106 @@ stood at the top of the canvas (74px below the bar, 359px clear under it at 1280
 `screen-shell.css`: `.public-main:has(> .state:only-child)` beside the app one; now 212 above, 222
 below. Only 8.1 (and 8.2 when built) can match it: no other page holds a lone state in a public main.
 
-**Waiting on the owner, with the parent's recommendation.**
+**The owner's answers (Step 4, "as you recommend").** Q-27: `i-alert` stays on 8.0 and 8.1; the
+sprite gained `i-clock` for 8.2 (A-15), one line on `shell.html`, `icons.html` and every colour screen
+that carries the sprite (37 pages, one added line each, nothing rendered moves: the sprite is
+hidden). Q-28: the notice stands inside the centred state block as its optional note zone, 8.2 only,
+with no css (A-16): tried first on a copy of 8.1 (deleted), the band fills the block (400 at 1280,
+288 at 360), 28 below the explanation, 34 above the exits, its text centred as the grey draws it.
+Q-33: the breadcrumb stands in the frame, between `.public-bar` and `.public-main`, written on
+`breadcrumb.html`, `legal-doc.html`, both css headers and the 9.x rows of 1b.
 
-1. Q-27, the state glyph. Keep `i-alert` on 8.0 and 8.1 (they are errors, as 2.3 is). For 8.2 a
-   new glyph, `i-clock`, in the sprite's stroke style: the icons page, the `shell.html` sprite and
-   a backlog row; then a NEW agent builds 8.2.
-2. Q-28, the notice inside the state block on 8.2. Allow it between the explanation and the exits,
-   with a Limits line on `state.html` and `notice.html` (R4 and R5 still hold: one notice, on the
-   page ground), and measure it on the built page.
-3. Q-33, the breadcrumb on 9.x. Write its place on `legal-doc.html` and `breadcrumb.html`: on 9.x
-   the crumb stands in the frame, between `.public-bar` and `.public-main`, as on the app screens.
-   Tried on a temporary copy (deleted): crumb text, title and brand on one line, 274 at 1280 and 16
-   at 360, the full trail kept at 360, 34px from crumb to title. Then a NEW agent rebuilds 9.0 to
-   9.2.
+**Second round.** Four NEW agents (Sonnet) in parallel, each on the same contract plus the line "the
+component (the placement) is now in the system": 8.2 built, 9.0 to 9.2 rebuilt over the rejected
+files. No order. **Roll-call, screens:** N 6 = M 6 accepted, K 0. **Roll-call, components placed in
+the product for the first time:** besides the four above, `i-clock` and the note zone of the state
+block (8.2).
 
-**After the answers:** build and accept 8.2 and 9.0 to 9.2 with the instruments above; register
-8.0, 8.1, 8.2, 9.0, 9.1 and 9.2 as `colour` in `design/_nav.js`; move the links to the grey
-`privacy.html`, `terms.html` and `security.html` on `index.html` and `account-data.html` onto
-`design/`; correct the two documents that still call 9.x grey (`public-bar.html:53`, the
-`breadcrumb.css` header); close this log with the roll-call. Then Step 5, the census.
+| Check | 8.2 | 9.0 | 9.1 | 9.2 |
+|---|---|---|---|---|
+| Forbidden signs, `px`, hex outside `<svg>`; classes outside the system; `wireframes/` in an `href`; em dash; missing targets | 0 | 0 | 0 | 0 |
+| Text | 4 runs, all in `microcopy.md` | prose 28 runs, the grey's verbatim | 23, the grey's | 18, the grey's but the two SOC 2 lines (the owner's) |
+| Usage rules | kept: no fill, one ghost exit as `microcopy.md` types it (R1), one notice (R4) on the page ground (R5), state title the h1 (R6), public bar only (R8) | kept | kept | kept |
+| The decision | glyph `i-clock`; order icon, title, explanation, notice, exits; the notice 400 wide at 1280, 288 at 360; the block centred, 158 above and 168 below at 1280 | the crumb a child of `.app`, after `.public-bar`, before `.public-main`; crumb, title and brand at 274 at 1280; crumb and title at 16 at 360 (the brand at 22, the public bar's own gutter); the full chain at 360; crumb to title 34 at 1280, 22 at 360 | the same | the same |
+| Width row; motion row | same, centred; RESPONSE only | wider: the sticky contents rail (208px) at 1280, above the text at 360; RESPONSE only | the same | the same |
+| 360 measured, overflow; 1280; both themes | 360 = 360, none; none; dark and light | the same | the same | the same |
+| Contrast, ink times opacity; targets under 44 | no run under its floor; none | none; only links inside sentences (17, or 42 where a link wraps), exempt | the same | the same |
+| robots; title; console errors | `noindex`; 1b; 0 | `index, follow`; `legal.md` A; 0 | the same | the same |
+
+The three legal footers are the same markup (one hash), and the 0.0 footer differs from them only by
+its three legal links, which still pointed at the grey. Two agents did not take the footer from the
+kit: the 9.0 agent copied it from the rebuilt 9.1, the 9.2 agent wrote it from the 0.0 strings
+because 9.0 was being rewritten under it. `site-footer.html` shows the full form elided, so no page
+of the kit holds the markup to copy (Q-37).
+
+**Registered** in `design/_nav.js` after the gate: 8.0, 8.1, 8.2, 9.0, 9.1, 9.2 `colour`. The seven
+links to the grey legal pages moved onto `design/` (`index.html` six: the trust list and the
+footer; `account-data.html` one). No screen body now links into `wireframes/`. Coverage map: 20
+screens in colour, 0 grey (the hub's counter, measured). The documents that called 8.x or 9.x grey
+were corrected: `public-bar.html` (two lines) and `public-bar.css`, `state.html` and `state.css`
+(where it stands), `legal-doc.html`, `legal-doc.css`, `legal-toc.css`, `breadcrumb.css`, the kit
+overview and the inventory register (Legal TOC, Legal document).
+
+**For Step 5, found on the way and not fixed here.** The "stands on" lines of other components went
+stale as the batches painted their screens, and nobody re-measured them: `auth-card.css` still says
+"all three still in grey" after batch 2; `actionbar.html`, `dialog.html`, `provlist.css`,
+`section-note.css` still put 3.3, 3.6 or 7.1 in grey; `app-header.html` and `bottom-tabs.html` list
+"in grey only: 3.3, 3.6, 5.0, 5.1, 7.1, 7.3, 8.0". These are counts, and Step 5 recounts every use
+across the whole product by measurement, so they are rewritten there from the census, not one by one
+from memory.
+
+**Critique of the second round** (A design review, B the detector; the verdicts in `docs/decisions.md`,
+batch 3): three real findings, all text or IA, none in the system: R12-14 extended (the 8.2 notice
+repeats the body; the 9.x bar names the page a third time), R12-17 new (8.2's expected-back time and
+its one self-reloading exit).
+
+### Step 5, the census over the whole product (2026-12-05)
+
+The control census, the third time and the first over the complete product, by the Stage 08
+instrument kept in the repo (`census.js`, `census-fold.js`). Colour: the 40 pages at 360 and 1440,
+865 visible controls, 0 overflow at 360, 0 page errors. Grey: the 37 wireframes, the same
+instrument, as the list of what must be clickable. The numbers and the three lists are in
+`census.md`, "Measurement over the whole product".
+
+| List | Result | For the owner |
+|---|---|---|
+| 1. One job, several forms | 24 texts in more than one form; each is a declared state, the fluid step, the screen's one primary action exactly as the grey draws it, or different jobs sharing words. **Read across them, one job in two forms: a link inside a sentence** is `.link` (no underline) on 1.x and 7.2 and the browser's underline in the legal prose, the provenance list and the scope line | one form, which closes R12-7 |
+| 2. Control without a form | **Empty.** 0 grey controls missing from colour, page by page; every control form of the VARIANTS column drawn. Found the other way: 3.5 offers "Connect" for the Intercom that is failing on the same page, a card the grey 3.5 dropped; 3.5 is a Stage 07 page that never went through the contract | a new agent for 3.5 |
+| 3. Classes nobody wears | 250 declared, 3 worn nowhere: `.sprite` (withdrawn: it stands outside the canvas), `.link--muted`, `.redacted` (B-06's condition met). No component unworn. One class worn and declared nowhere: `.bc-sep` on 12 crumbs, named only in a comment, which the gate read as a declaration | remove or keep, each; a rule for `.bc-sep` or not |
+
+**The register and every "stands on" line rewritten from the measurement.** The Screens column of
+the component register in `inventory.md` (54 rows) is measured now, and says so in its head. The
+header of each component file and the "Where it stands" section of each component and pattern page
+were rewritten from the same data. Three register rows had said more than the product: the phase
+strip on 3.3 (Q-17), the toolbar on 3.0, 5.0 and 6.0, and the form on no colour screen.
+
+**The owner's decisions, applied (2026-12-07, "as you recommend").** Each in the system first, then
+on the pages that wear it:
+
+| Item | Decision | System | Pages |
+|---|---|---|---|
+| List 1, R12-7 | `.link` underlined at rest, as the in-prose anchors | `link.css`, `link.html`, `motion.md` R11 | none rebuilt: the 7 links take it from the css |
+| List 2 | 3.5 as its grey draws it | contract: 1b row, the app-shell list, the pattern line (3.5 carries `grouped-list`) | 3.5 rebuilt |
+| List 3 | `.link--muted` and `.redacted` removed; `.bc-sep` gets its rule | `link.css`, `snippet.css`, `breadcrumb.css`; `gate.sh` and the contract's class check strip comments | none: no page wore the two classes |
+| R12-3 | the account section title is an `h2` | `account-shell.css` head, `account-shell.html` | 7.1 rebuilt; 7.2 rebuilt (a Stage 07 page, 1b row added) |
+| R12-4 | a `.notice--error` carries `role="alert"`, the other tones none | `notice.css` head, `notice.html` | 3.3 rebuilt |
+| R12-5 | the brand mark and the bottom-tab glyphs carry `aria-hidden` | `shell.html` and five kit pages | the 7 rebuilt took it from the shell; the other 33 by one script, one attribute per tag, as `i-clock` at batch 3 |
+| R12-10 | the compact footer's word at the start of its box | `site-footer.css` | none: the css. Gaps measured at 360 and 1280: 6.0, 6.0, 6.0, 6.0 ("Terms" was 11.9); the box 44 by 44 |
+| R12-15 | the footer link to the current legal page carries `aria-current` | `site-footer.html` (Limits, the full form written out, Q-37) | 9.0, 9.1, 9.2 rebuilt. The rail's current section waits for the handoff: it needs a script |
+
+**Roll-call, screens:** N 7 = M 7 accepted, K 0 (seven NEW agents, Sonnet, in parallel, one page
+each: 3.3, 3.5, 7.1, 7.2, 9.0, 9.1, 9.2). No order to the system. **Roll-call, components placed for
+the first time:** none.
+
+| Check | 3.3 | 3.5 | 7.1 | 7.2 | 9.0 | 9.1 | 9.2 |
+|---|---|---|---|---|---|---|---|
+| Gate: forbidden signs, `px`, hex outside `<svg>`, classes outside the system, `wireframes/` in an `href`, em dash, missing targets | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Against the page it replaced: visible text; markup | the same; `role="alert"` added | the same but the dropped card; the card's markup gone | the same; 4 titles `h2` | the h1 and sub of the grey ("Data and privacy"), not the Stage 07 "Account"; the identity block gone; 2 titles `h2`; `aria-current` on the nav link | the same; `aria-current` on the footer link | the same; the same | the same; the same |
+| 360 measured, overflow; 1280; both themes | 360 = 360, none; none; dark and light | the same | the same | the same | the same | the same | the same |
+| Contrast, ink times opacity; targets under 44 | none; the avatar (its overlay) | the same | the same | the same, plus the inline link (exempt) | none; links inside sentences, exempt | the same | the same |
+| robots; title; h1; console errors | `noindex, follow`; 1b; 1; 0 | the same | the same | the same (was `noindex, nofollow`) | `index, follow`; `legal.md` A; 1; 0 | the same | the same |
+
+**Measured again after the decisions** (`census.md`, last section): 863 controls; a link inside a
+sentence in one form, 50 of 50; 249 classes declared, 1 worn nowhere (`.sprite`, withdrawn), 0 worn
+and declared nowhere; 0 errors, 0 overflow at 360. Questions from the rebuild: Q-38 to Q-43.
+

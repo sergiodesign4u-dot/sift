@@ -2,8 +2,9 @@
    Reads: --line-hairline, --bg-surface, --text-secondary, --type-xs, --space-3, --space-4,
           --space-5, --space-6, --gutter-page, --dur-base, --ease-exit, --move-md
    Page:  design/kit/selbar.html
-   Stands on: 2.0 on selection; 6.1 and 6.2 always present. Not interactive itself: its buttons
-   are the button atom and keep their own states.
+   Stands on: 3 pages (measured at Stage 12 Step 5): 2.0, 6.1, 6.2. 3 bars (.selbar 3,
+          .selbar--static 2). 2.0 shows it on selection; 6.1 and 6.2 always present. Not interactive
+          itself: its buttons are the button atom and keep their own states.
 
    Present only while something is selected, and while it is up the head action is gone. One
    primary action on the screen at any moment: the fourth design principle, made structural in

@@ -43,8 +43,6 @@
 
       <div class="kit-hero">
         <p>Every conclusion here traces to the items behind it. Read how synthesis works in <a class="link" href="#">Security and GDPR</a>, or go straight to <a class="link" href="#">Sources</a>.</p>
-        <a class="link--muted" href="#">Privacy</a>
-        <a class="link--muted" href="#">Terms</a>
         <button class="link--action">Clear filters</button>
         <p class="kit-hero-note">Live. Hover, tab to it: this is the product's own CSS entry point</p>
       </div>
@@ -52,7 +50,7 @@
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">Emphasis says how much ink the link carries; behaviour says whether it travels or acts. Three forms, three states each:
+        <p class="kit-note">Emphasis says how much ink the link carries; behaviour says whether it travels or acts. Two forms, three states each:
           rest, hover, focus-visible. Every cell is the product's own rule: the states are drawn from the CSS, not painted.
           There is no pressed row, because link.css has no <code class="kit-mono">:active</code> rule. There is no disabled row, and no visited row: both are absent on purpose, with the reasons under Technical.</p>
         <div class="kit-matrix-wrap">
@@ -62,9 +60,6 @@
               <tr><th rowspan="3">Plain<code>.link</code></th><td class="kit-st">Rest</td><td><a class="link" href="#">Security and GDPR</a></td></tr>
               <tr><td class="kit-st">Hover</td><td><a class="link" href="#" data-kit-st="hover">Security and GDPR</a></td></tr>
               <tr class="kit-group-end"><td class="kit-st">Focus</td><td><a class="link" href="#" data-kit-st="focus">Security and GDPR</a></td></tr>
-              <tr><th rowspan="3">Muted<code>.link--muted</code></th><td class="kit-st">Rest</td><td><a class="link--muted" href="#">Privacy</a></td></tr>
-              <tr><td class="kit-st">Hover</td><td><a class="link--muted" href="#" data-kit-st="hover">Privacy</a></td></tr>
-              <tr class="kit-group-end"><td class="kit-st">Focus</td><td><a class="link--muted" href="#" data-kit-st="focus">Privacy</a></td></tr>
               <tr><th rowspan="3">Text action<code>.link--action</code></th><td class="kit-st">Rest</td><td><button class="link--action">Clear filters</button></td></tr>
               <tr><td class="kit-st">Hover</td><td><button class="link--action" data-kit-st="hover">Clear filters</button></td></tr>
               <tr><td class="kit-st">Focus</td><td><button class="link--action" data-kit-st="focus">Clear filters</button></td></tr>
@@ -72,20 +67,20 @@
           </table>
         </div>
         <h3 class="kit-h3" id="motion">Motion</h3>
-        <p class="kit-note">RESPONSE. The two forms whose ink changes fade it. The plain link changes no colour; its underline appears at once, because it is a yes-or-no mark and a fade on it reads as lag. Before Stage 11 none of the three moved.</p>
+        <p class="kit-note">RESPONSE. Only the text action changes ink on hover, and it fades it. The plain link is underlined at rest and nothing changes on hover, so there is nothing to fade (Stage 12 Step 5; before it, the underline appeared on hover). Before Stage 11 none of the forms moved.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
-          <tr><td>R11 hover, plain</td><td>the underline, at once</td><td>none</td><td>none</td><td>the same</td></tr>
-          <tr><td>R11 hover, muted and text action</td><td><code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>R11 hover, plain</td><td>none: underlined at rest since Stage 12 Step 5</td><td>none</td><td>none</td><td>the same</td></tr>
+          <tr><td>R11 hover, text action</td><td><code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
-        <div class="scene"><a class="link" href="#motion">Security and GDPR</a> &nbsp; <a class="link--muted" href="#motion">Privacy</a> &nbsp; <button class="link--action" type="button">Clear filters</button></div>
-        <p class="kit-note">Live. Hover each form. Every value is a token; the same curves, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
+        <div class="scene"><a class="link" href="#motion">Security and GDPR</a> &nbsp; <button class="link--action" type="button">Clear filters</button></div>
+        <p class="kit-note">Live. Hover each form: the plain link does not change. Every value is a token; the same curves, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
       <section class="kit-sec" id="props">
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
-          <tr><td>Emphasis</td><td>variant</td><td>plain 62 <code>.link</code> &middot; muted 26 <code>.link--muted</code></td><td>none: one class is required</td></tr>
+          <tr><td>Emphasis</td><td>variant</td><td>plain <code>.link</code> &middot; text action <code>.link--action</code></td><td>none: one class is required</td></tr>
           <tr><td>Behaviour</td><td>variant</td><td>destination <code>a.link</code> &middot; action 2 <code>button.link--action</code></td><td>destination</td></tr>
           <tr><td>Target</td><td>context</td><td>inline, exempt from the 44px floor &middot; standalone 44px, which <code>.link--action</code> carries itself</td><td>inline</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible</td><td>rest</td></tr>
@@ -105,7 +100,6 @@
             <ul>
               <li>To make something happen on this screen: take <code>.btn--ghost</code>, or <code>.link--action</code> for a text action. A link that acts is a button in disguise.</li>
               <li>To point at a row that is entirely a destination: take <code>.cardrow</code>. The whole row is the target there, not a word inside it.</li>
-              <li>To underline a link permanently in a list: take the muted form. Ink recedes, the underline does not multiply.</li>
             </ul>
           </div>
         </div>
@@ -125,14 +119,6 @@
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">"Here"</div>
               <div class="kit-dd-d">"Here" names nothing. Read out by a screen reader as a list of links, the page offers five destinations all called "here".</div></div>
           </div>
-          <div class="kit-dd kit-dd--do">
-            <div class="kit-dd-c" inert>
-              <a class="link--muted" href="#">Privacy</a>
-              <a class="link--muted" href="#">Terms</a>
-            </div>
-            <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">The muted form where links are the content</div>
-              <div class="kit-dd-d">Ink recedes where links are the content. A footer of primary-ink links would be the loudest thing on the page.</div></div>
-          </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
               <a class="link" href="#">Clear filters</a>
@@ -144,17 +130,18 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>If you are about to</th><th>Take instead</th><th>Why</th></tr></thead><tbody>
           <tr><td>make something happen on this screen</td><td><code>.btn--ghost</code>, or <code>.link--action</code> for a text action</td><td>A link that acts is a button in disguise</td></tr>
           <tr><td>point at a row that is entirely a destination</td><td><code>.cardrow</code></td><td>The whole row is the target there, not a word inside it</td></tr>
-          <tr><td>underline a link permanently in a list</td><td>the muted form</td><td>Ink recedes, the underline does not multiply</td></tr>
         </tbody></table></div>
       </section>
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">18 screens, 88 occurrences across the wireframes. The colour screens that carry the classes today: <code class="kit-mono">.link</code> on 7.2, <code class="kit-mono">.link--action</code> on 2.0. The rest are unclassed anchors in the colour copies, and the families live in grey.</p>
+        <p class="kit-note">8 pages, measured in a browser at Stage 12 Step 5: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 2.0, 7.2. 7 <code class="kit-mono">.link</code>, 2 <code class="kit-mono">.link--action</code>, The muted form was removed at Stage 12 Step 5: it was worn on no page (census list 3). Anchors that only their container styles carry no class and are counted in design/kit/docs/census.md, not here. The screens:</p>
         <div class="kit-where">
-          <a href="../account-data.html">7.2 Data and privacy</a>
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
           <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../account-data.html">7.2 Data and privacy</a>
         </div>
         <p class="kit-note">The earlier page named 0.0 Home among the screens it stands on. The colour copy of Home carries its anchors without a class, so it is not chipped here [?].</p>
       </section>
@@ -168,8 +155,7 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">The family this product did not have. The Stage 07 census counted 88 unclassed anchors across 18 screens, in prose, footers, tables of contents and breadcrumbs, and not one of them had a declaration anywhere, which is exactly why the colour layer had no rule for any of them either.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the link</td><td><code>.link</code></td><td>Primary ink, no underline at rest. In a dense list a permanent underline on every link is noise</td></tr>
-          <tr><td>the muted form</td><td><code>.link--muted</code></td><td>Secondary ink, for a footer or a legal column where the link is the whole content and the ink is what recedes</td></tr>
+          <tr><td>the link</td><td><code>.link</code></td><td>Primary ink, underlined at rest, no change on hover. Inside a sentence the link was told from its words by colour alone, 2.81:1 between the two inks in dark and 3.21 in light, under the 3:1 that WCAG 1.4.1 asks (R12-7); the underline matches the in-prose anchors of the legal text, the provenance list and the scope line</td></tr>
           <tr><td>the text action</td><td><code>.link--action</code></td><td>A 44px target and an underline. It is a control, not a destination</td></tr>
         </tbody></table></div>
       </section>
@@ -177,8 +163,7 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td>emphasis</td><td>plain 62 &middot; muted 26</td><td><b>Ink recedes where links are the content.</b> A footer of primary-ink links would be the loudest thing on the page</td></tr>
-          <tr><td>behaviour</td><td>destination &middot; action 2</td><td><b>A link travels, an action acts.</b> "Clear filters" is a text action with a control target, folded here at Stage 07 from a fourth button emphasis</td></tr>
+                    <tr><td>behaviour</td><td>destination &middot; action 2</td><td><b>A link travels, an action acts.</b> "Clear filters" is a text action with a control target, folded here at Stage 07 from a fourth button emphasis</td></tr>
           <tr><td>target</td><td>inline &middot; 44px</td><td><b>An inline link inside running text is exempt from the floor</b>, for the same reason WCAG exempts it. A standalone one is not</td></tr>
         </tbody></table></div>
       </section>
@@ -187,17 +172,17 @@
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
           <tr><td><code>--text-primary</code></td><td><code>--grey-050</code></td><td>the link ink</td></tr>
-          <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code></td><td>the muted form, and the text action at rest</td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code></td><td>the text action at rest</td></tr>
           <tr><td><code>--size-target</code></td><td>declared in <code>link.css</code> for <code>.link--action</code></td><td>the 44px target. The text action is the literal 12px of <code>kit.css</code> with no side padding: no type step is 12</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ink fade of the muted and text-action forms; 1ms under less motion</td></tr>
+          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ink fade of the text action; 1ms under less motion</td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
-          <tr><td>hover</td><td>none: <code>text-decoration</code></td><td>The underline appears. No colour token, because the ink is already at its role and a second ink would be a second link style</td></tr>
+          <tr><td>hover</td><td>none</td><td>Nothing changes: the plain link is underlined at rest, so hover has no rule. No colour token, because the ink is already at its role and a second ink would be a second link style</td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The product ring, from base.css</td></tr>
           <tr><td>visited</td><td><b>absent, deliberately</b></td><td>A visited style on a product screen tells a stranger which evidence this person already opened. In an app, visited is a privacy leak rather than a convenience</td></tr>
           <tr><td>disabled</td><td><b>absent</b></td><td>A link that cannot be followed is not a link. Where a destination is unavailable the product shows text, not a dead anchor</td></tr>
         </tbody></table></div>
-        <p class="kit-note">Underlined on hover only. The muted form and the text action change ink on hover, from <code class="kit-mono">--text-secondary</code> to <code class="kit-mono">--text-primary</code>; the plain form changes only its underline.</p>
+        <p class="kit-note">Underlined at rest, with no hover change. The text action changes ink on hover, from <code class="kit-mono">--text-secondary</code> to <code class="kit-mono">--text-primary</code>; the plain form changes nothing.</p>
       </section>
 
       <section class="kit-sec" id="shots">
@@ -216,7 +201,6 @@
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;a class="link" href="#"&gt;Security and GDPR&lt;/a&gt;
-&lt;a class="link--muted" href="#"&gt;Privacy&lt;/a&gt;
 &lt;button class="link--action"&gt;Clear filters&lt;/button&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/link.css</code>, imported in the atoms group of <code class="kit-mono">design/system/index.css</code>.</p>
@@ -229,6 +213,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>The plain link is underlined at rest, as the in-prose anchors are (R12-7); the muted form removed, worn by no page (census list 3). Both by the owner at Stage 12 Step 5</td><td><code>design/kit/docs/backlog.md</code>, R12-7; <code>design/kit/docs/census.md</code></td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 8 pages, measured in a browser. Corrected: the wireframe count (18 screens, 88 occurrences) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-21</td><td><code>.link--action</code> is 12px with no side padding again, as in <code>kit.css</code>. The August <code>--type-xs</code> size and <code>--space-1</code> padding were drift nobody approved</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The states became a live matrix drawn from the product's own rules; the snapshots moved to Technical</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>

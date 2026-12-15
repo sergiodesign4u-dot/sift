@@ -60,7 +60,7 @@
           </table>
         </div>
         <h3 class="kit-h3" id="motion">Motion</h3>
-        <p class="kit-note">RESPONSE. The link's ink steps to primary, the same answer as the muted link atom. Before Stage 11 it changed at once: a gap the census found.</p>
+        <p class="kit-note">RESPONSE. The link's ink steps to primary, the same answer as the text action. Before Stage 11 it changed at once: a gap the census found.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
           <tr><td>R18 hover</td><td><code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
@@ -77,7 +77,7 @@
             <div class="kit-form-d">3.2 CSV upload, and the four 4.0 states. The way back to the list, then the current page.</div></div>
           <div><div class="kit-form-c"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <a href="#">Onboarding is confusing</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Evidence</span></nav></div>
             <div class="kit-form-t">Three levels</div>
-            <div class="kit-form-d">5.0 Evidence source and 5.1 Evidence redacted. Markup from the grey wireframes, which have no colour copy yet.</div></div>
+            <div class="kit-form-d">5.0 Evidence source and 5.1 Evidence redacted. Markup first taken from the grey wireframes; both screens are in colour now.</div></div>
           <div><div class="kit-form-c"><div class="kit-width kit-width--narrow"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <a href="#">Onboarding is confusing</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Evidence</span></nav></div></div>
             <div class="kit-form-t">Narrow form (S5-5)</div>
             <div class="kit-form-d">Under a 22.5rem place the chain collapses to a back chevron plus the parent. Drawn live under Technical, Behaviour at width.</div></div>
@@ -90,7 +90,7 @@
           <tr><td>Bar</td><td>own class</td><td><code>.breadcrumb</code> on a <code>nav</code> with <code>aria-label="Breadcrumb"</code></td><td>none: the class is required</td></tr>
           <tr><td>Ancestor</td><td>element</td><td>an <code>a</code>, 44px tall, secondary ink, no underline</td><td>required, at least one</td></tr>
           <tr><td>Separator</td><td>element</td><td><code>&lt;span class="bc-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt;</code> between items. A span, so the narrow form can hide it</td><td>required between items</td></tr>
-          <tr><td>Current page</td><td>element</td><td>a <code>span</code> with <code>aria-current="page"</code>, secondary ink, the same as the links. Not a link: it is told apart by standing after the last separator and by having no hover</td><td>required, last</td></tr>
+          <tr><td>Current page</td><td>element</td><td>a <code>span</code> with <code>aria-current="page"</code>, secondary ink (the rule names it as <code>[aria-current]</code>), the same as the links. Not a link: it is told apart by standing after the last separator and by having no hover</td><td>required, last</td></tr>
           <tr><td>Axes</td><td>width</td><td>two forms: the full chain, and the narrow form under a 22.5rem place. The depth of the trail is content</td><td>n/a</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible</td><td>rest</td></tr>
         </tbody></table></div>
@@ -103,6 +103,7 @@
             <h3>When</h3>
             <p>On a screen below another one: a theme under Synthesis, a CSV upload under Sources, evidence under a theme. It is the way back, one line, never the way forward. The first item always leads to the section the person came from.</p>
             <p>On the legal screens too: 9.0, 9.1 and 9.2 wear <code>.breadcrumb</code> above the document. Until Stage 12 Step 1 they carried a separate <code>.legal-crumb</code>; backlog B-10 removed it, one class for one job.</p>
+            <p><b>Where it stands: in the frame, never in a column.</b> Right under the bar above it and before the main: the app header and <code>.appmain</code> on 3.2 and 4.0, the public bar and <code>.public-main</code> on 9.x. Its gutter is the frame's (<code>--frame-inset</code> plus <code>--gutter-page</code>) and its narrow form reads the frame (<code>.app</code>), so inside a column it is wrong twice: its text stands 22px right of the column's title (16 at 360), and at 360 the column's 328px is under 22.5rem and the chain collapses to "Home". In the frame the crumb, the title and the brand share one left edge, 274 at 1280 and 16 at 360 (Stage 12 Step 4, the owner, rollout Q-33).</p>
           </div>
           <div>
             <h3>When not</h3>
@@ -132,18 +133,18 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">9 screens (inventory). On every one it is a direct child of <code class="kit-mono">.app</code>, right after the header and before <code class="kit-mono">.appmain</code>: the slot the <a href="screen-shell.html">screen shell</a> names. The ones already in colour:</p>
+        <p class="kit-note">12 of the 40 pages, measured in a browser at Stage 12 Step 5: 10 screens linked below, plus the loading and error states of 4.0. 12 <code class="kit-mono">.breadcrumb</code>. On the app screens it is a direct child of <code class="kit-mono">.app</code>, right after the header and before <code class="kit-mono">.appmain</code>: the slot the <a href="screen-shell.html">screen shell</a> names; on 9.0 to 9.2 it stands in the frame between the public bar and <code class="kit-mono">.public-main</code>.</p>
         <div class="kit-where">
-          <a href="../connect-csv.html">3.2 CSV upload</a>
+          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
+          <a href="../sources-manage.html">3.6 Source: manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
-          <a href="../theme-error.html">4.0 Theme detail, error</a>
-          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
-          <span>3.3 Intercom connect</span>
-          <span>3.6 Source: manage</span>
-          <a href="../evidence.html">5.0 Evidence source</a>
-          <a href="../evidence-redacted.html">5.1 Evidence redacted</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
+          <a href="../evidence.html">5.0 Evidence</a>
+          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
+          <a href="../privacy.html">9.0 Privacy Policy</a>
+          <a href="../terms.html">9.1 Terms of Service</a>
+          <a href="../security.html">9.2 Security and GDPR</a>
         </div>
       </section>
 
@@ -159,7 +160,7 @@
 <tr><td>the bar</td><td><code>.breadcrumb</code></td><td>A flex row with a rule under it and no vertical padding of its own</td></tr>
 <tr><td>the ancestor</td><td><code>a</code></td><td>The link is the target and it is 44px, so the bar is exactly as tall as the thing you aim at</td></tr>
 <tr><td>the separator</td><td><code>.bc-sep</code></td><td>A right angle quote in a span with <code>aria-hidden="true"</code>, so the narrow form can hide it</td></tr>
-<tr><td>the current page</td><td><code>span</code></td><td>Secondary ink, carries <code>aria-current="page"</code>. Until Stage 08 Step 9 it was at 70 percent opacity, 3.44 dark and 3.13 light, under the 4.5 ink floor</td></tr>
+<tr><td>the current page</td><td><code>span</code></td><td>Secondary ink, named in the ink rule as <code>[aria-current]</code> beside <code>.bc-sep</code>; carries <code>aria-current="page"</code>. Until Stage 08 Step 9 it was at 70 percent opacity, 3.44 dark and 3.13 light, under the 4.5 ink floor</td></tr>
         </tbody></table></div>
         <p class="kit-note">The bar carries no vertical padding of its own: the link inside it is the target and it is 44px. Found by measuring, where the link read 15px against a floor of 44 (kit.css comment).</p>
         <h3 class="kit-h3">Behaviour at width</h3>
@@ -181,7 +182,7 @@
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-<tr><td><code>--text-secondary</code></td><td><code>--grey-400</code> dark</td><td>the links and the current page</td></tr>
+<tr><td><code>--text-secondary</code></td><td><code>--grey-400</code> dark</td><td>the links, the separator <code>.bc-sep</code> and the current page <code>[aria-current]</code></td></tr>
 <tr><td><code>--text-primary</code></td><td>tokens.css</td><td>the hover</td></tr>
 <tr><td><code>--line-hairline</code></td><td><code>--grey-800</code> dark</td><td>the rule under the bar</td></tr>
 <tr><td><code>--size-target</code></td><td>tokens.css</td><td>the 44px link</td></tr>
@@ -211,6 +212,9 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>The ink rule names its two parts, <code>.bc-sep</code> and <code>[aria-current]</code>, instead of every span in the crumb; the census counted 26 spans in the 12 crumbs, all of them one of the two, so nothing moves. <code>.bc-sep</code> had been named only in a comment (census list 3, the owner)</td><td><code>design/kit/docs/census.md</code></td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 12 pages, measured in a browser. Corrected: 5.0 and 5.1 have no colour copy yet.</td><td><code>design/kit/docs/census.md</code></td></tr>
+          <tr><td>2026-12-04</td><td>Placement written down for the public screens: in the frame between <code>.public-bar</code> and <code>.public-main</code>, as between the app header and <code>.appmain</code>; never inside a column. Three agents had put it inside the 9.x column, where it stood off the title and collapsed at 360</td><td><code>design/kit/docs/rollout.md</code>, Q-33</td></tr>
           <tr><td>2026-12-02</td><td>The legal screens 9.0 to 9.2 wear this molecule: the legal document's own crumb zone was removed (B-10). The line under "When not" that sent them to <code>.legal-crumb</code> became a line under "When"</td><td><code>design/kit/docs/backlog.md</code>, B-10</td></tr>
           <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the link's ink fades on <code>--dur-fast</code> and <code>--ease-standard</code>, new (it changed at once); a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. The narrow form (S5-5): under a 22.5rem place the chain collapses to a back chevron plus the parent. Separators are now <code>.bc-sep</code> spans</td><td><code>design/kit/docs/responsive.md</code></td></tr>

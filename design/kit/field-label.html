@@ -109,11 +109,14 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">6 screens, 14 labels: plain 12, with a trailing link 1, visually hidden 4. The ones already in colour:</p>
+        <p class="kit-note">9 pages, measured in a browser at Stage 12 Step 5: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 6.1, 6.2, 7.3. 21 <code class="kit-mono">.field-label</code>, 3 <code class="kit-mono">.field-label-row</code>, 3 <code class="kit-mono">.field-label-link</code>. The screens:</p>
         <div class="kit-where">
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.1 Build brief, thin warning</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
+          <a href="../account-profile.html">7.3 Profile</a>
         </div>
       </section>
     </div>
@@ -173,6 +176,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 9 pages, measured in a browser. Corrected: the screen count, the label split and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>The trailing link got its own class, <code>.field-label-link</code>: the label's 12px and ink, a 44px target, as the grey <code>wf-auth-forgot</code>. Before, this page showed <code>.link--muted</code> and <code>field.html</code> showed <code>.link</code>; the 1.1 agent took <code>.link</code> and its target was 21px. The specimens now carry a real <code>label</code> with <code>for</code></td><td><code>docs/decisions.md</code>, "Step 4, batch 2"; backlog R12-6</td></tr>
           <tr><td>2026-11-21</td><td>The label is 12px again, as in <code>kit.css</code>, instead of <code>--type-xs</code> (12.5px). Drift nobody approved, reverted</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>
           <tr><td>2026-11-20</td><td>The page moved to the card format: Overview, Technical, History. The matrix became the content forms against a field, with no forced states, because the label is not interactive</td><td><code>docs/decisions.md</code>, "The showcase is read by purpose"</td></tr>

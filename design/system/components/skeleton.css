@@ -1,7 +1,8 @@
 /* design/system/components/skeleton.css - level 1, atom.
    Reads: --bg-surface, --bg-raised, --loop-period, --ease-loop
    Page:  design/kit/skeleton.html
-   Stands on: 2.2 and 4.2.
+   Stands on: 3 pages (measured at Stage 12 Step 5): 2.2, the loading state of 4.0, the generating
+          state of 6.3. 38 bars (.skel).
 
    THE SKELETON IS SHAPED LIKE WHAT ARRIVES, so the wait promises the right thing: three lines per
    item, grouped by source, under a head that is already real. What is known before the wait (the

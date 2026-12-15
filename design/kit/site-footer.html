@@ -42,7 +42,7 @@
         <div class="u-full">
           <footer class="site-footer">
             <div class="site-footer-brand">
-              <span class="brand"><svg class="ic mark" width="15" height="15"><use href="#i-signal"></use></svg> Sift</span>
+              <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
               <span class="site-footer-tag">Turn scattered customer feedback into decisions you can defend.</span>
             </div>
             <nav class="site-footer-cols" aria-label="Footer, live example">
@@ -118,6 +118,9 @@
             <ul>
               <li>Every link in it sits in a list of links and meets the 44px floor (<code>wireframes/docs/conventions.md</code>, section 5), by extending the target, never by enlarging the text.</li>
               <li>Two forms only. A third (the trust strip, the SEO link block IA sketches) is a backlog row first.</li>
+              <li>On a legal page, the footer link to that same page carries <code>aria-current="page"</code> (backlog R12-15). No style: the footer is not the page's navigation, so the link is not drawn as current. On 0.0 and 1.x no footer link is the page.</li>
+              <li>In the compact form each word stands at the start of its 44px box, so the space after a separator is the same before a short word and a long one (backlog R12-10).</li>
+              <li>The brand mark is decoration beside its word and carries <code>aria-hidden="true"</code> (backlog R12-5).</li>
             </ul>
           </div>
         </div>
@@ -125,12 +128,15 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">One colour screen today, 0.0, in the full form. 9.0 to 9.2 take the full form and 1.0 to 1.2 the compact form when they are painted at Stage 12.</p>
+        <p class="kit-note">10 of the 40 pages, measured in a browser at Stage 12 Step 5: 7 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 10 <code class="kit-mono">.site-footer</code>, 6 of them compact (<code class="kit-mono">.site-footer--compact</code>): the full form on 0.0 and 9.0 to 9.2, the compact form on 1.0 to 1.2 with their states.</p>
         <div class="kit-where">
           <a href="../index.html">0.0 Home</a>
-          <span>9.0, 9.1, 9.2 Legal (grey, full form by IA)</span>
-          <span>1.0, 1.1, 1.2 Auth (grey, compact form)</span>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../auth-signup.html">1.0 Sign up</a>
+          <a href="../auth.html">1.1 Log in</a>
+          <a href="../auth-reset.html">1.2 Reset password</a>
+          <a href="../privacy.html">9.0 Privacy Policy</a>
+          <a href="../terms.html">9.1 Terms of Service</a>
+          <a href="../security.html">9.2 Security and GDPR</a>
         </div>
       </section>
 
@@ -180,17 +186,23 @@
         <div class="scene">
           <pre class="kit-pre">&lt;footer class="site-footer"&gt;
   &lt;div class="site-footer-brand"&gt;
-    &lt;span class="brand"&gt;...&lt;/span&gt;
+    &lt;span class="brand"&gt;&lt;svg class="ic mark" width="15" height="15" aria-hidden="true"&gt;&lt;use href="#i-signal"&gt;&lt;/use&gt;&lt;/svg&gt; Sift&lt;/span&gt;
     &lt;span class="site-footer-tag"&gt;Turn scattered customer feedback into decisions you can defend.&lt;/span&gt;
   &lt;/div&gt;
   &lt;nav class="site-footer-cols" aria-label="Footer"&gt;
     &lt;div class="site-footer-col"&gt;
+      &lt;span class="site-footer-h"&gt;Product&lt;/span&gt;
+      &lt;a href="auth-signup.html"&gt;Start free&lt;/a&gt;
+      &lt;a href="auth.html"&gt;Log in&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="site-footer-col"&gt;
       &lt;span class="site-footer-h"&gt;Legal&lt;/span&gt;
-      &lt;a href="privacy.html"&gt;Privacy policy&lt;/a&gt;
+      &lt;a href="privacy.html" aria-current="page"&gt;Privacy policy&lt;/a&gt;   &lt;!-- on 9.0; on 9.1 the Terms link, on 9.2 the Security link, on 0.0 none --&gt;
       &lt;a href="terms.html"&gt;Terms of service&lt;/a&gt;
+      &lt;a href="security.html"&gt;Security and GDPR&lt;/a&gt;
     &lt;/div&gt;
   &lt;/nav&gt;
-  &lt;div class="site-footer-legal"&gt;Sift &amp;middot; feedback from CSV and Intercom, PII scrubbed by default&lt;/div&gt;
+  &lt;div class="site-footer-legal"&gt;Sift &amp;middot; feedback from CSV and Intercom, PII scrubbed by default &amp;middot; GDPR-ready, EU data residency&lt;/div&gt;
 &lt;/footer&gt;
 
 &lt;footer class="site-footer site-footer--compact"&gt;
@@ -207,6 +219,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>The owner's Step 5 decisions: the compact form's word stands at the start of its box ("Terms" moved left, nothing else); the footer link to the current legal page carries <code>aria-current</code>; the brand mark is hidden from assistive technology. Copy this writes the full form out, both columns and the three legal links, so no agent copies a sibling page (rollout Q-37)</td><td><code>design/kit/docs/backlog.md</code>, R12-5, R12-10, R12-15</td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 10 pages, measured in a browser. Corrected: only 0.0 in colour, and the grey 9.x and 1.x lines.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-02</td><td>Entered the system as a component: the one-off marketing footer of 0.0 left <code>one-off.css</code> with its narrow-width rule, on its second and third screens (9.x, 1.x), and gained the compact form. Renamed from <code>.mk-footer</code> and <code>.mk-foot-*</code>; 0.0 moved by 0 pixels at 360 and 1280 in both themes</td><td><code>design/kit/docs/backlog.md</code>, B-22, closed at Stage 12 Step 1</td></tr>
           <tr><td>2026-08-18</td><td>Written into <code>kit.css</code> as a one-off block of 0.0, composed with the app footer</td><td><code>design/kit/docs/inventory.md</code>, "What screens four to seven added"</td></tr>
         </tbody></table></div>

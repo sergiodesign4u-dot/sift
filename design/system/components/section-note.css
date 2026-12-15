@@ -1,8 +1,7 @@
 /* design/system/components/section-note.css - level 1, atom.
    Reads: --text-secondary, --type-xs, --space-4, --container-text
    Page:  design/kit/section-note.html
-   Stands on: 3.6 Source manage, twice (under "Re-import", and inside the disconnect confirm);
-   7.1 Plan and limits (the "Free plan, for reference" paragraph). All three still in grey.
+   Stands on: 3 pages (measured at Stage 12 Step 5): 3.3, 3.6, 7.1. 4 occurrences.
 
    A short body paragraph that explains a section, standing directly under a section heading
    (.group-t--section, or .acct-section-t in the account panel). Backlog S6-1, closed at Stage 12

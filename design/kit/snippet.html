@@ -24,8 +24,8 @@
   The page links ../system/index.css, the SAME entry point a product screen links: it is not a
   copy of the component, it is the component. The matrix is drawn by _states.js from the
   product's own :hover and :focus-visible rules; nothing in it is painted by hand. The quotes and
-  meta lines are copied from design/theme.html; the redacted specimen is copied from the Stage 07
-  stand design/kit/kit.html, because no screen draws one yet.
+  meta lines are copied from design/theme.html; the redacted specimen was removed at Stage 12 Step 5,
+  with the .redacted mark it showed.
 
   No em dash anywhere.
 -->
@@ -67,7 +67,7 @@
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">The whole snippet is one link, so its states are the link's: hover lifts the ground, focus is the ring from base.css around the whole strip. There is no pressed snippet and no disabled snippet, because snippet.css paints neither. Redacted is not a state of the link but a mark inside the meta line. The citation index keeps its own page: <a href="citation.html">Citation marker</a>.</p>
+        <p class="kit-note">The whole snippet is one link, so its states are the link's: hover lifts the ground, focus is the ring from base.css around the whole strip. There is no pressed snippet and no disabled snippet, because snippet.css paints neither. The citation index keeps its own page: <a href="citation.html">Citation marker</a>.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Content</th><th>State</th><th>Snippet</th></tr></thead>
@@ -79,15 +79,11 @@
               <tr class="kit-group-end"><td class="kit-st">Focus</td>
                 <td><a class="snippet" href="#" data-kit-st="focus"><div class="snippet-quote">"Took me three tries to understand I had to import feedback before anything would show up."</div><div class="snippet-meta"><span class="cite">3</span> Intercom &middot; 5 days ago &middot; Customer, SMB</div></a></td></tr>
 
-              <tr class="kit-group-end"><th>Redacted<code>.redacted</code></th><td class="kit-st">Rest</td>
-                <td><a class="snippet" href="#"><div class="snippet-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</div><div class="snippet-meta"><span class="cite">1</span> Intercom &middot; 2 days ago &middot; <span class="redacted">name removed</span></div></a></td></tr>
-
               <tr><th>Quote and meta<code>.snippet</code></th><td class="kit-st">Rest</td>
                 <td class="kit-cell-none">Named by the inventory, but none of the 12 snippets on 4.0 and 4.1 lacks the citation index: every one carries it. No screen draws this form, so it is not drawn here [?].</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="kit-note">The words in the redacted mark, "name removed", come from the Stage 07 stand <code class="kit-mono">design/kit/kit.html</code>. <code class="kit-mono">voice/docs/microcopy.md</code> has no line for a redaction inside a snippet, and the voice glossary prefers "scrubbed" over "redact" [?].</p>
         <h3 class="kit-h3" id="motion">Motion</h3>
         <p class="kit-note">RESPONSE. The whole snippet is the link, so the whole strip answers with its ground. Arriving here from a citation (C4) is the page's anchor scroll, which goes to <code>auto</code> under less motion.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
@@ -105,7 +101,6 @@
           <tr><td>Quote</td><td>zone</td><td><code>.snippet-quote</code>, the verbatim in quotation marks</td><td>required</td></tr>
           <tr><td>Meta</td><td>zone</td><td><code>.snippet-meta</code>: channel &middot; date &middot; who, in mono</td><td>required</td></tr>
           <tr><td>Citation index</td><td>atom, content</td><td><code>.cite</code> first in the meta line</td><td>present on every snippet in the product</td></tr>
-          <tr><td>Redacted</td><td>zone, content</td><td><code>.redacted</code> inside the meta line, where PII was scrubbed</td><td>absent</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible</td><td>rest</td></tr>
         </tbody></table></div>
       </section>
@@ -145,16 +140,15 @@
               <div class="kit-dd-d">A snippet whose number appears in no claim is an orphan: the summary and the evidence have drifted apart.</div></div>
           </div>
         </div>
-        <p class="kit-note">Sources: <code class="kit-mono">ia/docs/pages/theme.md</code>, "Evidence snippet (feedback item card)"; the comments above <code class="kit-mono">.snippet</code> and <code class="kit-mono">.redacted</code> in <code class="kit-mono">design/system/components/snippet.css</code> (moved there from kit.css, deleted at Step 8); <code class="kit-mono">ia/docs/pages/evidence.md</code> for 5.1.</p>
+        <p class="kit-note">Sources: <code class="kit-mono">ia/docs/pages/theme.md</code>, "Evidence snippet (feedback item card)"; the comment above <code class="kit-mono">.snippet</code> in <code class="kit-mono">design/system/components/snippet.css</code> (moved there from kit.css, deleted at Step 8); <code class="kit-mono">ia/docs/pages/evidence.md</code> for 5.1.</p>
       </section>
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">4.0 and 4.1, 12 snippets. In grey: 4.0, 4.1; 5.1 is the redacted state of the item, and draws no snippet. In colour:</p>
+        <p class="kit-note">2 pages, measured in a browser at Stage 12 Step 5: 4.0, 4.1. 12 <code class="kit-mono">.snippet</code>, each with its <code class="kit-mono">.snippet-quote</code> and <code class="kit-mono">.snippet-meta</code>. The <code class="kit-mono">.redacted</code> mark was removed at Stage 12 Step 5: no page wore it, and 5.1 draws the redacted case as a notice. The screens:</p>
         <div class="kit-where">
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
         </div>
       </section>
     </div>
@@ -170,7 +164,6 @@
           <tr><td>the quote</td><td><code>.snippet-quote</code></td><td>Reading size, primary ink, 1.65 line height, the text measure (<code>--container-text</code>, 52ch) at most</td></tr>
           <tr><td>the meta line</td><td><code>.snippet-meta</code></td><td>Mono, secondary ink, a wrapping flex row: index, channel, date, who</td></tr>
           <tr><td>the index</td><td><code>.cite</code></td><td>The citation atom, first in the meta line</td></tr>
-          <tr><td>the redaction</td><td><code>.redacted</code></td><td>The meta line's face, size and ink, on a raised surface. Its appearance was taken from that nearest relative</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A container, no threshold</b> (Stage 10 Step 4). The quote stops at <code class="kit-mono">--container-text</code>, 52ch, about 70 characters, and wraps. Until Stage 10 it read <code class="kit-mono">--measure-prose</code>, 92ch. Nothing switches: in a narrow place the quote simply wraps earlier. The measured reason is the line length the eye can track. The place is declared by its placer, the page column <code class="kit-mono">.appmain</code> declares it, in <code class="kit-mono">screen-shell.css</code>. The same snippet, live, in two places:</p>
@@ -190,7 +183,6 @@
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
           <tr><td>content</td><td>quote plus meta 12 &middot; quote plus meta plus citation index</td><td>The inventory's split. Measured: all 12 on 4.0 and 4.1 carry the index</td></tr>
-          <tr><td>redacted</td><td>present &middot; absent</td><td><b>PII is scrubbed by default and the product says so where it happened</b>, rather than silently showing a gap</td></tr>
         </tbody></table></div>
       </section>
 
@@ -200,8 +192,7 @@
           <tr><td><code>--line-hairline</code></td><td><code>--grey-800</code> dark, <code>--grey-150</code> light</td><td>the rule under the snippet</td></tr>
           <tr><td><code>--bg-hover</code></td><td><code>--grey-900</code> dark, <code>--grey-025</code> light</td><td>the lift under the pointer</td></tr>
           <tr><td><code>--text-primary</code></td><td><code>--grey-050</code> dark, <code>--grey-950</code> light</td><td>the quote</td></tr>
-          <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code> dark, <code>--grey-550</code> light</td><td>the meta line and the redaction</td></tr>
-          <tr><td><code>--bg-raised</code></td><td><code>--grey-850</code> dark, <code>--grey-075</code> light</td><td>the ground of the redaction mark</td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code> dark, <code>--grey-550</code> light</td><td>the meta line</td></tr>
           <tr><td><code>--font-mono</code>, <code>--type-sm</code>, <code>--type-2xs</code>, <code>--container-text</code></td><td>tokens.css</td><td>the meta face, the quote and meta sizes, the 52ch text measure</td></tr>
           <tr><td><code>--space-3</code>, <code>--space-4</code>, <code>--radius-sm</code></td><td>tokens.css</td><td>side padding and the meta margin, the meta gap, the mark's corner</td></tr>
           <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground fade on hover; 1ms under less motion</td></tr>
@@ -236,6 +227,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-07</td><td>The redacted mark <code>.redacted</code> removed from the system and from this page: 5.1 says a redaction with a notice, as its grey draws it, and no page wore the mark (B-06's condition, the owner at Stage 12 Step 5)</td><td><code>design/kit/docs/backlog.md</code>, B-06</td></tr>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 2 pages, measured in a browser. Corrected: the grey wording and the grey link; `.redacted` recorded as worn on no page.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the ground reads <code>--dur-fast</code> and <code>--ease-standard</code> instead of 120 ms, <code>background-color</code> by name; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the snippet quote reads <code>--container-text</code> (52ch, about 70 characters) instead of <code>--measure-prose</code> (92ch), which is deleted. No query. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/snippet.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>

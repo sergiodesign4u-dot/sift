@@ -1,8 +1,9 @@
 /* design/system/components/confidence.css - level 1, atom.
    Reads: --text-primary, --text-warning, --bg-warning, --line-warning, --font-mono
    Page:  design/kit/confidence.html
-   Stands on: 9 pages: 0.0, 2.0, 4.0 with its loading and error states, 4.1, 6.1, 6.2, 6.4.
-          24 occurrences, the same in colour and in grey.
+   Stands on: 11 pages (measured at Stage 12 Step 5): 0.0, 2.0, 4.0 with its loading and error
+          states, 4.1, 5.0, 5.1, 6.1, 6.2, 6.4. 26 indicators (.conf 26, .conf-n 26), 4 low-signal
+          badges (.badge-low).
 
    Canonical, owned by 2.0, and MANDATORY IN MVP by founder decision D2. Its day-one scope is
    fixed: the item count per theme and a low-signal badge. Source diversity, time range and

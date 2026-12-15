@@ -2,9 +2,12 @@
    Reads: --line-hairline, --text-secondary, --type-xl, --type-xs, --type-sm,
           --weight-strong, --tracking-head, --space-1, --space-4, --space-6, --space-7
    Page:  design/kit/screen-head.html
-   Stands on: 15 screens, 2.0 Synthesis, 3.0 Sources, 4.0 Theme detail, 6.0 Briefs, 6.1 Build brief
-   and the rest of the app. Atoms inside it keep their own files: .btn (button.css), .scope
-   (scope.css), .conf (confidence.css).
+   Stands on: 25 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5,
+          3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3, 6.5, 7.0,
+          7.1, 7.2, 7.3. 15 screen heads (.screenhead 15, .screenhead-row 13), 5 head actions
+          (.head-action), 4 meta rows (.head-meta), and the plain head: .main-head 8, .h1 22, .sub
+          20. Atoms inside it keep their own files: .btn (button.css), .scope (scope.css), .conf
+          (confidence.css).
 
    Identity, the ONE action at rest, and the denominator. The head action and the selection bar are
    mutually exclusive, so the screen never carries two primary actions (Design Principle 4).

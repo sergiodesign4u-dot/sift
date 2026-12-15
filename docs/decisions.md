@@ -1588,7 +1588,7 @@ Registered: 1.0 `colour` with six states in `design/_nav.js`; the five links of 
 grey 1.x moved onto `design/`. Coverage map 14 in colour, 6 grey. Batch 2 closed: N 6 = M 6, K 0.
 
 
-### Step 4, batch 3: public and system (2026-12-04, waiting on the owner)
+### Step 4, batch 3: public and system (2026-12-04)
 
 Six agents (Sonnet), one screen each, in parallel. Five built their page; 8.2 Maintenance stopped on
 an order (the state glyph, Q-27; the notice inside the state block, Q-28) and wrote nothing. The
@@ -1620,13 +1620,71 @@ does not apply. B (the detector, Sonnet, plus ten screenshots). Every finding re
 | The footer columns' rows do not line up, 44px apart | B | Withdrawn: each link holds a 44px target by the rule; the columns hold different counts |
 | 404 and 500 headers differ | B | Withdrawn: 8.0 is in the app shell, 8.1 under the public bar, as 1b and R8 say |
 
-**Waiting on the owner** (recommendations in `rollout.md` section 7): Q-27, a clock glyph for 8.2
-and `i-alert` kept on 8.0 and 8.1; Q-28, the notice allowed inside the state block on 8.2; Q-33, the
-breadcrumb of 9.x placed in the frame under the public bar, then 9.0 to 9.2 rebuilt by a new agent.
-Nothing of batch 3 is registered and no link has moved until then.
+**The owner's answers ("as you recommend") and the second round.** Q-27: `i-alert` stays on 8.0 and
+8.1, and the sprite gained `i-clock` for 8.2's planned wait (A-15; one line on every colour screen
+that carries the sprite, 37 pages). Q-28: the notice stands inside the centred state block as its
+optional note zone, 8.2 only, with no css (A-16); it is written as a zone on `state.html` and a When
+line on `notice.html`, not under Limits, because Limits carry the usage rules only. Q-33: the
+breadcrumb stands in the frame, between the public bar and the main, never in a column. Rejected:
+a margin rule for the notice inside the block, since the trial measured it as the grey draws it
+without one. Four new agents built 8.2 and rebuilt 9.0 to 9.2 with no order; all four passed every
+check (`rollout.md` section 7). Batch 3 registered, the seven grey legal links moved: 20 screens in
+colour, 0 grey, and no screen body links into `wireframes/`.
+
+**The second critique** (the same two instruments, on 8.2 and on what changed on 9.x). A: 8.2 scores
+2 to 4 per heuristic, two do not apply. Every finding re-measured or re-read:
+
+| Finding | Who | Verdict |
+|---|---|---|
+| The 8.2 notice repeats the body ("back shortly" four ways); only "nothing to do on your end" is a second claim | A | Real, text: added to R12-14, Stage 13 |
+| 8.2 gives no expected-back time, which IA asks for "where known" (`system.md:30`); its one exit reloads the page | A | Real, upstream: R12-17, `[?]` until a source names the time |
+| The 9.x bar names the page a third time and a parent (Legal) the crumb skips | A | Real, text: added to R12-14 |
+| Gaps inside the 8.2 block: 28 above the notice, 34 below, against 13 and 14 between the other zones | A | Kept as measured: the notice keeps its own margin, the owner's choice at Q-28; reopened only by the owner |
+| No gap between the meta line and the intro at 360 | A, B | Withdrawn again, as in the first round: 0px in the grey too |
+| A strip under the 8.2 footer at 360 | B | Withdrawn on measurement: the stand's `.app { min-height: 0 }` (`_panel.css:116`); 8.1 shows the same |
+| Flat type hierarchy on 9.x; the brand rgb(0,0,0); the footer's uneven columns | B (detector) | Withdrawn, as in the first round |
 
 **The acceptance instruments moved into the repo,** `scripts/rollout/` (gate, browser, text, legal
 prose, hub). They lived in the session's scratch folder through batches 1 to 3; a cleared scratch
 would have left the next batch to rebuild its own gate, and a gate rebuilt per batch is not the
 same gate. The scripts are the same ones, with paths taken from the repo instead of the machine and
 the screenshots sent to a temp folder.
+
+### Step 5: the census over the whole product (2026-12-05)
+
+The Stage 08 control census, the third time and the first over the complete product: the 40 colour
+pages and the 37 wireframes, each at 360 and 1440. The numbers and the three lists are in
+`design/kit/docs/census.md`; the summary in `rollout.md`, section 7.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| The instrument lives in the repo, `scripts/rollout/census.js` and `census-fold.js` | The Stage 08 scripts lived in a scratch folder, so the Step 6 report could not say why Step 1 had missed the large buttons. A census that cannot be rerun cannot be compared with the next one | Rebuilding the script per measurement |
+| The grey half measured page by page as well as read from the VARIANTS column | The column lists forms, not pages; comparing each grey page's controls with its colour page found the one control that stood in colour without the grey (3.5 "Connect"), which a list of forms cannot show | The column alone, as the pack names it |
+| The register's Screens column is measured, and the counts it replaced are not kept beside it | Two editions of one count is how the register drifted: three rows said more than either corpus (phase strip on 3.3, toolbar on 3.0, 5.0 and 6.0, form on no colour screen). The old counts stay in git and in the pages' History tabs | Appending the measured count to the old prose |
+| Pages counted by the component's own root class where its file also holds a shared part | `app-header.css` declares the brand, which the public bar wears too; counting any class of the file put the app header on 40 pages instead of 27. The class counted is named in the cell | Counting any class of the file |
+| `.sprite` withdrawn from list 3 | Worn on every page, by the sprite outside the canvas the instrument reads | Reporting it dead |
+| Every "stands on" line rewritten from the census in one pass: the component file headers and the "Where it stands" sections of the component and pattern pages, each page with a History row | The batch 3 log listed the stale ones found on the way and deferred them here; fixing them one by one from memory would have been the same drift | Fixing only the lines named in the batch 3 log |
+
+Waiting for the owner: list 1 (one form for a link inside a sentence, R12-7), list 2 (3.5's extra card),
+list 3 (`.link--muted`, `.redacted`, a rule for `.bc-sep`), and the backlog rows set for this step
+(R12-3, R12-4, R12-5, R12-10, R12-15). Added: R12-18 (whether a connected source stays under
+"Available to connect", IA).
+
+### Step 5: the owner's decisions, applied (2026-12-07)
+
+"As you recommend" on all of the above. The table and the roll-call are in `rollout.md`, section 7,
+Step 5; the measurement after them in `census.md`, last section.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| `.link` underlined at rest, no hover change (R12-7) | One job, two forms: the 36 in-prose anchors already carried the browser underline, the 14 `.link` did not, and colour alone told `.link` from its sentence at 2.81:1 in dark. The underline is the non-colour cue 1.4.1 asks for | A darker ink, which keeps colour as the only cue; underline on hover only, which is what failed |
+| `.link--muted` and `.redacted` removed, all their parts at once (rule, kit specimens, register, kit nav and overview) | Worn by no page of the finished product; B-06 had set the condition for `.redacted` at Stage 08 and 5.1 met it | Keeping `.link--muted` "for a link outside any component": no such link exists, and a variant with no screen is a guess |
+| `.bc-sep` gets its rule (`.breadcrumb .bc-sep, .breadcrumb [aria-current]`), and the gate strips comments | The class was worn on 12 crumbs and named only in a comment, which the gate read as a declaration; the 26 spans are all separators or the current page, so nothing moves | Taking the class out of the markup: the narrow form and the kit describe the separators by it |
+| The pages that had to change were rebuilt by NEW agents under the contract, seven in parallel: 3.3, 3.5, 7.1, 7.2, 9.0 to 9.2. 3.5 and 7.2, Stage 07 pages, entered 1b first | A hand edit makes a page the only one the contract never built. Diffed against the pages they replaced: the same text and markup but for the decided changes, plus, on 7.2, the grey's h1 and no identity block, which the Stage 07 page had added | Editing the attributes in place |
+| `aria-hidden` on the shell glyphs carried onto the other 33 pages by script, one attribute per tag, proved by applying the same script to the pre-change copy (0 residual lines) | The batch 3 precedent (`i-clock`): an attribute that renders nothing, on markup the shell owns; 33 agent runs for it would cost more than they prove | 33 rebuilds |
+| The compact footer's word at the start of its box (R12-10); `aria-current` on the footer link to the current legal page, no style (R12-15) | Measured gaps 6.0 everywhere after (was 11.9 before "Terms"); the footer is not the page's navigation, so the current link is not drawn | Centring the dots between boxes; drawing the current footer link |
+| The legal rail's current section left to the handoff | It needs a script, and the prototype carries none | A CSS-only scroll-spy |
+
+Open: R12-18 (IA, Stage 13); the stale `microcopy.md` rows the rebuild agents met (Q-38, Q-42, Q-43)
+go to Step 6 with B-31.
+

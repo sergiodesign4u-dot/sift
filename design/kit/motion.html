@@ -242,7 +242,7 @@
       <tr><td>Checkbox</td><td>hover, checked, disabled</td><td>R6, R7</td><td>border, fill, and the tick by <code>opacity</code>, new</td><td><b>moves</b></td></tr>
       <tr><td>Filter chip</td><td>hover, on, disabled</td><td>R8, R9</td><td>ink, ground, line, and the count's ink, new</td><td><b>moves</b></td></tr>
       <tr><td>Citation marker</td><td>hover, linked form only</td><td>R10</td><td>ground and ink</td><td><b>moves</b></td></tr>
-      <tr><td>Inline text link</td><td>hover</td><td>R11</td><td>the ink of muted and text action; the plain underline at once</td><td><b>moves, was 0</b></td></tr>
+      <tr><td>Inline text link</td><td>hover</td><td>R11</td><td>the ink of the text action; the plain link is underlined at rest since Stage 12 Step 5 and does not change</td><td><b>moves, was 0</b></td></tr>
       <tr><td>List row link</td><td>hover</td><td>R12</td><td>ground; was 120 ms</td><td><b>moves</b></td></tr>
       <tr><td>Skeleton bar</td><td>the loop</td><td>S1, S3</td><td>STATUS; linear since Step 4; on <code>transform</code> since Step 5</td><td><b>moves</b></td></tr>
       <tr><td>Drag handle</td><td>the cursor only</td><td>none</td><td>a cursor does not animate; dragging is A11-11</td><td>does not move</td></tr>
@@ -250,7 +250,7 @@
       <tr><td>Field label, Confidence, Status tag, Rank, Icon slot, Scope line, Group heading</td><td>none</td><td>none</td><td>not interactive (7)</td><td>does not move</td></tr>
     </tbody></table></div>
     <div class="scene mo-comp">
-      <div class="mo-row"><button class="btn" type="button">Build brief</button> <button class="btn--ghost" type="button">Save draft</button> <button class="chip" type="button" id="mo-comp-chip" aria-pressed="false">Intercom <span class="chip-count">30</span></button> <input class="check" type="checkbox" aria-label="Select a theme"> <a class="citechip" href="#components">Intercom +11</a> <a class="link--muted" href="#components">Privacy</a></div>
+      <div class="mo-row"><button class="btn" type="button">Build brief</button> <button class="btn--ghost" type="button">Save draft</button> <button class="chip" type="button" id="mo-comp-chip" aria-pressed="false">Intercom <span class="chip-count">30</span></button> <input class="check" type="checkbox" aria-label="Select a theme"> <a class="citechip" href="#components">Intercom +11</a></div>
       <div class="mo-row"><a class="cardrow" href="#components"><strong class="cardrow-t">Plan and limits</strong><span class="cardrow-d">Free plan. 3,750 of 5,000 items used this month.</span></a></div>
     </div>
     <p class="mo-cap">The real components from <b>index.css</b>, not demo copies. Hover them, click the chip and the box. With <b>Slow every demo down 6x</b> on, their own token is redefined on this scene to <b>720ms</b>; with less motion on, it is <b>1ms</b>. Each one's page carries a <b>Motion</b> sub-point under Variants and states.</p>

@@ -1,25 +1,31 @@
 /* design/system/components/link.css - level 1, atom.
-   Reads: --text-primary, --text-secondary, --dur-fast, --ease-standard
+   Reads: --text-primary, --text-secondary, --size-target, --dur-fast, --ease-standard
    Page:  design/kit/link.html
-   Stands on: 18 screens, 88 occurrences: the largest single group of controls in the product.
+   Stands on: 8 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
+          with its expired state, 2.0, 7.2. 7 .link, 2 .link--action. The unclassed anchors styled
+          by their containers are counted in design/kit/docs/census.md.
 
    THE FAMILY THE PRODUCT DID NOT HAVE. The Stage 07 census counted 88 unclassed anchors across 18
    screens, in prose, footers, tables of contents and breadcrumbs, and not one of them had a
    declaration anywhere, which is why the colour layer had no rule for any of them either.
 
-   Underlined on hover only: in a dense list a permanent underline on every link is noise, and A1
-   says weight comes from hierarchy. The --action form gives a TEXT action a control's target
-   without making it a button, which is what "Clear filters" needed.
+   UNDERLINED AT REST (Stage 12 Step 5, the owner, backlog R12-7). Until then the plain link was
+   underlined on hover only, and inside a sentence it was told from its words by ink alone: 2.81:1
+   between the two inks in dark (3.21 in light), under the 3:1 WCAG 1.4.1 asks of a colour cue. The census over
+   the whole product found the same job in two forms: .link without an underline on 1.x and 7.2,
+   and the browser's underline on every anchor in running text (.legal-prose a, .provlist a,
+   .scope a). The plain link takes that form, the one already worn: primary ink, underline, no
+   hover change. The --action form gives a TEXT action a control's target without making it a
+   button, which is what "Clear filters" needed.
+   THE MUTED FORM, REMOVED (Stage 12 Step 5, census list 3, the owner). .link--muted was worn by
+   no page of the product: the footers, the legal contents and the breadcrumb draw secondary ink
+   through their own rules. Its rule, its hover and its place in the transition list went with it.
    No em dash anywhere in this file.
 */
 
-.link { color: var(--text-primary); text-decoration: none; }
-.link:hover { text-decoration: underline; }
-.link--muted { color: var(--text-secondary); }
-/* R11, Stage 11 Step 3: the two forms whose ink changes fade it. The underline of the plain link
-   appears at once: it is a yes-or-no mark, and a fade on it reads as lag. */
-.link--muted, .link--action { transition: color var(--dur-fast) var(--ease-standard); }
-.link--muted:hover { color: var(--text-primary); }
+.link { color: var(--text-primary); text-decoration: underline; }
+/* R11, Stage 11 Step 3: the form whose ink changes fades it. */
+.link--action { transition: color var(--dur-fast) var(--ease-standard); }
 .link--action {
   display: inline-flex; align-items: center; min-height: var(--size-target);
   font-size: 0.75rem; color: var(--text-secondary);   /* kit.css:320: 12px and no side padding. Reverted at Step 6 */

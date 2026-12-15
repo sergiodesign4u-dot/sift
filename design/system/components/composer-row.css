@@ -2,7 +2,7 @@
    Reads: --line-hairline, --text-primary, --text-secondary, --font-mono, --weight-medium,
           --type-sm, --type-2xs, --space-*
    Page:  design/kit/composer-row.html
-   Stands on: 6.1, 6.2.
+   Stands on: 2 pages (measured at Stage 12 Step 5): 6.1, 6.2. 7 rows (.briefrow 7).
    Contains: the drag handle (.drag), the rank number (.rank), the confidence indicator (.conf)
              and the icon button (.btn--icon).
 

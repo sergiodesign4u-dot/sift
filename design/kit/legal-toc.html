@@ -58,7 +58,7 @@
         </div>
         <p class="kit-hero-note">Live. Hover a link, tab to it. Copy from the grey 9.1</p>
       </div>
-      <p class="kit-note">No colour screen carries this molecule yet. The copy is from the grey screens in <code class="kit-mono">wireframes/</code>. In the page the box sits between the opening paragraph and the body, and its links jump to the headings below it (<code class="kit-mono">wireframes/terms.html</code>).</p>
+      <p class="kit-note">The copy is from the grey screens in <code class="kit-mono">wireframes/</code>. In the page the box sits between the opening paragraph and the body, and its links jump to the headings below it (<code class="kit-mono">wireframes/terms.html</code>).</p>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
@@ -142,12 +142,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">9.0, 9.1, 9.2. No colour screen carries this molecule yet: none of <code class="kit-mono">design/*.html</code> holds it, and the grey screens are the only place it stands. The grey screens, by node:</p>
+        <p class="kit-note">3 of the 40 pages, measured in a browser at Stage 12 Step 5: 3 screens linked below. 3 boxes (<code class="kit-mono">.legal-toc</code>), 3 titles (<code class="kit-mono">.legal-toc-t</code>), one per document.</p>
         <div class="kit-where">
-          <span>9.0 Privacy policy (wireframes/privacy.html)</span>
-          <span>9.1 Terms of service (wireframes/terms.html)</span>
-          <span>9.2 Security and GDPR (wireframes/security.html)</span>
-          <a href="../../wireframes/overview.html">the rest, in grey</a>
+          <a href="../privacy.html">9.0 Privacy Policy</a>
+          <a href="../terms.html">9.1 Terms of Service</a>
+          <a href="../security.html">9.2 Security and GDPR</a>
         </div>
       </section>
 
@@ -233,7 +232,7 @@
 &lt;/nav&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/legal-toc.css</code>, imported in the molecules group of
-          <code class="kit-mono">design/system/index.css</code>. Stands on: the grey 9.0, 9.1 and 9.2 only: <code class="kit-mono">wireframes/privacy.html</code>, <code class="kit-mono">terms.html</code>, <code class="kit-mono">security.html</code>.</p>
+          <code class="kit-mono">design/system/index.css</code>. Stands on: 9.0, 9.1 and 9.2, in colour (<code class="kit-mono">design/privacy.html</code>, <code class="kit-mono">terms.html</code>, <code class="kit-mono">security.html</code>).</p>
       </section>
 
     </div>
@@ -243,6 +242,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: no colour screen carries the molecule, and the grey-only Stands on line.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-30</td><td>Motion, Stage 11 Step 3 round 2: the links' ink fades on <code>--dur-fast</code> and <code>--ease-standard</code>, new (it changed at once); a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. From a 46rem place the box is the legal document's sticky rail: links in a column, outer margin 0. The wrapping form is unchanged below it</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the legal contents box was checked against its place and is fluid by its flex-wrap. The CSS did not change. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
