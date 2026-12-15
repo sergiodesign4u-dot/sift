@@ -1789,3 +1789,72 @@ Q-37, Q-40, Q-41.
 | Q-48 | not a documentation question | microcopy.md Legend | Reconcile: composed lines vs [UGC]; for handoff. |
 | Q-49 | not a documentation question | rollout.md 3, conventions.md | Reconcile: Free plan 5,000 in no source; owner replaced. |
 | Q-50 | not a documentation question | instrument (textcheck.js) | Instrument defect, not documentation. |
+
+## After Stage 12: the cross-stage consistency audit (2026-12-15)
+
+The owner asked to record what matters and to check every stage, 01 to 13, for consistency and
+sequence before Stage 13. Four read-only instruments, collected independently: three Claude agents
+by stage group (01 to 03, 04 and 05, 06 to 12), Codex read-only on sequence and status (run with
+stdin closed), and Claude's own script checks (links and anchors over 174 html files, md to page,
+em dash, empty folders). 86 findings before dedupe.
+
+**What holds (checked, 0 findings):** stage order in this file and in git, with the August 2026
+reopening recorded; every input file a stage's first step names exists; every registry entry
+(`/_nav.js`, `ia/_nav.js`, `wireframes/_nav.js`, `design/_nav.js`, `design/kit/_nav.js`) points at
+a file, and no `done:true` has a null page; D1 to D3, the five-item MVP spine, the confidence scope
+and the three entries agree from research to CLAUDE.md; 0 em dash; no empty folder in git; every
+change Stage 12 made to an earlier stage is recorded here.
+
+**Fixed (no new decision, the source already said it):**
+
+| Class | What | Where |
+|---|---|---|
+| Stale status | IA "reopened", block bank "in progress", Design System "(2/4)", Responsive "(3/4)", Animation "Next: Stage 12", UI + Visual "waits for Stage 12", Voice "re-runs" | `README.md` |
+| Number | 39 nodes is 38 (3.1 folded into 3.0) | `ia/docs/sitemap.md`, `sitemap.html`, `blocks.md`, `structure.html`, `README.md`, root `index.html` |
+| Number | 51 / 53 / "Fifty" components is 54 (18/22/14); 17 container queries is 18; 81 primitives is 99; 74 backlog rows is 81; 31 adapt is 32; system rules six is eight | `design/kit/_nav.js` (the total now counts itself), `components.html`, `overview.html`, `design/overview.html`, `inventory.md`, `responsive.md` and its page, `README.md` |
+| Mirror | the inventory table on `design/kit/overview.html` had about 72 cells behind `inventory.md`; the card data of `design/kit/_nav.js` still said "grey only" | rebuilt from the md and from the Stage 12 census |
+| Stale status | pages written as if Stage 12 were ahead (`design/overview.html`, `patterns.html`, `auth-card.html`, the `design/_nav.js` legend, the `md2ov.py` lead); `chip.html` caption on the removed 820 | past tense, current threshold |
+| Contradiction | `ia/account.html` drew the free plan at "480 of 500" with "Signal"; `account.md` and the product show Growth, 250 free | redrawn from `account.md` and `microcopy.md` 7.1 |
+| Contradiction | "SOC 2 in progress" against "planned" everywhere else | `ia/docs/pages/footer.md`, `ia/footer.html` |
+| Contradiction | the voice example "3,750 of 5,000" used the invented limit | `voice/docs/voice.md`, `voice.html` ("230 of 250", "2,904") |
+| Contradiction | Account on mobile is the fourth bottom tab (`navigation.md`, the product), the sitemap and CLAUDE.md said only "corner" | `sitemap.md`, `concept-map.html`, `CLAUDE.md` |
+| Contradiction | the digest stood in MVP step 2 and in LATER item 7 | `cjm-to-be.md` and page: LATER, as item 7 decided |
+| Stale status | the "forked MVP" item open "for Step 11" | `cjm-to-be.md` and page: resolved at Step 11 (8bcc527) |
+| Source | "3-5 hours" without `[?]` in `strategy.md`; `quality-check.md` pointed at CLAUDE.md for it; "old.reddit.com blocked" superseded by research.md section 10 | marked |
+| Rule | CLAUDE.md "every node carries MVP or LATER": the sitemap now says at the head of section 2 that every node there is MVP and where LATER lives | `sitemap.md`, `sitemap.html` |
+| Visibility | `quality-check.md`, research.md sections 9 and 10, `tokens-audit.md`, the Stage 08 part of `census.md` had no page | sections on `research/research.html` and `design/kit/pixel-proof.html` |
+| Third party | 73 stand pages (kit, hubs, concept) still called Google Fonts after the product stopped (D10) | removed; the stands read `design/system/fonts.css` |
+| Link | 30 demo links on `legal-toc.html` pointed at ids that do not exist | inert `#`, as on `breadcrumb.html` |
+| Width | `ia/structure.html` overflowed 10px at 360 (block table) | the table scrolls in its own box |
+| Instrument | the gate counted "44px" in an html comment on 1.2 | comment reworded; gate clean on 40 of 40 |
+| History | `DESIGN-artifacts.md` read as the current language; `DESIGN.md` described inputs as missing and gave Stage 08 role counts as current | marked as history and dated; Stage 12 additions to the system listed in `DESIGN.md` |
+
+**Withdrawn on verification:** the 24 `structure.html#X.Y` anchors (the hub reads the hash and
+scrolls to the chip the script draws); about 49 kit hrefs to product files (escaped code samples,
+not links); `pixel-proof.html` "the grey waits for Stage 12" (a cell of the dated Stage 08 table);
+the B-32 evidence column (it records what Step 9 found, the status column is current).
+
+**Left as they are, frozen history:** `wireframes/` is frozen since Voice. Its docs still say
+"38 pages" (37 plus the hub), "39 nodes", describe the shared brief's superseded 2,904 denominator
+(reversed in August 2026, recorded above), give the older edition of the microcopy ownership rule
+(the current one is CLAUDE.md and `microcopy.md`, B-31), and `screens.md` covers Flow 0 only. The
+current truth for each is named in this paragraph. The headings of this file are not uniform
+across stages (Stage 08 has no stage heading); left, since a rename would break references.
+
+**Open, for the owner:** home pricing against `strategy.md`; the 2.0 scope line in the IA node
+against the product; a source for the compliance line of CLAUDE.md; IA states with no page;
+"Please read" in the Terms intro; `AGENTS.md` and `DESIGN.md` with no page. Each with a
+recommendation in the session; the answers are below.
+
+**The owner's answers (2026-12-15, "все как рекомендуешь"):**
+
+| # | Question | Decision | Where it landed |
+|---|---|---|---|
+| 1 | Home pricing ($30 to $60, Growth "Custom") against `strategy.md` (~$30-40, ~$20-25 a seat) | The source wins: Starter $30 to $40, Growth $20 to $25, both per seat a month; still a hypothesis, as the pricing paragraph of `home.md` says | `microcopy.md` 0.0 Pricing rows, then `design/index.html` by a new agent reading only those rows, `ia/home.html` |
+| 2 | The 2.0 scope line: IA "3,750 across 2 sources" against the product "2,904 of 3,750 in the last 30 days" | The recency facet narrows the ranking, not only the list; its default is the last 30 days, and the scope line names the window and the corpus. This closes the question left open in August 2026 (the shared brief paragraph above). The 4.0 counts are read under the same window: a check for Stage 13 | `ia/docs/pages/synthesis.md`, `ia/synthesis.html` |
+| 3 | A source for the compliance line of CLAUDE.md | The project brief (first `CLAUDE.md`, 9e0610b, 2026-06-12) is the source, recorded as founder constraints in `research/docs/strategy.md` section 7 and on `research.html`. The brief says SOC 2 "plan in year 1, certify in year 2": that closes B-32, the two years were two halves of one line | `strategy.md`, `research.html`, `CLAUDE.md`, `backlog.md` and `why.html` (B-32 closed) |
+| 4 | IA states with no page (3.2 unmapped column, normalize loading, 3.3 sync loading, 1.2 sent and set-new) | A backlog row for Stage 13 | `backlog.md` R12-26, `why.html` |
+| 5 | "Please read" in the Terms intro against the forbidden filler "please" | Kept: the legal body text keeps the legal register; written as an exception in the forbidden row | `voice.md`, `voice.html` |
+| 6 | `AGENTS.md` and `DESIGN.md` with no page | `AGENTS.md` is an agent instruction file like `CLAUDE.md`, named as an exception in the visibility rule; the prose of `DESIGN.md` gets a page at Stage 13 | `CLAUDE.md`, `backlog.md` R12-27 |
+
+The backlog now holds 83 rows; `design/kit/overview.html` says so.

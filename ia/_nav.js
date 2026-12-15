@@ -1,10 +1,10 @@
 /*
   ia/_nav.js - single registry of IA Detail Layer nodes.
 
-  This is the ONE place a node is registered. Each new html node (Steps 2 to 6)
+  This is the ONE place a node is registered. Each new html node page
   adds exactly ONE entry to IA_NODES below and appears as a chip in structure.html
   automatically. Do NOT hand-build the chip list anywhere else, and do NOT put the
-  node list in the sidebar: the sidebar stays two fixed links (Site map + Structure).
+  node list in the sidebar: the sidebar is rendered from the root /_nav.js (the IA group there lists Flows, Concept map, Sitemap and Structure).
 
   Entry shape:
     { key: '0.1', label: 'Navigation', type: 'global element', group: 'global', file: 'navigation.html' }
@@ -16,7 +16,7 @@
 */
 
 const IA_NODES = [
-  // Nodes are appended here as each one is built (Steps 2 to 6).
+  // One entry per node page that exists; a new node page appends one entry here.
   { key: '0.1', label: 'Navigation', type: 'global element', group: 'global', file: 'navigation.html' },
   { key: '0.2', label: 'Footer', type: 'global element', group: 'global', file: 'footer.html' },
   { key: '0.0', label: 'Home (marketing landing)', type: 'page', group: 'pages', file: 'home.html' },

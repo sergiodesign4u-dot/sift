@@ -17,7 +17,7 @@
 | # | Step in the product | Goal (job) | Closes (As-Is barrier / growth zone) | Needed capability | Target emotion (vs As-Is) |
 |---|---|---|---|---|---|
 | 1 | **Connect the signal (once)** - PM connects CSV import and/or Intercom; feedback ingests and normalizes; PII scrubbed by default | J2 - make sense of the incoming pile | As-Is Phase 2, siloed channels (GZ4) | Ingestion + normalization pipeline (CSV + Intercom MVP; Zendesk, Gong follow same pattern) | "It's all in one place" (vs -4 overwhelm). Table-stakes |
-| 2 | **Open to a synthesis already done** - when the session looms, PM opens Sift and sees feedback already clustered into themes with volume, recency, and evidence count; no manual reading or tagging | Main job; J2 | As-Is Phase 1, no POV ready (GZ5) + Phase 3, manual tagging labor (GZ3) | AI theme synthesis, kept current ("new signal since last session" digest) | Prepared, calm (vs -4 dread and -4 exhaustion) |
+| 2 | **Open to a synthesis already done** - when the session looms, PM opens Sift and sees feedback already clustered into themes with volume, recency, and evidence count; no manual reading or tagging | Main job; J2 | As-Is Phase 1, no POV ready (GZ5) + Phase 3, manual tagging labor (GZ3) | AI theme synthesis (the "new signal since last session" digest that would keep it current is LATER, backlog item 7) | Prepared, calm (vs -4 dread and -4 exhaustion) |
 | 3 | **See how strong each theme is** - each theme shows item count (n=X) and a "low signal" badge when thin; strong themes are visibly distinct from thin ones | J3 - know how much to trust | As-Is Phase 4, cannot gauge evidence strength (GZ2) | Honest confidence display (see diverge/converge below) | Calibrated trust (vs -3 distrust). **Differentiator** |
 | 4 | **Spot-check the evidence, then commit** - PM clicks a theme, sees its supporting items (n=X), clicks any item to the raw original text; verifies a theme they already know is real, then trusts the novel ones; sets priority | Main job; J3; E1 - feel I actually understood it | As-Is Phase 4, distrust and re-reading everything (GZ2) | Progressive drill-down (theme, evidence items, raw source) with inline citation | "I understood it, and I can prove it" (vs -3 distrust). **Differentiator** |
 | 5 | **Walk in with a brief the room can read** - PM shares an evidence brief (top themes, evidence per theme, source quotes, recommended priority) as a link before the session, so the reasoning is legible without Sift access | S1 - give stakeholders something to engage with; J4; Main job | As-Is Phase 5, rationale does not land (GZ5) | Shareable public evidence brief (no login to view) | It lands, it is legible (vs -3 deflation) |
@@ -97,7 +97,7 @@
 
 **Sharpen, not fork - divergences to reconcile:**
 - lean-ux-canvas.md lists a "prioritization view" in MVP Solutions. Sharpened here: basic ranking by signal ships inside the AI synthesis item (MVP); multi-factor scoring (segment, revenue) moves to LATER. A narrowing, not a contradiction.
-- **CLAUDE.md MVP scope lists 7 features, including roadmap link and full prioritization, as MVP.** This CJM narrows MVP to the 5-item spine and moves roadmap link and multi-factor scoring to LATER. Until CLAUDE.md is updated in Step 11, two MVP definitions coexist. **Action: Step 11 must narrow CLAUDE.md to the 5-item spine so the repo holds one MVP definition (this is the fork risk to close).**
+- **CLAUDE.md MVP scope lists 7 features, including roadmap link and full prioritization, as MVP.** This CJM narrows MVP to the 5-item spine and moves roadmap link and multi-factor scoring to LATER. Until CLAUDE.md was updated in Step 11, two MVP definitions coexisted. **Resolved at Step 11 (commit 8bcc527): CLAUDE.md now states "The MVP spine is the five items in research/docs/cjm-to-be.md", so the repo holds one MVP definition.**
 - jtbd.md matrix (3 MVP jobs: Main, J3, S1) is consistent; ingestion and drill-down are the enablers of those jobs, not new scope.
 
 **MVP consistency vs the riskiest assumption (H1):**
@@ -107,7 +107,7 @@
 
 **Three questions - status:**
 1. Brief in MVP or fast-follow? **Decided: kept in MVP, flagged as first fast-follow candidate** (above).
-2. Reconcile CLAUDE.md's 7-feature MVP with the 5-item spine? **Open, actioned for Step 11** (narrow CLAUDE.md to avoid a forked MVP definition).
+2. Reconcile CLAUDE.md's 7-feature MVP with the 5-item spine? **Resolved at Step 11** (commit 8bcc527: CLAUDE.md narrowed to the 5-item spine, so there is no forked MVP definition).
 3. Does item 7 (digest) have a real parent? **Resolved: no confirmed parent; held in LATER with an explicit caveat**, gated on confirming H-J1.
 
 **Orphans cut:** none new. The map confirms the earlier cuts (J5 signal-loop / D1, real-time monitoring / anti-pattern, team synthesis reproduction / unconfirmed), which correctly map to no To-Be step.

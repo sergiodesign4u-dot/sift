@@ -20,7 +20,7 @@ The footer carries trust and crawlable internal links. Like the navigation, it h
    - **Legal:** Privacy (9.0), Terms (9.1), Security and GDPR (9.2), Cookie settings (opens 8.3).
    - **Company** [?]: About, Contact. Marketing-site surface, see the scope note below.
 3. **SEO internal-link block:** the second crawlable-link plane. For a B2B tool this is modest (a small set of solution or use-case pages), not a marketplace long tail. Structure is fixed here; the exact link list is [?] pending keyword research, and it points at the marketing surface (see scope note). Links are real crawlable `<a>`, not script-driven.
-4. **Bottom row:** copyright, compliance badges (GDPR, SOC 2 in progress) where honest, and social links.
+4. **Bottom row:** copyright, compliance badges (GDPR, SOC 2 planned) where honest, and social links.
 
 ## Scope note (honest boundary, not a silent gap)
 

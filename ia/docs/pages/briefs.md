@@ -27,7 +27,7 @@
 ## Content blocks (priority, mobile-first)
 
 *6.1, 6.2 and 6.3 take their composition from `ia/docs/blocks.md`, Type 6 (artifact composer). 6.0 and
-6.5 belong to Type 3 and 6.4 to Type 7, both still to be done.*
+6.5 take Type 3 (managed object list with status, `ia/docs/blocks.md`) and 6.4 takes Type 7 (public read-only document, same file); both compositions exist there.*
 
 1. **App header** (Navigation 0.1) on 6.0 to 6.3, 6.5. **6.4 has no app header** (standalone public page with only a light Sift mark).
 2. **6.0 list** of briefs, or the 6.5 empty state.

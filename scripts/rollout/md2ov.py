@@ -56,7 +56,7 @@ while i < len(lines):
 flush()
 sec = ('  <section class="ov-sec ov-md" id="rollout">\n'
        '    <h2 class="ov-h2">Rollout: the estimate, the batches and the subagent contract</h2>\n'
-       '    <p class="ov-lead">Stage 12 rolls the 16 pages still grey (13 drawn, 3 states the grey never drew) onto the finished system, in three batches of agents working to one contract. '
+       '    <p class="ov-lead">Stage 12 rolled the 16 pages that were still grey at its start (13 drawn, 3 states the grey never drew) onto the finished system, in three batches of agents working to one contract. '
        'This section is <code>design/kit/docs/rollout.md</code> rendered whole: the estimate for every page of the product with its IA node, the batches, the canonical data, the contract each agent receives verbatim (in the session language, Ukrainian), the log of what the rollout added to the system, and the questions the agents had to ask.</p>\n    '
        + '\n    '.join(out) + '\n  </section>\n')
 ov = open(dst, encoding='utf-8').read()

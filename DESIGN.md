@@ -482,9 +482,12 @@ product; mixing sets is a visual desync.
 - **Checkbox:** 24px square, Elevated fill, 4px radius, neutral outline. Checked state fills Cyan and
   draws a Canvas-colored tick with a rotated border, so the mark needs no icon asset.
 - **Focus:** the global ring.
-- The rest of the form vocabulary (text field, textarea, select, radio, toggle) exists in the grey
-  wireframes and has no colored instance yet. It enters the kit at Stage 07 Step 3 as a primitive,
-  not as an invention.
+- **Text field, textarea, select:** one component, Input (`design/system/components/input.css`,
+  `design/kit/input.html`), with the field label (Field label), the form field (Form field) and the
+  form rhythm (Form) around it. Textarea and select were folded into Input at Stage 08 Step 5.
+  They are in colour on 1.0, 1.1, 1.2, 3.2, 6.1, 6.2, 6.3 and 7.3.
+- **Radio and toggle:** declared absent. The product has no such control (`design/kit/docs/inventory.md`,
+  "Totals"), and none is invented.
 
 ### Navigation
 
@@ -714,7 +717,9 @@ A role paints exactly one surface, and the prefix says which: `--bg-*` is a fill
 identifies a control or a state, exempt where decorative). The pair is not a mirror: contrast is
 measured against the opposite ground, so the light theme takes a different step. Numbers are the
 ones the comments in `tokens.css` state; where a comment gives none, the cell says "not stated".
-The "uses" column is the count and the examples as the comment gives them.
+The "uses" column is the count and the examples as the comment gives them. The counts are a
+snapshot: measured when the roles were written, at Stage 08, over the 23 pages of that time, and not
+re-measured at Stage 12, when the product grew to 40 pages.
 
 | Role | Surface | Dark | Light | Uses | Contrast dark / light |
 |---|---|---|---|---|---|
@@ -834,6 +839,17 @@ grows, so a screen carries no style of its own. There are five ways in, and each
 Anything a screen needs that none of the five covers is not drawn in by hand: it is a row in
 `design/kit/docs/backlog.md`, with its level and its priority. The addresses in full:
 `design/kit/docs/architecture.md`, "Contributing to the system".
+
+## Stage 12 additions to the system
+
+2026-12-15, Stage 12 (Rollout) closed. What the rollout added to `design/system/`, from `docs/decisions.md`
+("Stage 12 - Rollout") and `design/kit/docs/rollout.md` (section 5, the additions log):
+`design/system/fonts.css` with the self-hosted faces in `design/system/fonts/` (Inter, IBM Plex Mono,
+OFL licences), imported first by `index.css`, so no page makes a third-party font request (D10);
+three components, the section note (atom), the site footer (organism, moved out of `one-off.css`)
+and the panel (organism), which brought the register to 54; the trailing link of the field label,
+the `i-clock` glyph, a note zone in the state block, the composer row's container query (the
+eighteenth), and a registry that now holds 40 product pages, none of them grey.
 
 ## Sources
 

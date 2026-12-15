@@ -738,6 +738,9 @@
     <li><a href="#patterns">Patterns</a></li>
     <li><a href="#conclusions">Conclusions</a></li>
     <li><a href="#live-research">Live Research</a></li>
+    <li><a href="#founder-decisions">Decisions</a></li>
+    <li><a href="#cjm-re-research">CJM Re-research</a></li>
+    <li><a href="#quality-check">Quality Check</a></li>
   </ul>
 </nav>
 
@@ -949,6 +952,10 @@
   <div class="card" style="border-color:var(--accent-dim);background:rgba(124,106,247,0.04);margin-top:12px">
     <p style="font-size:14px;color:var(--text)"><strong>PMs will trust Sift's AI synthesis enough to act on a real roadmap decision without re-synthesizing the raw data themselves.</strong></p>
     <p style="font-size:13px;margin-top:8px">If false, the core time-saving value fails. Sift becomes another data source they process manually. See Hypothesis H1 in Section 7.</p>
+  </div>
+  <h3 style="margin-top:32px">Compliance constraints (from the project brief)</h3>
+  <div class="card" style="margin-top:12px">
+    <p style="font-size:13px">Founder constraints from the brief that opened the research (June 2026), not research findings: EU data residency and GDPR from day one; CCPA for US enterprise; SOC 2 Type II planned in year 1, certified in year 2; customer feedback carries PII, so it is scrubbed by default. Source: <code>strategy.md</code> section 7.</p>
   </div>
 </section>
 
@@ -1630,7 +1637,7 @@
     <div class="metric-cell">
       <div class="metric-label">Access blockers</div>
       <div class="metric-value" style="color:var(--text-3)">2</div>
-      <div class="metric-note">Reddit (network security), G2 (access restricted)</div>
+      <div class="metric-note">Reddit (network security; superseded by research.md section 10, old.reddit.com later reachable), G2 (access restricted)</div>
     </div>
   </div>
 
@@ -1725,7 +1732,7 @@
   <h3 style="margin-top:40px;margin-bottom:12px">Killed claims</h3>
   <div class="card" style="background:rgba(240,96,96,0.04);border-color:rgba(240,96,96,0.15)">
     <p style="font-size:14px;color:var(--text-2)">None. No claim from personas.md or jtbd.md was directly disconfirmed by this research. Killed count: 0. This is shown, not hidden.</p>
-    <p style="font-size:13px;color:var(--text-3);margin-top:8px">The adversarial search was conducted: Reddit via browser (network security block), G2 (access temporarily restricted), direct search for PM abandonment of AI synthesis tools attempted. The unconditional reading of H1 (PMs trust ANY AI synthesis without verification) was tested and does not hold - but H1 as stated in strategy.md (trust transparent synthesis to act without re-synthesizing raw data) was not killed - it was conditionally confirmed.</p>
+    <p style="font-size:13px;color:var(--text-3);margin-top:8px">The adversarial search was conducted: Reddit via browser (network security block at this step; superseded by research.md section 10: old.reddit.com was later found reachable), G2 (access temporarily restricted), direct search for PM abandonment of AI synthesis tools attempted. The unconditional reading of H1 (PMs trust ANY AI synthesis without verification) was tested and does not hold - but H1 as stated in strategy.md (trust transparent synthesis to act without re-synthesizing raw data) was not killed - it was conditionally confirmed.</p>
   </div>
 
   <h3 style="margin-top:40px;margin-bottom:12px">What we still do not know</h3>
@@ -1749,6 +1756,187 @@
     <p style="font-size:14px">The first post-launch signal to watch: whether activated users open the evidence drill-down at least once in their first session. If they do, the spot-checking pattern is active and the trust chain is working. If they never open it, either synthesis quality is already trusted (good) or the drill-down is too hidden (bad). One behavior distinguishes between two very different product situations.</p>
     <p class="cite" style="margin-top:12px">Full verification record: research/docs/live-research.md</p>
   </div>
+</section>
+
+<hr class="divider">
+
+<section id="founder-decisions">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2>Founder Decisions</h2>
+  </div>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><em>Three product decisions locked after personas, JTBD, and live re-research. June 2026.</em> <em>Abbreviated here. Full decision text with open questions in research/docs/strategy.md (Sections 5 and 6).</em></p>
+  <h3 style="margin-top:32px;margin-bottom:12px">H1 Reformulation - Record</h3>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">H1 was reformulated from unconditional (PMs will trust AI synthesis enough to act) to conditional (when synthesis is transparent and traceable, PMs DO act on AI synthesis without re-synthesizing raw data). This is a live research finding, not a founder decision.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">The conditional form is confirmed MEDIUM confidence across four independent sources (live-research.md, F1, F2, F3, F4). The founder decision (D2 below) responds to this reformulation: since transparency is the condition H1 requires, confidence display is mandatory in MVP.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">The chain: H1 reformulation (research finding) - transparency is load-bearing (design implication) - confidence display is mandatory in MVP (D2) - day-one scope is item count + low signal badge (D2 scope).</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Cite as: research.md Section 8 (H1 conditional confirmation). strategy.md Section 5 (H1 reformulation). live-research.md (F1, F2, F3, F4).</p>
+  <h3 style="margin-top:32px;margin-bottom:12px">D1 - MVP Audience Focus: Segment A Only</h3>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><strong style="color:var(--text)">CLOSED.</strong></p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">MVP scope is Segment A (The Overloaded PM) only. Segment C (The Signal Supplier) is deferred.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Record on Segment C: it is NOT a separate backlog feature. It is a PM retention dependency. The signal supplier needs to see their signal being used or they stop submitting, which degrades the PM's (Segment A) data quality over time. The Segment A transparency design (theme - evidence - source chain) is the prerequisite surface for Segment C's closure loop in the fast follow.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Research basis: strategy.md (Segment C: "Later"). competitors.md (PLG model: Segment A is the economic buyer in self-serve). jtbd.md (J5: Importance 3 for Segment C, cut from MVP). personas.md (Persona C: Later priority confirmed).</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Cross-reference updates: jtbd.md (J5 cut confirmed by D1). personas.md (Persona C note updated with retention dependency framing).</p>
+  <h3 style="margin-top:32px;margin-bottom:12px">D2 - Honest Confidence Display: Mandatory in MVP</h3>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><strong style="color:var(--text)">CLOSED.</strong></p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Confidence display is mandatory in MVP. The H1 reformulation makes this a prerequisite, not a feature. Without visible evidence counts and honest thin-evidence signals, the transparency condition that H1 requires does not hold, and the core value proposition fails.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Day-one scope only: item count per theme (n=X) and a "low signal" badge for thin evidence. Source diversity, time range display, and configurable thresholds are v2 scope.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Research basis: H1 conditional confirmation (live-research.md F4, research.md Section 8). benchmark.md (Mechanism 3: honest confidence and sample size display). jtbd.md (J3: Know how much to trust a conclusion - D2's day-one scope is what closes J3 at MVP).</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Cross-reference updates: jtbd.md (J3 function column scoped to day-one). jtbd.md (critique table H1 row updated with D2 connection).</p>
+  <h3 style="margin-top:32px;margin-bottom:12px">D3 - First Integration Set: CSV + Intercom</h3>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><strong style="color:var(--text)">CLOSED.</strong></p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">MVP integrations: CSV import and Intercom. Zendesk is the confirmed next integration, using the same abstraction pattern as Intercom, without extending MVP build scope. No timeline committed for Zendesk.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Research basis: personas.md (O2: Segment A tool stack names Intercom and Zendesk as primary sources). research.md (AARRR section: "CSV import + Intercom integration as first connections" - now confirmed by founder decision, not hypothesis). aarrr.md (Activation: first synthesis must use real PM data within 20 minutes of signup).</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Note: the [?] about CSV vs. native integration preference at activation in personas.md is a separate data question. D3 is a build priority decision made under that uncertainty. Beta behavior will answer the preference question.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Cross-reference updates: personas.md (gaps table: CSV vs. integration row updated to reflect D3 build decision).</p>
+  <p class="cite" style="margin-top:16px">Source: research/docs/research.md, Section 9</p>
+</section>
+
+<hr class="divider">
+
+<section id="cjm-re-research">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2>Re-research for CJM</h2>
+  </div>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><em>New live mining conducted for the Customer Journey Map (As-Is) of the Overloaded PM. Method: Playwright live browser on public / pre-login pages only. Key access finding: Reddit is reachable via old.reddit.com in the live browser (the earlier session's block was on www.reddit.com only). Full journey mapping in research/docs/cjm-as-is.md.</em></p>
+  <h3 style="margin-top:32px;margin-bottom:12px">What the CJM mining added</h3>
+  <ul style="margin:12px 0 12px 20px;font-size:14px;color:var(--text-2)">
+    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">19 verbatim voice-of-customer quotes across 10 public pages</strong> (Capterra x2, r/ProductManagement x7, ProductPlan blog x1), each mapped to a journey phase with a screenshot in research/screens/. This is the first primary-source PM voice gathered for the project - it fills the [?] gaps flagged in personas.md ("real quotes from target PMs in their own words") and jtbd.md Danger List.</li>
+  </ul>
+  <h3 style="margin-top:32px;margin-bottom:12px">Findings that firm up earlier hypotheses</h3>
+  <ul style="margin:12px 0 12px 20px;font-size:14px;color:var(--text-2)">
+    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">PMs distrust AI/tool feedback summaries they cannot trace - CONFIRMED as a pattern (was a single signal).</strong> Independent corroboration across three additional Reddit threads plus a cross-site Capterra source. Bullseye quote: "Surface-level summaries often miss nuance. I still need to go back to the source material to really trust the insight. Traceability is a big deal. If I cannot point to a verbatim quote to back up a theme, I am not using it in a decision. Biggest blocker: Trust." (u/bo-peep-206, https://old.reddit.com/r/ProductManagement/comments/1kqe9o7/ai_in_discovery_where_is_it_actually_saving_pms/). This is direct primary-voice support for the riskiest assumption H1 in its conditional form (transparency and traceability are the trust condition) and for J3.</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">Stakeholder opinion outweighs evidence - CONFIRMED as a strong pattern.</strong> "Because usually stakeholder agendas and egos are more heavily weighted than feedback from users" (u/thegooseass); "Evidence is nothing in the face of a hippo" (u/Facelotion). Source: https://old.reddit.com/r/ProductManagement/comments/1gf3f9g/why_is_collecting_managing_and_taking_action_on/. This is the deepest pain in the As-Is journey and the primary-voice basis for the PM "defend your roadmap" positioning gap (competitors.md O14).</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">Manual synthesis is siloed and labor-heavy - CONFIRMED as a pattern.</strong> "the information is all over the place, and completely siloed" (u/Mysterious-West3175); "sticky note hell ... incredibly messy, tedious and highly intensive (in terms of labor)" (Sherif M., Capterra Dovetail).</li>
+  </ul>
+  <h3 style="margin-top:32px;margin-bottom:12px">Still open [?]</h3>
+  <ul style="margin:12px 0 12px 20px;font-size:14px;color:var(--text-2)">
+    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">Exact per-planning-cycle synthesis time.</strong> No source gave a per-cycle figure. Rough anchors only ("8+ hours to tag ~20 interviews"; "a few hours with tooling vs many days manually"), both tool-specific. Order of magnitude (hours to days) holds; exact number stays [?] for user interviews. This keeps the [?] already on the "3-5 hours per planning cycle" figure in Section 1.</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">Evidence brief: used to persuade before, or defend after, the decision.</strong> One voice leans defensive ("execs want to know where insights came from"), not enough to resolve. Deferred to beta observation.</li>
+  </ul>
+  <p class="cite" style="margin-top:16px">Source: research/docs/research.md, Section 10; full journey in research/docs/cjm-as-is.md</p>
+</section>
+
+<hr class="divider">
+
+<section id="quality-check">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <h2>Quality Check</h2>
+  </div>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><em>Phase 6.5 self-review. Every quantitative claim audited against a cited source.</em></p>
+  <h3 style="margin-top:32px;margin-bottom:12px">1. Quantitative Claims Audit</h3>
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Claim</th><th>File</th><th>Source cited</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Productboard: $19/maker/month (Essentials, billed annually)</td><td>competitors.md</td><td>productboard.com/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Productboard: $59/maker/month (Pro, billed annually)</td><td>competitors.md</td><td>productboard.com/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Productboard Spark: $15/maker/month (billed annually)</td><td>competitors.md</td><td>productboard.com/pricing (fetched June 2026)</td><td>VERIFIED - Spark is a separate standalone product in beta</td></tr>
+        <tr><td>Canny: Free plan 25 tracked users</td><td>competitors.md</td><td>canny.io/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Canny: Pro $79/month (100+ tracked users, billed annually)</td><td>competitors.md</td><td>canny.io/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Canny: Business custom pricing, 5,000+ tracked users</td><td>competitors.md</td><td>canny.io/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Jira Product Discovery: Free up to 3 creators</td><td>competitors.md</td><td>atlassian.com/software/jira/product-discovery/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Jira Product Discovery: Standard $10/creator/month</td><td>competitors.md</td><td>atlassian.com/software/jira/product-discovery/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Jira Product Discovery: Premium $25/creator/month</td><td>competitors.md</td><td>atlassian.com/software/jira/product-discovery/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Dovetail: Free (1 channel, 1 project)</td><td>competitors.md</td><td>dovetail.com/pricing (fetched June 2026)</td><td>VERIFIED - Dovetail moved to 2-tier: Free and Enterprise</td></tr>
+        <tr><td>Dovetail: Enterprise custom pricing</td><td>competitors.md</td><td>dovetail.com/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Linear: Free plan, 250 issues, 2 teams</td><td>competitors.md</td><td>linear.app/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Linear: Business $16/user/month (billed annually)</td><td>competitors.md</td><td>linear.app/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Cycle.app acquired by Atlassian, sunset October 31, 2025</td><td>competitors.md</td><td>cycle.app/blog/cycle-is-joining-atlassian (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Productboard: "6,000+ leading product teams"</td><td>competitors.md</td><td>productboard.com homepage (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Canny: "30% better than live teams at identifying feature requests"</td><td>competitors.md</td><td>canny.io homepage (fetched June 2026)</td><td>VERIFIED - claim is on their homepage; accuracy of the claim itself is Canny's assertion</td></tr>
+        <tr><td>Canny: 100K+ registered companies, 15M+ feedback items</td><td>competitors.md</td><td>canny.io homepage (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>Enterpret: Notion reported 360%+ time savings, Apollo.io cut tickets 40%, Descript saved 83% analysis time</td><td>competitors.md</td><td>enterpret.com (search result June 2026)</td><td>ATTRIBUTED to enterpret.com; these are customer claims on Enterpret's site, not independently verified</td></tr>
+        <tr><td>Linear: trusted by 33,000+ companies</td><td>benchmark.md</td><td>linear.app/pricing (fetched June 2026)</td><td>VERIFIED</td></tr>
+        <tr><td>PMs spend 3-5 hours per planning cycle on manual synthesis</td><td>research.md Section 1 (Problem), strategy.md, personas.md, jtbd.md (CLAUDE.md no longer carries it)</td><td>[?]</td><td>NOT VERIFIED with a cited primary source. Multiple secondary sources reference a "ProductPlan 2025" stat of "73% spend 5+ hours/week" but this could not be directly confirmed from the source PDF. Marked [?] in all files where it appears.</td></tr>
+        <tr><td>ProductPlan 2025 report: product professionals save 4+ hours/week via AI</td><td>strategy.md notes</td><td>productplan.com/2025-state-of-product-management-report</td><td>VERIFIED as a finding in that report (confirmed by web fetch of report page)</td></tr>
+        <tr><td>Free-to-paid conversion target 8-12%</td><td>strategy.md, aarrr.md</td><td>[hypothesis]</td><td>HYPOTHESIS - labeled as such throughout</td></tr>
+        <tr><td>Week-4 retention target 50%</td><td>aarrr.md</td><td>[hypothesis]</td><td>HYPOTHESIS - labeled as such throughout</td></tr>
+        <tr><td>All pricing hypotheses ($30-40/seat/month etc.)</td><td>strategy.md</td><td>[hypothesis]</td><td>HYPOTHESIS - labeled as such throughout</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:32px;margin-bottom:12px">2. Invented, Vague, or Unsupported Claims Audit</h3>
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Potential issue</th><th>File</th><th>Resolution</th></tr></thead>
+      <tbody>
+        <tr><td>"3-5 hours per planning cycle" for manual synthesis</td><td>research.md Section 1 (Problem), strategy.md, personas.md, jtbd.md (CLAUDE.md no longer carries it)</td><td>Marked as [?] - approximate claim directionally supported by multiple sources but no single verified primary source. Not removed (context value), but flagged.</td></tr>
+        <tr><td>"7-9 separate tools" stat for average B2B product team</td><td>Originally found in search results</td><td>NOT used in any final file - could not verify primary source. Excluded.</td></tr>
+        <tr><td>"B2B SaaS companies using customer conversation AI reach roadmap decisions 40% faster"</td><td>Appeared in search results</td><td>NOT used in any final file - no verifiable primary source. Excluded.</td></tr>
+        <tr><td>Canny's "30% better than live teams" claim</td><td>competitors.md</td><td>Used with attribution ("claims" on their homepage). Not presented as an independently verified fact.</td></tr>
+        <tr><td>Customer result stats attributed to Enterpret (Notion 360%, Apollo 40%, Descript 83%)</td><td>competitors.md</td><td>Used as "customer claims on Enterpret's site" with attribution note - not presented as independently verified.</td></tr>
+        <tr><td>All pricing targets for Sift</td><td>strategy.md</td><td>Explicitly labeled as hypotheses throughout</td></tr>
+        <tr><td>AARRR conversion targets</td><td>aarrr.md</td><td>Explicitly labeled as hypotheses throughout. "All targets are hypotheses" note at bottom of table.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:32px;margin-bottom:12px">3. Competitor Fact Source Verification</h3>
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Competitor</th><th>Source</th><th>From memory?</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Productboard</td><td>productboard.com/pricing + homepage, fetched June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Canny</td><td>canny.io/pricing + homepage, fetched June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Enterpret</td><td>enterpret.com homepage, fetched June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Dovetail</td><td>dovetail.com/pricing + homepage, fetched June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Jira Product Discovery</td><td>atlassian.com/software/jira/product-discovery/pricing, fetched June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Cycle.app acquisition</td><td>cycle.app/blog/cycle-is-joining-atlassian, fetched June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Linear</td><td>linear.app/pricing + /method + homepage, fetched June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Perplexity AI</td><td>perplexity.ai + web search results June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Amplitude</td><td>amplitude.com + web search results June 2026</td><td>No - live fetch</td><td>OK</td></tr>
+        <tr><td>Grain</td><td>grain.com/use-case/product + web search results June 2026</td><td>No - live research</td><td>OK</td></tr>
+        <tr><td>Notion</td><td>General knowledge + web search; no specific claim requiring primary source</td><td>Partial</td><td>Noted as general product knowledge where applicable</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:32px;margin-bottom:12px">4. v2 Strategy Reflected Downstream</h3>
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Downstream file</th><th>Uses v2 strategy?</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>research/docs/aarrr.md</td><td>Yes - built from same hypotheses as v2 strategy</td><td>OK</td></tr>
+        <tr><td>research/docs/competitors.md</td><td>Yes - Cycle acquisition noted, competitor groups consistent with v2</td><td>OK</td></tr>
+        <tr><td>research/docs/benchmark.md</td><td>Yes - trust gap aligns with riskiest assumption from v2</td><td>OK</td></tr>
+        <tr><td>research/docs/ux-patterns.md</td><td>Yes - patterns derived from validated v2 segments and JTBD</td><td>OK</td></tr>
+        <tr><td>research/docs/research.md</td><td>Yes - uses v2 strategy throughout Section 2; riskiest assumption referenced in H1</td><td>OK</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:32px;margin-bottom:12px">5. Em Dash Character Check</h3>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Confirmed: no em dash character (--) used in any output file. All long pauses use commas, periods, or spaced hyphens ( - ) as required.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">Files checked:</p>
+  <ul style="margin:12px 0 12px 20px;font-size:14px;color:var(--text-2)">
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">CLAUDE.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">README.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">research/docs/strategy.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">research/docs/aarrr.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">research/docs/competitors.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">research/docs/benchmark.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">research/docs/ux-patterns.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">research/docs/research.md: OK</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere">research/docs/quality-check.md: OK (this file)</li>
+  </ul>
+  <h3 style="margin-top:32px;margin-bottom:12px">6. Issues Found and Fixed</h3>
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Issue</th><th>File</th><th>Fix applied</th></tr></thead>
+      <tbody>
+        <tr><td>Unverified "73% spend 5+ hours" stat from ProductPlan 2025 was appearing as fact</td><td>Multiple files</td><td>Replaced with [?] marker and note that exact figure could not be verified from primary source PDF</td></tr>
+        <tr><td>"7-9 tools" stat had no verifiable primary source</td><td>Strategy research notes</td><td>Excluded from all final files entirely</td></tr>
+        <tr><td>"40% faster decisions" stat had no verifiable primary source</td><td>Strategy research notes</td><td>Excluded from all final files entirely</td></tr>
+        <tr><td>Cycle.app appeared as an active competitor in competitor lists</td><td>competitors.md</td><td>Corrected: Cycle acquired by Atlassian September 2025, sunset October 31, 2025; reflected as note and in JPD description</td></tr>
+        <tr><td>Dovetail pricing described as 3-tier (Free, Professional, Enterprise) based on 2025 data</td><td>competitors.md</td><td>Corrected: Dovetail moved to 2-tier (Free, Enterprise) in 2025-2026 period, confirmed from live pricing page</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:32px;margin-bottom:12px">7. Overall Quality Assessment</h3>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">All major factual claims have citations. All pricing is live-verified. All conversion and growth targets are labeled as hypotheses. No competitor facts came from memory - all fetched from live sources in June 2026. The v2 strategy is consistently reflected downstream. No em dashes used.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere">The one area of residual uncertainty is the "time spent on manual synthesis" stat - multiple secondary sources attribute a specific figure to the ProductPlan 2025 report, but the primary PDF was too large to fetch and verify directly. This claim is appropriately marked [?] throughout.</p>
+  <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><strong style="color:var(--text)">Research quality: HIGH. Ready for wireframes phase.</strong></p>
+  <p class="cite" style="margin-top:16px">Source: research/docs/quality-check.md</p>
 </section>
 
 <footer>
@@ -1785,7 +1973,7 @@
 
 <script>
 window.NAV_BASE = '../';
-window.NAV_SECTIONS = [{"id": "canvas", "label": "Canvas"}, {"id": "strategy", "label": "Strategy"}, {"id": "aarrr", "label": "AARRR"}, {"id": "competitors", "label": "Competitors"}, {"id": "benchmark", "label": "Benchmark"}, {"id": "patterns", "label": "Patterns"}, {"id": "conclusions", "label": "Conclusions"}, {"id": "live-research", "label": "Live Research"}];
+window.NAV_SECTIONS = [{"id": "canvas", "label": "Canvas"}, {"id": "strategy", "label": "Strategy"}, {"id": "aarrr", "label": "AARRR"}, {"id": "competitors", "label": "Competitors"}, {"id": "benchmark", "label": "Benchmark"}, {"id": "patterns", "label": "Patterns"}, {"id": "conclusions", "label": "Conclusions"}, {"id": "live-research", "label": "Live Research"}, {"id": "founder-decisions", "label": "Founder Decisions"}, {"id": "cjm-re-research", "label": "CJM Re-research"}, {"id": "quality-check", "label": "Quality Check"}];
 </script>
 <script src="../_nav.js"></script>
 </body>

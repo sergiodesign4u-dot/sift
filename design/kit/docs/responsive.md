@@ -107,7 +107,7 @@ account rail and the legal rail are added on top of a column).
 | account shell | `account-shell.css` | `@container (width >= 35rem)` | the page column | from it, the nav is a 13rem rail beside the panel | beside the rail the panel gets less than the 316px the narrow form gives at 360 under a 542px column |
 | public document | `public-doc.css` | `@container (width < 21rem)` | the public column | the confidence follows the theme label | a key row breaks in two under a 320px column |
 | legal document, legal TOC | `legal-doc.css`, `legal-toc.css` | `@container (width >= 46rem)` | the public column | from it, the contents are a sticky 13rem rail left of the prose, links in a column | the rail, a 2rem gap and the prose's full 52ch measure need 715.7px |
-| 0.0 footer (one-off) | `one-off.css` | `@container (width < 34rem)` | the frame | the gaps and the vertical padding tighten | the columns leave the brand's row under a 520px frame |
+| site footer | `site-footer.css` (in `one-off.css` until Stage 12 Step 1) | `@container (width < 34rem)` | the frame | the gaps and the vertical padding tighten | the columns leave the brand's row under a 520px frame |
 | 6.1 brief composer (one-off) | `one-off.css` | `@container (width >= 55rem)` | the page column | from it, the priority panel ("Why this order") is a 20rem column beside the selection | the selection keeps every row on one line down to 500px (the low signal row on 6.2 breaks under it); 500 + a 2rem gap + 20rem is 852px, plus a rem |
 | 3.2 column map (one-off) | `one-off.css` | `@container (width < 41rem)` | the page column | the head hides; the row is two lines, the sample on its own | the widest select clips its value under a 636px column |
 | grouped list heading, list note (one-off) | `patterns/grouped-list.css`, `one-off.css` | `@container (width < 20rem)` | the grouped list (the note outside it: the page column) | the heading and the note keep 16px at the sides, the rows 8 | not a break: the phone's drift kept for the 360 promise, exactly as wide as a 360 window's 316px place and no wider |
@@ -301,8 +301,8 @@ widths, 918 frames, 0 overflow, one carrier where there is navigation. Switch: 3
 **The product's width queries now: exactly the register.** Two `@media` on width, both
 `@media (min-width: 37.5rem)`, in `app-header.css` and `bottom-tabs.css`; 0 in a screen file. The
 product's other `@media` ask for reduced motion, not width, and are not points: since Stage 11 Step 2 the token override in `tokens.css`, the anchor scroll in `base.css` and the still skeleton in `skeleton.css` (`motion.md`). Every other width answer is one of
-the 17 container queries above (15 rows of thresholds: the legal pair and the heading and note pair share theirs), or a fluid value.
-The seventeenth came at Step 6: the 6.1 brief composer (N4).
+the 18 container queries above (16 rows of thresholds: the legal pair and the heading and note pair share theirs), or a fluid value.
+Measured at Stage 12 close, 2026-12-15 (`@container` rules in `design/system/`: 18). The seventeenth came at Step 6, the 6.1 brief composer (N4); the newest, the eighteenth, is the composer row (`composer-row.css`, Stage 12 Step 7, D14).
 
 ## New behaviour
 
@@ -328,7 +328,7 @@ around the point, plus 359 to 361 and 599 to 601: 91 pages, 49 widths, 4459 fram
 
 **On the product, no gap.** 0 side scroll and exactly one navigation carrier on 1225 of 1225
 frames: the bottom tabs below 600, the header from 600, none on 0.0 and 6.4. The point and the
-seventeen container queries hand over without a width where something already breaks.
+container queries (seventeen when this was measured, eighteen since Stage 12 Step 7) hand over without a width where something already breaks.
 
 **The gaps were the measure and the stand**, named and closed (rows in `critique.md`, frames on
 `pixel-proof.html#s10-sweep`):

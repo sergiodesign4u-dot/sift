@@ -26,7 +26,6 @@
     if (main) main.outerHTML = MAIN;
     var theme = document.documentElement.getAttribute('data-theme');
     var doc = '<!DOCTYPE html><html lang="en"' + (theme ? ' data-theme="' + theme + '"' : '') + '><head><meta charset="UTF-8">' +
-      '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;590;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">' +
       '<link rel="stylesheet" href="../system/index.css"></head><body>' + sprite.outerHTML +
       '<div class="app">' + frame.innerHTML + '</div></body></html>';
 

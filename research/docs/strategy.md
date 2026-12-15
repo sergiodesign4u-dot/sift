@@ -35,7 +35,7 @@
 
 **Profile:** Product Manager at a B2B mid-market SaaS company (50-500 employees, 2-10 person product team). 3-8 years experience. Not a data analyst but comfortable with data. Lives in Jira or Linear for execution. Feedback sitting in Intercom, Zendesk, Gong, but no coherent picture.
 
-**Motivation:** Ship things that matter to customers. Feel confident, not just defensible. Stop spending 3-5 hours before every planning session manually reading and tagging feedback.
+**Motivation:** Ship things that matter to customers. Feel confident, not just defensible. Stop spending 3-5 hours [?] before every planning session manually reading and tagging feedback.
 
 **Pain:** Synthesis is scattered, manual, and unreliable. The roadmap gets challenged by sales ("my customer said X") and the PM cannot easily disprove it with evidence. Prioritization feels like educated guessing dressed up as data.
 
@@ -196,6 +196,24 @@ Reasoning: CSV covers the immediate activation path (any PM can upload existing 
 Note: the [?] about CSV vs. native integration preference at activation (personas.md gaps table) is a separate data question. This decision is a build priority choice made under that uncertainty. Beta behavior will answer the underlying preference question.
 
 Cross-reference: personas.md (O2: Intercom named in Segment A tool stack). research.md (AARRR section: "CSV import + Intercom integration as first connections" - now confirmed by founder decision).
+
+---
+
+## 7. Compliance constraints (from the project brief, June 2026)
+
+These are founder constraints, not research findings. Source: the project brief that opened the
+research (the first `CLAUDE.md`, commit 9e0610b, 2026-06-12), recorded here on 2026-12-15 so the
+compliance line of the current `CLAUDE.md` traces to a document under `research/`.
+
+- **EU data residency and GDPR:** EU teams will require data residency in Europe; GDPR compliance is
+  a day-one requirement for European customers, not an afterthought.
+- **CCPA:** required for US enterprise customers.
+- **SOC 2 Type II:** expected by mid-market and enterprise customers. Plan for it in year 1, certify in
+  year 2. (This answers backlog B-32: "planned in year 1" and "year 2" were the two halves of one line.)
+- **PII:** customer feedback carries personal data, so it is scrubbed by default (the product line,
+  `CLAUDE.md` and 7.2 Data and privacy).
+
+No market evidence for these was gathered in `research/`; they stand on the founder's brief.
 
 ---
 

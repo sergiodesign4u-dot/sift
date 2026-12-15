@@ -7,7 +7,7 @@ markup, the structure, or the user's own content.
 
 Written in English, the product language (US and EU market). No em dash anywhere in this file.
 
-Sections: Principles (below). Dictionary, Forbidden, and Microcopy are added in later steps.
+Sections: Tone orientation, Principles, Dictionary, Forbidden, Microcopy.
 
 ---
 
@@ -82,7 +82,7 @@ with exclamation, celebration, or alarm.
 **Example (written to the rule).**
 - "The link is live."
 - "Synthesis failed. Your sources are still connected and no feedback was lost."
-- "3,750 of 5,000 items this month. 1,250 remaining."
+- "230 of 250 items this month. 20 remaining."
 
 **Anti-example (breaks the rule).**
 - "Success! Your brief is live."
@@ -161,7 +161,7 @@ not new inventions. This section settles the twelve divergences found in the Ste
 
 - Capitalize the nav destinations as proper section names: **Synthesis, Sources, Briefs, Account**.
   Lowercase the same words as common nouns: "your synthesis", "a source", "a brief".
-- Confidence is lowercase **n=42**. Thousands take a comma: **3,750**, **5,000**.
+- Confidence is lowercase **n=42**. Thousands take a comma: **3,750**, **2,904**.
 - **PII** is uppercase, as are **CSV, OAuth, SSO, GDPR, CCPA, SOC 2, DPA**. Product names stay as
   given: **Intercom, Zendesk, Gong, Salesforce**.
 - Time reads "**2 days ago**"; name the event where it helps ("synced 2 days ago", "imported 2 days
@@ -187,7 +187,7 @@ enthusiasm, exclamation marks, emoji, and celebration. Each row gives the fix.
 | Hype adjectives (powerful, seamless, effortless, delightful, blazing) | "Powerful, seamless synthesis." to "Feedback clustered into ranked themes, each with the evidence behind it." | Specifics earn trust; adjectives ask for it. Principle 1. |
 | "just" / "simply" as minimizers | "Just connect a source." to "Connect a source." | Minimizers presume it is easy for the reader. Principle 3. |
 | Blaming the reader | "You entered an invalid email." to "Enter a work email." | Say what to fix, not what they did wrong. Principle 4. |
-| Filler "please" | "Please try again." to "Try again." | Plain instruction. Keep "please" only when softening a genuinely large ask. Principle 3. |
+| Filler "please" | "Please try again." to "Try again." | Plain instruction. Keep "please" only when softening a genuinely large ask. The legal body text of 9.x keeps the legal register, so "Please read them alongside our Privacy Policy" in the Terms intro stays (the owner, 2026-12-15). Principle 3. |
 
 ---
 

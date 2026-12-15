@@ -54,9 +54,9 @@ file is wrong.
 Zone rules keep their own homes and their own visible page: `wireframes/docs/conventions.md`,
 `ia/docs/blocks.md`, `voice/docs/voice.md`. This file only points at them.
 
-**Every md gets a visible place on an html page,** named by the same step that creates the md: its own
-page, a named section registered in that page's `NAV_SECTIONS`, or a satellite page declaring
-`NAV_ACTIVE`. An artifact nobody can see in a browser does not exist for the person deciding.
+**Every md gets a visible place on an html page** (the agent instruction files `CLAUDE.md` and
+`AGENTS.md` excepted), named by the same step that creates the md: its own page, a named section
+registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACTIVE`. An artifact nobody can see in a browser does not exist for the person deciding.
 **Change an md that already has a deployed page and you rebuild the affected section in the same step.**
 
 ## Folders and navigation
@@ -92,8 +92,9 @@ page, a named section registered in that page's `NAV_SECTIONS`, or a satellite p
   subset only; deferred items are listed in `ia/docs/sitemap.md`, not forgotten. An MVP that was never
   cut is not an MVP.
 - **Compliance is day one, not later:** GDPR for EU customers with EU data residency, CCPA for US
-  enterprise, SOC 2 Type II planned in year 1. Customer feedback carries PII, so it is **scrubbed by
-  default**, and that default is visible in the product (7.2 Data and privacy).
+  enterprise, SOC 2 Type II planned in year 1 and certified in year 2 (`research/docs/strategy.md`
+  section 7). Customer feedback carries PII, so it is **scrubbed by default**, and that default is
+  visible in the product (7.2 Data and privacy).
 - **Indexation:** only Home (0.0) and Legal (9.x) are indexed with the full A to E SEO block. The whole
   application is noindex. The public Shared brief (6.4) is public to view but noindex: it carries
   customer data.
@@ -118,8 +119,9 @@ page, a named section registered in that page's `NAV_SECTIONS`, or a satellite p
   trace to a job, a barrier from `cjm-as-is.md`, or an SEO requirement is not taken. A reference is an
   input, never an output: a composition that matches one source one to one is a copy.
 - **Navigation is three entries plus account:** Synthesis (2.0, the default landing), Sources (3.0),
-  Briefs (6.0). Account sits in a corner menu. Three, not five, is the calm-under-density choice.
-  Depth to the main job stays inside a 3 tap budget.
+  Briefs (6.0). Account sits in a corner menu, and below the shell point it is the fourth bottom tab
+  (`ia/docs/pages/navigation.md`). Three, not five, is the calm-under-density choice. Depth to the
+  main job stays inside a 3 tap budget.
 - **Canonical components are defined once and referenced:** confidence indicator, theme card, filter
   and sort control (owner 2.0); evidence snippet (owner 4.0); source-type enum (owner 3.0).
 - **Mobile-first responsive, desktop-reasoned density.** One live screen, checked by narrowing the

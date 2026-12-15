@@ -2,7 +2,7 @@
 
 *How the primary persona (Alex, the Overloaded PM) moves through the concept-sitemap screens to close the main job and its related jobs. Each flow traces to the CJM To-Be phases (the route skeleton); As-Is barriers (cjm-as-is.md) appear as decision points and dead-ends, so the flows show where the person can still get stuck, not only the happy path.*
 
-*Every screen-node exists in the concept-sitemap (sitemap.md, section 2). States (empty / error / loading) are separate nodes, not screens. Node labels carry their concept-sitemap code (A1, B2, ...).*
+*Every screen-node exists in the concept-sitemap (the concept codes A1 to D2, P1, P2); sitemap.md section 2 has since replaced those codes with numbered nodes X.Y, and its Coverage list ("Every concept-sitemap screen is represented") gives the old-code to node mapping. States (empty / error / loading) are separate nodes, not screens. Node labels carry their concept-sitemap code (A1, B2, ...).*
 
 *Critique note (Step 6): the dead-ends were tightened. A single failed theme or an empty source now recovers (discard and continue, or add another source); the terminal red dead-end is reserved for a systematic failure, where the person genuinely cannot reach the goal.*
 

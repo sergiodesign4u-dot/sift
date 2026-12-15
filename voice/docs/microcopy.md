@@ -136,9 +136,9 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Trust strip | Names and email addresses are scrubbed from feedback on import. GDPR-ready with EU data residency, so sensitive customer data stays safe. | body `[DIV-6]` |
 | Pricing | (H2 and the paragraph under it: `home.md` block B and block C, pricing) | seo, IA-owned |
 | Pricing | Free / Starter / Growth / Enterprise | tier-name x4 |
-| Pricing | $0 / $30 to $60 / Custom / Custom | tier-price |
+| Pricing | $0 / $30 to $40 / $20 to $25 / Custom | tier-price (Starter and Growth from `strategy.md` 3, pricing hypothesis v2; the owner, 2026-12-15) |
 | Pricing | per seat / month (Starter) | tier-unit |
-| Pricing | per seat, scales down (Growth) | tier-unit |
+| Pricing | per seat / month (Growth) | tier-unit |
 | Pricing | Up to 250 feedback items per month | feature `[DIV-1]` |
 | Pricing | Theme clusters, basic synthesis | feature `[DIV-2]` |
 | Pricing | 1 source | feature |

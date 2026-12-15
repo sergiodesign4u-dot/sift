@@ -1,5 +1,7 @@
 # DESIGN-artifacts.md
 
+*Status (2026-12-15): history. Stage 06 closed and the product `DESIGN.md` now exists; where the two differ, `DESIGN.md` and `design/system/tokens.css` win. This file stays as the record of how the language was found.*
+
 *Draft design document. The design raw material of Sift, entered here from the approved brand plate at Concept (Stage 06). This is not the product DESIGN.md. The product DESIGN.md is formed at Stage 07 (`/impeccable document`) from the real code of the colored screens plus this file. Root holds the chain: DESIGN-artifacts.md (draft, Stage 06) to DESIGN.md (product, Stage 07).*
 
 *No prior DESIGN.md existed at the repo root, so nothing was renamed or merged in.*

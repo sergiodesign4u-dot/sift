@@ -14,7 +14,7 @@
 
 Sources accessed: productboard.com/blog (Spark customer feedback analysis article), blog.ravi-mehta.com (Productboard Spark lessons), capterra.com (Canny reviews, 25 reviews read), enterpret.com/blog (2024 and 2025 planning articles), aipmtools.org (future of AI in PM and AI changing PM articles), productfocus.com (2026 profession survey), productplan.com (2024 state of product management), getperspective.ai/blog, aipmtools.org/articles/ai-changing-product-management
 
-Reddit: blocked via Playwright (network security). old.reddit.com: also blocked. Reddit voice not accessible from public Playwright - deferred to interviews. G2: access temporarily restricted (security block). Both marked [? behind login] for the review content specifically.
+Reddit: blocked via Playwright (network security). old.reddit.com: also blocked at this step (**Superseded by research.md section 10: old.reddit.com was later found reachable in a live browser (only www.reddit.com was blocked).**). Reddit voice not accessible from public Playwright at this step - deferred to interviews. G2: access temporarily restricted (security block). Both marked [? behind login] for the review content specifically.
 
 ---
 
@@ -114,7 +114,7 @@ None. No claim from personas.md or jtbd.md was directly disconfirmed by this res
 
 The unconditional reading of H1 (PMs trust ANY AI synthesis without verification) was tested and does not hold. But H1 as stated in strategy.md (PMs trust transparent, traceable synthesis enough to act on it without re-synthesizing the raw data themselves) was not killed - it was conditionally confirmed.
 
-Killed count: 0. This is shown, not hidden. The adversarial search for disconfirming evidence was conducted (Reddit via Playwright blocked, G2 blocked, direct search for PM abandonment of AI synthesis tools attempted). The absence of killed claims reflects the state of evidence found, not a failure to try.
+Killed count: 0. This is shown, not hidden. The adversarial search for disconfirming evidence was conducted (Reddit via Playwright blocked at this step, superseded by research.md section 10 since old.reddit.com was later found reachable; G2 blocked, direct search for PM abandonment of AI synthesis tools attempted). The absence of killed claims reflects the state of evidence found, not a failure to try.
 
 ---
 

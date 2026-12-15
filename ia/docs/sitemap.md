@@ -92,6 +92,8 @@ Theme + Feedback-item quotes ──> Evidence brief (public share link)
 
 ## 2. Detailed node map (Detail Layer)
 
+**MVP / LATER:** every node listed in this section is MVP; none is marked LATER. Deferred (LATER) items are not nodes here: they are listed in "Under question (no confirmed MVP job, or deferred)" in section 1 and in "Deliberately deferred, not holes" under Coverage below (J5, S2, global feedback search).
+
 *The Detail Layer expands the concept-sitemap into a node map: the four intent clusters (A to D) plus the platform screens grow into ten flow-clusters (0 to 9), and every screen, state, dialog, and system page becomes a numbered node X.Y. This section is the DATA source: from it the site-map tree (sitemap.html) and the Structure hub chips (structure.html, via _nav.js) are built. It replaces the earlier concept-sitemap list (one list, not two side by side). Cards are deliberately light here (type, group, index, short INCLUDES, transitions); the full per-page specification lives in ia/docs/pages/ (Steps 4 to 6).*
 
 **Node card fields:** NUMBER X.Y (X = cluster, Y = node), NAME, TYPE (page | dialog | state | flow | section | global element | component), GROUP (`global` | `pages`, the value used in _nav.js and the hub sections), INDEX (indexed | noindex), INCLUDES (blocks on the node), TRANSITIONS (arrows out, with the flow they trace), SERVES (persona / job).
@@ -378,9 +380,9 @@ the source-type enum. Recorded in `docs/decisions.md` and in `blocks.md` Type 3.
 ### Coverage, personas, deferred jobs
 
 - **Every concept-sitemap screen is represented:** A1 -> 3.0, A2 -> 3.0 (folded), B1 -> 2.0, B2 -> 4.0, C1 -> 5.0, D1 -> 6.1, D2 -> 6.4, P1 -> cluster 1, P2 -> cluster 7. States, dialogs, system, and legal are added as their own nodes, as the flows require.
-- **Primary persona (Alex):** clusters 2, 3, 4, 5, 6 and account. **Secondary (Morgan / stakeholder):** 6.4 Shared brief. **Guest / anonymous:** 0.0 Home, 6.4.
+- **Primary persona (Alex):** clusters 2, 3, 4, 5, 6 and account. **Persona B (Morgan, Head of Product, per `research/docs/personas.md`):** no MVP node of its own (S2 is deferred, below). **Stakeholder viewer (anonymous, no persona):** 6.4 Shared brief. **Guest / anonymous:** 0.0 Home, 6.4.
 - **Deliberately deferred, not holes:** J5 (close the signal loop, Segment C, deferred by D1) and S2 (shared evidence standard, Persona B, fast-follow) get no MVP node; served indirectly by the Segment A evidence chain and by the shared brief. No global feedback search in MVP.
-- **Count:** 10 clusters, 39 nodes (4 global elements, 35 pages / states / dialogs / sections). The map grows discover-as-you-go; new nodes are registered here and in _nav.js.
+- **Count:** 10 clusters, 38 nodes (4 global elements, 34 pages / states / dialogs / sections). The map grows discover-as-you-go; new nodes are registered here and in _nav.js.
 
 ### Canonical components (Step 3 discovery, defined once and referenced)
 
@@ -411,7 +413,7 @@ Three primary entries, one per top-level intent cluster. Cluster C (Trace the ev
 2. **Sources** (to A1) - manage and add signal inputs. Job: J2 (get the pile in and know its provenance). Setup-heavy during activation, occasional afterward.
 3. **Briefs** (to the brief list and D1) - the shareable artifacts. Job: S1 + J1 + J4 (package the call, defend it, align the team).
 
-Plus, in a corner (avatar menu), not a primary tab:
+Plus, on desktop, in a corner (avatar menu), not a primary tab. On mobile the same Account is the 4th bottom tab (Synthesis, Sources, Briefs, Account), per `ia/docs/pages/navigation.md` (state matrix):
 
 - **Account / Settings** (to P2) - [ORPHAN] vs jtbd. Platform: plan and limits, the PII-scrub default, log out. Deliberately low-prominence.
 

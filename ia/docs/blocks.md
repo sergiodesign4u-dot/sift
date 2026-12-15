@@ -6,7 +6,7 @@ everything a model has seen: hero, filter, cards, pagination. Every block below 
 `research/docs/jtbd.md`, a barrier from `research/docs/cjm-as-is.md`, or an SEO requirement. A block
 with no trace is not taken, and the reason is written down.*
 
-*Built per PAGE TYPE, not per node: 39 nodes are 12 types. A reference is an input, never an output.
+*Built per PAGE TYPE, not per node: 38 nodes are 12 types. A reference is an input, never an output.
 No composition here matches one source one to one; if it did, it would be a copy.*
 
 *Visible place: section "Block bank by type" on `ia/structure.html`, registered in its `NAV_SECTIONS`.*

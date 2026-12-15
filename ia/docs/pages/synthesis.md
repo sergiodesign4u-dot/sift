@@ -19,9 +19,12 @@ PM does the work.*
 1. **App header** (Navigation 0.1, logged-in variant; Synthesis active).
 2. **Page head:** H1 plus one line that names the next move, not the page. At rest the single primary
    action **Build brief** sits in this row (right on desktop, under the line on mobile).
-3. **Scope line:** the result count and its denominator, `12 themes from 3,750 feedback items across
-   2 sources`. This is the honesty anchor for everything below it: a ranking with no denominator
-   cannot be checked. It restates itself when a filter narrows the list.
+3. **Scope line:** the result count and its denominator, `12 themes from 2,904 of 3,750 feedback items
+   in the last 30 days, across 2 sources` (`microcopy.md`, Synthesis, Scope). This is the honesty
+   anchor for everything below it: a ranking with no denominator cannot be checked. The recency
+   facet narrows the ranking, not only the list: its default is the last 30 days, and the line names
+   the window and the corpus it came from. It restates itself when a filter narrows the list
+   (the owner, 2026-12-15, closing the question left open in August 2026).
 4. **Filter and sort bar** (canonical filter / sort control): facets carry counts, an active facet is
    visibly on, and a clear-all appears only while something is filtered. Sort names its default.
 5. **Ranked theme list:** the canonical theme card, one per theme, in signal-rank order. The card
@@ -117,8 +120,8 @@ Open a theme (drill to 4.0), or Build brief (to 6.1) after selecting themes.
 
 ### Filter / sort control
 
-- **Filters:** source, recency, confidence. Each facet **carries its count** (`Source: all (3,750)`,
-  `Intercom (2,910)`), because a filter that hides how much it excludes is dishonest, and the source
+- **Filters:** source, recency, confidence. Each facet **carries its count** (the toolbar chips read `2 / 2,904 / 12`, sources, items in range, themes; the source
+  facet keeps the corpus count, `Source: all (3,750)`, `Intercom (2,910)`), because a filter that hides how much it excludes is dishonest, and the source
   counts double as a coverage signal no competitor shows.
 - **Active state is visible:** a facet that is on reads its value rather than "all", and a clear-all
   appears beside the row only while something is filtered. Without this, a narrowed list reads as the

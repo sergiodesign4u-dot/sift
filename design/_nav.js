@@ -9,9 +9,10 @@
   ONE source of navigation for the colour stage. A screen is registered here exactly once, and
   it appears in the panel of every screen and in the two lists on overview.html. The `state`
   field carries the truth the coverage map exists to tell: 'colour' means the screen has been
-  assembled from the system (the kit until Stage 08 Step 8), 'grey' means it is still only in wireframes/ and waits for the
-  rollout at Stage 12. The panel links a grey screen to its grey original rather than hiding
-  it, because a map that shows only what is finished is not a map. 'out' (Stage 12 Step 6) is a
+  assembled from the system (the kit until Stage 08 Step 8), 'grey' means it exists only in wireframes/. 'grey' stays a valid
+  value of the field, but since Stage 12 closed (2026-12-15) no screen holds it and nothing waits
+  for a rollout. The panel links a grey screen to its grey original rather than hiding it, because
+  a map that shows only what is finished is not a map. 'out' (Stage 12 Step 6) is a
   node deliberately left outside the rollout: it has no grey page, so it has no file here and no
   states, only the reason in `why`. It is counted on the map and links nowhere.
 
@@ -212,7 +213,7 @@ window.DESIGN_FLOWS = [
     var h = '';
     h += '<section id="flows"><h2 class="ov-h2">Walk by flow</h2>';
     h += '<p class="ov-lead">The same five flows the prototype walks. Since Stage 12 every screen on them ' +
-         'is assembled from the design system; a screen still in grey would show here dashed, so a flow ' +
+         'is assembled from the design system; a screen that fell back to grey would show here dashed, so a flow ' +
          'that ran out of colour halfway would say where the work stopped.</p>';
     for (var f = 0; f < window.DESIGN_FLOWS.length; f++) {
       var fl = window.DESIGN_FLOWS[f];
@@ -244,7 +245,7 @@ window.DESIGN_FLOWS = [
          'wireframes/. What was deliberately not built stays on the map with its reason: a node with no ' +
          'grey page is not rolled out, it is work after the handoff.</p>';
     h += '<div class="ov-legend"><span class="ov-lg ov-lg--colour">solid = assembled from the system</span>' +
-         '<span class="ov-lg ov-lg--grey">dashed = still grey, waiting for the rollout</span>' +
+         '<span class="ov-lg ov-lg--grey">dashed = a screen that exists only in grey (none now)</span>' +
          '<span class="ov-lg ov-lg--out">dotted = outside the rollout, with the reason</span></div>';
     for (var c2 = 0; c2 < NAVD.length; c2++) {
       h += '<div class="ov-cluster"><h3 class="ov-cluster-t">' + esc(NAVD[c2].id) + ' &middot; ' + esc(NAVD[c2].title) + '</h3>';

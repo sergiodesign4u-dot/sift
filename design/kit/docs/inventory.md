@@ -265,7 +265,9 @@ rows for being in two levels at once.
   reassigned at Stage 08 and the raw item joined; `design/kit/_nav.js` and `components.html` carry
   the same number. Corrected at Stage 09 Step 6. **Stage 12 Step 1: 53** (18 atoms, 22
   molecules, 13 organisms): the section note (atom, S6-1) and the site footer (organism, B-22)
-  joined.
+  joined. **Live count since Stage 12 Step 3: 54** (18 atoms, 22 molecules, 14 organisms): the
+  panel (organism, rollout log A-11) joined; measured at Stage 12 close, 2026-12-15, from
+  `ls design/system/components/*.css`, the register below and `KIT_NAV.components`.
 - **13 blocks** stay in One-off.
 - **6 form-control primitives** are in by the stated exception rather than by the threshold: text
   input, textarea, select, checkbox, field label, form. Radio and toggle do not exist in this

@@ -17,7 +17,7 @@ Account is a single shell with a section list that mirrors the account areas, no
 ## Nodes / sections
 
 - **7.0 Shell:** the frame, a section list (Plan and limits, Data and privacy, Profile) and the content area.
-- **7.1 Plan and limits (billing):** current plan, the signal-volume usage against the limit, and upgrade. **The free-to-paid conversion surface**: the PM hits the volume wall here, at a moment of real need (aarrr conversion hypothesis).
+- **7.1 Plan and limits (billing):** current plan, the feedback-volume usage against the limit, and upgrade. **The free-to-paid conversion surface**: the PM hits the volume wall here, at a moment of real need (aarrr conversion hypothesis).
 - **7.2 Data and privacy:** the PII-scrub default toggle (on by default), the data-residency note (EU), and export or delete of data (GDPR and CCPA). Links to 9.2 Security and GDPR.
 - **7.3 Profile / log out:** name, email, password, and log out (to 0.0).
 

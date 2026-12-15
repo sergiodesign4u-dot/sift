@@ -27,7 +27,7 @@
 | Canny: 100K+ registered companies, 15M+ feedback items | competitors.md | canny.io homepage (fetched June 2026) | VERIFIED |
 | Enterpret: Notion reported 360%+ time savings, Apollo.io cut tickets 40%, Descript saved 83% analysis time | competitors.md | enterpret.com (search result June 2026) | ATTRIBUTED to enterpret.com; these are customer claims on Enterpret's site, not independently verified |
 | Linear: trusted by 33,000+ companies | benchmark.md | linear.app/pricing (fetched June 2026) | VERIFIED |
-| PMs spend 3-5 hours per planning cycle on manual synthesis | CLAUDE.md, research.md | [?] | NOT VERIFIED with a cited primary source. Multiple secondary sources reference a "ProductPlan 2025" stat of "73% spend 5+ hours/week" but this could not be directly confirmed from the source PDF. Marked [?] in all files where it appears. |
+| PMs spend 3-5 hours per planning cycle on manual synthesis | research.md Section 1 (Problem), strategy.md, personas.md, jtbd.md (CLAUDE.md no longer carries it) | [?] | NOT VERIFIED with a cited primary source. Multiple secondary sources reference a "ProductPlan 2025" stat of "73% spend 5+ hours/week" but this could not be directly confirmed from the source PDF. Marked [?] in all files where it appears. |
 | ProductPlan 2025 report: product professionals save 4+ hours/week via AI | strategy.md notes | productplan.com/2025-state-of-product-management-report | VERIFIED as a finding in that report (confirmed by web fetch of report page) |
 | Free-to-paid conversion target 8-12% | strategy.md, aarrr.md | [hypothesis] | HYPOTHESIS - labeled as such throughout |
 | Week-4 retention target 50% | aarrr.md | [hypothesis] | HYPOTHESIS - labeled as such throughout |
@@ -39,7 +39,7 @@
 
 | Potential issue | File | Resolution |
 |---|---|---|
-| "3-5 hours per planning cycle" for manual synthesis | CLAUDE.md, research.md | Marked as [?] - approximate claim directionally supported by multiple sources but no single verified primary source. Not removed (context value), but flagged. |
+| "3-5 hours per planning cycle" for manual synthesis | research.md Section 1 (Problem), strategy.md, personas.md, jtbd.md (CLAUDE.md no longer carries it) | Marked as [?] - approximate claim directionally supported by multiple sources but no single verified primary source. Not removed (context value), but flagged. |
 | "7-9 separate tools" stat for average B2B product team | Originally found in search results | NOT used in any final file - could not verify primary source. Excluded. |
 | "B2B SaaS companies using customer conversation AI reach roadmap decisions 40% faster" | Appeared in search results | NOT used in any final file - no verifiable primary source. Excluded. |
 | Canny's "30% better than live teams" claim | competitors.md | Used with attribution ("claims" on their homepage). Not presented as an independently verified fact. |

@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Sift design system - Colour</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;590;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../system/index.css">
 <link rel="stylesheet" href="_page.css">
 <script src="_theme.js"></script>
@@ -65,7 +62,7 @@
       <div class="tok"><div class="tok-swatch" style="background:rgba(16,20,24,0.12)"></div><div class="tok-meta"><div class="tok-name">--black-a12</div><div class="tok-val">rgba(16,20,24,0.12)</div></div></div>
     </div></section>
     <section class="kit-sec" id="semantic"><h2 class="kit-h2">Semantic</h2>
-    <p class="kit-lead">Roles. Each one points at a primitive through <code class="kit-mono">var()</code> and says how many places it was read from. The number is what makes the rule "one single use is not yet a role" checkable at a glance. The prefix carries the surface: <code class="kit-mono">--text-</code> is ink, <code class="kit-mono">--bg-</code> is fill, <code class="kit-mono">--line-</code> is line, and a role may not paint two of them.</p>
+    <p class="kit-lead">Roles. Each one points at a primitive through <code class="kit-mono">var()</code> and says how many places it was read from. The number is what makes the rule "one single use is not yet a role" checkable at a glance. The prefix carries the surface: <code class="kit-mono">--text-</code> is ink, <code class="kit-mono">--bg-</code> is fill, <code class="kit-mono">--line-</code> is line, and a role may not paint two of them. The counts in the last column were measured when the roles were written, at Stage 08, over the 23 pages of that time (the product has 40 now); they were not re-measured at Stage 12 and read as a snapshot, not as today's usage.</p>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Role</th><th>Points at</th><th>Dark</th><th>Light</th><th>Where the role was read from</th></tr></thead><tbody>
       <tr><td>--bg-page</td><td><code>var(--grey-950)</code></td><td><code>#0B0E11</code></td><td><code>#FFFFFF</code></td><td>the ground of every screen: all 23 pages. Origin: plate B pixel</td></tr>
       <tr><td>--bg-surface</td><td><code>var(--grey-900)</code></td><td><code>#151A1F</code></td><td><code>#F6F8FA</code></td><td>card, panel, bar, and the hover ground of a row: 31 rules, 20 screens (theme card hover, source card, app bar)</td></tr>

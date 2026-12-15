@@ -159,7 +159,7 @@
       <thead><tr><th scope="col">Node</th><th scope="col">Section</th><th scope="col">Holds</th></tr></thead>
       <tbody>
         <tr><th scope="row">7.0</th><td>Shell</td><td>section list + content area (one shell, not N pages)</td></tr>
-        <tr><th scope="row">7.1</th><td>Plan and limits</td><td>plan, signal-volume usage vs limit, upgrade (conversion)</td></tr>
+        <tr><th scope="row">7.1</th><td>Plan and limits</td><td>plan, feedback-volume and seat usage vs limit, upgrade (conversion)</td></tr>
         <tr><th scope="row">7.2</th><td>Data and privacy</td><td>PII-scrub default, EU residency, export / delete (GDPR)</td></tr>
         <tr><th scope="row">7.3</th><td>Profile</td><td>name, email, password, log out (to 0.0)</td></tr>
       </tbody>
@@ -174,7 +174,7 @@
   <div class="section-header"><span class="section-num">02</span><h2>Mockups</h2></div>
   <p class="caption">Wireframe level, black and white. The usage bar is not color-only (a number plus a label).</p>
 
-  <div class="wire-label">Desktop - 7.0 shell, 7.1 Plan and limits active (near the free wall)</div>
+  <div class="wire-label">Desktop - 7.0 shell, 7.1 Plan and limits active (Growth plan, seat meter at its limit)</div>
   <div class="wsite">
     <div class="wappbar">
       <span class="wbrand">SIFT</span>
@@ -190,16 +190,16 @@
       </div>
       <div class="wscontent">
         <div class="wsc-h">Plan and limits</div>
-        <div class="wsc-sub">You are on the Free plan.</div>
+        <div class="wsc-sub">Your current plan and this month's feedback usage.</div>
         <div class="wcard">
-          <div class="wcard-top"><span class="wplan-name">Free</span><span class="wpill">Current</span></div>
+          <div class="wcard-top"><span class="wplan-name">Growth</span><span class="wpill">Current</span></div>
           <div class="wusage">
-            <div class="wusage-label"><span>Signal this month</span><span>480 of 500 items</span></div>
+            <div class="wusage-label"><span>Seats used</span><span>5 of 5</span></div>
             <div class="wbartrack"><div class="wbarfill"></div></div>
-            <div class="wnearlimit">Near your monthly limit. Upgrade for unlimited signal and full traceability.</div>
+            <div class="wnearlimit">All 5 seats are taken. Anyone you invite now needs a seat added first.</div>
           </div>
         </div>
-        <span class="wbtn">Upgrade to Starter</span>
+        <span class="wbtn">Add seats</span>
       </div>
     </div>
   </div>
@@ -252,13 +252,13 @@
     <div class="wmlist-item">Profile <span class="wchev">&gt;</span></div>
     <div class="wscontent" style="padding:16px 14px">
       <div class="wcard" style="padding:14px">
-        <div class="wcard-top"><span class="wplan-name" style="font-size:13px">Free</span><span class="wpill">Current</span></div>
+        <div class="wcard-top"><span class="wplan-name" style="font-size:13px">Growth</span><span class="wpill">Current</span></div>
         <div class="wusage">
-          <div class="wusage-label"><span>Signal</span><span>480 / 500</span></div>
+          <div class="wusage-label"><span>Seats used</span><span>5 of 5</span></div>
           <div class="wbartrack"><div class="wbarfill"></div></div>
         </div>
       </div>
-      <span class="wbtn" style="width:100%;text-align:center">Upgrade</span>
+      <span class="wbtn" style="width:100%;text-align:center">Add seats</span>
     </div>
   </div>
 </section>
@@ -269,7 +269,7 @@
   <div class="section-header"><span class="section-num">03</span><h2>SEO and accessibility</h2></div>
   <ul class="notes">
     <li><b>noindex</b> (private app), <code>robots: noindex, follow</code>, no schema.</li>
-    <li>The usage bar is not color-only (a number and a label, "480 of 500 items this month").</li>
+    <li>The usage bar is not color-only (a number plus a label: "5 of 5" seats on Growth, the canonical plan; "230 of 250 items this month" on the free plan).</li>
     <li>Toggles have labels and states; the destructive delete-data action has a confirm; data export and delete are keyboard-reachable (a compliance and trust expectation).</li>
     <li>Sections mirror one shell, not N pages; targets at least 44px.</li>
   </ul>
