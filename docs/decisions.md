@@ -1688,3 +1688,30 @@ Step 5; the measurement after them in `census.md`, last section.
 Open: R12-18 (IA, Stage 13); the stale `microcopy.md` rows the rebuild agents met (Q-38, Q-42, Q-43)
 go to Step 6 with B-31.
 
+
+### Step 6: the reconcile (2026-12-15)
+
+The registry, the coverage map, the heads and the text brought to one account of the finished
+product; the numbers are in `rollout.md` section 7, "Step 6, the reconcile". Four agents (Sonnet)
+drafted the `microcopy.md` sections into scratch files, one group of sections each; the parent
+spliced them, checked every page and owns the result.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| A third state on the coverage map, `out`: 8.3 and 8.4 as dotted tiles with the reason, plain text in the panel tree, counted in the counter | The stage promises "nothing got lost", not "everything is green": a node deliberately not built has to stay visible with its reason and a number | Leaving them off the map (a missing row lies the same way a false green one does); drawing them grey (grey means "waits for the rollout", which they do not) |
+| robots on 20 Stage 07 pages and the 0.0 title and description set by script from the IA node, one attribute per page | Head metadata renders nothing, and the Step 5 precedent (`aria-hidden` on 33 pages) already set that 20 agent runs for an attribute prove less than a script applied and diffed. The source wins (CLAUDE.md): the node says `noindex, follow` or `noindex`, the pages said `noindex, nofollow` | Rebuilding 20 pages by agents; leaving the mismatch Step 2 named |
+| `textcheck.js` rewritten (every text node, the sections only, a label and its value checked by part) instead of keeping the "as rendered" rows two agents added to satisfy the old one | A row written for an instrument is not a string of the product; the gap was the instrument's (bare `div` and `footer` text never read, the logs read as a source) | Keeping the two rows; an allowlist |
+| The 0.0 SEO copy stays out of `microcopy.md`; section 0 points at `home.md` | CLAUDE.md: SEO copy belongs to the IA node. The 5 runs where the page and `home.md` differ stay as misses until the owner decides Q-44 | Copying the page's H2s into microcopy rows, which would make two editions of one line |
+| A colour string that differs from its grey with no recorded reason goes into the row as the page shows it and into the questions (Q-45, Q-46) | The row is the current edition of what the product shows; the difference is a decision, not a reconcile | Silently taking either side |
+| `voice.html` gets one sentence on the current edition, not a rendered copy of the rows | The page shows the rules and the divergences, and links the file; the rows themselves have no section on it | Rendering 700 lines of rows into the page |
+
+**The owner's answers (2026-12-15, "as you recommend").**
+
+| Question | Decision | Why | Rejected |
+|---|---|---|---|
+| Q-44, the 0.0 SEO copy | `home.md` blocks B and C and `ia/home.html` (SEO block, the mockup's headings) synced from the page; the differentiator and the final CTA keep no H2. Then, on the owner's "fix it and make it better", the IA defect under it: `home.md` Content blocks, Components and Adaptive rewritten to the page's composition by block bank row, `ia/home.html` spec table and both mockups redrawn (four tiers, the FAQ, the data links, a one-column hero) | The page is the newer edition: its composition was rebuilt on the block bank (`blocks.md` Type 1) in August 2026, and CLAUDE.md says SEO copy is synced back into the IA node | Changing the page to the July `home.md` copy, which would undo the block bank rebuild |
+| Q-45, the 3.4 footer | Kept as the colour page draws it, "no sources connected yet" | The grey line ("feedback from CSV and Intercom") is false on a workspace with no source | The grey line |
+| Q-46, the strip on 6.3 generating | Kept | One strip through the brief flow; generating is a step of it | Dropping it to match the grey |
+| Q-49, the 7.0 plan line | "Growth plan. 3,750 feedback items this month, 2 of 3 sources. Review usage and seats.", in `microcopy.md` section 7; 7.0 into 1b and rebuilt by a new agent under the contract | The grey line contradicted the canonical plan of 7.1, and 5,000 had no source; the new line uses only 7.1's own strings | Editing the page by hand; leaving the contradiction to the handoff |
+
+Then Step 7.

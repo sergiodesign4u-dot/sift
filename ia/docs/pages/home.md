@@ -12,23 +12,26 @@
 
 ## Content blocks (priority, mobile-first)
 
-Block order is reasoned from the 360px view first, then promoted to desktop.
+Block order is reasoned from the 360px view first, then promoted to desktop. Since Stage 12 Step 6
+(2026-12-15) this list is the composition the page carries: the grey and the colour 0.0 were rebuilt
+on the block bank (`ia/docs/blocks.md` Type 1) in August 2026, and three of their blocks had no line
+here, an IA defect fixed upstream. The number in brackets is the block bank row.
 
-1. **Hero (first screen).** H1 value proposition, one-line subhead, primary CTA, and a secondary link. Carries the state-dependent personal strip (below).
-2. **Trust strip.** GDPR-ready, EU data residency, PII scrubbed by default, SOC 2 Type II (planned). The same recurring signal as the footer, because the product handles sensitive feedback.
-3. **The problem.** Scattered feedback across Intercom, CSV, calls, and reviews; the roadmap pays for it. Names the pain the persona feels (cjm-as-is Phase 6).
-4. **How it works (3 steps).** Connect sources, see synthesized themes with confidence, trace every claim to the raw quote. Mirrors the main flow (Flow 0).
-5. **The differentiator.** Traceability shown, not told: theme, to evidence items (n=X), to the verbatim quote. Uses the canonical confidence indicator and theme card (demo, static).
-6. **Shareable brief teaser.** A public link the stakeholder can read without a login. The referral artifact.
-7. **Pricing teaser.** Free plan plus paid, with a link to the full pricing. The conversion nudge (hits the signal-volume wall later).
-8. **Final CTA.** One more Start free, restating the value.
-9. **Footer** (marketing context, node 0.2).
+1. **Hero (first screen)** (row 1). Eyebrow, H1 value proposition, one-line subhead, primary CTA Start free, secondary Log in, and a note under them ("Free plan, no card required. Start with a CSV export or connect Intercom."). Carries the state-dependent personal strip (below). One column: the product still the first plan put on the right exists nowhere (`responsive.md`, R10-1).
+2. **The problem** (row 2). H2, a paragraph in the persona's own scene (cjm-as-is Phase 6), and three cards: Scattered, Unciteable, Undated.
+3. **How it works, 3 steps** (row 3). Connect a source, see ranked themes with confidence, trace every claim to evidence. Mirrors the main flow (Flow 0).
+4. **A real shared brief, linked live** (row 5). The public 6.4 page as the example, with Open an example brief and See the app; the referral artifact shown, not described.
+5. **Trust commitments** (row 6). Transparency, Traceability, PII scrubbed by default. The Traceability card carries the differentiator (theme, to evidence items (n=X), to the verbatim quote), so it has no block of its own.
+6. **Pricing teaser** (row 7). Free, Starter, Growth, Enterprise, with the honest note that names, limits and prices are hypotheses; Start free and See plans and limits.
+7. **FAQ** (row 8). Four objections: how a theme is judged strong, personal details, a wrong theme, who sees a shared brief.
+8. **More about how Sift handles your data** (row 9). Internal links to the indexed pages that exist: 9.0, 9.2, 9.1, and the example brief 6.4.
+9. **Footer** (marketing context, node 0.2), the full site footer; the final CTA (row 10) is its Start free link, not a block of its own.
 
 ## Components (from the library, referenced not re-specified)
 
 - **Navigation** (0.1), guest and logged-in variants.
 - **Footer** (0.2), marketing context.
-- **Confidence indicator** and **Theme card** (canonical, owned by 2.0) appear as a static demo inside block 5.
+- No product demo on the page: the confidence indicator and the theme card (canonical, owned by 2.0) are named in words in the Traceability card (block 5) and seen live on the example brief (block 4). The first plan's static demo was not built.
 
 ## States
 
@@ -47,8 +50,8 @@ None (not a listing page).
 
 ## Adaptive
 
-- **Mobile (360px):** single column; hero CTA full width above the fold; the 3 how-it-works steps stack; the traceability demo becomes a vertical chain; trust strip wraps to two rows.
-- **Desktop:** hero is two columns (copy left, product still right); how-it-works is a 3-up row; the differentiator is a left-to-right chain.
+- **Mobile (360px):** single column; the hero CTAs above the fold; the problem cards, the 3 steps, the trust cards, the four tiers, the FAQ and the data links each stack.
+- **Desktop:** the hero stays one column at the text measure (the product still for a right column exists nowhere: `design/kit/docs/responsive.md`, R10-1); the steps 3 up, the problem and trust cards and the tiers on auto-fit rows. Width answers live in the system (`responsive.md` Part B, row 0.0 Home).
 
 ## SEO block (A-E)
 
@@ -63,22 +66,29 @@ None (not a listing page).
 
 ### B. Heading structure (one H1, then H2 in block order)
 
+Synced back from the page at Stage 12 Step 6 (2026-12-15, `design/kit/docs/rollout.md` Q-44): the
+page was rebuilt on the block bank (`ia/docs/blocks.md` Type 1) in August 2026 and is the newer
+edition. Block numbers below are the block bank rows the page traces to.
+
 - **H1:** Turn scattered customer feedback into decisions you can defend.
-- **H2:** Your signal is scattered. Your roadmap pays for it. (block 3)
-- **H2:** How Sift works (block 4)
-- **H2:** Every theme traces to the quote behind it (block 5)
-- **H2:** Share a brief the room can read (block 6)
-- **H2:** Pricing (block 7)
-- **H2:** Start with your own feedback (block 8)
+- **H2:** The evidence is there. It just never makes it into the room. (row 2, problem)
+- **H2:** How Sift works (row 3)
+- **H2:** Read a real one before you sign up (row 5, the live example brief)
+- **H2:** Built to be trusted, not taken on faith (row 6, trust; carries the differentiator as its Traceability card)
+- **H2:** Pricing (row 7)
+- **H2:** Questions people ask before they trust this (row 8, FAQ)
+- **H2:** More about how Sift handles your data (row 9, internal linking)
+- No H2 for the final CTA: it stands in the footer band (row 10). The earlier H2s "Every theme traces
+  to the quote behind it" and "Start with your own feedback" have no block of their own on the page.
 
 ### C. Ready SEO text (real copy, not a placeholder)
 
 - **Hero subhead:** Sift reads your support tickets, sales calls, reviews, and interviews, and gives you a ranked, evidence-backed picture of what customers need most, with every claim traceable to the quote behind it.
-- **Problem:** Feedback lives in Intercom, CSV exports, call recordings, and app-store reviews. Reading and tagging it by hand takes hours, and the roadmap still comes down to whoever spoke loudest in the room.
-- **How it works:** Connect a source (CSV or Intercom). Sift clusters the feedback into themes and shows how strong each one is. Open any theme to read the exact customer quotes behind it.
-- **Differentiator:** No black box. Each theme shows its evidence count (n=X) and a low-signal badge when the evidence is thin, and drills down to the verbatim source. If a claim cannot be traced, it is marked, not dressed up.
-- **Brief:** Build an evidence brief and share a public link. Stakeholders read the themes, the evidence, and the recommended priority without a login and without a Sift seat.
-- **Pricing:** Start free with a monthly signal limit. Upgrade when you need full coverage and traceability. [Exact query volumes [?] until production.]
+- **Problem:** Feedback sits in four tools. You read for two days, build the deck, and someone says "but my biggest account told me the opposite" and the room turns. You know they are one account. You cannot show it in the next ten seconds.
+- **How it works:** Three steps from scattered signal to a call you can stand behind. It mirrors the path you take inside the app. (The three step bodies are interface strings, `voice/docs/microcopy.md` section 0.)
+- **Differentiator** (the trust block's Traceability card): Theme, to evidence items (n=X), to the verbatim quote. Every priority traces to the real user voice behind it, so you can defend the call under challenge.
+- **Brief:** This is an evidence brief exactly as a stakeholder receives it: recommended priority, the count behind each theme, the customer quotes, and the citations. No login, nothing hidden, including the themes we marked as thin.
+- **Pricing:** Start free with a monthly feedback limit. Upgrade when you need full coverage and traceability. Plan names, limits, and prices are early hypotheses, not final. [Exact query volumes [?] until production.]
 
 ### D. Structured data
 

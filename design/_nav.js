@@ -11,7 +11,9 @@
   field carries the truth the coverage map exists to tell: 'colour' means the screen has been
   assembled from the system (the kit until Stage 08 Step 8), 'grey' means it is still only in wireframes/ and waits for the
   rollout at Stage 12. The panel links a grey screen to its grey original rather than hiding
-  it, because a map that shows only what is finished is not a map.
+  it, because a map that shows only what is finished is not a map. 'out' (Stage 12 Step 6) is a
+  node deliberately left outside the rollout: it has no grey page, so it has no file here and no
+  states, only the reason in `why`. It is counted on the map and links nowhere.
 
   Node numbers X.Y come from ia/docs/sitemap.md, states from wireframes/docs/screens.md, flows
   from ia/docs/flows.md. Nothing here is invented.
@@ -91,6 +93,8 @@ window.DESIGN_NAV = [
     { key: '8.0', label: '404 not found', file: '404.html', state: 'colour', states: [ { key: 'base', label: '404', file: '404.html' } ] },
     { key: '8.1', label: '500 server error', file: '500.html', state: 'colour', states: [ { key: 'base', label: '500', file: '500.html' } ] },
     { key: '8.2', label: 'Maintenance (503)', file: 'maintenance.html', state: 'colour', states: [ { key: 'base', label: '503', file: 'maintenance.html' } ] },
+    { key: '8.3', label: 'Cookie consent', file: null, state: 'out', why: 'no grey page; after the handoff', states: [] },
+    { key: '8.4', label: 'Toast / notification', file: null, state: 'out', why: 'no grey page; after the handoff', states: [] },
   ]},
   { id: '9', title: 'Content / legal', screens: [
     { key: '9.0', label: 'Privacy policy', file: 'privacy.html', state: 'colour', states: [ { key: 'base', label: 'policy', file: 'privacy.html' } ] },
@@ -152,6 +156,10 @@ window.DESIGN_FLOWS = [
       h += '<div class="ds-group"><div class="ds-group-t">' + esc(NAVD[c].id) + ' &middot; ' + esc(NAVD[c].title) + '</div>';
       for (var s = 0; s < NAVD[c].screens.length; s++) {
         var sx = NAVD[c].screens[s];
+        if (sx.state === 'out') {
+          h += '<span class="ds-link is-grey"><span class="ds-node">' + esc(sx.key) + '</span>' + esc(sx.label) + ' &middot; ' + esc(sx.why) + '</span>';
+          continue;
+        }
         var isCur = sx.key === node;
         var cls = 'ds-link' + (isCur ? ' is-current' : '') + (sx.state === 'colour' ? '' : ' is-grey');
         h += '<a class="' + cls + '" href="' + esc(href(sx, sx.file)) + '"' + (isCur ? ' aria-current="true"' : '') + '>' +
@@ -198,14 +206,14 @@ window.DESIGN_FLOWS = [
   function index() {
     var mount = document.getElementById('ds-index');
     if (!mount) return;
-    var colour = 0, grey = 0;
-    for (var i = 0; i < ALL.length; i++) ALL[i].state === 'colour' ? colour++ : grey++;
+    var colour = 0, grey = 0, out = 0;
+    for (var i = 0; i < ALL.length; i++) ALL[i].state === 'colour' ? colour++ : ALL[i].state === 'out' ? out++ : grey++;
 
     var h = '';
     h += '<section id="flows"><h2 class="ov-h2">Walk by flow</h2>';
-    h += '<p class="ov-lead">The same five flows the prototype walks, in colour where the screen ' +
-         'has been assembled from the design system and in grey where it has not. A flow that runs out of ' +
-         'colour halfway is telling the truth about where this stage stopped.</p>';
+    h += '<p class="ov-lead">The same five flows the prototype walks. Since Stage 12 every screen on them ' +
+         'is assembled from the design system; a screen still in grey would show here dashed, so a flow ' +
+         'that ran out of colour halfway would say where the work stopped.</p>';
     for (var f = 0; f < window.DESIGN_FLOWS.length; f++) {
       var fl = window.DESIGN_FLOWS[f];
       h += '<div class="ov-flow"><div class="ov-flow-head"><span class="ov-flow-id">Flow ' + esc(fl.id) + '</span>' +
@@ -229,19 +237,26 @@ window.DESIGN_FLOWS = [
 
     h += '<section id="coverage" class="ov-coverage">';
     h += '<div class="ov-cov-head"><h2 class="ov-h2">Coverage map</h2>';
-    h += '<span class="ov-counter"><b>' + colour + '</b> in colour &middot; <b>' + grey + '</b> still grey</span></div>';
-    h += '<p class="ov-lead">This map is the honest one. The sample is 5 to 7 screens plus the two ' +
-         'seeded at Stage 06, chosen for how much of the component inventory they cover, not for how ' +
-         'they look. Since Stage 08 they stand on design/system/index.css. The grey ones are not ' +
-         'unfinished: they are the plan. The rest of the product is assembled once at Stage 12, on the ' +
-         'finished system, so that every screen is built once rather than three times.</p>';
+    h += '<span class="ov-counter"><b>' + colour + '</b> in colour &middot; <b>' + grey + '</b> still grey &middot; <b>' + out + '</b> outside the rollout</span></div>';
+    h += '<p class="ov-lead">This map is the honest one. Stage 07 put a sample in colour (5 to 7 screens ' +
+         'plus the two seeded at Stage 06); Stage 12 assembled the rest of the product once, on the ' +
+         'finished system, so every screen stands on design/system/index.css and none links into ' +
+         'wireframes/. What was deliberately not built stays on the map with its reason: a node with no ' +
+         'grey page is not rolled out, it is work after the handoff.</p>';
     h += '<div class="ov-legend"><span class="ov-lg ov-lg--colour">solid = assembled from the system</span>' +
-         '<span class="ov-lg ov-lg--grey">dashed = still grey, waiting for the rollout</span></div>';
+         '<span class="ov-lg ov-lg--grey">dashed = still grey, waiting for the rollout</span>' +
+         '<span class="ov-lg ov-lg--out">dotted = outside the rollout, with the reason</span></div>';
     for (var c2 = 0; c2 < NAVD.length; c2++) {
       h += '<div class="ov-cluster"><h3 class="ov-cluster-t">' + esc(NAVD[c2].id) + ' &middot; ' + esc(NAVD[c2].title) + '</h3>';
       h += '<div class="ov-tiles">';
       for (var s3 = 0; s3 < NAVD[c2].screens.length; s3++) {
         var sx3 = NAVD[c2].screens[s3];
+        if (sx3.state === 'out') {
+          h += '<div class="ov-tile is-out"><span class="ov-tile-node">' + esc(sx3.key) + '</span>' +
+               '<span class="ov-tile-label">' + esc(sx3.label) + '</span>' +
+               '<span class="ov-tile-meta">outside the rollout &middot; ' + esc(sx3.why) + '</span></div>';
+          continue;
+        }
         var isC3 = sx3.state === 'colour';
         var n = sx3.states.length;
         var meta = isC3 ? (n + ' page' + (n === 1 ? '' : 's') + (sx3.seed ? ' &middot; seeded at 06' : '')) : (n + ' state' + (n === 1 ? '' : 's') + ' &middot; grey');

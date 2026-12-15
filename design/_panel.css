@@ -154,6 +154,7 @@ a.ds-link:hover { color: var(--pf-text); background: var(--pf-bg-3); }
    the primitives hold the same values. */
 .ov-lg--colour::before { border: 1.5px solid var(--cyan-400); background: var(--cyan-a10); }
 .ov-lg--grey::before { border: 1.5px dashed var(--pf-border-light); }
+.ov-lg--out::before { border: 1.5px dotted var(--pf-border-light); }
 
 .ov-cluster { margin-bottom: 18px; }
 .ov-cluster-t { font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pf-text-3); margin: 0 0 8px; }
@@ -166,6 +167,8 @@ a.ds-link:hover { color: var(--pf-text); background: var(--pf-bg-3); }
 .ov-tile-node { font-family: var(--font-mono); font-size: 10px; color: var(--pf-text-3); }
 .ov-tile-label { font-size: 13px; color: var(--pf-text); font-weight: 500; }
 .ov-tile.is-grey .ov-tile-label { color: var(--pf-text-3); }
+.ov-tile.is-out { border: 1px dotted var(--pf-border-light); background: transparent; }
+.ov-tile.is-out .ov-tile-label { color: var(--pf-text-3); }
 .ov-tile-meta { font-family: var(--font-mono); font-size: 10px; color: var(--pf-text-3); }
 
 .ov-kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 20px; }

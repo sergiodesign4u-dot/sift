@@ -73,7 +73,7 @@ The whole product, so that this file is the one place the link "page to IA node"
 IA node files live in `ia/docs/pages/`. Not in the table: 0.1 and 0.2 (the header and the footer
 are shell components, not pages), 3.1 (folded into 3.0 in August 2026), 8.3 and 8.4 (no grey page).
 
-### 1b. The 16 pages, what each agent is given
+### 1b. The pages, what each agent is given (16 at Step 1; 19 with the Stage 07 pages rebuilt at Steps 5 and 6)
 
 The panel values are what the page's `<aside id="ds-panel">` carries; the parent registers the same
 pair in `design/_nav.js`. The width row is the row's label in `responsive.md` Part B (the labels
@@ -100,8 +100,10 @@ in `motion.md` section 8; a new state page takes its base page's row.
 | `security.html` | `security.html` | 9.2 / base | as 9.0 | 9.2 Security and GDPR | index, follow | from `legal.md` block A |
 | `sources-sync-error.html` | `sources-sync-error.html` | 3.0 / sync-error | app: Sources current in the header tabs and the bottom tabs | 3.5 Sync error | noindex, follow | Sift - 3.5 Sources, sync error (in colour) |
 | `account-data.html` | `account-data.html` | 7.0 / data | app: Account current in the bottom tabs, no header tab current; account shell | 7.0 Data and privacy | noindex, follow | Sift - 7.2 Data and privacy (in colour) |
+| `account.html` | `account.html` | 7.0 / base | app: Account current in the bottom tabs, no header tab current; account shell, identity block (7.0 only, Q-41) | 7.0 Account | noindex, follow | Sift - 7.0 Account (in colour) |
 
-The last two rows were added at Step 5, by the owner's decision: 3.5 and 7.2 were assembled at
+The row of 7.0 was added at Step 6 (Q-49): the owner replaced its plan line, and a Stage 07 page that
+changes is rebuilt under the contract, as 3.5 and 7.2 were. The two rows before it were added at Step 5, by the owner's decision: 3.5 and 7.2 were assembled at
 Stage 07, before the contract, and are rebuilt under it (3.5 kept a card its grey drops; 7.2 wears
 the account section titles that became `h2`). Their robots value is the IA node's, `noindex, follow`
 (`sources.md:74`, `account.md:57`); the Stage 07 pages carried `noindex, nofollow`.
@@ -365,7 +367,7 @@ half of its `onboarding-gaps.md`; it keeps its own name for that reason.
 | Q-13 | 1, 3.6 | A lone ghost button under a section note, with no wrapper | `section-note.html`, `button.html` | Accepted; the spacing measured as the system gives it | kit |
 | Q-14 | 1, 3.6 | The brand: "SIFT" in `microcopy.md` A, "Sift" in the shell markup | `microcopy.md` A | The component sets the word in capitals; the screen shows SIFT, no difference | text |
 | Q-15 | 1, 3.6 | Breadcrumb markup taken from the sample screens rather than `breadcrumb.html` | the contract's reading order | The same markup; no defect | contract reading |
-| Q-16 | 1, 7.1 | `microcopy.md:354` (the 7.0 card) reads "Free plan. 3,750 of 5,000", against the canonical Growth plan | `microcopy.md` | The Voice Step 1 snapshot rows of the colour pages; Step 6 (B-31 remainder) | text, stale |
+| Q-16 | 1, 7.1 | `microcopy.md:354` (the 7.0 card) reads "Free plan. 3,750 of 5,000", against the canonical Growth plan | `microcopy.md` | The Voice Step 1 snapshot rows of the colour pages; Step 6 (B-31 remainder) **Still open at Step 6:** the reconcile found the same line on the grey 7.0 and on the colour 7.0, so it is not only a stale row; the row keeps the page and the question goes to the owner as Q-49. | text, stale |
 | Q-17 | 1, 3.3 (second agent) | No phase strip: `blocks.md` Type 4 names a step indicator, the grey draws none | `sources.md`, the grey | As the grey. The register in `inventory.md` lists the phase strip on 3.3, and the grey 3.3 carries no `.steps`: a register row that says more than the grey, for the Step 5 census. **Settled at Step 5 by measurement:** neither corpus draws a strip on 3.3; the register now reads 2.1, 2.2, 3.2, 6.1, 6.2 and 6.3 with its generating state (`census.md`, the third measurement) | inventory against the grey |
 | Q-18 | 1, 3.3 (second agent) | The order inside the panel: note, scope list, button | `panel.html` "Copy this", the one-off comment | Answered by the documents; no defect | none, the documents answered |
 | Q-19 | 1, 3.3 (second agent) | "Try again" as a link (`a.btn`), not a button | the grey, `button.html` | As the grey: it leads to a page | none |
@@ -385,14 +387,21 @@ half of its `onboarding-gaps.md`; it keeps its own name for that reason.
 | Q-33 | 3, 9.0 to 9.2 (not asked: found at acceptance) | Where the breadcrumb stands on 9.x. All three agents put it inside the column; the crumb is a frame band with its own gutter, so in a column its text stands 22px right of the title (16 at 360), the title sits on its hairline with no gap, and at 360 it collapses to "Home" because its query meets the column (328px) instead of the frame | `legal-doc.html` ("placed by the screen"), `breadcrumb.html` | The owner, Step 4: in the frame, between `.public-bar` and `.public-main`, never in a column; written on `breadcrumb.html` (When), `legal-doc.html`, both css headers and the 9.x rows of 1b; 9.0 to 9.2 rebuilt by a new agent | kit, placement |
 | Q-34 | 3, 9.1 and 9.2 | The IA section outlines (`legal.md`: "Plans and billing", "Sub-processors") differ from the grey text, which the pages carry verbatim | `legal.md` | The grey, as block C says; the outline lines are stale | IA, stale |
 | Q-35 | 3, 9.0 to 9.2 | The wide column `.public-main--wide` is stated only in a `legal-doc.css` comment, nowhere in the contract | `legal-doc.html`, `rollout.md` 1b | As `legal-doc.css`; the three agents agreed | contract |
-| Q-36 | 3, 9.2 | The 0.0 footer legal row in `microcopy.md` reads "signal from CSV and Intercom" (DIV-1) against "feedback" on the kit and on 0.0 | `microcopy.md` 0 | As the kit and 0.0; the row is stale, Step 6 | text, stale |
+| Q-36 | 3, 9.2 | The 0.0 footer legal row in `microcopy.md` reads "signal from CSV and Intercom" (DIV-1) against "feedback" on the kit and on 0.0 | `microcopy.md` 0 | As the kit and 0.0; the row is stale, Step 6 **Closed at Step 6:** section 0 reads "feedback". | text, stale |
 | Q-37 | 3, 9.0 and 9.2 (second round) | Where to copy the full site footer from: `site-footer.html` "Copy this" shows the full form elided and without its Product column, so one agent copied a sibling page and the other wrote it from the 0.0 strings | `site-footer.html` (Copy this) | The markup came out the same on all three (one hash), by luck of the siblings; the kit page should write the full form out. **Closed at Step 5:** "Copy this" writes the full form out, both columns, the three legal links and the `aria-current` rule; the three rebuild agents copied it from there | kit |
-| Q-38 | Step 5 rebuild, 3.5 | `microcopy.md` section 3 still holds the Step 1 edition of the 3.5 rows (h1 "Intercom sync failed", "Retry sync"); the grey has h1 "Sources", "Try again", as the "Stage 04 reopened" log rows. The contract says a grey against `microcopy.md` difference is a stop; the agent built from the grey, because the section's own head says those rows are not brought up to date | `microcopy.md` section 3 head; contract section 4 | The grey, which the Stage 07 page already carried: the rebuilt 3.5 has the same text, word for word, but for the card it dropped. The rows are a known debt (B-31), brought up at Step 6. The stop rule should name the sections `microcopy.md` itself marks stale | text, stale; contract |
+| Q-38 | Step 5 rebuild, 3.5 | `microcopy.md` section 3 still holds the Step 1 edition of the 3.5 rows (h1 "Intercom sync failed", "Retry sync"); the grey has h1 "Sources", "Try again", as the "Stage 04 reopened" log rows. The contract says a grey against `microcopy.md` difference is a stop; the agent built from the grey, because the section's own head says those rows are not brought up to date | `microcopy.md` section 3 head; contract section 4 | The grey, which the Stage 07 page already carried: the rebuilt 3.5 has the same text, word for word, but for the card it dropped. The rows are a known debt (B-31), brought up at Step 6. The stop rule should name the sections `microcopy.md` itself marks stale **Closed at Step 6:** section 3 brought to the page; the old 3.5 rows dropped. | text, stale; contract |
 | Q-39 | Step 5 rebuild, 9.1 | The public block of `shell.html` stands in `.appframe`; the agent copied it, and its own self-check caught the class | `shell.html` | `.app`, as every product page; `shell.html` now says in both block comments that `.appframe` is the stand's exhibit frame | kit |
 | Q-40 | Step 5 rebuild, 9.1 | `legal-doc.html` "Copy this" showed the crumb as Home › Legal › page, against the Step 2 decision (Home › page) | `legal-doc.html` | Home › page; the sample corrected | kit, stale |
 | Q-41 | Step 5 rebuild, 7.2 | `account-shell.html` put the identity block on 7.0 and 7.2; the grey 7.2 draws none | `account-shell.html` | As the grey: 7.0 only. The Stage 07 7.2 carried one; the kit page, the css header and the register recounted | kit, stale |
-| Q-42 | Step 5 rebuild, 7.2 | `microcopy.md` 7.2 reads "redacted on ingest", the grey "scrubbed on ingest" | `microcopy.md` section 7 head | The grey, as the screen already said; a known debt (B-31), Step 6 | text, stale |
-| Q-43 | Step 5 rebuild, 9.0 to 9.2 | `microcopy.md` B still lists the grey one-line legal footer and a "SIFT" bar brand in capitals; the kit draws the full footer and "Sift" | `microcopy.md` B | As the kit (Q-32); B is brought up at Step 6 | text, stale |
+| Q-42 | Step 5 rebuild, 7.2 | `microcopy.md` 7.2 reads "redacted on ingest", the grey "scrubbed on ingest" | `microcopy.md` section 7 head | The grey, as the screen already said; a known debt (B-31), Step 6 **Closed at Step 6:** section 7 reads "scrubbed on ingest". | text, stale |
+| Q-43 | Step 5 rebuild, 9.0 to 9.2 | `microcopy.md` B still lists the grey one-line legal footer and a "SIFT" bar brand in capitals; the kit draws the full footer and "Sift" | `microcopy.md` B | As the kit (Q-32); B is brought up at Step 6 **Closed at Step 6:** section B as the kit: the full site footer, "Sift". | text, stale |
+| Q-44 | Step 6 reconcile, 0.0 | The SEO copy on 0.0 (grey and colour alike) differs from `home.md` blocks B and C: the problem H2 and paragraph ("The evidence is there. It just never makes it into the room." against "Your signal is scattered. Your roadmap pays for it."), the brief H2 and paragraph ("Read a real one before you sign up" against "Share a brief the room can read"), the pricing paragraph (adds "Plan names, limits, and prices are early hypotheses, not final."); `home.md` H2s of blocks 5 and 8 have no twin on the page | `ia/docs/pages/home.md` B and C | **The owner, 2026-12-15, as recommended:** `home.md` blocks B and C and `ia/home.html` (the SEO block and the mockup's headings) synced from the page, as Step 2 did for the 9.x titles; the page is the newer edition (the block bank rebuild). The differentiator and the final CTA keep no H2: one is the trust block's Traceability card, the other stands in the footer band. The same pass fixed the IA defect under it: `home.md` "Content blocks", "Components" and "Adaptive" still described the July plan (trust strip, a demo, a final CTA block, a two-column hero) while three blocks of the page (FAQ, data links, the problem cards) had no line; they now list the page's composition by block bank row, and `ia/home.html` (the spec table and both mockups) was redrawn from it, its bar made to wrap at 360 | IA, stale |
+| Q-45 | Step 6 reconcile, 3.4 | The colour 3.4 footer reads "Sift workspace · no sources connected yet, PII scrubbed by default"; the grey 3.4 carries the section A footer ("feedback from CSV and Intercom") | none recorded | The row takes the page and names it as the 3.4 form of the A footer. **The owner, 2026-12-15:** keep; the grey line is false on a workspace with no source | text |
+| Q-46 | Step 6 reconcile, 6.3 generating | The colour `share-link-loading.html` draws the phase strip, the grey does not | `inventory.md` and `census.md` list the strip on 6.3 "with its generating state", with no reason for the grey | The row takes the page. **The owner, 2026-12-15:** keep; one strip through the flow, and the generating state is a step of it | text, structure |
+| Q-47 | Step 6 reconcile, 5.0 and 6.3 | "Quote copied", "Quote copied with its citation", "Link copied": rows for the done form of a copy action the prototype cannot draw (no script) | `button.html` (the done form), `decisions.md` S5-2 | Kept as the screens' rows, marked "not drawn without a script"; the handoff wires them | text, handoff |
+| Q-48 | Step 6 reconcile, 6.0 and 6.4 | Where user content ends: a row meta composed of fixed words and data ("3 themes · 89 feedback items behind them · shared 2 days ago by Alex Rivera · link is live") typed `meta`; the 6.4 lede typed `[UGC]` as synthesis output | `microcopy.md` Legend (`[UGC]`) | As the agent typed them; the Legend names whole strings, not composed ones. For the handoff: which parts of a composed line the voice rules govern | text, handoff |
+| Q-49 | Step 6 reconcile, 7.0 | The 7.0 card "Free plan. 3,750 of 5,000 items used this month. Review usage and upgrade." stands on the grey and the colour 7.0; the canonical plan is Growth, "3,750, unlimited" (7.1); 5,000 is in no source | `rollout.md` 3, `conventions.md` | **The owner, 2026-12-15, as recommended:** "Growth plan. 3,750 feedback items this month, 2 of 3 sources. Review usage and seats.", built from 7.1's own strings, written into `microcopy.md` section 7; 7.0 entered 1b and a new agent rebuilt it under the contract | text, canonical data |
+| Q-50 | Step 6 reconcile, all | `textcheck.js` read only leaf elements, so the text of a bare `div` or `footer` (state bodies, notices, footers on 3.2, 3.4, 3.5, 6.0, 6.5, 7.0) was never compared, and it read the history logs too, so a string kept only in a log passed | the instrument | Fixed in the instrument: every text node, the sections only, a label and its value set inline pass when each part is found. Against the pre-reconcile file the old form found 361 runs on 30 pages, 219 on 21 once case and line breaks were handled (the rest were capitals set by CSS and a label read with its description); the new form finds 299 on 25 pages there, and 5 on the reconciled file, all Q-44 | instrument |
 
 **What the parent fixed after an agent at the gate: nothing by hand.** The one page that needed
 something stopped and ordered it instead of guessing. One line of an accepted page changed afterwards,
@@ -411,7 +420,8 @@ overflow, targets, contrast as ink times opacity, h1, robots, console, shots), `
 text against `microcopy.md`, `lg.js` the legal prose against the grey, `md2ov.py` plus
 `ovcheck.js` the hub section. Batches 1 to 3 were accepted with these same scripts. Since Step 5,
 `census.js` (the control census over a corpus, `design` or `wireframes`) and `census-fold.js` (its
-folding into the three lists and the class count).
+folding into the three lists and the class count). Since Step 6, `cover.js` (the registry against the disk and the walk of every registered
+page and of the coverage map), and `textcheck.js` in its second form (Q-50).
 
 ### Batch 1, the contract gate (2026-12-03)
 
@@ -623,3 +633,42 @@ the first time:** none.
 sentence in one form, 50 of 50; 249 classes declared, 1 worn nowhere (`.sprite`, withdrawn), 0 worn
 and declared nowhere; 0 errors, 0 overflow at 360. Questions from the rebuild: Q-38 to Q-43.
 
+### Step 6, the reconcile (2026-12-15)
+
+The registry, the map, the panel and the text brought to one account of the finished product. Every
+number below is from an instrument run at this step, not from the batch logs.
+
+| Check | Instrument | Result |
+|---|---|---|
+| The registry against the disk | `cover.js` | 10 clusters, 22 screens, 40 pages; 40 files in `design/` besides the hub; registered with no file 0, a file with no line 0 |
+| The coverage map, walked | `cover.js` | entries 40, opened 40 (HTTP 200), with their states clean 40: one panel each, the panel's node and state as the registry, the current screen and state marked, h1 1, measured 360 with no overflow, 0 console errors. Proved on a known-bad page first (a wrong `data-state` on 7.1 gives FAIL, 39 clean) |
+| What was not built, on the map | `design/_nav.js`, `_panel.css` | 8.3 Cookie consent and 8.4 Toast stand on the map as a third state, dotted, "outside the rollout, no grey page; after the handoff", and in the panel tree as plain text. Counter: 20 in colour, 0 grey, 2 outside the rollout. The map's two lead paragraphs rewritten: they still described the Stage 07 sample |
+| `index.html` = home | `cover.js`, `accept.js` | `design/index.html` is 0.0; the roadmap item Rollout points at it (`/_nav.js`, `page` and `done`; `wip` stays to Step 7), a link on the entry page and in the sidebar of every stage page |
+| No `wireframes/` link in the body of a screen | `gate.sh`, `cover.js` | 0 in an `href` on 40 pages, 0 inside `.app`. The word stays in two places on purpose: the header comment of each page ("COLOUR COPY of wireframes/...") and the panel's "Grey original" link, which is prototype chrome |
+| LATER marks to lift | `ia/docs/sitemap.md` | none: the sitemap marks no node LATER (K = N at Step 1); nothing to lift |
+| robots and the head, by the IA node | by script, one attribute per page, as `aria-hidden` at Step 5 | 20 Stage 07 pages carried `noindex, nofollow` against their node: 14 to `noindex, follow` (2.x, 3.0, 3.2, 3.4, 4.x, 5.x, 7.0), 6 to `noindex` (6.0, 6.1, 6.2, 6.3 both, 6.5); 6.4 keeps `noindex, nofollow`. 0.0 gets its description and its title from `home.md` block A (the title was the H1); the "36px" in its header comment reworded. `accept.js` on 0.0: 360 and 1280, both themes, clean |
+| The contract gate over the whole product | `gate.sh` | 40 of 40 pages: forbidden 0, `px` 0, hex 0, `wireframes/` 0, em dash 0, classes outside the system none, missing targets none |
+| The text: `microcopy.md` | `textcheck.js` (second form) | sections B, 0, 2, 3, 4, 5, 6, 7 brought to the current edition by four agents (Sonnet, one group of sections each, drafts only; spliced and checked by the parent). The rows that only served the old instrument ("as rendered") were dropped and the instrument fixed instead (Q-50). Not found: 299 runs on 25 pages before, 5 after, all on 0.0 and all Q-44; 0 on 40 pages once Q-44 was decided (the 0.0 SEO runs are found in `home.md`, where they belong). B-31's remainder is closed: no section is a July snapshot. `voice.html` says so |
+
+**Grey against colour, found by the text reconcile.** Apart from decided differences (the brand
+"Sift" set in capitals by CSS, Q-14 and Q-43; the navigation's name "Sections", B-09; no node numbers
+in the account nav, Q-5; the full site footer, Q-32), the strings of the colour pages are the grey's,
+with two exceptions and no recorded reason: Q-45 (the 3.4 footer) and Q-46 (the strip on 6.3
+generating). Rows dropped because no page shows them: the 3.1 chooser (folded into 3.0 in August
+2026), the 3.0 toolbar and "Add source", the old 3.4 body, the 3.5 Step 1 edition, and on 6.x
+"Preview brief", "Review selection", "Label and generate link", "New brief", "View / Edit", "Share
+link ready".
+
+**The owner's answers (2026-12-15, "as you recommend").** Q-44: `home.md` and `ia/home.html` synced
+from the page. Q-45 and Q-46: kept as the colour pages draw them. Q-49: the 7.0 plan line replaced by
+a Growth line from 7.1's own strings; 7.0 rebuilt by a new agent under the contract (below).
+
+**7.0 rebuilt (Q-49).** One NEW agent (Sonnet) under the contract, with the five substitutions and
+the 1b row; the plan line named as the one decided difference between the grey and `microcopy.md`, so
+it was not a stop. **Roll-call, screens:** N 1 = M 1 accepted, K 0; no order to the system, no
+question. **Roll-call, components placed for the first time:** none. The page checked against the
+contract kept its markup; it changed the plan card body and the header comment (one round back to
+the same agent: the comment named the wrong step and said "rebuilt whole"). Gate 0 on every count;
+`textcheck.js` 0 not found; `accept.js` at 360 and 1280, both themes: no overflow, no contrast
+failure, h1 1, robots `noindex, follow`, title from 1b, 0 console errors; the one target under 44 is
+the avatar, as on every app page (its overlay, Step 3).

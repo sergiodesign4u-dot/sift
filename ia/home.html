@@ -97,7 +97,7 @@
   .wire-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin: 22px 0 8px; }
   .wsite { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--w-bg); margin-bottom: 12px; }
   .wurl { font-size: 11px; color: var(--text-3); padding: 8px 14px; border-bottom: 1px solid var(--border-light); background: var(--bg-2); }
-  .wbar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--w-bar); border-bottom: 1px solid var(--w-line); }
+  .wbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 18px; background: var(--w-bar); border-bottom: 1px solid var(--w-line); }
   .wbrand { font-weight: 700; letter-spacing: 0.06em; color: var(--w-ink); font-size: 13px; }
   .wlink { font-size: 12px; color: var(--w-ink-2); padding: 6px 6px; }
   .wbtn { font-size: 12px; color: var(--w-bg); background: var(--w-ink); border-radius: 5px; padding: 8px 14px; font-weight: 650; }
@@ -127,7 +127,7 @@
   .wchain-arrow { align-self: center; color: var(--text-3); font-size: 20px; }
   .wconf { display: inline-flex; gap: 6px; align-items: center; font-size: 10px; color: var(--w-ink); border: 1px solid #3a3a45; border-radius: 20px; padding: 3px 9px; margin-top: 8px; }
   .wbadge-low { font-size: 9px; color: var(--w-ink-2); border: 1px solid #3a3a45; border-radius: 3px; padding: 1px 5px; }
-  .wplans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .wplans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
   .wplan { border: 1px solid var(--w-line); border-radius: 8px; padding: 14px; }
   .wplan-h { font-size: 13px; font-weight: 700; color: #dcdce2; }
   .wplan-p { font-size: 11px; color: var(--w-ink-2); margin-top: 6px; line-height: 1.5; }
@@ -190,26 +190,27 @@
 
 <section id="spec">
   <div class="section-header"><span class="section-num">01</span><h2>Blocks, components, states</h2></div>
-  <p>Block order is reasoned from the 360px mobile view first, then promoted to desktop.</p>
+  <p>Block order is reasoned from the 360px mobile view first, then promoted to desktop. Since Stage 12 Step 6 the table is the composition the page carries (<code>blocks.md</code> Type 1); the first plan's trust strip, differentiator demo and final CTA block were folded into blocks 5 and 9.</p>
   <div class="table-wrap">
     <table class="grid">
       <thead><tr><th scope="col">#</th><th scope="col">Block</th><th scope="col">Purpose</th></tr></thead>
       <tbody>
-        <tr><th scope="row">1</th><td>Hero + personal strip</td><td>H1 value, primary CTA; state-dependent next step</td></tr>
-        <tr><th scope="row">2</th><td>Trust strip</td><td>GDPR, EU residency, PII scrubbed, SOC 2 (planned)</td></tr>
-        <tr><th scope="row">3</th><td>The problem</td><td>Scattered feedback, the roadmap pays for it</td></tr>
-        <tr><th scope="row">4</th><td>How it works (3 steps)</td><td>Connect, synthesize with confidence, trace</td></tr>
-        <tr><th scope="row">5</th><td>The differentiator</td><td>Theme to items (n=X) to verbatim quote</td></tr>
-        <tr><th scope="row">6</th><td>Shareable brief teaser</td><td>Public link, no login, the referral artifact</td></tr>
-        <tr><th scope="row">7</th><td>Pricing teaser</td><td>Free plus paid, the conversion nudge</td></tr>
-        <tr><th scope="row">8</th><td>Final CTA</td><td>Start free, restated</td></tr>
+        <tr><th scope="row">1</th><td>Hero + personal strip</td><td>H1 value, Start free and Log in, the free-plan note; state-dependent next step. One column (R10-1)</td></tr>
+        <tr><th scope="row">2</th><td>The problem</td><td>The persona's scene, then Scattered, Unciteable, Undated</td></tr>
+        <tr><th scope="row">3</th><td>How it works (3 steps)</td><td>Connect, see ranked themes with confidence, trace every claim</td></tr>
+        <tr><th scope="row">4</th><td>A real shared brief, linked live</td><td>The public 6.4 page as the example; the referral artifact shown, not described</td></tr>
+        <tr><th scope="row">5</th><td>Trust commitments</td><td>Transparency, Traceability (the differentiator), PII scrubbed by default</td></tr>
+        <tr><th scope="row">6</th><td>Pricing teaser</td><td>Four tiers, the hypotheses note, Start free</td></tr>
+        <tr><th scope="row">7</th><td>FAQ</td><td>Four objections answered before trust is asked for</td></tr>
+        <tr><th scope="row">8</th><td>More about your data</td><td>Links to 9.0, 9.2, 9.1 and the example brief</td></tr>
+        <tr><th scope="row">9</th><td>Footer (0.2)</td><td>The full site footer; the final CTA is its Start free link</td></tr>
       </tbody>
     </table>
   </div>
   <h3>Components (referenced, not re-specified)</h3>
   <ul class="notes">
     <li><b>Navigation</b> (<code>0.1</code>), guest and logged-in variants. <b>Footer</b> (<code>0.2</code>), marketing context.</li>
-    <li><b>Confidence indicator</b> and <b>Theme card</b> (canonical, owned by <code>2.0</code>) appear as a static demo in block 5.</li>
+    <li>No product demo: the <b>confidence indicator</b> and <b>theme card</b> (canonical, owned by <code>2.0</code>) are named in the Traceability card and seen live on the example brief (block 4).</li>
   </ul>
   <h3>States and CTA</h3>
   <ul class="notes">
@@ -238,7 +239,7 @@
     </div>
 
     <div class="wblk">
-      <div class="wtag">1 - Hero (H1)</div>
+      <div class="wtag">1 - Hero (H1), one column: no product still exists for a right column (R10-1)</div>
       <div class="whero">
         <div class="whero-copy">
           <div class="wh1">Turn scattered customer feedback into decisions you can defend.</div>
@@ -247,82 +248,76 @@
             <span class="wbtn">Start free</span>
             <span class="wbtn-ghost">Log in</span>
           </div>
+          <div class="wtext" style="margin-top:10px">Free plan, no card required. Start with a CSV export or connect Intercom.</div>
         </div>
-        <div class="whero-vis">product preview<br>(Synthesis view, static)</div>
       </div>
     </div>
 
     <div class="wblk">
-      <div class="wtag">2 - Trust strip</div>
-      <div class="wstrip">
-        <span>GDPR-ready</span><span>EU data residency</span><span>PII scrubbed by default</span><span>SOC 2 Type II (planned)</span>
+      <div class="wtag">2 - Problem (H2)</div>
+      <div class="wh2">The evidence is there. It just never makes it into the room.</div>
+      <div class="wtext">Feedback sits in four tools. You read for two days, build the deck, and someone says "but my biggest account told me the opposite" and the room turns. You know they are one account. You cannot show it in the next ten seconds.</div>
+      <div class="w3up">
+        <div class="wstep"><div class="wstep-t">Scattered</div><div class="wstep-d">Separate tools, nothing counted twice.</div></div>
+        <div class="wstep"><div class="wstep-t">Unciteable</div><div class="wstep-d">A summary you cannot trace loses to a story.</div></div>
+        <div class="wstep"><div class="wstep-t">Undated</div><div class="wstep-d">A pattern this quarter, or three old tickets?</div></div>
       </div>
     </div>
 
     <div class="wblk">
-      <div class="wtag">3 - Problem (H2)</div>
-      <div class="wh2">Your signal is scattered. Your roadmap pays for it.</div>
-      <div class="wtext">Feedback lives in Intercom, CSV exports, call recordings, and app-store reviews. Reading and tagging it by hand takes hours, and the roadmap still comes down to whoever spoke loudest in the room.</div>
-    </div>
-
-    <div class="wblk">
-      <div class="wtag">4 - How it works (H2)</div>
+      <div class="wtag">3 - How it works (H2)</div>
       <div class="wh2">How Sift works</div>
       <div class="w3up">
         <div class="wstep"><div class="wstep-n">01</div><div class="wstep-t">Connect a source</div><div class="wstep-d">CSV or Intercom. PII scrubbed by default.</div></div>
-        <div class="wstep"><div class="wstep-n">02</div><div class="wstep-t">See themes with confidence</div><div class="wstep-d">Ranked themes, each with an evidence count and a low-signal badge.</div></div>
-        <div class="wstep"><div class="wstep-n">03</div><div class="wstep-t">Trace every claim</div><div class="wstep-d">Open a theme, read the exact customer quotes behind it.</div></div>
+        <div class="wstep"><div class="wstep-n">02</div><div class="wstep-t">See ranked themes with confidence</div><div class="wstep-d">A real pattern told from a thin one.</div></div>
+        <div class="wstep"><div class="wstep-n">03</div><div class="wstep-t">Trace every claim to evidence</div><div class="wstep-d">Open a theme, read the exact quotes behind it.</div></div>
       </div>
     </div>
 
     <div class="wblk">
-      <div class="wtag">5 - Differentiator (H2) - canonical confidence indicator + theme card demo</div>
-      <div class="wh2">Every theme traces to the quote behind it</div>
-      <div class="wchain">
-        <div class="wchain-card">
-          <div class="wchain-h">Theme: Onboarding is confusing</div>
-          <div class="wchain-d">Volume and recency at a glance.</div>
-          <span class="wconf">n=42 <span class="wbadge-low">strong</span></span>
-        </div>
-        <div class="wchain-arrow">-&gt;</div>
-        <div class="wchain-card">
-          <div class="wchain-h">Evidence items (n=42)</div>
-          <div class="wchain-d">Snippets with inline citations.</div>
-        </div>
-        <div class="wchain-arrow">-&gt;</div>
-        <div class="wchain-card">
-          <div class="wchain-h">Raw verbatim quote</div>
-          <div class="wchain-d">"I could not tell where to start after signing up." Intercom, Mar 4.</div>
-        </div>
+      <div class="wtag">4 - A real shared brief, linked live (H2)</div>
+      <div class="wh2">Read a real one before you sign up</div>
+      <div class="wtext">This is an evidence brief exactly as a stakeholder receives it: recommended priority, the count behind each theme, the customer quotes, and the citations. No login, nothing hidden, including the themes we marked as thin.</div>
+      <div class="wcta-row"><span class="wbtn">Open an example brief</span><span class="wbtn-ghost">See the app</span></div>
+    </div>
+
+    <div class="wblk">
+      <div class="wtag">5 - Trust commitments (H2), the differentiator is its Traceability card</div>
+      <div class="wh2">Built to be trusted, not taken on faith</div>
+      <div class="w3up">
+        <div class="wstep"><div class="wstep-t">Transparency</div><div class="wstep-d">Every conclusion links to its evidence.</div></div>
+        <div class="wstep"><div class="wstep-t">Traceability</div><div class="wstep-d">Theme, to items (n=X), to the verbatim quote.</div></div>
+        <div class="wstep"><div class="wstep-t">PII scrubbed by default</div><div class="wstep-d">GDPR-ready, EU data residency.</div></div>
       </div>
     </div>
 
     <div class="wblk">
-      <div class="wtag">6 - Shareable brief (H2)</div>
-      <div class="wh2">Share a brief the room can read</div>
-      <div class="wtext">Build an evidence brief and share a public link. Stakeholders read the themes, the evidence, and the recommended priority without a login and without a Sift seat.</div>
-    </div>
-
-    <div class="wblk">
-      <div class="wtag">7 - Pricing teaser (H2)</div>
+      <div class="wtag">6 - Pricing teaser (H2)</div>
       <div class="wh2">Pricing</div>
+      <div class="wtext">Start free with a monthly feedback limit. Plan names, limits, and prices are early hypotheses, not final.</div>
       <div class="wplans">
-        <div class="wplan"><div class="wplan-h">Free</div><div class="wplan-p">A monthly signal limit. Theme clusters, no drill-down.</div></div>
-        <div class="wplan"><div class="wplan-h">Starter</div><div class="wplan-p">Unlimited signal, full traceability, 3 integrations.</div></div>
-        <div class="wplan"><div class="wplan-h">Growth</div><div class="wplan-p">Team collaboration, all integrations, usage analytics.</div></div>
+        <div class="wplan"><div class="wplan-h">Free</div><div class="wplan-p">$0. Up to 250 feedback items a month, 1 source.</div></div>
+        <div class="wplan"><div class="wplan-h">Starter</div><div class="wplan-p">$30 to $60 a seat. Unlimited feedback, full traceability, 3 sources.</div></div>
+        <div class="wplan"><div class="wplan-h">Growth</div><div class="wplan-p">Custom. All sources, 5 to 15 seats, team collaboration.</div></div>
+        <div class="wplan"><div class="wplan-h">Enterprise</div><div class="wplan-p">Custom. Unlimited seats, SSO and audit log.</div></div>
       </div>
+      <div class="wcta-row"><span class="wbtn">Start free</span><span class="wbtn-ghost">See plans and limits</span></div>
     </div>
 
-    <div class="wblk wcenter">
-      <div class="wtag">8 - Final CTA (H2)</div>
-      <div class="wh2">Start with your own feedback</div>
-      <div class="wcta-row" style="justify-content:center">
-        <span class="wbtn">Start free</span>
-      </div>
+    <div class="wblk">
+      <div class="wtag">7 - FAQ (H2)</div>
+      <div class="wh2">Questions people ask before they trust this</div>
+      <div class="wtext">How do you decide a theme is strong? / What happens to personal details? / What if the AI gets a theme wrong? / Who can see a brief I share?</div>
+    </div>
+
+    <div class="wblk">
+      <div class="wtag">8 - Internal linking (H2)</div>
+      <div class="wh2">More about how Sift handles your data</div>
+      <div class="wstrip"><span>Privacy policy</span><span>Security and GDPR</span><span>Terms of service</span><span>Example evidence brief</span></div>
     </div>
 
     <div class="wfoot-mini">
-      <span>Trust strip + columns + SEO block (node 0.2)</span>
+      <span>9 - Footer (node 0.2): brand line, Product (Start free, Log in), Legal (three links), the trust line</span>
       <span class="wspacer"></span>
       <span>© 2026 Sift</span>
     </div>
@@ -363,30 +358,40 @@
       <span class="wbtn-ghost" style="padding:6px 10px">Log in</span>
     </div>
     <div class="wblk">
-      <div class="wh1">Turn scattered feedback into decisions you can defend.</div>
-      <div class="wsub">Ranked, evidence-backed themes, every claim traceable to the quote.</div>
-      <div class="wcta-row"><span class="wbtn">Start free</span></div>
+      <div class="wh1">Turn scattered customer feedback into decisions you can defend.</div>
+      <div class="wsub">Sift reads your support tickets, sales calls, reviews, and interviews, and gives you a ranked, evidence-backed picture of what customers need most, with every claim traceable to the quote behind it.</div>
+      <div class="wcta-row"><span class="wbtn">Start free</span><span class="wbtn-ghost">Log in</span></div>
+      <div class="wtext" style="margin-top:10px">Free plan, no card required. Start with a CSV export or connect Intercom.</div>
     </div>
     <div class="wblk">
-      <div class="wstrip"><span>GDPR-ready</span><span>PII scrubbed</span></div>
+      <div class="wh2" style="font-size:15px">The evidence is there. It just never makes it into the room.</div>
+      <div class="wtext">Scattered / Unciteable / Undated, stacked</div>
     </div>
     <div class="wblk">
       <div class="wh2" style="font-size:15px">How Sift works</div>
       <div class="w3up">
         <div class="wstep"><div class="wstep-n">01</div><div class="wstep-t">Connect a source</div></div>
-        <div class="wstep"><div class="wstep-n">02</div><div class="wstep-t">See themes with confidence</div></div>
-        <div class="wstep"><div class="wstep-n">03</div><div class="wstep-t">Trace every claim</div></div>
+        <div class="wstep"><div class="wstep-n">02</div><div class="wstep-t">See ranked themes with confidence</div></div>
+        <div class="wstep"><div class="wstep-n">03</div><div class="wstep-t">Trace every claim to evidence</div></div>
       </div>
     </div>
     <div class="wblk">
-      <div class="wh2" style="font-size:15px">Traces to the quote</div>
-      <div class="wchain">
-        <div class="wchain-card"><div class="wchain-h">Theme</div><span class="wconf">n=42</span></div>
-        <div class="wchain-arrow">&#8595;</div>
-        <div class="wchain-card"><div class="wchain-h">Items (n=42)</div></div>
-        <div class="wchain-arrow">&#8595;</div>
-        <div class="wchain-card"><div class="wchain-h">Verbatim quote</div></div>
-      </div>
+      <div class="wh2" style="font-size:15px">Read a real one before you sign up</div>
+      <div class="wcta-row"><span class="wbtn">Open an example brief</span></div>
+    </div>
+    <div class="wblk">
+      <div class="wh2" style="font-size:15px">Built to be trusted, not taken on faith</div>
+      <div class="wtext">Transparency / Traceability / PII scrubbed by default, stacked</div>
+    </div>
+    <div class="wblk">
+      <div class="wh2" style="font-size:15px">Pricing</div>
+      <div class="wtext">Free / Starter / Growth / Enterprise, stacked</div>
+    </div>
+    <div class="wblk">
+      <div class="wh2" style="font-size:15px">Questions people ask before they trust this</div>
+    </div>
+    <div class="wblk">
+      <div class="wh2" style="font-size:15px">More about how Sift handles your data</div>
     </div>
     <div class="wfoot-mini"><span>© 2026 Sift</span></div>
   </div>
@@ -409,20 +414,24 @@
       <h4>B. Headings (one H1, then H2)</h4>
       <ul>
         <li><b>H1</b> Turn scattered customer feedback into decisions you can defend.</li>
-        <li>H2 Your signal is scattered. Your roadmap pays for it.</li>
+        <li>H2 The evidence is there. It just never makes it into the room.</li>
         <li>H2 How Sift works</li>
-        <li>H2 Every theme traces to the quote behind it</li>
-        <li>H2 Share a brief the room can read</li>
+        <li>H2 Read a real one before you sign up</li>
+        <li>H2 Built to be trusted, not taken on faith</li>
         <li>H2 Pricing</li>
-        <li>H2 Start with your own feedback</li>
+        <li>H2 Questions people ask before they trust this</li>
+        <li>H2 More about how Sift handles your data</li>
       </ul>
+      <p>Synced back from the page at Stage 12 Step 6 (Q-44): the page follows <code>blocks.md</code> Type 1, rebuilt in August 2026.</p>
     </div>
     <div class="seo-card seo-span">
       <h4>C. Ready SEO text</h4>
       <p><b>Hero subhead:</b> Sift reads your support tickets, sales calls, reviews, and interviews, and gives you a ranked, evidence-backed picture of what customers need most, with every claim traceable to the quote behind it.</p>
-      <p><b>Problem:</b> Feedback lives in Intercom, CSV exports, call recordings, and app-store reviews. Reading and tagging it by hand takes hours, and the roadmap still comes down to whoever spoke loudest in the room.</p>
-      <p><b>How it works:</b> Connect a source (CSV or Intercom). Sift clusters the feedback into themes and shows how strong each one is. Open any theme to read the exact customer quotes behind it.</p>
-      <p><b>Differentiator:</b> No black box. Each theme shows its evidence count (n=X) and a low-signal badge when the evidence is thin, and drills down to the verbatim source. If a claim cannot be traced, it is marked, not dressed up.</p>
+      <p><b>Problem:</b> Feedback sits in four tools. You read for two days, build the deck, and someone says "but my biggest account told me the opposite" and the room turns. You know they are one account. You cannot show it in the next ten seconds.</p>
+      <p><b>How it works:</b> Three steps from scattered signal to a call you can stand behind. It mirrors the path you take inside the app.</p>
+      <p><b>Differentiator</b> (the Traceability card): Theme, to evidence items (n=X), to the verbatim quote. Every priority traces to the real user voice behind it, so you can defend the call under challenge.</p>
+      <p><b>Brief:</b> This is an evidence brief exactly as a stakeholder receives it: recommended priority, the count behind each theme, the customer quotes, and the citations. No login, nothing hidden, including the themes we marked as thin.</p>
+      <p><b>Pricing:</b> Start free with a monthly feedback limit. Upgrade when you need full coverage and traceability. Plan names, limits, and prices are early hypotheses, not final.</p>
     </div>
     <div class="seo-card">
       <h4>D. Structured data</h4>
