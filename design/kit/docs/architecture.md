@@ -107,6 +107,7 @@ simply not repeated yet.
 design/system/                    THE CODE. What the product imports.
 ├── tokens.css                    primitive + semantic + the theme pair + state tokens
 ├── base.css                      reset, type ground, focus ring, two utilities
+├── fonts.css  fonts/            the typefaces, served from here (Stage 12 Step 7), OFL licences
 ├── index.css                     imports tokens first, then components BY LEVEL
 └── components/<name>.css         one file per component, colour through semantic only
 

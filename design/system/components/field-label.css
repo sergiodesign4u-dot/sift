@@ -19,8 +19,8 @@
    draws it as wf-auth-forgot (wireframes/_wf.css:555): the label's size, the secondary ink, a 44px
    target, the ink on hover. So it takes the label's 12px and ink, and --size-target as its height,
    centred, so the row stands 44 tall and the field below it moves down as it does in the grey.
-   The ink fades on hover as .link--muted does (motion rule R11: a form whose ink changes fades
-   it), on the existing tokens: no new duration or curve. Focus is base.css's.
+   The ink fades on hover, as the text action .link--action does (motion rule R11: a form whose ink
+   changes fades it; .link--muted, its first model, was removed at Step 5), on the existing tokens: no new duration or curve. Focus is base.css's.
    It is the only interactive part of this component; the label itself stays without states.
 
    No em dash anywhere in this file.

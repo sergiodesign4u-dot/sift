@@ -536,3 +536,76 @@ The sweep confirmed the numbers and found nothing new: the defects it could find
 Step 5. The reader found the one real defect of the stage, D1, which neither Codex nor Claude saw,
 because it asked what happens when a person clears a selection, not what the css says. Codex found
 four stale lines in the page and missed the unread token, because the stand's demo reads it.
+
+## Stage 12, Step 7: the rolled-out product read whole
+
+### How it was collected
+
+Four sets, collected apart and merged only after all four were in (2026-12-15):
+
+- **Codex**, `codex exec -s read-only`, the 13 source classes of the pack over every flat
+  `design/*.html`, `design/_nav.js`, `design/system/`, `design/kit/docs/`, `microcopy.md` and the IA
+  pages. It changed no file. The first run hung on stdin for 23 minutes (0.15 s of CPU) and was
+  stopped and run again with stdin closed; that is a fact about the instrument, not the product.
+- **Claude**, in the browser and the source: the nine usage rules counted on all 40 pages at 360
+  and 1280; every canonical value (dates, counts, seats, sources, plans, people) read from the
+  rendered pages and grouped; every step of every flow on the hub checked for a link to the next
+  screen; patterns against the pages that should wear them; the three densest screens (2.0, 6.4,
+  6.2) in both themes at both widths; the root roadmap registry.
+- **impeccable**, `/impeccable audit`, a subagent: the detector over the files, a rendered scan of
+  the 40 pages, a DOM pass at 360 and 1280 and at 200 percent text. Health 16 of 20.
+- **The subagents of the rollout**: Q-1 to Q-50 of `rollout.md` section 6, classified by a
+  subagent and checked against section 7: 22 could not understand, 4 understood wrongly, 4
+  deliberate decisions withdrawn on verification, 20 not a documentation question.
+
+### The defect table
+
+The owner took every recommendation (2026-12-15, "as you recommend", then "yes" on D1, D6, D10, D14).
+
+| # | Class | Where | What is wrong | Who found it | Status |
+|---|---|---|---|---|---|
+| D1 | Canonical data drift | 0.0 pricing against 7.0 and 7.1 | Growth "All sources, 5 to 15 seats" on Home; the canon "up to 3 sources", "2 of 3"; `strategy.md:115` says 5 to 20 seats | Claude (Codex said 0 for the class) | **fixed**: "3 sources, 5 to 20 seats" in `microcopy.md` 0, `ia/home.html`, the page by a new agent |
+| D2 | Text at 200 percent | `site-footer.css:51` | the brand's `min-width: 12.5rem` is 400px at 200 percent: the full footer ran 72px past 360 on 0.0 and 9.x | impeccable; Codex (the literal) | **fixed**: `min(12.5rem, 100%)`, 360 at the default size moves 0 px |
+| D3 | Text at 200 percent | 6.2, 3.4, 2.0 | +93, +17, +2 px at 360 | impeccable | deferred: R12-19 |
+| D4 | Target size | 1.2, 1.2 expired | "Back to log in" alone on its line, a 78 by 15 target | impeccable | **fixed**: `link.html`, `auth-card.html` say it, a new agent applied it from them; 74 by 44 |
+| D5 | Announcement | 2.0, 4.0 and 6.3 loading | `aria-busy` over silent bars: nothing says a load is running | impeccable | **fixed**: `role="status"` on the line that names the wait (`skeleton-card.html`), applied by the same agent |
+| D6 | Announcement | 3.2 | a warning shown in answer to a mapping change is not heard | impeccable | **fixed** by the owner: the one exception to R12-4, `notice.html` |
+| D7 | Announcement | 2.0 error, 4.0 error, 8.0 | the whole-screen `.state` has no `role="alert"` | impeccable | deferred: R12-20 |
+| D8 | Head | 1.1, 1.2 | state pages share one title | impeccable | deferred: R12-21 |
+| D9 | Navigation | all 40 | no skip link | impeccable | deferred: R12-22 |
+| D10 | Privacy | `system/index.css:22` | the faces came from fonts.googleapis.com: every screen called a third party before it painted | impeccable | **fixed** by the owner: `system/fonts.css` and three woff2 files in `system/fonts/`, with their OFL licences; 0 external requests on 40 pages |
+| D11 | Value past a token | `1.55` in 8 rules, footer literals, four off-ramp sizes, `tier-card.css:19` | declared as kept, except the 1px radius | Codex, impeccable | deferred: R12-23 |
+| D12 | Composition | `.auth-card` | a bordered box inside the bordered card | impeccable | deferred: R12-24 |
+| D13 | Transition between flows | `design/_nav.js:107,110` | the hub's strips put 5.0 next to 6.1 and 6.4; the way runs through 2.0 | Claude | deferred: R12-25 |
+| D14 | Width | 6.2 at 360 | the low signal row gave its label one word a line | Claude | **fixed** by the owner: the composer row adapts under a 33rem place, the confidence under the label; register row and its pages |
+| D15 | Document disagrees with code | `inventory.md`, `field-label.css` | a Stage 07 table and two lines still spoke of `.link--muted` and `.redacted` as living | Codex (both passes) | **fixed**: marked superseded, the comparison moved to `.link--action` |
+| D16 | Documentation gaps | 26 of Q-1 to Q-50 | component pages 14, the contract 5, `shell.html` 2, the inventory register 2, IA nodes 2, R1 1 | the subagents | **Stage 13**: the first half of `onboarding-gaps.md` |
+| W1 | Usage rule R5 | `.notice--error` in `.auth-card` | | Claude | **withdrawn on verification**: the card is `--bg-surface`, not raised (`notice.html`, B-04, B-19) |
+| W2 | Target size | the "Why this order" label, 36px | | Claude | **withdrawn**: a label, the field is the target |
+| W3 | Canonical data | 2,904 on 2.0 | | Claude | **withdrawn**: the 30-day subset, from the grey (`wireframes/synthesis.html:27`) |
+| W4 | Dead class | `link.css:20`, `snippet.css:16`, `snippet.html:148`, `field-label.html:180` | | Codex | **withdrawn**: history notes saying the class was removed |
+| W5 | Value past a token | the footer's literals | | Codex | **withdrawn as a defect**: declared "kept as literals" in the file; the scale question is R12-23 |
+| W6 | Detector | flat hierarchy and `rgb(0,0,0)` on the file scan; 10px text; the notice's side rule; Inter; checkbox, citation chip and avatar targets | | impeccable | **withdrawn**: no css in a file scan; B-24; owner's decisions; named exceptions |
+
+**Checked and empty** (both Codex passes and Claude): CSS in a screen file, a class outside the
+system, a component without its five, an `@import` at the end, a screen without a state, text past
+the file (`textcheck.js` 0 on 40), a screen without a registry line, a link into `wireframes/`, the
+form of md and html, the roadmap registry; R1 to R4 and R6 to R9 on 40 pages at both widths.
+
+### The second pass, after the fixes
+
+Codex again with the same 13 classes: 12 at 0, and the dead-class class down to mentions, of which
+two were living (D15, fixed) and the rest history. Claude: `gate.sh` 40 of 40, `cover.js` 40 / 40 /
+40, `textcheck.js` 0, the footer at 200 percent 0 px over on 0.0 and 9.x, the composer row narrow
+at 527 and wide at 528 of place, 0 requests outside the site on 40 pages with Inter and Plex Mono
+loaded, `wireframes/` unchanged.
+
+### What the "who found it" column says
+
+The three instruments split cleanly by what they read. impeccable found what a person with a screen
+reader or larger text meets, which no source class asks about. Claude found the two things that need
+the rendered product read as one: a plan that says two things on two pages, and a flow strip that
+promises a step the pages do not have; Codex reported 0 for canonical drift on both passes. Codex
+held the source honest, the dead classes above all. The subagents' questions are the largest set and
+the least visible in a table: 26 gaps in the documentation, each found by an agent that had nothing
+else to go on.

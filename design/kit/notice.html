@@ -109,7 +109,7 @@
             <ul>
               <li><b>R4.</b> At most one <code>.notice</code> on a screen.</li>
               <li><b>R5.</b> A <code>.notice--warn</code> or <code>.notice--error</code> never sits on a raised surface such as <code>.dialog</code>: its ink falls under 4.5 there.</li>
-              <li><b>R12-4.</b> A <code>.notice--error</code> carries <code>role="alert"</code>: a screen reader says the failure when the page shows it. The warning and information tones carry no role and are read in place; an alert on every notice would make each of them an interruption.</li>
+              <li><b>R12-4.</b> A <code>.notice--error</code> carries <code>role="alert"</code>: a screen reader says the failure when the page shows it. The warning and information tones carry no role and are read in place; an alert on every notice would make each of them an interruption. <b>One exception, Stage 12 Step 7 (D6):</b> a warning that appears in answer to the reader's own action on the screen (3.2, "priority" set to import with no Sift field, after a mapping change) carries <code>role="status"</code>, polite, so the answer is heard where it is seen. A warning that stands from the first paint keeps no role.</li>
               <li><b>B-04, B-19.</b> <code>.notice--error</code> stands on 3.3 ("Authorization failed") and inside the auth card as the form-level message of the 1.1 and 1.2 error states. The auth card is <code>--bg-surface</code>, not raised, so R5 holds; the contrast of the danger band on <code>--bg-surface</code> is measured at the rollout's first gate.</li>
             </ul>
           </div>
@@ -220,6 +220,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-15</td><td>Limits: a warning that answers the reader's own action carries <code>role="status"</code>; one that stands from the first paint keeps no role (Stage 12 Step 7 critique, D6, the owner). 3.2 carries it</td><td><code>connect-csv.html</code></td></tr>
           <tr><td>2026-12-07</td><td>Limits and Copy this: the error tone carries <code>role="alert"</code>, the other tones no role (the owner, Stage 12 Step 5). 3.3 rebuilt by a new agent to carry it; 1.1 SSO and 1.2 expired already did</td><td><code>design/kit/docs/backlog.md</code>, R12-4</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 9 pages, measured in a browser. Corrected: the claim that no colour screen paints the error tone.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-04</td><td>When: inside a centred state block, between the explanation and the exits, on 8.2 (the owner, Q-28). No css</td><td><code>design/kit/docs/rollout.md</code>, Q-28, A-16</td></tr>

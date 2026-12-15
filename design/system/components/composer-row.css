@@ -11,6 +11,13 @@
 
    kit.css paints no hover on .briefrow, so none is added here.
 
+   BEHAVIOUR AT WIDTH (Stage 12 Step 7, the critique, D14, the owner). Until this step it did not
+   adapt: one line kept every row whole down to a 500px place, and under it the low signal row of
+   6.2 gave its label one word a line beside "n=4 low signal". The row measures its PLACE, which
+   the filtered list declares: under 33rem (500px measured, plus a rem, rounded up) the confidence leaves the line and stands
+   under the label and its meta, where the theme card on 2.0 already puts it; the handle, the rank
+   and the remove keep their places and centre on the two lines. Every row takes the same form,
+   so a column of rows does not change shape halfway. 360 moves by this, as the owner decided.
    No em dash anywhere in this file.
 */
 
@@ -22,3 +29,11 @@
 .briefrow-main { flex: 1; min-width: 0; }
 .briefrow-label { display: block; font-size: var(--type-sm); font-weight: var(--weight-medium); color: var(--text-primary); }
 .briefrow-meta { display: block; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: 0.1875rem; }
+/* threshold 33rem on the place (.filtered-list): below it the confidence stands under the label */
+@container (width < 33rem) {
+  .briefrow { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-5); row-gap: var(--space-2); }
+  .briefrow > .drag, .briefrow > .rank { grid-row: 1 / span 2; }
+  .briefrow > .briefrow-main { grid-column: 3; grid-row: 1; }
+  .briefrow > .conf { grid-column: 3; grid-row: 2; justify-self: start; }
+  .briefrow > .btn--icon { grid-column: 4; grid-row: 1 / span 2; }
+}

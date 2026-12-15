@@ -1,4 +1,4 @@
-# scripts/rollout/md2ov.py - renders design/kit/docs/rollout.md (sections 1 to 7) into the hub
+# scripts/rollout/md2ov.py - renders design/kit/docs/rollout.md (sections 1 to 8) into the hub
 # section #rollout of design/overview.html and splices it in place of the old one.
 # CLAUDE.md: an md with a deployed page is rebuilt in the same step that changes it.
 # Usage (repo root): python3 scripts/rollout/md2ov.py   then node scripts/rollout/ovcheck.js

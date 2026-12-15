@@ -28,12 +28,15 @@ file is wrong.
 - **Do not invent.** A number, a date, or an emotion with no source is `[?]`, not a guess. Facts about
   competitors come from a page opened in this session, not from memory.
 - **Acceptance is in the browser, not in a table.** Where a stage makes a screen or text on a screen,
-  open it, walk every state, narrow to 360px, and only then say it is done. Fixes come as prompts, not
-  as hand edits: a hand edit does not survive the next clone.
+  open it, walk every state, narrow to 360px, and only then say it is done. A fix reaches a screen
+  through the documents: the line is written on the component page first, then a new agent applies
+  it reading only that page, and its question is a defect of the page. A hand edit does not survive
+  the next clone.
 - **Critique runs on two instruments,** Claude and Codex (plugin `codex`, read-only, stated explicitly
   in the step). Sets are collected independently and deduped afterwards. The critique log carries a
   "who found it" column. Codex owns source-level classes; "breaks at 360" and pixel comparisons stay
-  with Claude and a browser. Codex unavailable is a stop and a question, not a quiet single pass.
+  with Claude and a browser. Codex unavailable is a stop and a question, not a quiet single pass. Run
+  it with stdin closed (`codex exec ... < /dev/null`): open, it waits for input and looks busy.
 - **Verify before you fix.** Re-read the line in the file before editing it. A finding that does not
   hold stays in the log marked "withdrawn on verification", with the reason, so it does not come back.
 - **Language:** internal markdown and html are English; chat is Ukrainian. **No em dash in any output
@@ -136,9 +139,10 @@ page, a named section registered in that page's `NAV_SECTIONS`, or a satellite p
   override in `tokens.css`. No `transition`, `animation`, `@keyframes` or motion by script in a
   screen file; a new duration, curve or distance is the owner's decision.
 - **Wireframes stay grey and are never colored in place.** `wireframes/_wf.css` is the structural
-  contract. From stage 06 color lands on copies in `design/`; stage 05 is the last stage that edits
-  text in `wireframes/`. A block, page, or state that appears first in a wireframe is an IA defect:
-  fix it upstream in IA, then render.
+  contract. Since Stage 12 every product page is in colour in `design/` and the grey is history: a
+  new screen or state is written in IA first, then built in colour under the contract of
+  `design/kit/docs/rollout.md` section 4, never drawn grey. Something that appears first on a
+  screen is an IA defect: fix it upstream in IA, then render.
 - **States are first class and there are more than four.** Floor: empty, error, loading, success. The
   real set is the States section of the node spec, and each state is its own page. No dead ends.
 - **Text ownership after stage 05.** SEO copy (title, description, H1, the block C body) belongs to the
@@ -158,7 +162,8 @@ page, a named section registered in that page's `NAV_SECTIONS`, or a satellite p
   `[data-theme="light"]`.
 - **A screen is assembled from the system, and a fix lands in the system.** The one stylesheet a
   product screen may use is `design/system/index.css`: no `style=` attribute, no `<style>` block,
-  no appearance written on a page. A markup fix goes to the component page and to the screens where
+  no appearance written on a page, no request outside the site (the typefaces live in
+  `design/system/fonts/`). A markup fix goes to the component page and to the screens where
   the component stands. A fix on one screen is a desync, and a contextual override
   (`.foo .btn { font-size: X }`) is an undeclared variant, not a patch. Prototype chrome
   (`design/_panel.css`, the stands' frames) is a separate layer on `--pf-*` and never enters it; it

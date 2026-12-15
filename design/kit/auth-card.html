@@ -106,7 +106,7 @@
           <tr><td>Step marker</td><td>zone</td><td><code>.auth-step</code>, mono uppercase, on the multi-step reset only</td><td>none</td></tr>
           <tr><td>Value line</td><td>zone</td><td><code>.auth-value</code></td><td>none</td></tr>
           <tr><td>Divider</td><td>zone</td><td><code>.auth-or</code>, a rule on each side of the word</td><td>none</td></tr>
-          <tr><td>Switch line</td><td>zone</td><td><code>.auth-switch</code>, centered, under the form</td><td>none</td></tr>
+          <tr><td>Switch line</td><td>zone</td><td><code>.auth-switch</code>, centered, under the form. A link inside its sentence ("New to Sift? Sign up") is <code>a.link</code>; a link alone on it ("Back to log in") is <code>a.link.link--action</code>, for the 44px target</td><td>none</td></tr>
           <tr><td>Confirmation</td><td>zone</td><td><code>.auth-sent</code>, an inset on the page ground</td><td>none</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
         </tbody></table></div>
@@ -264,6 +264,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-15</td><td>The switch line names its two link forms: in a sentence <code>a.link</code>, alone <code>a.link.link--action</code> (Stage 12 Step 7 critique, D4)</td><td><code>link.html</code></td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 6 pages, measured in a browser. Corrected: the grey-only Stands on line.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>The rule block gained <b>Limits</b>: R1 counts one filled button per step card on 1.2 Reset (the owner, Stage 12 Step 4, Q-21)</td><td><code>design/kit/docs/rollout.md</code>, Q-21</td></tr>
           <tr><td>2026-12-02</td><td>Stage 12 Step 1, backlog B-20: the title zone is <code>.auth-title</code>, renamed from <code>.auth-h2</code>. On its screen it is the page <code>h1</code> inside the card (R6), as the grey 1.x draws it; the value did not change</td><td><code>design/kit/docs/backlog.md</code>, B-20</td></tr>

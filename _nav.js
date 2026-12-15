@@ -68,8 +68,8 @@ window.NAV = [
 
   /* Rollout opens into the product's home page in colour, not the hub: the hub is already the page of
      "UI + Visual", and two items on one page break the active highlight. page and done since Stage 12
-     Step 6 (the reconcile); wip stays until Step 7 closes the stage. */
-  { id: 'rollout', label: 'Rollout', wip: true, pages: [ { label: 'Rollout',             page: 'design/index.html', done: true } ] },
+     Step 6 (the reconcile); wip taken off at Step 7, when the stage closed (2026-12-15). */
+  { id: 'rollout', label: 'Rollout', pages: [ { label: 'Rollout',             page: 'design/index.html', done: true } ] },
   { id: 'handoff', label: 'Handoff',             pages: [ { label: 'Handoff',             page: null, done: false } ] }
 ];
 

@@ -6,8 +6,9 @@ contract, and what the rollout had to add or ask on the way. Shown on `design/ov
 **Language.** English, except section 4: the contract is handed to every agent verbatim, so it stays
 in the session language (Ukrainian), the one exception the Stage 12 pack makes. No em dash anywhere.
 
-**Status.** Step 2, 2026-12-03: the file and the contract are written, no batch has run. The status
-of the stage itself lives in `README.md` and `/_nav.js`, not here.
+**Status.** Closed at Step 7, 2026-12-15: 40 pages in colour, 0 grey, the critique taken and the
+contract checked line by line (section 8). The status of the stage itself lives in `README.md` and
+`/_nav.js`, not here.
 
 ---
 
@@ -410,6 +411,27 @@ component (A-11), the same rename the site footer took at Step 1; the page moved
 
 ---
 
+### The questions by class (Step 7)
+
+Q-1 to Q-50 sorted by a subagent at Step 7, each row checked against section 7, the full table in the
+Step 7 log of `docs/decisions.md` (by row: the class and the document that should have answered).
+
+| Class | Count | Rows |
+|---|---|---|
+| Could not understand: the agent asked or stopped | 22 | Q-1 to Q-10, Q-13, Q-17, Q-20 to Q-22, Q-24, Q-25, Q-27 to Q-29, Q-35, Q-37 |
+| Understood wrongly: it guessed, and the parent or a later agent corrected it | 4 | Q-33, Q-39, Q-40, Q-41 |
+| Deliberate, withdrawn on verification: a recorded decision that was hard to find | 4 | Q-11, Q-12 (backlog B-02, B-14, B-16 and the Limits of `provlist.html`, `actionbar.html`); Q-14, Q-26 (the brand's capitals, recorded only in `app-header.css`) |
+| Not a documentation question | 20 | the Step 6 reconcile and its instrument, Q-44 to Q-50; stale text, the B-31 debt, Q-16, Q-31, Q-32, Q-34, Q-36, Q-38, Q-42, Q-43; answered by the documents, Q-15, Q-18, Q-19, Q-23, Q-30 |
+
+**Where onboarding failed, by the document that should have answered** (the 26 gaps): component
+pages, their Copy this, Limits and When lines, 14; the contract (1b, 3, 4), 5; `shell.html`, 2; the
+inventory register, 2; IA nodes, 2; the usage rule R1, 1. `microcopy.md` is the primary document of
+none of them. **Agents and questions:** batch 1, 5 agents, 19 questions; batch 2, 2 agents, 7;
+batch 3, 10 agents, 11; the Step 5 rebuilds, 7 agents, 6; the 7.0 rebuild, 1 agent, 0; the Step 7
+fixes, 2 agents, 0. 27 page agents in all; the Step 6 microcopy drafters, 4, are not page agents.
+Two rounds came back with no question (the 7.0 rebuild and the Step 7 fixes): both were one or two
+lines, written into the documents before the agent read them.
+
 ## 7. Batch log
 
 **The instruments** live in `scripts/rollout/` and run from the repo root, with no local server
@@ -672,3 +694,71 @@ the same agent: the comment named the wrong step and said "rebuilt whole"). Gate
 `textcheck.js` 0 not found; `accept.js` at 360 and 1280, both themes: no overflow, no contrast
 failure, h1 1, robots `noindex, follow`, title from 1b, 0 console errors; the one target under 44 is
 the avatar, as on every app page (its overlay, Step 3).
+
+### Step 7, the critique and the close (2026-12-15)
+
+Four sets, apart, then one table: Codex (read-only, 13 classes), Claude (browser and source), the
+`/impeccable audit` (16 of 20) and the questions above. 16 defects and 6 withdrawn; the table and
+its verdicts in `critique.md`, "Stage 12". The owner took every recommendation.
+
+**Fixed:** D1 the Growth plan on 0.0 ("3 sources, 5 to 20 seats"); D2 the full footer at 200
+percent (`min(12.5rem, 100%)`); D4 "Back to log in" a 44px target; D5 the loading states
+announced (`role="status"` on the line that names the wait); D6 the 3.2 warning announced, the one
+exception to R12-4; D10 the faces served from `design/system/fonts/`, no third party; D14 the
+composer row adapts under a 33rem place; D15 two stale mentions of removed classes. **Deferred to
+the backlog:** R12-19 to R12-25 (D3, D7, D8, D9, D11, D12, D13). **To Stage 13:** D16, the 26
+documentation gaps above.
+
+**How the fixes reached the pages.** The system and the documents first (`site-footer.css`,
+`composer-row.css`, `fonts.css`, `link.html`, `auth-card.html`, `skeleton-card.html`,
+`notice.html`, `microcopy.md` 0), then two NEW agents (Sonnet) that read only those documents and
+applied them: one to 1.2, 1.2 expired, 2.0 loading, 4.0 loading and 6.3 generating (D4, D5), one
+to 0.0 and 3.2 (D1, D6). **Roll-call, screens:** N 7 = M 7 accepted, K 0; no question, no order.
+**Roll-call, components placed for the first time:** none; the text action `.link--action` stands
+on two new pages, as `a.link.link--action`, the form the agent read and the pages now name.
+
+**The second pass.** Codex again: 12 classes at 0, the thirteenth down to two living mentions of
+removed classes, fixed (D15). Claude: `gate.sh` 40 of 40, `cover.js` 40 / 40 / 40, `textcheck.js`
+0 not found, `accept.js` on the seven changed pages at 360 and 1280 in both themes with no overflow
+and no contrast failure, 0 requests outside the site on 40 pages, `wireframes/` unchanged.
+
+---
+
+## 8. The stage contract, as a checklist
+
+The third instrument of Step 7, apart from the defect table: every line of the pack's input and
+output, its gates and its "done when", read against what the stage left in the repo. The two
+critique instruments read what exists; a gate that was skipped is seen by neither.
+
+| # | Line of the contract | Status | Evidence |
+|---|---|---|---|
+| 1 | The estimate shown in numbers before the fanout; nodes with no grey page listed apart | done | section 1: N 16, K 16, 2 nodes outside (8.3, 8.4), 2026-12-02 |
+| 2 | Three debts closed before the fanout (control without a form empty, NEEDS A STATE sorted, backlog walked) | done | Step 1, `docs/decisions.md` |
+| 3 | Batches cut by flow or role; canonical data named once and passed verbatim | done | sections 2 and 3 |
+| 4 | The contract lives in a file and is passed verbatim | done | section 4; no prompt retold it |
+| 5 | The parent filled the five values before every run | done | every round in section 7 |
+| 6 | The file frame given, not left to the agent | done | section 4, the frame; robots of the Stage 07 pages corrected at Step 6 |
+| 7 | One screen per agent with all its states | done | Step 3 onward |
+| 8 | No half-built file left in `design/` | done | the stops wrote nothing; `cover.js` 40 on disk, 40 registered |
+| 9 | The first batch accepted with the CONTRACT gate, not only the look | done | section 7, batch 1 |
+| 10 | No `@media`, `transition`, `animation`, `@keyframes`, `<style>`, `style=` in a screen file | done | `gate.sh` 40 of 40; Codex class 1 at 0, twice |
+| 11 | No class outside the system, no value past a token on a page | done | `gate.sh`; Codex classes 2 and 3 |
+| 12 | Every new component with its five, `@import` in its level group | done | Codex classes 4 and 5 at 0, twice |
+| 13 | The additions log says why the Stage 07 inventory missed each piece | done | section 5, A-1 to A-16 |
+| 14 | Every screen accepted as new work (browser, every state, 360 measured, both themes, critique) | done, one named exception | batches 1 to 3 with the two-assessment critique; the Step 5, Step 6 and Step 7 rounds changed named lines and were accepted by `accept.js` and the gate, then read whole by the Step 7 critique |
+| 15 | Both roll-calls closed in numbers on every round | done | section 7 |
+| 16 | The third control census; control without a form empty; dead classes decided | done | `census.md`, Step 5; the owner's decisions 2026-12-07; the removal checked by Codex at Step 7 |
+| 17 | The coverage map walked by an instrument; what was not built is its own state, with a reason | done | `cover.js`; 8.3 and 8.4 dotted, counted 20 / 0 / 2 |
+| 18 | The roadmap registry in its three moments (wip at Step 1, page and done at Step 6, wip off at the close) | done | `/_nav.js` |
+| 19 | Batches registered in `design/_nav.js` right after their gates | done | section 7 |
+| 20 | The inline SVG exception named in advance and narrow | done | section 4; `gate.sh` strips `<svg>` only |
+| 21 | Screen moments derived, not invented | done | `motion.md` section 8 |
+| 22 | A dead class removed in all five places at once | done | Codex class 12, two passes; D15 |
+| 23 | One stage panel per page; `index.html` = home | done | `cover.js`; `design/index.html` is 0.0 |
+| 24 | No link into `wireframes/` in a body; the folder unchanged by a character | done | `gate.sh`, `cover.js`, `git status wireframes/` empty |
+| 25 | The questions of the subagents collected and summed by class | done | section 6, "The questions by class" |
+| 26 | Critique on two instruments, verified before a fix, the table first to the owner | done | `critique.md`, "Stage 12" |
+| 27 | The Stage 12 section on `pixel-proof.html` | done | `pixel-proof.html#s12` |
+| 28 | The route from the root entry to any screen in two clicks | done | Step 7, measured: the entry page links `design/overview.html` and `design/index.html`; the hub links all 20 screens in colour (32 of the 40 pages); the other 8 are states (1.0 and 7.0), one more click through the panel of their screen |
+| 29 | Commit and push only on the owner's command | open until the owner's word | |
+

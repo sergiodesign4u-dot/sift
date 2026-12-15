@@ -82,7 +82,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Emphasis</td><td>variant</td><td>plain <code>.link</code> &middot; text action <code>.link--action</code></td><td>none: one class is required</td></tr>
           <tr><td>Behaviour</td><td>variant</td><td>destination <code>a.link</code> &middot; action 2 <code>button.link--action</code></td><td>destination</td></tr>
-          <tr><td>Target</td><td>context</td><td>inline, exempt from the 44px floor &middot; standalone 44px, which <code>.link--action</code> carries itself</td><td>inline</td></tr>
+          <tr><td>Target</td><td>context</td><td>inline, exempt from the 44px floor &middot; standalone 44px, which <code>.link--action</code> carries itself: a destination link alone on its line, outside any sentence ("Back to log in" on 1.2), is <code>a.link.link--action</code></td><td>inline</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible</td><td>rest</td></tr>
         </tbody></table></div>
       </section>
@@ -100,6 +100,7 @@
             <ul>
               <li>To make something happen on this screen: take <code>.btn--ghost</code>, or <code>.link--action</code> for a text action. A link that acts is a button in disguise.</li>
               <li>To point at a row that is entirely a destination: take <code>.cardrow</code>. The whole row is the target there, not a word inside it.</li>
+              <li>Alone on its line, outside a sentence: the plain form is a 15px target there and the 44px floor applies (<code>wireframes/docs/conventions.md:42</code> exempts only links inside running text). Take <code>&lt;a class="link link--action"&gt;</code>: the plain link with the form that carries the target.</li>
             </ul>
           </div>
         </div>
@@ -213,6 +214,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-15</td><td>A destination link alone on its line takes <code>a.link.link--action</code> for its 44px target: "Back to log in" on 1.2 and its expired state was a 78 by 15 target (Stage 12 Step 7 critique, D4). Properties and When not say it</td><td>this page; <code>auth-reset.html</code>, <code>auth-reset-expired.html</code></td></tr>
           <tr><td>2026-12-07</td><td>The plain link is underlined at rest, as the in-prose anchors are (R12-7); the muted form removed, worn by no page (census list 3). Both by the owner at Stage 12 Step 5</td><td><code>design/kit/docs/backlog.md</code>, R12-7; <code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 8 pages, measured in a browser. Corrected: the wireframe count (18 screens, 88 occurrences) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>

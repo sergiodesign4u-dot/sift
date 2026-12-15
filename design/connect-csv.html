@@ -18,6 +18,7 @@
   The form screen of the sample, and the reason it is in the sample: it is the only place the
   product asks a person to type, choose and confirm, so it is where the input, the select, the
   checkbox, the phase strip, the notice and the action bar all stand together at once.
+  Stage 12 Step 7, critique D6: the warning notice carries role="status" (R12-4 exception).
 
   Three blocks here stay ONE-OFF and are marked so in design/kit/docs/inventory.md: the drop zone,
   the mapping grid and the review summary. They are declared in kit.css all the same, because
@@ -164,7 +165,7 @@
 
           </div>
 
-          <div class="notice notice--warn">"priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off.</div>
+          <div class="notice notice--warn" role="status">"priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off.</div>
 
           <div class="src-review">
             <h2>What will be imported</h2>

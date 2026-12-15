@@ -92,6 +92,7 @@
           <tr><td>Body</td><td>zone, <code>.skelrow</code> only</td><td><code>.skel-body</code> holding three <code>.skel</code> bars: label, quote, provenance</td><td>required</td></tr>
           <tr><td>Bars</td><td>atom, content</td><td><code>.skel</code> with <code>.a</code>, <code>.b</code> or <code>.c</code>; two or three per card</td><td>none: the count is the shape of what arrives</td></tr>
           <tr><td>Busy</td><td>attribute</td><td><code>aria-busy="true"</code> on the list or the card it stands in</td><td>on the container</td></tr>
+          <tr><td>Announced</td><td>attribute</td><td><code>role="status"</code> on the visible line that names the wait: the scope line on 2.2 and 4.2, the dialog's sentence on 6.3. The bars stay silent; no hidden text is added</td><td>on that line</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
         </tbody></table></div>
       </section>
@@ -108,7 +109,8 @@
             <h3>When not</h3>
             <ul>
               <li>For anything already known: the count, the recency, the rank, a title, an explanation. Show it as itself, never as a grey bar.</li>
-              <li>For the progress of a process with named phases: take the phase strip. On 2.2 it stands above the skeleton and says which phase is running.</li>            </ul>
+              <li>For the progress of a process with named phases: take the phase strip. On 2.2 it stands above the skeleton and says which phase is running.</li>
+              <li>As the only sign of the wait. The bars say nothing to a screen reader, and <code>aria-busy</code> only tells it to hold on: the line that names the wait carries <code>role="status"</code>, so the wait is heard as well as seen.</li>            </ul>
           </div>
         </div>
 
@@ -217,6 +219,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-15</td><td>The wait is announced: <code>role="status"</code> on the visible line that names it (2.2 and 4.2 the scope line, 6.3 the dialog's sentence). Before, <code>aria-busy</code> stood over silent bars and nothing said a load was running (Stage 12 Step 7 critique, D5)</td><td><code>synthesis-loading.html</code>, <code>theme-loading.html</code>, <code>share-link-loading.html</code></td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the grey/colour status sentence and the 4.2 name.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/skeleton-card.css</code>, on semantic roles, and this page in the card format. The box corner reads <code>--radius-sm</code> instead of a 4px literal</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>
           <tr><td>2026-08-18</td><td>Stage 07 Step 3: both shapes moved into the flat kit <code>design/kit/kit.css</code>, recorded as one component with a shape axis</td><td>commit <code>d461e12</code>; <code>design/kit/docs/inventory.md</code>, row "Skeleton card"</td></tr>

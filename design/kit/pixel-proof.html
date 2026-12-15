@@ -462,6 +462,54 @@
     <p class="kit-note"><b>What the "who found it" column says.</b> The reader found the one real defect of the stage, two primary actions standing together while the bar left, by asking what happens when a person clears a selection; the sweep and Codex read what was written and could not see what was missing.</p>
     </section>
 
+    <section class="kit-sec" id="s12"><h2 class="kit-h2">Stage 12: the whole product in colour</h2>
+    <p class="kit-lead">Stage 12 rolled the system out over every screen that was still grey: 27 agents with a clean context, each handed the same contract verbatim and one screen with all its states, built pages from the documentation of Stages 08 to 11 alone. Where the system was short they stopped and ordered the piece instead of drawing it. The proof is the census, the gate and the critique below; the working file is <a href="../overview.html#rollout">the rollout on the hub</a>.</p>
+    </section>
+
+    <section class="kit-sec" id="s12-numbers"><h2 class="kit-h2">Stage 12 in numbers</h2>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>What</th><th>At the start (Step 1, the close of Stage 11)</th><th>At the close</th></tr></thead><tbody>
+      <tr><td>Product pages in colour</td><td>24 of 37; 13 grey, linked from <code>design/</code></td><td><b>40 of 40</b>; 0 grey linked from a screen body</td></tr>
+      <tr><td>Screens on the coverage map</td><td>20 registered, 2 nodes with no grey page</td><td>20 in colour, 0 grey, 2 outside the rollout (8.3 Cookie consent, 8.4 Toast), each with its reason</td></tr>
+      <tr><td>Component files in the system</td><td>52</td><td>54, plus 16 additions logged with why the Stage 07 inventory missed each (A-1 to A-16)</td></tr>
+      <tr><td>Classes declared and worn by no page</td><td>2 (<code>.link--muted</code>, <code>.redacted</code>), found by the third census</td><td>0: both removed in all five places, checked twice by Codex</td></tr>
+      <tr><td>Pages clean at the contract gate</td><td>not measured: the gate was written at Step 4</td><td>40 of 40: no CSS in a screen, no px, no hex, no class outside the system, no link into <code>wireframes/</code></td></tr>
+      <tr><td>Interface lines not found in <code>microcopy.md</code></td><td>299 runs on 25 pages (the instrument's second form, before the reconcile)</td><td><b>0</b> on 40 pages</td></tr>
+      <tr><td>Requests to a third party from a screen</td><td>1 on every page: the typefaces from fonts.googleapis.com</td><td>0: the faces are served from <code>design/system/fonts/</code></td></tr>
+      <tr><td>Questions from the agents</td><td colspan="2">50: 22 could not understand, 4 understood wrongly, 4 deliberate decisions that were hard to find, 20 not a documentation question. 26 gaps go to Stage 13</td></tr>
+      <tr><td>Backlog rows the stage opened</td><td colspan="2">25 (R12-1 to R12-25); the ones it closed are marked closed in place</td></tr>
+    </tbody></table></div>
+    </section>
+
+    <section class="kit-sec" id="s12-rollcall"><h2 class="kit-h2">The roll-call, round by round</h2>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Round</th><th>Pages: N = M accepted + K stopped</th><th>Components placed in the product for the first time</th></tr></thead><tbody>
+      <tr><td>Batch 1: sources and account (3.3, 3.6, 7.1, 7.3)</td><td>4 = 3 + 1; after the order, 4 = 4 + 0</td><td>Form, Field, Section note, Panel; the one-offs of the usage meter and the scope list</td></tr>
+      <tr><td>Batch 2: auth (1.0 and its five states)</td><td>6 = 3 + 3; after the order, 6 = 6 + 0</td><td>Auth card, the compact Site footer, the field error line, the field label's trailing link</td></tr>
+      <tr><td>Batch 3: public and system (8.0, 8.1, 8.2, 9.0 to 9.2)</td><td>6 = 6 + 0, in two rounds</td><td>Legal document, Legal TOC, the full Site footer, the state block under the public bar, the clock glyph, the state block's note zone</td></tr>
+      <tr><td>Step 5: the census rebuilds</td><td>7 = 7 + 0</td><td>none</td></tr>
+      <tr><td>Step 6: 7.0, the plan line</td><td>1 = 1 + 0</td><td>none</td></tr>
+      <tr><td>Step 7: the critique's fixes</td><td>7 = 7 + 0</td><td>none</td></tr>
+    </tbody></table></div>
+    </section>
+
+    <section class="kit-sec" id="s12-critique"><h2 class="kit-h2">Critique by class, Stage 12 Step 7</h2>
+    <p class="kit-lead">Four sets, collected apart and merged after all four were in: Codex reading the source read-only, Claude in the browser over the 40 pages, the <code>/impeccable audit</code> (16 of 20), and the 50 questions of the agents. The owner took every recommendation. The full table: <code class="kit-mono">design/kit/docs/critique.md</code>, "Stage 12".</p>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Class</th><th>Found</th><th>Who found it</th><th>Fixed</th><th>Withdrawn on verification</th><th>Deferred</th></tr></thead><tbody>
+      <tr><td>Canonical data drift</td><td>2</td><td>Claude (Codex: 0 for the class)</td><td>1: the Growth plan on 0.0</td><td>1: 2,904, the grey's 30-day subset</td><td>0</td></tr>
+      <tr><td>Text at 200 percent</td><td>2</td><td>impeccable, Codex</td><td>1: the full footer</td><td>0</td><td>1: R12-19</td></tr>
+      <tr><td>Target size</td><td>2</td><td>impeccable, Claude</td><td>1: "Back to log in"</td><td>1: a field label</td><td>0</td></tr>
+      <tr><td>Announcement to assistive technology</td><td>3</td><td>impeccable</td><td>2: the loading states, the 3.2 warning</td><td>0</td><td>1: R12-20</td></tr>
+      <tr><td>Privacy</td><td>1</td><td>impeccable</td><td>1: the faces self-hosted</td><td>0</td><td>0</td></tr>
+      <tr><td>Width at 360</td><td>1</td><td>Claude</td><td>1: the composer row adapts</td><td>0</td><td>0</td></tr>
+      <tr><td>Document disagrees with code, dead class</td><td>6</td><td>Codex, two passes</td><td>2: stale mentions</td><td>4: history notes</td><td>0</td></tr>
+      <tr><td>Value past a token</td><td>2</td><td>Codex, impeccable</td><td>0</td><td>1: declared literals</td><td>1: R12-23</td></tr>
+      <tr><td>Head, navigation, composition, flow strip</td><td>4</td><td>impeccable, Claude</td><td>0</td><td>0</td><td>4: R12-21, R12-22, R12-24, R12-25</td></tr>
+      <tr><td>Usage rule</td><td>1</td><td>Claude</td><td>0</td><td>1: R5, the auth card is not raised</td><td>0</td></tr>
+      <tr><td>Documentation gaps</td><td>26</td><td>the agents</td><td colspan="3">to Stage 13, the first half of <code>onboarding-gaps.md</code></td></tr>
+      <tr><td>CSS in a screen, class outside the system, component without its five, import at the end, screen without a state, text past the file, screen without a registry line, link into wireframes, form, roadmap registry</td><td>0</td><td>Codex twice, Claude</td><td colspan="3">checked, empty</td></tr>
+    </tbody></table></div>
+    <p class="kit-note"><b>What the "who found it" column says.</b> Each instrument found what only it reads. impeccable found what a person with a screen reader or larger text meets; Claude found what needs the rendered product read as one, a plan that says two things on two pages; Codex kept the source honest; the agents' questions are the largest set, 26 gaps in the documentation found by readers that had nothing else to go on.</p>
+    </section>
+
     <footer class="kit-foot">
       <span>Design system &middot; overview</span>
       <a href="overview.html">The whole system</a>

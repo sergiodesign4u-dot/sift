@@ -1714,4 +1714,78 @@ spliced them, checked every page and owns the result.
 | Q-46, the strip on 6.3 generating | Kept | One strip through the brief flow; generating is a step of it | Dropping it to match the grey |
 | Q-49, the 7.0 plan line | "Growth plan. 3,750 feedback items this month, 2 of 3 sources. Review usage and seats.", in `microcopy.md` section 7; 7.0 into 1b and rebuilt by a new agent under the contract | The grey line contradicted the canonical plan of 7.1, and 5,000 had no source; the new line uses only 7.1's own strings | Editing the page by hand; leaving the contradiction to the handoff |
 
-Then Step 7.
+### Step 7: the critique and the close (2026-12-15)
+
+Four sets apart, then one table (`design/kit/docs/critique.md`, "Stage 12"): Codex read-only on 13
+classes, Claude in the browser over 40 pages, `/impeccable audit` (16 of 20), the agents' 50
+questions. 16 defects, 6 withdrawn on verification. The owner took every recommendation ("as you
+recommend", then "yes" on the four that were the owner's call).
+
+| Decision | Why | Rejected |
+|---|---|---|
+| D1: Growth on 0.0 reads "3 sources, 5 to 20 seats" | Seats: `research/docs/strategy.md:115` says 5 to 20, and the source wins. Sources: `strategy.md` gives paid plans "3+" and decides neither side; the canon of 7.0 and 7.1 ("up to 3", "2 of 3") and the 7.0 line the owner approved that morning (Q-49) stay, one card changes | Growth with all sources: three pages and an approved line change, for a limit no source states |
+| D2: the footer brand's minimum is `min(12.5rem, 100%)` | 400px at 200 percent text, wider than 360; at the default size it is 200px and nothing moves | Dropping the minimum: the wide footer's columns would crowd the brand |
+| D4: a link alone on its line is `a.link.link--action` | The plain link is a 15px target there; the text action already carries the 44px form, and `link.html` already said "standalone 44px". Written on the page first, applied by an agent from it | A new modifier for one line |
+| D5: a wait is announced by `role="status"` on the visible line that names it | The bars are silent and `aria-busy` only says "hold on"; the line exists, so no hidden text is invented | A visually hidden "Loading" string, a line with no owner in `microcopy.md` |
+| D6: a warning that answers the reader's action carries `role="status"` | The one exception to R12-4: heard where it is seen; a warning there from the first paint stays silent | `role="alert"` on it: an interruption for a hint |
+| D10: the typefaces are served from `design/system/fonts/` | The product promises EU residency and GDPR on day one; every screen called fonts.googleapis.com first. The latin files Google served, unchanged, with the OFL licences; the latin subset covers every character of the 40 pages (measured) | Keeping the link; a system font stack (a visual change the owner did not ask for). Not checked: whether redistributing Google's subset of IBM Plex Mono touches its Reserved Font Name; `[?]` for the handoff |
+| D14: the composer row adapts under a 33rem place | 6.2's low signal row gave its label one word a line at 360; the theme card already puts the confidence under the label; 500px measured, plus a rem, rounded up | Leaving "does not adapt": it held for the row's length, not for this row |
+| D3, D7, D8, D9, D11, D12, D13 to the backlog as R12-19 to R12-25 | Low, and none blocks a job | Fixing them in the close: each needs its own decision |
+| `.link--action` keeps its name on a link that travels | The form is the 44px target, not the meaning; `link.html` names it for both | Renaming the form at the close |
+
+**The questions, by row** (the summary by class is in `rollout.md` section 6). Classified by a
+subagent from sections 6 and 7 of `rollout.md`; the rows it was unsure of: Q-13, Q-20, Q-24, Q-30,
+Q-37, Q-40, Q-41.
+
+| Q | Class | Document that should have answered | Why |
+|---|---|---|---|
+| Q-1 | could not understand | inventory.md register | Agent stopped: panel and scope list had no system row; scope list marked one-off but never declared. |
+| Q-2 | could not understand | icons.html / iconslot.html | Grey draws an empty square, no rule for which glyph. |
+| Q-3 | could not understand | rollout.md contract 1b | Which state the page is was not stated. |
+| Q-4 | could not understand | sources.md (IA node 3.3) | Target of "Try again" not stated; took the grey's. |
+| Q-5 | could not understand | account-shell.html vs microcopy.md | Kit page and microcopy disagree on node numbers; owner decided later. |
+| Q-6 | could not understand | rollout.md 1b, shell.html | Current tab on an account page (no Account tab) not stated. |
+| Q-7 | could not understand | rollout.md contract 4 | Example said noindex,nofollow, row 1b said noindex,follow; contract lacked "not from the example". |
+| Q-8 | could not understand | rollout.md contract 3 (canonical data), microcopy.md | "(password)" vs the grey's masked value; unclear if literal. |
+| Q-9 | could not understand | link.html, account.md | Log out as link or button not stated. |
+| Q-10 | could not understand | account-shell.html | Section title div vs h2 in microcopy; settled later as R12-3. |
+| Q-11 | deliberate, withdrawn | provlist.html Limits; backlog B-02, B-14 | Value column dropped by the owner's recorded decision (backlog, closed 2026-12-02). |
+| Q-12 | deliberate, withdrawn | actionbar.html Limits; backlog B-16 | Mid-panel actionbar is recorded decision B-16. |
+| Q-13 | could not understand | section-note.html, button.html | Lone ghost button with no wrapper: no guidance (minor, accepted as is). |
+| Q-14 | deliberate, withdrawn | app-header.css (text-transform uppercase on .brand) | SIFT vs Sift: component sets capitals by CSS, decided; recorded in css and only noted in rollout at Q-43, not in microcopy.md A. |
+| Q-15 | not a documentation question | contract reading order | Same markup, no defect; agent's choice of source, docs answered. |
+| Q-16 | not a documentation question | microcopy.md | Stale text, known debt B-31 (later became real, Q-49). |
+| Q-17 | could not understand | inventory.md register | Register said phase strip on 3.3, grey has none; register row said more than the product. |
+| Q-18 | not a documentation question | panel.html Copy this | Docs answered, no defect. |
+| Q-19 | not a documentation question | the grey, button.html | Docs answered, no defect. |
+| Q-20 | could not understand | field.html (class marked [?]), field-label.html | No 44px forgot-password link form; first agent built anyway and ordered; 3 pages rebuilt. |
+| Q-21 | could not understand | architecture.md R1 | R1 silent on multi-step cards (two fills on 1.2). |
+| Q-22 | could not understand | auth-card.html Copy this | Divider/SSO after form vs inside in the grey; page should say why. |
+| Q-23 | not a documentation question | microcopy.md section 1 | Row answered (no link); no defect. |
+| Q-24 | could not understand | auth.md States | Error states: whether email value is kept; two agents read it two ways. |
+| Q-25 | could not understand | notice.html, field.html | role=alert and aria-invalid not covered; guessed, settled as R12-4. |
+| Q-26 | deliberate, withdrawn | app-header.css; microcopy.md B | Same as Q-14. |
+| Q-27 | could not understand | state.html, icons.html | Glyph required, no rule which; 8.2 stopped (no neutral glyph). |
+| Q-28 | could not understand | state.html, notice.html | Notice inside the state block: no zone for it. |
+| Q-29 | could not understand | shell.html, rollout.md 1b (plus a system bug) | Which main for a lone public state; only .appmain centred it. |
+| Q-30 | not a documentation question | rollout.md 1b (answered), grey, system.md | Grey and example differ, but 1b already answered. Unsure, see notes. |
+| Q-31 | not a documentation question | system.md (IA) | Stale text lines for 8.0 and 8.1; voice forbids the apology. |
+| Q-32 | not a documentation question | microcopy.md B (stale), footer.md | Stale B row, B-31 debt; IA and 1b already asked for the full footer. |
+| Q-33 | understood wrongly | legal-doc.html, breadcrumb.html | Three agents put the crumb in the column; wrong, caught at acceptance, rebuilt. |
+| Q-34 | not a documentation question | legal.md outlines | Stale section outlines; grey text is the source. |
+| Q-35 | could not understand | rollout.md 1b, legal-doc.html | Wide column stated only in a css comment. |
+| Q-36 | not a documentation question | microcopy.md 0 | Stale DIV-1 text, closed at Step 6 (B-31). |
+| Q-37 | could not understand | site-footer.html Copy this | Full form elided; agents copied a sibling or wrote from strings (same result by luck). |
+| Q-38 | not a documentation question | microcopy.md section 3 (stale, B-31) | Stale rows; also contract stop rule did not name stale sections. |
+| Q-39 | understood wrongly | shell.html | Agent copied .appframe from the public block; its self-check caught it. |
+| Q-40 | understood wrongly | legal-doc.html Copy this | Sample crumb contradicted Step 2 decision; stale sample copied. |
+| Q-41 | understood wrongly | account-shell.html | Kit put identity block on 7.2, grey has none; kit/page mismatch, corrected. |
+| Q-42 | not a documentation question | microcopy.md section 7 (stale, B-31) | "redacted" vs "scrubbed"; closed Step 6. |
+| Q-43 | not a documentation question | microcopy.md B (stale) | Stale footer and brand rows; closed Step 6. |
+| Q-44 | not a documentation question | home.md B and C | Step 6 reconcile found SEO copy differing; owner synced. |
+| Q-45 | not a documentation question | none recorded | Reconcile: 3.4 footer line; owner kept. |
+| Q-46 | not a documentation question | inventory.md, census.md | Reconcile: strip on 6.3 generating; owner kept. |
+| Q-47 | not a documentation question | button.html, decisions.md S5-2 | Reconcile: copy-done rows not drawable without script; handoff. |
+| Q-48 | not a documentation question | microcopy.md Legend | Reconcile: composed lines vs [UGC]; for handoff. |
+| Q-49 | not a documentation question | rollout.md 3, conventions.md | Reconcile: Free plan 5,000 in no source; owner replaced. |
+| Q-50 | not a documentation question | instrument (textcheck.js) | Instrument defect, not documentation. |

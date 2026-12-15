@@ -145,7 +145,7 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Pricing | Unlimited feedback volume | feature |
 | Pricing | Full synthesis with traceability | feature |
 | Pricing | 3 sources, 1 to 3 seats | feature |
-| Pricing | All sources, 5 to 15 seats | feature |
+| Pricing | 3 sources, 5 to 20 seats | feature (the owner, Stage 12 Step 7, D1, 2026-12-15: was "All sources, 5 to 15 seats"; the seats from `research/docs/strategy.md:115`, the sources to the canon of 7.0 and 7.1, "2 of 3") |
 | Pricing | Team collaboration | feature |
 | Pricing | Roadmap sync and usage analytics | feature |
 | Pricing | Unlimited seats | feature |

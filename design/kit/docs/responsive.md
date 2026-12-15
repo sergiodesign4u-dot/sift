@@ -98,6 +98,7 @@ account rail and the legal rail are added on top of a column).
 | theme card | `theme-card.css` | `@container (width < 29rem)` | the filtered list (2.0, round 4) | the confidence takes its own row under the body; the quote clamps to 2 lines | the label breaks in two under 435px; the label and quote get less room than the narrow form gives at 360 under 457px |
 | source row | `source-row.css` | `@container (width < 36rem)` | the grouped list (round 4) | the stats and the actions each take a full row; the buttons share theirs | the row wraps under 550px |
 | saved brief row | `brief-row.css` | `@container (width < 28rem)` | the grouped list (round 4) | the actions take their own row; the buttons share it | the title breaks in two under 430px |
+| composer row | `composer-row.css` | `@container (width < 33rem)` | the filtered list (Stage 12 Step 7, D14, the owner) | the confidence stands under the label and its meta; handle, rank and remove centre on the two lines | the low signal row of 6.2 breaks under 500px; switches at a 528px place (window 572), narrow at 527 |
 | screen head | `screen-head.css` | `@container (width < 26rem)` | the page column | the one action takes the full width; the meta row tightens | a detail title breaks in two under 395px |
 | toolbar | `toolbar.css` | `@container (width < 39rem)` | the filtered list on 2.0 (round 4) | one compact Filter button replaces the full row; only 2.0 wears this pair (`.toolbar-full`, `.toolbar-compact`): 4.0, 4.1, 6.1 and 6.2 wear `.toolbar-row`, which wraps and never compacts | the full row wraps under 600px |
 | action bar | `actionbar.css` | `@container (width < 29rem)` | the page column | the note takes its own line; the buttons share the next | the note breaks in two under 450px |
@@ -197,7 +198,7 @@ line down; every other screen 0.
 | phase strip | fluid, already | none: it wraps |
 | legal TOC | fluid, already | none: it wraps; the sticky rail of 9.x (B-27) came with the legal document in round 3 |
 | tier card, step card | through their placer | none here: the marketing grid places them (marketing shell, done in round 3) |
-| provenance list, composer row, account row, form field, skeleton card | does not adapt | reasons in the inventory's Width column |
+| provenance list, account row, form field, skeleton card | does not adapt | reasons in the inventory's Width column |
 
 **Two measures kept, withdrawn on verification.** The census asked whether the nine `ch` measures
 are one question. The theme quote (78ch) and the screen head's sub (70ch) were moved onto
@@ -509,7 +510,7 @@ Corpus: `inventory.md` and the 51 files. The category is the widest among the sc
 | molecule | source row | 3.0, 3.5 | grid | **point to container** |
 | molecule | source card | 3.0, 3.4, 3.5 | grid | **fluid**: auto-fill, the minimum goes to `--grid-col-min` |
 | molecule | saved brief row | 6.0 | air | **point to container** |
-| molecule | composer row | 6.1, 6.2 | grid | does not adapt: one line with a handle and a remove, fits at 360 |
+| molecule | composer row | 6.1, 6.2 | grid | **point to container** (Stage 12 Step 7, D14): until then "does not adapt", which held for the length of a row but not for 6.2's low signal row at 360 |
 | molecule | account row | 7.1, 7.2 | grid | does not adapt |
 | molecule | form field | 1.0, 3.2, 6.1 | grid | does not adapt: the form gives the width |
 | molecule | notice band | 7 screens | air | **container**: it has no measure today, and gives the longest lines (122 at 1440) |

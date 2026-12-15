@@ -2,7 +2,7 @@
    Reads: --text-primary, --text-secondary, --size-target, --dur-fast, --ease-standard
    Page:  design/kit/link.html
    Stands on: 8 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
-          with its expired state, 2.0, 7.2. 7 .link, 2 .link--action. The unclassed anchors styled
+          with its expired state, 2.0, 7.2. 7 .link, 4 .link--action (2 of them on .link, Step 7). The unclassed anchors styled
           by their containers are counted in design/kit/docs/census.md.
 
    THE FAMILY THE PRODUCT DID NOT HAVE. The Stage 07 census counted 88 unclassed anchors across 18
@@ -20,6 +20,9 @@
    THE MUTED FORM, REMOVED (Stage 12 Step 5, census list 3, the owner). .link--muted was worn by
    no page of the product: the footers, the legal contents and the breadcrumb draw secondary ink
    through their own rules. Its rule, its hover and its place in the transition list went with it.
+   ALONE ON ITS LINE (Stage 12 Step 7, the critique, D4). A destination link outside any sentence
+   is a control and owes the 44px target; it wears .link--action, the form that carries it. No new
+   rule: the form was always "standalone 44px" on its page, now said for a link that travels.
    No em dash anywhere in this file.
 */
 

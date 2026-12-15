@@ -31,6 +31,10 @@
    footer's own size, 28px top padding, 24px and 48px gaps, 12.5rem the brand's minimum width,
    30ch the tag's measure, 1.55 the tag's line, 0.08em the column heading's tracking; under the
    threshold 24px top, 28px bottom, 20px and 24px gaps, 28px between the columns.
+   THE BRAND'S MINIMUM NEVER PASSES THE FOOTER (Stage 12 Step 7, the critique, D2). 12.5rem is
+   200px at the reader's default size and 400px at 200 percent, wider than a 360 screen: the
+   footer of 0.0 and 9.x ran 72px past it. min(12.5rem, 100%) keeps the 200px everywhere it fits,
+   so 360 at the default size moves by 0 px, and gives way only where it would not.
    BEHAVIOUR AT WIDTH: container. Threshold 34rem on the frame (.app, declared by the screen
    shell): below it the full form's gaps tighten. The wide footer puts its columns beside the
    brand down to a 520px frame (measured at Stage 10), plus a rem. The compact form wraps.
@@ -48,7 +52,7 @@
 
 /* ---------- full form ---------- */
 .site-footer { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; padding: 1.75rem var(--gutter-page) var(--space-12); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); color: var(--text-secondary); font-family: var(--font-ui); font-size: 0.8125rem; }
-.site-footer-brand { display: flex; flex-direction: column; gap: var(--space-4); min-width: 12.5rem; flex: 1; }
+.site-footer-brand { display: flex; flex-direction: column; gap: var(--space-4); min-width: min(12.5rem, 100%); flex: 1; }
 .site-footer-tag { font-size: var(--type-xs); color: var(--text-secondary); max-width: 30ch; line-height: 1.55; }
 .site-footer-cols { display: flex; gap: 3rem; flex-wrap: wrap; }
 .site-footer-col { display: flex; flex-direction: column; }
