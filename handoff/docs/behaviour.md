@@ -1,0 +1,216 @@
+# Behaviour - Sift handoff
+
+*Stage 13, Step 2. What the static screens do not show: when each state appears, what counts as
+valid, what an empty list shows, where success leads. Everything else is read through the link.
+Its visible place: `handoff/handoff.html`, section "Behaviour" (Step 5).*
+
+*Internal document, English. No em dash anywhere in this file.*
+
+## How to read this file
+
+- **The source of the spec is the colour product, `design/*.html`.** A row names one of four
+  sources, and a row with none is not written here but goes to "Not decided" at the end:
+  **screen** (the state exists in the markup of the named file), **flow** (the transition exists in
+  `ia/docs/flows.md`), **node** (a requirement of `ia/docs/pages/<node>.md`), **grey, screen in the
+  backlog** (only for a step whose screen was never built in colour).
+- **The spec links, it does not copy.** A string is a key into `voice/docs/microcopy.md`, written
+  `mc §<section> <screen> · <zone>` (for example `mc §3 CSV (3.2) · Notice` is the row whose first
+  two cells are "CSV (3.2)" and "Notice" in section 3). A look is a component and its variant, with
+  its page in `design/kit/`. A number is the name of a token.
+- **The package boundary.** This is a clickable prototype: no data, no API, no router, no script
+  beyond the theme switch and the panel. A state is a file of its own, and a transition is a link
+  between two files. Where the product would decide at run time (a request returns, a timer ends),
+  the spec names the decision and the file of each outcome; the prototype shows each outcome as a
+  page and links them the way the person would travel.
+
+## Flow 1: Bring the signal in (first-run activation)
+
+`ia/docs/flows.md`, Flow 1. From an empty workspace to a first synthesis on the PM's own data. Two
+branches, CSV and Intercom, meet at the same loading and the same success.
+
+### Steps
+
+| # | Screen, action, screen | Source |
+|---|---|---|
+| 1.1 | First run: 2.1 Synthesis empty (`synthesis-empty.html`), the one action "Connect a source" (button, primary; `mc §2 Empty (2.1) · State`) leads to 3.4 | screen `synthesis-empty.html`; flow (Start, Sources) |
+| 1.2 | 3.4 Sources, none connected (`sources-empty.html`): the CSV card carries the one primary action "Import a file" and leads to 3.2; the Intercom card's "Connect" is a ghost button and leads to 3.3 | screen `sources-empty.html`; node `sources.md` States, 3.4 (the primary on the CSV card) |
+| 1.3a | CSV branch: 3.2 (`connect-csv.html`), upload, map columns, review; "Import N items" (button, primary; `mc §3 CSV (3.2) · Action bar`) leads to 2.2 | screen `connect-csv.html`; flow (Upload, Map, Ingesting) |
+| 1.3b | Intercom branch: 3.3 (`connect-intercom.html`), authorize in Intercom's own window; on success the flow goes to 2.2 | flow (OAuth, Auth, Ingesting); node `sources.md` 3.3 |
+| 1.4 | 2.2 Synthesizing (`synthesis-loading.html`): ingest, scrub and cluster, rank | screen `synthesis-loading.html`; flow (Ingesting) |
+| 1.5 | Usable feedback found: 2.0 Synthesis, populated (`synthesis.html`). The job is closed | flow (Enough yes, Synth); screen `synthesis.html` |
+| 1.6 | Back: "Back to sources" (button, ghost) on 3.2 and 3.3 returns to 3.0 without importing | screen `connect-csv.html`, `connect-intercom.html` |
+
+### States on each step
+
+| Step | State | What the person sees and can do | Source |
+|---|---|---|---|
+| 2.1 | empty, first run | the scope line at zero (`mc §2 Empty (2.1) · Scope`), the three-step strip (component `phase-strip`, class `.steps`) naming where the person is, one state block (component `state`) with one exit | screen `synthesis-empty.html` |
+| 3.4 | empty, none connected | the same screen as the source list with the Connected group at 0: the explanation stands in the list (`mc §3 Empty (3.4) · State`), the available sources are already on screen, so the next action is never one navigation away | screen `sources-empty.html`; node `sources.md` States |
+| 3.4 | a source that cannot connect yet | Zendesk stands among the available sources with "Not connectable yet" and the CSV way round (`mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Card note`) | screen `sources-empty.html`; node `sources.md` block 4 |
+| 3.2 | file chosen | the file line names the file, its rows and columns (`mc §3 CSV (3.2) · File`); "Choose a different file" (button, ghost) replaces it | screen `connect-csv.html` |
+| 3.2 | mapping | one row per column of the file: its sample, a Sift field (component `input`, dense select), an Import switch (component `checkbox`). A contact column maps to "Contact (scrubbed)" | screen `connect-csv.html`; node `sources.md` 3.2 |
+| 3.2 | a column set to import with no field | a warning (component `notice`, warn; announced, `role="status"`) names the column and the two ways out (`mc §3 CSV (3.2) · Notice`); the action bar counts what still needs a field (`mc §3 CSV (3.2) · Action bar`) | screen `connect-csv.html` |
+| 3.2 | review | what will be imported: items, columns, which columns are off and what that means for contact data, what is scrubbed (`mc §3 CSV (3.2) · Review`) | screen `connect-csv.html` |
+| 3.2 | unmapped-column error | a recoverable error that loops back to the mapping | node `sources.md` 3.2; flow (MapErr, Upload). **No page in colour or grey:** backlog R12-26 |
+| 3.3 | authorize | what Sift will be allowed to do, as a list (`mc §3 Intercom (3.3) · Scopes`), before Intercom's window opens | screen `connect-intercom.html` |
+| 3.3 | auth failed | an error (component `notice`, error; announced, `role="alert"`) says nothing was connected and what to check (`mc §3 Intercom (3.3) · Notice`); "Try again" (button, primary) and "Back to sources" | screen `connect-intercom.html` (the page draws this state); flow (AuthErr, OAuth) |
+| 3.3 | sync loading | the first sync after authorization | node `sources.md` 3.3. **No page:** the prototype goes from 3.3 to 2.2; backlog R12-26 |
+| 2.2 | loading | the scope line names what is being read and says the person may leave (`mc §2 Loading (2.2) · Scope`, announced, `role="status"`); the strip marks the finished step and the two to come (`mc §2 Loading (2.2) · Steps`). No skeleton of themes stands under it | screen `synthesis-loading.html` |
+| after 2.2 | nothing usable found (0 items left after scrubbing, D-4) | empty: loosen the filters or add a source, back to Sources | flow (Enough no, Empty, Sources). **No page in colour or grey:** backlog R12-26 |
+| after 2.2 | no usable feedback anywhere | the one true dead end of the flow: nothing to synthesize yet | flow (NoData); node `sources.md` States ("lives in Flow 1, not on a screen") |
+| after 2.2 | the run fails | 2.3: the last complete synthesis stays readable and is linked; the failure is stated with what was not lost (`mc §2 Error (2.3) · Scope`, `· State`); "Try again" (button, primary) back to 2.2, "Go to Sources" (button, ghost) | screen `synthesis-error.html` |
+
+### Edge cases
+
+| Case | Behaviour | Source |
+|---|---|---|
+| The PM cannot get an admin to authorize Intercom before knowing the product works | CSV is the path that waits on no one, so the primary action stands on the CSV card, Intercom is secondary | node `sources.md` States, 3.4 (D3) |
+| A file carries contact columns | the column can be left out entirely (its Import off), and the review says no contact data is read; mapped, it is "Contact (scrubbed)" | screen `connect-csv.html`; `mc §3 Empty (3.4) · Card` |
+| Personal details inside the feedback text | removed before storage, said on the review and on every screen of the flow | screen `connect-csv.html` (`mc §3 CSV (3.2) · Review`); node `sources.md` Purpose |
+| The person leaves 2.2 before it finishes | allowed; the run carries on | screen `synthesis-loading.html` (`mc §2 Loading (2.2) · Scope`) |
+| A second source is added later | the themes recount | screen `sources-empty.html` (`mc §3 Empty (3.4) · State`) |
+| One failed run | not terminal: the previous synthesis stays readable and the run can be repeated from the same corpus | screen `synthesis-error.html` |
+
+### Validation
+
+| Form | Rule | Source |
+|---|---|---|
+| CSV mapping (3.2) | every column set to import needs a Sift field; a column without one raises the warning and is counted in the action bar | screen `connect-csv.html` |
+| CSV mapping (3.2) | every column control has a label (the select and the switch, each named after the column) | node `sources.md` SEO and accessibility; screen `connect-csv.html` (`mc §3 CSV (3.2) · Field labels`) |
+| CSV mapping (3.2) | "Import N items" is unavailable while the action bar counts a column that still needs a field; it becomes available at 0. The colour page draws the button enabled beside the count: backlog H13-4 | the owner, 2026-12-15 (decided D-1 below) |
+| CSV mapping (3.2) | an import is valid with "Feedback text" mapped; every other field is optional | the owner, 2026-12-15 (D-2) |
+| CSV file (3.2) | the accepted file type, size, row limit and encoding, and a file over the plan's monthly limit | `[?]` open for the build (D-3) |
+| Intercom (3.3) | access is confirmed by Intercom, not by a form in Sift | screen `connect-intercom.html`; flow (Auth) |
+
+## Flow 0: Main job, synthesis to a defensible call
+
+`ia/docs/flows.md`, Flow 0. The spine the other four flows hang from: it is described here by its
+steps and its decisions, and each stretch that another flow details points there instead of
+repeating it.
+
+### Steps
+
+| # | Screen, action, screen | Source |
+|---|---|---|
+| 0.1 | 2.0 Synthesis (`synthesis.html`): is a synthesis ready for this cycle? No (first run or stale): Flow 1. Yes: the ranked themes | flow (Open, Ready); screen `synthesis.html` |
+| 0.2 | The ranked list: theme cards (component `theme-card`) ranked by signal rank, each with `n=X` and, on thin evidence, the "low signal" badge (component `confidence`); the whole card opens 4.0 | screen `synthesis.html`; node `synthesis.md` Theme card, Behavior |
+| 0.3 | Filters (component `chip`, in the `toolbar`): source, recency, confidence, each with its count (`mc §2 Synthesis · Toolbar`); they narrow the ranking in place and the scope line restates itself (`mc §2 Synthesis · Scope`). The recency default is the last 30 days | screen `synthesis.html`; node `synthesis.md` Filter / sort control, Scope line (the owner, 2026-12-15) |
+| 0.4 | "Load 6 more themes" (button, bare; `mc §2 Synthesis · List foot`): the rest of the ranking under the same denominator | screen `synthesis.html`; node `synthesis.md` block 6 |
+| 0.5 | Spot-check a theme: 4.0, then 5.0. Detailed in Flow 2 | flow (Drill, Raw, Trust) |
+| 0.6 | Select themes (component `checkbox` on each card): the selection bar (component `selbar`) rises with the count and "Build brief" (`mc §2 Synthesis · Action bar`; "Set priority" leaves it, D-9); while it is up, the head action "Build brief" stands down, so one primary action is on screen | screen `synthesis.html` (CSS, no script); node `synthesis.md` block 7 |
+| 0.7 | Build and share the brief: 6.1, 6.3, 6.4. Detailed in Flow 4 | flow (Prioritize, Brief, Share, Shared) |
+| 0.8 | In the session: the call stands, or it is pushed back and defended live. Detailed in Flow 3 | flow (Session, Challenge, Defend) |
+
+### States and decisions
+
+| Step | State or decision | Behaviour | Source |
+|---|---|---|---|
+| 2.0 | populated | the scope line names themes, items in range, the corpus and the sources, and when it was synthesized | screen `synthesis.html` |
+| 2.0 | filtered to nothing | a recover-by-loosening message, not a dead end | node `synthesis.md` Filter / sort control, Behavior. **No page:** backlog R12-26 |
+| 2.0 | theme strong enough to trust? | thin themes carry "low signal" (n below 10, D-6) and are still shown and still selectable | flow (Strong, Thin); screen `synthesis.html`; the owner (D-6) |
+| 2.0 | one theme fails the spot-check | discard it and pick another: back to the ranked list | flow (Discard, Themes) |
+| 2.0 | the trail is systematically broken | the dead end of the whole product: the synthesis is not trusted, the PM falls back to reading by hand | flow (Dead) |
+| 2.0 | where a priority is kept | in the order of the themes in the brief, nowhere else; "Set priority" leaves the selection bar (backlog H13-6) | the owner, 2026-12-15 (D-9) |
+
+## Flow 2: Trust the synthesis (confidence and spot-check)
+
+`ia/docs/flows.md`, Flow 2. From a theme that catches attention to calibrated trust, without
+re-reading the raw data.
+
+### Steps
+
+| # | Screen, action, screen | Source |
+|---|---|---|
+| 2.1 | 4.0 Theme detail (`theme.html`): the label, `n=X`, the rank, the scope line with the count per source and first and latest feedback (`mc §4 Theme · Scope`), the summary with its citations (component `citation`) | screen `theme.html` |
+| 2.2 | Strong or low signal? Low: 4.1 (`theme-low-signal.html`), the badge and a notice that names the weakness (component `notice`; `mc §4 Low-signal (4.1) · Notice`); treat it as a lead, act on the trusted themes | screen `theme-low-signal.html`; flow (Conf, Low, Decide) |
+| 2.3 | The evidence list: snippets (component `snippet`) grouped by source, each opens 5.0; a source with no item keeps its group, at 0, so the gap is visible (`mc §4 Low-signal (4.1) · List note`) | screen `theme.html`, `theme-low-signal.html` |
+| 2.4 | 5.0 Evidence source (`evidence.html`): the raw item in context, its provenance (component `provlist`), "Copy quote" (button, primary) and "Back to theme" | screen `evidence.html` |
+| 2.5 | Do the quotes match the label? Yes: the theme is real, act on it. One theme off: back to 4.0, check another. Systematically broken: the dead end of Flow 0 | flow (Match, Verified, DiscardT, Broken) |
+
+### States, edge cases
+
+| Step | State | Behaviour | Source |
+|---|---|---|---|
+| 4.0 | loading | the scope line keeps the count and says the items are opening (`mc §4 Loading (4.0) · Scope`, announced); the groups stand with their counts and no items | screen `theme-loading.html` |
+| 4.0 | error | the count still holds, the items did not load; "treat the count as unverified until it opens"; "Try again" back to loading, "Back to Synthesis" (`mc §4 Error (4.0) · State`) | screen `theme-error.html` |
+| 4.0 | more items | "Load N more items" (button, bare; `mc §4 Theme · List foot`); on 4.1 all items are on screen and the list says so | screen `theme.html`, `theme-low-signal.html` |
+| 4.0 | under a recency window | 4.0 counts its items in the window it was opened from and names the window in its scope line; "first seen" stays a fact about the theme. The colour 4.0 does not name the window yet: backlog H13-5 | the owner, 2026-12-15 (D-8) |
+| 5.0 | copy | "Copy quote" copies the quote with its citation; the button reads "Quote copied", then returns, and the status region says it (`mc §5 Evidence · Action, done`, `· Status`). **Not drawn:** the prototype has no script | screen `evidence.html` (the status region exists); `mc §5` |
+| 5.1 | the raw item cannot be shown | scrubbed beyond display (GDPR): Sift says so rather than show a broken quote; the citation is flagged as unresolved and the theme stands on its other evidence; "Back to theme" | screen `evidence-redacted.html` |
+| 3.5 | a source unavailable | the citations to items already stored still open; what pauses is new feedback; the failed source carries its own status and "Try again" | screen `sources-sync-error.html` (`mc §3 Sync-error (3.5) · Notice`); flow (Avail, SrcErr) |
+
+## Flow 3: Defend live under challenge
+
+`ia/docs/flows.md`, Flow 3. In the room, the call is challenged by an anecdote. A live, in-room
+flow: no loading state (flow, States).
+
+| # | Step | Behaviour | Source |
+|---|---|---|---|
+| 3.1 | The brief is open, or Sift is at hand | pull the theme live: 6.4 (`shared-brief.html`) for anyone in the room, or 4.0 and 5.0 for the PM: `n=X` and the verbatim quotes on the spot | flow (HasBrief, Pull, Show); screen `shared-brief.html`, `theme.html`, `evidence.html` |
+| 3.2 | Evidence holds | the call stands; the job is closed | flow (Grounded) |
+| 3.3 | The challenge is a genuine new signal | it is noted for the next import (Flow 1); single-item capture in the meeting is fast-follow, not MVP, so there is no screen for it | flow (Capture, Reframe) and its note |
+| 3.4 | Neither the brief nor Sift at hand | the As-Is failure, kept in the flow on purpose: the defence against it is a brief made before the session (Flow 4) | flow (Scramble) |
+
+## Flow 4: Share the brief before the session
+
+`ia/docs/flows.md`, Flow 4. The PM builds and shares; the stakeholder reads with no login.
+
+### Steps
+
+| # | Screen, action, screen | Source |
+|---|---|---|
+| 4.1 | Into 6.1 from 2.0 ("Build brief" in the head or the selection bar), from 4.0 ("Add to brief"), or from 6.0 ("Build brief"; on 6.5 empty, "Build your first brief") | screen `synthesis.html`, `theme.html`, `briefs.html`, `briefs-empty.html` |
+| 4.2 | 6.1 Build (`build-brief.html`): the title with a draft marker; the ordered themes, the order IS the recommended priority (`mc §6 Build (6.1), Thin-warning (6.2) · Toolbar`); "Add themes", remove one (button, icon); "Why this order" in the PM's words, kept apart from the evidence (component `field`, textarea) | screen `build-brief.html`; node `briefs.md` 6.1 |
+| 4.3 | The action bar (component `selbar`, variant `static`): the count of themes and items behind them, "Save draft" (to 6.0), "Preview" (6.4 as the stakeholder will see it), "Generate share link" (button, primary) | screen `build-brief.html` (`mc §6 Build (6.1), Thin-warning (6.2) · Action bar`); node `briefs.md` 6.1 f |
+| 4.4 | Generating: 6.3 loading (`share-link-loading.html`), announced (`mc §6 Share-link loading · Dialog`); then 6.3 | screen `share-link-loading.html`; flow (Gen) |
+| 4.5 | 6.3 The link is live (`share-link.html`, component `dialog`): the link in a read-only field, "Copy", who made it and whether it was opened; "Disable link", "Done" (to 6.0), "See what they see" (button, primary, to 6.4) | screen `share-link.html` |
+| 4.6 | 6.4 Shared brief (`shared-brief.html`), public, no login, noindex: the priority list, the PM's rationale, each theme with its evidence and citations, the sources and the method | screen `shared-brief.html`; node `briefs.md` 6.4 |
+
+### States, edge cases
+
+| Step | State | Behaviour | Source |
+|---|---|---|---|
+| 6.0 | populated | two groups, Shared and Drafts; the row's one action is "Open" for a shared brief, "Continue" for a draft; an old link stays readable after the themes move on (`mc §6 Briefs (6.0) · Scope`) | screen `briefs.html`; node `briefs.md` |
+| 6.5 | empty | the count of themes to build from and the items the top three carry; one state block, "Build your first brief" | screen `briefs-empty.html` |
+| 6.2 | a thin theme in the brief | a notice names the theme, its position and its weakness; nothing is removed and the order stays the PM's; the theme keeps "low signal" in the shared brief; the action bar counts the thin themes | screen `build-brief-thin-warning.html` (`mc §6 Thin-warning (6.2) · Notice`); node `briefs.md` 6.2; flow (ThinWarn) |
+| 6.3 | copy the link | "Copy", then "Link copied" in the button and the status region (`mc §6 Share-link (6.3) · Dialog, done`). **Not drawn:** no script | `mc §6` (the row names it) |
+| 6.3 | disable the link | it stops working for everyone (`mc §6 Share-link (6.3) · Dialog`) | screen `share-link.html` |
+| 6.4 | the stakeholder never opens it | not a dead end: the PM defends live in the session, Flow 3 | flow (Fallback) |
+
+## Roll call of the flows
+
+`ia/docs/flows.md` holds 5 flows.
+
+| Flow | Verdict |
+|---|---|
+| Flow 0, Main job: synthesis to a defensible call | **described**, by its steps and decisions; its stretches point to Flows 1 to 4 |
+| Flow 1, Bring the signal in | **described** |
+| Flow 2, Trust the synthesis | **described** |
+| Flow 3, Defend live under challenge | **described**; two of its steps have no screen by the flow itself (in-room, fast-follow) |
+| Flow 4, Share the brief before the session | **described** |
+
+**Flows 5 = described 5 + deliberately not 0.**
+
+Screens outside the five flows, described by their node and not by a flow: 1.x Auth, 3.6 Manage,
+7.x Account, 8.x System, 9.x Legal, 0.0 Home. Their behaviour is their node's States section and
+their screen files; Step 2 covers the flows, as the pack asks.
+
+## Decided by the owner (2026-12-15), formerly "not decided"
+
+| # | Question | Decision | Where it shows |
+|---|---|---|---|
+| D-1 | Is "Import N items" blocked while a column set to import has no field? | Yes: unavailable while the count is above 0 | Flow 1, Validation; the colour 3.2 draws it enabled: backlog H13-4 |
+| D-2 | Which fields are required for an import? | "Feedback text" only | Flow 1, Validation |
+| D-3 | Accepted files; a file over the plan's monthly limit | `[?]`, open for the build | Flow 1, Validation |
+| D-4 | When does "nothing usable found" fire? | 0 items left after scrubbing | Flow 1, States |
+| D-5 | How the person learns that 2.2 finished, when they left | `[?]`, open: notifications (8.4 Toast) stay outside the product until after the handoff | Flow 1 |
+| D-6 | The threshold of "low signal" | n below 10, an MVP assumption read from the mock (badge on 6 and 4, none on 14); thresholds stay v2 (D2) | Flows 0 and 2 |
+| D-7 | The formula of "signal rank" | `[?]`, a product decision, not a design one | Flow 0 |
+| D-8 | 4.0 under the 30-day window | 4.0 inherits the window it was opened from and names it in its scope line; "first seen" stays a fact about the theme | Flow 2; the colour 4.0 does not name it yet: backlog H13-5 |
+| D-9 | What "Set priority" on the selection bar of 2.0 does, and where a priority is kept | The priority is kept in one place, the order of the themes in the brief (6.1); "Set priority" leaves the selection bar, so the bar carries one action, "Build brief" | Flow 0; the colour 2.0 still draws the button: backlog H13-6 |
+| D-10 | What the fields keep after a sign-in error (1.1) | The email stays in its field, the password is cleared | 1.x, outside the five flows; the colour 1.1 error and SSO error draw the email as a placeholder only, an empty field: backlog H13-7 |
+
+## Not decided
+
+None. Every row with no source was answered by the owner on 2026-12-15 (D-1 to D-10 above); the
+three answered `[?]` (D-3, D-5, D-7) are open for the build, not for this package.

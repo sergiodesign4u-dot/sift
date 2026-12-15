@@ -39,8 +39,8 @@ file is wrong.
   it with stdin closed (`codex exec ... < /dev/null`): open, it waits for input and looks busy.
 - **Verify before you fix.** Re-read the line in the file before editing it. A finding that does not
   hold stays in the log marked "withdrawn on verification", with the reason, so it does not come back.
-- **Language:** internal markdown and html are English; chat is Ukrainian. **No em dash in any output
-  file** (md or html): commas, periods, or a spaced hyphen. The check greps for the character itself,
+- **Language:** internal markdown and html are English; chat is Russian (the owner's global rule).
+  **No em dash in any output file** (md or html): commas, periods, or a spaced hyphen. The check greps for the character itself,
   so it does not appear in this file either.
 
 ## Where a thing is written
@@ -185,7 +185,7 @@ new on a screen with none of the five below is forbidden, and what the system la
   `_nav.js` entry and its `inventory.md` row, both with the level, and its `@import` in its level
   group of `index.css`, never at the end.
 - about a **composition**: `design/system/patterns/<name>.css` and its pattern page, only from three
-  grey screens, with no style of its own, imported after the components.
+  screens of the colour product (grey until Stage 12), with no style of its own, imported after the components.
 - about a **block on one screen**: `design/system/one-off.css`, no page; a second occurrence makes it
   a component.
 A new usage rule is a row in "Usage rules" with its source plus a "Limits" line on each page it

@@ -37,7 +37,7 @@ end.
 
 ---
 
-## A. Global chrome (rendered once from `_nav.js`, on every app screen)
+## A. Global chrome (static markup on every app screen; `design/_nav.js` renders only the prototype panel)
 
 Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 

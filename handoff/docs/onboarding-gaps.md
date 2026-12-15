@@ -1,0 +1,150 @@
+# Onboarding gaps - Sift handoff
+
+*Stage 13, Step 1 (2026-12-15). The order for the whole stage: what a reader with a clean context
+could not understand, or understood as something else, with the verdict of verification and the step
+of this stage that closes it. Not a report: a row with no closing step is raised to the owner. The
+column "closed by" fills in as the stage goes; Step 7 adds the gaps of the feature exam. This file is
+the critique log of the stage. Its visible place: `handoff/handoff.html`, section "Was unclear,
+now" (Step 5 builds the page, Step 8 fills the section).*
+
+*Internal document, English. No em dash anywhere in this file.*
+
+Verdicts: **truly absent** (the repository holds no answer), **exists, not where looked** (a route
+defect, Step 5), **exists, not seen** (a form defect, Step 5; a stand page this stage cannot edit
+goes to the backlog), **deliberate, not written** (a conscious decision nobody wrote down: it goes to
+`docs/decisions.md` or a `CLAUDE.md`), **understood wrongly** (the reader drew a confident wrong
+conclusion: the dearest class).
+
+## 1. The rollout readers (Stage 12), entered first
+
+27 page agents read the documentation of Stages 08 to 11 for the first time at Stage 12 and wrote
+down what they had to ask. Source: `design/kit/docs/rollout.md` section 6, by class in "The questions
+by class". Most were answered during the rollout; the four left open are marked.
+
+| # | Question | Where it looked | Who found | Verdict | Step | Closed by |
+|---|---|---|---|---|---|---|
+| Q-1 | STOP. `.src-panel`, `.src-scopes`, `.src-scope-ic` are not in the system; the page was not written | `inventory.md` lists the scope list as a one-off (line 165) that was never declared; the ... | rollout (1, 3.3) | truly absent (then) | closed at Stage 12 | The owner, Step 3: the component `panel` (A-11) and the one-off scope list (A-12); a NEW agent built the page on them |
+| Q-2 | The scope mark: the grey draws an empty square; which glyph | `icons.html`, `iconslot.html` | rollout (1, 3.3) | truly absent (then) | closed at Stage 12 | The owner, Step 3: `i-check` from the sprite, secondary ink (A-12) |
+| Q-3 | Which state is the page: the grey draws only auth-failed | `rollout.md` 1b | rollout (1, 3.3) | truly absent (then) | closed at Stage 12 | The grey's state; 1b now says so |
+| Q-4 | "Try again" leads to `synthesis-loading.html` (the grey's target) | `sources.md`, the 3.3 flow | rollout (1, 3.3) | truly absent (then) | closed at Stage 12 | As the grey |
+| Q-5 | The node numbers 7.1 to 7.3 before the account nav items: the grey and `microcopy.md:360` draw them, the kit page and the colour 7.0 and 7.2 do not | `account-shell.html`, `microcopy.md` | rollout (1, 7.1 and 7.3) | truly absent (then) | closed at Stage 12 | The owner, Step 3: no numbers; the microcopy row now says so (A-13) |
+| Q-6 | Which tab is current on an account page: the header has no Account tab | `rollout.md` 1b, `shell.html` | rollout (1, 7.1 and 7.3) | truly absent (then) | closed at Stage 12 | 1b and the shell line of the contract now say it |
+| Q-7 | robots: the example says `noindex, nofollow`, row 1b says `noindex, follow` | `rollout.md` 4 | rollout (1, 3.6, 7.1 and 7.3) | truly absent (then) | closed at Stage 12 | 1b, as the contract said; the contract now says "not from the example" |
+| Q-8 | The password field: the grey's `value="northwind-2026"` against "(password)" in `microcopy.md` | `rollout.md` 3, `microcopy.md` | rollout (1, 7.3) | truly absent (then) | closed at Stage 12 | Kept the grey's masked value; "(password)" names the masked field, not a string |
+| Q-9 | Log out is a link that ends a session: a link or a button | `link.html`, `account.md` | rollout (1, 7.3) | truly absent (then) | closed at Stage 12 | The grey's link to 0.0 ("Log out (to 0.0)") |
+| Q-10 | The account section titles are a `div` (`.acct-section-t`), `microcopy.md` types them `h2` | `account-shell.html` | rollout (1, 7.1) | truly absent (then) | closed at Stage 12 | As the kit and 7.2; the heading structure of the account panel goes to Step 5 as a system question |
+| Q-11 | `.provlist` reads label then value and drops the grey's right-aligned value column | `provlist.html`, Limits | rollout (1, 7.1) | deliberate, not written (then) | closed at Stage 12 | The owner's B-02 and B-14, as decided |
+| Q-12 | `.actionbar` mid-panel: it closes the Seats block | `actionbar.html`, Limits | rollout (1, 7.1) | deliberate, not written (then) | closed at Stage 12 | As B-16 |
+| Q-13 | A lone ghost button under a section note, with no wrapper | `section-note.html`, `button.html` | rollout (1, 3.6) | truly absent (then) | closed at Stage 12 | Accepted; the spacing measured as the system gives it |
+| Q-14 | The brand: "SIFT" in `microcopy.md` A, "Sift" in the shell markup | `microcopy.md` A | rollout (1, 3.6) | deliberate, not written (then) | closed at Stage 12 | The component sets the word in capitals; the screen shows SIFT, no difference |
+| Q-15 | Breadcrumb markup taken from the sample screens rather than `breadcrumb.html` | the contract's reading order | rollout (1, 3.6) | not a documentation question | closed at Stage 12 | The same markup; no defect |
+| Q-16 | `microcopy.md:354` (the 7.0 card) reads "Free plan. 3,750 of 5,000", against the canonical Growth plan | `microcopy.md` | rollout (1, 7.1) | not a documentation question | closed at Stage 12 | The Voice Step 1 snapshot rows of the colour pages; Step 6 (B-31 remainder) Still open at Step 6: the reconcile found the same ... |
+| Q-17 | No phase strip: `blocks.md` Type 4 names a step indicator, the grey draws none | `sources.md`, the grey | rollout (1, 3.3 (second agent)) | truly absent (then) | closed at Stage 12 | As the grey. The register in `inventory.md` lists the phase strip on 3.3, and the grey 3.3 carries no `.steps`: a register row ... |
+| Q-18 | The order inside the panel: note, scope list, button | `panel.html` "Copy this", the one-off comment | rollout (1, 3.3 (second agent)) | not a documentation question | closed at Stage 12 | Answered by the documents; no defect |
+| Q-19 | "Try again" as a link (`a.btn`), not a button | the grey, `button.html` | rollout (1, 3.3 (second agent)) | not a documentation question | closed at Stage 12 | As the grey: it leads to a page |
+| Q-20 | ORDER. "Forgot password" has no 44px target: `.link` as `field.html` shows it gives 21px; the grey's `wf-auth-forgot` is 44 (`_wf.css:555`). It did ... | `field.html` (marks the class `[?]`), `field-label.html` (shows `.link--muted`), ... | rollout (2, 1.0 Auth) | truly absent (then) | closed at Stage 12 | The owner, Step 4: a part of the field label, `.field-label-link` (A-14; backlog R12-6 closed). A NEW agent rebuilt 1.1, 1.1 ... |
+| Q-21 | Two filled buttons on the reset page (step 1 and step 3): R1 says one per screen, and its source column names "1.0 reset draws three steps with one ... | `architecture.md` R1 | rollout (2, 1.2) | truly absent (then) | closed at Stage 12 | The owner, Step 4: R1 counts per step card on 1.2, as it counts per section on 0.0; written into R1 (`architecture.md`, ... |
+| Q-22 | The divider and the SSO button stand after the `<form>` in `auth-card.html`, inside it in the grey; tied back with `form=` and `formaction` | `auth-card.html` "Copy this" | rollout (2, 1.1 and 1.0) | truly absent (then) | backlog (a kit page; this stage does not edit stands) | backlog H13-3 (Step 1) |
+| Q-23 | "reset your password" in the mismatch line is plain text, not a link | `microcopy.md` section 1 | rollout (2, 1.1 error) | not a documentation question | closed at Stage 12 | As the row: it gives no link |
+| Q-24 | The email field keeps `alex@northwind.io` as a value on the error states, so the form reads as a retry; the grey draws no value | `auth.md` States | rollout (2, 1.1 error and SSO error) | truly absent (then) | 2 | `behaviour.md` D-10: the email stays, the password is cleared; the colour pages draw the email empty since Stage 12, backlog H13-7 |
+| Q-25 | Added `role="alert"` on the two notices and `aria-invalid` on the mismatched field: `notice.html` and `field.html` say nothing | `notice.html`, `field.html` | rollout (2, the three states) | truly absent (then) | closed at Stage 12 | Left on the pages; now two notices of eight carry a role. Settled with R12-4 at Step 5 |
+| Q-26 | The brand: "SIFT" in `microcopy.md` B, "Sift" in the shell markup | `microcopy.md` B | rollout (2, all six) | deliberate, not written (then) | closed at Stage 12 | As Q-14 |
+| Q-27 | The state block requires a glyph; the grey draws an empty circle on all three. 8.0 and 8.1 took `i-alert` (as 2.3); 8.2 stopped: `i-alert` paints a ... | `state.html` (icon zone "required", no rule for which), `icons.html` | rollout (3, 8.0 and 8.1; STOP on 8.2) | truly absent (then) | closed at Stage 12 | The owner, Step 4 ("as you recommend"): `i-alert` stays on 8.0 and 8.1; `i-clock` enters the sprite for 8.2 (A-15), and ... |
+| Q-28 | The grey puts the notice "This is planned downtime..." inside the state block, between the explanation and the button; `state.html` names four zones ... | `state.html`, `notice.html` Limits | rollout (3, 8.2 (with the STOP)) | truly absent (then) | closed at Stage 12 | The owner, Step 4: allowed, as the optional note zone of the centred block, 8.2 only, no css (A-16); written as a zone on ... |
+| Q-29 | Which main stands under the public bar for a lone state, `.appmain` or `.public-main`: only `.appmain` centred its only-child state | `shell.html`, `rollout.md` 1b | rollout (3, 8.2 and 8.1) | truly absent (then) | closed at Stage 12 | `.public-main`, as 8.1 built it; the screen shell now centres a lone state in either main (fixed in the system at the gate) |
+| Q-30 | robots `noindex` in the 1b row against `noindex, nofollow` in the grey and the example | `rollout.md` 1b, `system.md` | rollout (3, 8.0 to 8.2) | not a documentation question | closed at Stage 12 | 1b, which is what `system.md` asks |
+| Q-31 | `system.md` names a search or four quick links on 8.0, an apology and a status link on 8.1; the grey and `microcopy.md` give two exits and no apology | `system.md` | rollout (3, 8.0 and 8.1) | not a documentation question | closed at Stage 12 | As the grey and `microcopy.md`; the voice forbids the apology. The `system.md` lines are stale |
+| Q-32 | The footer: `microcopy.md` B keeps the grey one-liner ("Sift · Privacy · Terms · Security and GDPR · Home"), IA and 1b ask for the full site footer, ... | `microcopy.md` B, `footer.md` | rollout (3, 9.0 to 9.2) | not a documentation question | closed at Stage 12 | The full form with the 0.0 strings; Home stays in the related line. The B row is stale, Step 6 |
+| Q-33 | Where the breadcrumb stands on 9.x. All three agents put it inside the column; the crumb is a frame band with its own gutter, so in a column its text ... | `legal-doc.html` ("placed by the screen"), `breadcrumb.html` | rollout (3, 9.0 to 9.2 (not asked: found at acceptance)) | understood wrongly | closed at Stage 12 | The owner, Step 4: in the frame, between `.public-bar` and `.public-main`, never in a column; written on `breadcrumb.html` ... |
+| Q-34 | The IA section outlines (`legal.md`: "Plans and billing", "Sub-processors") differ from the grey text, which the pages carry verbatim | `legal.md` | rollout (3, 9.1 and 9.2) | not a documentation question | closed at Stage 12 | The grey, as block C says; the outline lines are stale |
+| Q-35 | The wide column `.public-main--wide` is stated only in a `legal-doc.css` comment, nowhere in the contract | `legal-doc.html`, `rollout.md` 1b | rollout (3, 9.0 to 9.2) | truly absent (then) | closed at Stage 12 | As `legal-doc.css`; the three agents agreed |
+| Q-36 | The 0.0 footer legal row in `microcopy.md` reads "signal from CSV and Intercom" (DIV-1) against "feedback" on the kit and on 0.0 | `microcopy.md` 0 | rollout (3, 9.2) | not a documentation question | closed at Stage 12 | As the kit and 0.0; the row is stale, Step 6 Closed at Step 6: section 0 reads "feedback". |
+| Q-37 | Where to copy the full site footer from: `site-footer.html` "Copy this" shows the full form elided and without its Product column, so one agent ... | `site-footer.html` (Copy this) | rollout (3, 9.0 and 9.2 (second round)) | truly absent (then) | closed at Stage 12 | The markup came out the same on all three (one hash), by luck of the siblings; the kit page should write the full form out. ... |
+| Q-38 | `microcopy.md` section 3 still holds the Step 1 edition of the 3.5 rows (h1 "Intercom sync failed", "Retry sync"); the grey has h1 "Sources", "Try ... | `microcopy.md` section 3 head; contract section 4 | rollout (Step 5 rebuild, 3.5) | not a documentation question | closed at Stage 12 | The grey, which the Stage 07 page already carried: the rebuilt 3.5 has the same text, word for word, but for the card it dropped. ... |
+| Q-39 | The public block of `shell.html` stands in `.appframe`; the agent copied it, and its own self-check caught the class | `shell.html` | rollout (Step 5 rebuild, 9.1) | understood wrongly | closed at Stage 12 | `.app`, as every product page; `shell.html` now says in both block comments that `.appframe` is the stand's exhibit frame |
+| Q-40 | `legal-doc.html` "Copy this" showed the crumb as Home › Legal › page, against the Step 2 decision (Home › page) | `legal-doc.html` | rollout (Step 5 rebuild, 9.1) | understood wrongly | closed at Stage 12 | Home › page; the sample corrected |
+| Q-41 | `account-shell.html` put the identity block on 7.0 and 7.2; the grey 7.2 draws none | `account-shell.html` | rollout (Step 5 rebuild, 7.2) | understood wrongly | closed at Stage 12 | As the grey: 7.0 only. The Stage 07 7.2 carried one; the kit page, the css header and the register recounted |
+| Q-42 | `microcopy.md` 7.2 reads "redacted on ingest", the grey "scrubbed on ingest" | `microcopy.md` section 7 head | rollout (Step 5 rebuild, 7.2) | not a documentation question | closed at Stage 12 | The grey, as the screen already said; a known debt (B-31), Step 6 Closed at Step 6: section 7 reads "scrubbed on ingest". |
+| Q-43 | `microcopy.md` B still lists the grey one-line legal footer and a "SIFT" bar brand in capitals; the kit draws the full footer and "Sift" | `microcopy.md` B | rollout (Step 5 rebuild, 9.0 to 9.2) | not a documentation question | closed at Stage 12 | As the kit (Q-32); B is brought up at Step 6 Closed at Step 6: section B as the kit: the full site footer, "Sift". |
+| Q-44 | The SEO copy on 0.0 (grey and colour alike) differs from `home.md` blocks B and C: the problem H2 and paragraph ("The evidence is there. It just ... | `ia/docs/pages/home.md` B and C | rollout (Step 6 reconcile, 0.0) | not a documentation question | closed at Stage 12 | The owner, 2026-12-15, as recommended: `home.md` blocks B and C and `ia/home.html` (the SEO block and the mockup's headings) ... |
+| Q-45 | The colour 3.4 footer reads "Sift workspace · no sources connected yet, PII scrubbed by default"; the grey 3.4 carries the section A footer ... | none recorded | rollout (Step 6 reconcile, 3.4) | not a documentation question | closed at Stage 12 | The row takes the page and names it as the 3.4 form of the A footer. The owner, 2026-12-15: keep; the grey line is false on a ... |
+| Q-46 | The colour `share-link-loading.html` draws the phase strip, the grey does not | `inventory.md` and `census.md` list the strip on 6.3 "with its generating state", with no ... | rollout (Step 6 reconcile, 6.3 generating) | not a documentation question | closed at Stage 12 | The row takes the page. The owner, 2026-12-15: keep; one strip through the flow, and the generating state is a step of it |
+| Q-47 | "Quote copied", "Quote copied with its citation", "Link copied": rows for the done form of a copy action the prototype cannot draw (no script) | `button.html` (the done form), `decisions.md` S5-2 | rollout (Step 6 reconcile, 5.0 and 6.3) | not a documentation question | 2 | `behaviour.md` Flow 2 (5.0 copy) and Flow 4 (6.3 copy): the done form is specified from the microcopy rows and marked "not drawn: no script" |
+| Q-48 | Where user content ends: a row meta composed of fixed words and data ("3 themes · 89 feedback items behind them · shared 2 days ago by Alex Rivera · ... | `microcopy.md` Legend (`[UGC]`) | rollout (Step 6 reconcile, 6.0 and 6.4) | not a documentation question | 3 | `map.md`, How to read: the fixed words of a composed line are the row's and voice governs them; the data inside is `[UGC]` (the Legend of `microcopy.md`) |
+| Q-49 | The 7.0 card "Free plan. 3,750 of 5,000 items used this month. Review usage and upgrade." stands on the grey and the colour 7.0; the canonical plan ... | `rollout.md` 3, `conventions.md` | rollout (Step 6 reconcile, 7.0) | not a documentation question | closed at Stage 12 | The owner, 2026-12-15, as recommended: "Growth plan. 3,750 feedback items this month, 2 of 3 sources. Review usage and seats.", ... |
+| Q-50 | `textcheck.js` read only leaf elements, so the text of a bare `div` or `footer` (state bodies, notices, footers on 3.2, 3.4, 3.5, 6.0, 6.5, 7.0) was ... | the instrument | rollout (Step 6 reconcile, all) | not a documentation question | closed at Stage 12 | Fixed in the instrument: every text node, the sections only, a label and its value set inline pass when each part is found. ... |
+
+## 2. The Step 1 reader (a clean-context subagent, 2026-12-15)
+
+**The run.** A general-purpose subagent with no chat, given the repository, `AGENTS.md` and
+`CLAUDE.md`. Forbidden by path: `wireframes/docs/critique.md`; `design/kit/docs/critique.md`,
+`tokens-audit.md`, `census.md`, `rollout.md`; `research/docs/quality-check.md`;
+`design/kit/pixel-proof.html`; the critique, before-after and rollout sections of
+`design/overview.html` (lines 63 to 240); the before-after section of `wireframes/overview.html`
+(128 to 195); the critique section of `design/concept/concept.html` (469 to 506); the quality-check
+section of `research/research.html` (1823 to 1940); `handoff/`; anything outside the repository; git
+history. It was told to read from disk and to treat anything already in its context as a stale
+snapshot.
+
+**The reading journal, checked three ways.** (1) Against the forbidden paths: no forbidden file was
+read. One `wc -l` over `wireframes/docs/*.md` counted the lines of `critique.md` (114) without
+opening its content; the agent reported it itself. Not an answer leak, the run stands. (2) Every
+"where it looked" names a file in the journal: yes, all 12 rows. (3) Terms that exist only outside
+the repository: one, row U-21, "the chat is Russian (global rules)": it comes from the owner's
+global instructions, which load into every agent automatically and cannot be forbidden by path. It
+carries no answer to the audit questions; it is itself a finding (U-21). The journal: 38 entries,
+from `README.md` and `CLAUDE.md` through `architecture.md`, `tokens.css`, `design/_nav.js`,
+`synthesis.html`, `microcopy.md`, `backlog.md`, the IA nodes and the system css.
+
+**Idle control.** The first list has 12 rows: the run was not formal.
+
+### 2a. Could not understand
+
+| # | Question | Where it looked | Who found | Verdict | Step | Closed by |
+|---|---|---|---|---|---|---|
+| N-1 | A step-by-step "how to add a screen" | `README.md`, `CLAUDE.md`, `architecture.md` (Contributing), `why.html#grow`, `design/_nav.js`, `gate.sh`; `CLAUDE.md:145` points at `rollout.md` section 4, forbidden in the run | Step 1 reader | **exists, not where looked**: the procedure is the Stage 12 subagent contract, `rollout.md` section 4, inside a stage log, in the language the agents received it; no reader takes a stage log for a how-to | 7 (`one-shot.md`), 5 (route) | Step 5: the route on `handoff/handoff.html` and README name where a screen starts (`ia/`, then `design/`); the procedure itself is Step 7 |
+| N-2 | `onboarding-gaps.md` named in `README.md:28` does not exist | `find`, `README.md`, `docs/decisions.md` | Step 1 reader | **truly absent**: it is this file | 1 | this file |
+| N-3 | What "Set priority", "Load 6 more themes" and the filters do; where a priority is kept; what a click does | `sitemap.md` (E5, line 50 `[?]`), `synthesis.md`, `backlog.md` A11-1, A11-2, A11-9 | Step 1 reader | **truly absent** | 2 (`behaviour.md`) | `behaviour.md` Flow 0, steps 0.3, 0.4 and 0.6 (the filters, Load more, the selection bar); a priority is kept only in the brief's order, "Set priority" leaves 2.0 (D-9, backlog H13-6) |
+| N-4 | Stack, backend, data model, API, how it is built and run | `README.md`, `AGENTS.md:8-11`, `CLAUDE.md`, `sitemap.md` E1 to E7 | Step 1 reader | **truly absent**: the boundary of the package (a clickable prototype, no data, no API, no router, states as files) is written nowhere whole | 5 (section "Package boundary") | Step 5: `handoff/handoff.html#boundary` and README "How to run it": a clickable product, no data, no API, no router, states as files |
+| N-5 | The threshold for the "low signal" badge (the mock shows it on n=6 and n=4, not on n=14) | `strategy.md:228`, `synthesis.md:103`, `CLAUDE.md` D2 | Step 1 reader | **truly absent**: D2 fixes the badge for MVP and puts thresholds in v2; which rule draws the MVP badge is not written | 2, list "not decided" | `behaviour.md` D-6: n below 10, an MVP assumption read from the mock (the owner, 2026-12-15) |
+| N-6 | The formula of "signal rank" | `cjm-to-be.md:64`, `sitemap.md:47-49` | Step 1 reader | **truly absent** | 2, list "not decided" | `behaviour.md` D-7: `[?]`, a product decision left open for the build (the owner, 2026-12-15) |
+| N-7 | The 30-day window of 2.0 against "first seen 5 weeks ago" on 4.0 | `theme.html`, `decisions.md:1854` | Step 1 reader | **truly absent**: the open check the owner's decision of 2026-12-15 left for this stage | 2 | `behaviour.md` D-8: 4.0 inherits the window and names it; the pages wait as backlog H13-5 |
+| N-8 | A pattern needs three grey screens, but the grey is frozen and no new grey is drawn: how does a new composition become a pattern | `architecture.md:141, 177`, `CLAUDE.md:143-147`, `wireframes/CLAUDE.md:3`, `why.html#grow` | Step 1 reader | **truly absent**: the growth rule of Stage 09 was written before Stage 12 retired the grey; the two rules now contradict | the owner, then 7 (`one-shot.md`) | the owner, 2026-12-15: counted on the colour corpus; `architecture.md`, `design/system/CLAUDE.md`, `CLAUDE.md` (Step 1); the stand mirrors, backlog H13-1 |
+| N-9 | `design/synthesis.html:15` says links to uncoloured screens point to `../wireframes/`; `gate.sh` and `design/overview.html` say no link goes there | `synthesis.html`, `gate.sh:7`, `design/overview.html:54-55` | Step 1 reader | **exists, not seen**: `gate.sh` is right; the head comment of 3 product pages (`synthesis.html`, `shared-brief.html`, `overview.html`) still states the Stage 06 ownership; product pages are not edited at this stage | backlog row; 5 (the route names which is right) | backlog H13-2 (Step 1); Step 5: the route (README and `handoff.html`): no product page links into the grey, `scripts/rollout/gate.sh` checks it |
+| N-10 | One accessibility checklist | `conventions.md` 5, backlog R12-4, R12-5, R12-15, R12-20, R12-22 | Step 1 reader | **truly absent** | 4 (`a11y.md`) | `handoff/docs/a11y.md`: 25 items, each with its place in the code, its check (`scripts/handoff/a11y.js`) and its status; 7 debts in the backlog |
+| N-11 | How to run the instruments other than `gate.sh` | `gate.sh`, `lib.js`, `microcopy.md:13-17` | Step 1 reader | **exists, not seen**: every script carries its usage line (`accept.js:3`, `textcheck.js:4`, `cover.js:4`, `census.js:4`); nothing leads there | 5 (route) | Step 5: the route: the first lines of each script give its command |
+| N-12 | Which number is current: 50, 51 or 54 components; 37 or 40 pages | `README.md` rows, `design/overview.html:249` | Step 1 reader | **exists, not seen**: the stage rows of `README.md` are reports dated at their stage, the tree and the registries are current; README reads as a report, not a route | 5 (README rewritten) | Step 5: README rewritten as a route; its status intro says a stage row carries the numbers of its date and where the current ones are |
+
+### 2b. Understood as: the reader's decisions, checked against what was meant
+
+Thirty decisions. **24 match what the documents mean, with nothing to add** (U-1 to U-3, U-5,
+U-6, U-8 to U-15, U-17 to U-19, U-22 to U-28, U-30): the first file, the order of sources, the dark
+theme as the shipped one, what a token change reaches, where texts come from, the empty list, links
+between screens, MVP or LATER, confidence, one primary action, width, motion, the line between
+component, pattern and one-off, where a fix lands, the backlog, the registries, colour through
+roles, compliance and robots, canonical data, a new state, no script, the typefaces, the component
+page, what is not its own. **Six need a row:** three understood wrongly (U-20, U-21, U-29), and three
+right but resting on something unwritten or incomplete (U-4, U-7, U-16).
+
+| # | The reader's decision | What is meant | Who found | Verdict | Step | Closed by |
+|---|---|---|---|---|---|---|
+| U-4 | Change an existing screen through the IA node, `microcopy.md` and the colour page; the grey is not touched | Right; but `wireframes/CLAUDE.md` rule 3 still says structure, text and states belong to the grey and a colour copy that changes them is a defect, against `CLAUDE.md` since Stage 12. The reader resolved it right by the source order | Step 1 reader | **deliberate, not written**: the grey is frozen history, and the superseded rule 3 is named nowhere (the audit of 2026-12-15 listed the stale grey docs, not this rule) | `docs/decisions.md` (by Step 8) | `docs/decisions.md`, Stage 13 Step 1 |
+| U-7 | Add a screen in six steps (node, microcopy rows, page on the nearest screen, DESIGN_NAV, `gate.sh`, browser at 360) | Right in outline; it misses what the contract of Stage 12 also binds: the title and robots row, the panel's `data-node` and `data-state`, `accept.js` and `textcheck.js`, the coverage map, the placer's `container-type` | Step 1 reader | **exists, not where looked** (as N-1) | 7 (`one-shot.md`, block "file and registration") | |
+| U-20 | After a feature: a record in `docs/decisions.md`, a status row in `README.md` and a `done` flag in `/_nav.js` | **Understood wrongly.** The status table and `done` are per stage; a feature after the handoff registers in `design/_nav.js` (the panel and the coverage map), its states in the IA node, its decision in `docs/decisions.md` | Step 1 reader | **understood wrongly** | 7 (`one-shot.md`), 5 (README says what its table is) | Step 5: README status intro: a feature after the handoff gets no row, it registers in `design/_nav.js` (Step 7 writes the full procedure) |
+| U-21 | Files in English, no em dash; "the chat is Russian (global rules)" | **Understood wrongly, from outside the repository.** `CLAUDE.md:42` says the chat is Ukrainian; the owner's global instructions, outside the repository, say Russian, and this session's chat has been Russian. Two editions of one rule | Step 1 reader | **deliberate, not written**: which language the chat is in is the owner's call, and the repository says the other one | the owner, then `CLAUDE.md` | the owner, 2026-12-15: Russian, by the global rule; `CLAUDE.md` (Step 1) |
+| U-29 | Do not run Codex without the owner's explicit request | **Understood wrongly.** `CLAUDE.md:35-39`: every critique runs on Claude and Codex, Codex unavailable is a stop; "stated explicitly in the step" means the step names the instrument, not that the owner asks for it | Step 1 reader | **understood wrongly**: the wording of the rule reads two ways | 6 (`CLAUDE.md`, the Handoff section pass) | |
+| U-16 | A new composition becomes a pattern after three grey screens | Right by the documents, impossible since the grey is frozen (as N-8) | Step 1 reader | **truly absent** (as N-8) | the owner, then 7 | as N-8 |
+
+## 3. Orders to the steps of this stage
+
+| Step | Rows |
+|---|---|
+| 2 `behaviour.md` | N-3, N-5, N-6, N-7, Q-24, Q-47 |
+| 3 `map.md` | Q-48 |
+| 4 `a11y.md` | N-10 |
+| 5 `handoff.html` and README | N-1 (route), N-4, N-9 (route), N-11, N-12, U-20 |
+| 6 release, `CLAUDE.md` Handoff section | U-29 |
+| 7 `one-shot.md` and the exam | N-1, N-8 and U-16 (after the owner), U-7, U-20 |
+| `design/kit/docs/backlog.md` (a stand or product page this stage does not edit) | N-9 (the 3 head comments), Q-22 |
+| `docs/decisions.md` | U-4 |
+| **The owner** | N-8 and U-16 (the growth rule without grey), U-21 (the chat language) |

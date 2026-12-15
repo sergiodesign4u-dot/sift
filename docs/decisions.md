@@ -1858,3 +1858,99 @@ recommendation in the session; the answers are below.
 | 6 | `AGENTS.md` and `DESIGN.md` with no page | `AGENTS.md` is an agent instruction file like `CLAUDE.md`, named as an exception in the visibility rule; the prose of `DESIGN.md` gets a page at Stage 13 | `CLAUDE.md`, `backlog.md` R12-27 |
 
 The backlog now holds 83 rows; `design/kit/overview.html` says so.
+
+## Stage 13: Handoff
+
+### Step 1: the audit through a stranger's eyes (2026-12-15)
+
+A clean-context subagent read the repository as a new developer, forbidden by path from every
+critique log and its html surface, and returned a reading journal, 12 rows it could not understand
+and 30 decisions it would take. Verified row by row into `handoff/docs/onboarding-gaps.md`, after the
+50 questions of the Stage 12 rollout agents (46 closed at Stage 12, 4 open). Nothing fixed in the
+step; every row has a step of this stage, the backlog, or the owner.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| A pattern, and a usage rule, are counted on the colour corpus (`design/*.html`), three screens of the colour product make a pattern (the owner, as recommended) | Stage 09 counted on the grey corpus because the colour sample was 22 pages; since Stage 12 the whole product is colour and the grey is frozen, so "three grey screens" could never be met again (gap N-8, U-16) | keeping the grey count: no new screen would ever reach a pattern |
+| The chat is Russian, by the owner's global rule; `CLAUDE.md` said Ukrainian (the owner, as recommended) | Two editions of one rule; the reader took the global one (gap U-21) | keeping both |
+| The stand mirrors of the pattern rule (`architecture.html`, `patterns.html`, `why.html`) wait as backlog H13-1 | Stand pages are not edited during the handoff; the documents and both `CLAUDE.md` carry the rule now. The `why.html#backlog` mirror lags by the H13 rows for the same reason; `handoff.html` shows them | editing the stands now |
+| `wireframes/CLAUDE.md` rule 3 ("structure, text and states belong to this folder; a colour copy that changes them is a defect") is superseded since Stage 12 | The grey is frozen history; the colour product is the product, and `CLAUDE.md` says so. The folder stays frozen, so the rule stays written there, and this line is where it is named superseded (gap U-4) | editing the frozen folder |
+
+### Step 2: the behaviour spec (2026-12-15)
+
+`handoff/docs/behaviour.md` describes the five flows of `ia/docs/flows.md` from the colour product:
+steps, states, edge cases and validation, every row with its source (the screen file, the flow, or
+the IA node), strings as keys into `microcopy.md`, looks as components. Flow 1 was shown first and
+the eight rows with no source went to the owner; the other four flows followed the answer.
+Roll call: 5 flows = described 5 + deliberately not 0.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| D-1: "Import N items" on 3.2 is unavailable while a column set to import has no field (the owner, as recommended) | Otherwise the warning is advice the person can walk past into a broken import | the button always enabled, the warning alone |
+| D-2: an import needs only "Feedback text" mapped | An item without a date can still be clustered | requiring the date |
+| D-3: the accepted file (type, size, rows, encoding) and a file over the monthly limit stay `[?]` for the build | No source names them; inventing a limit would be a median | a guessed limit |
+| D-4: "nothing usable found" fires at 0 items left after scrubbing | The plainest condition with no invented threshold | a minimum count |
+| D-5: how the person learns that 2.2 finished, when they left, stays `[?]` | Notifications (8.4 Toast) are outside the product until after the handoff | specifying a toast that does not exist |
+| D-6: "low signal" is drawn below n=10, an MVP assumption read from the mock (badge on 6 and 4, none on 14); thresholds stay v2 (D2) | D2 fixes the badge for MVP; the badge needs some rule to be drawn | leaving the badge without a rule |
+| D-7: the formula of "signal rank" stays `[?]` | A product decision, not a design one | a formula invented in the handoff |
+| D-8: a theme opened from 2.0 counts in the window of 2.0 and names it in its scope line; "first seen" stays a fact about the theme | Follows the owner's earlier decision that the recency facet narrows the ranking | two counts for one theme |
+| The colour 3.2 and 4.0 do not yet show D-1 and D-8: backlog H13-4 and H13-5; the `why.html` mirror of the backlog lags by the H13 rows | Product pages are not edited during the handoff | editing the screens in this step |
+| D-9: a priority is kept only in the order of the brief; "Set priority" leaves the selection bar of 2.0 (the owner, as recommended) | No node defines it, and two places for one priority would disagree; one action on the bar | defining a second priority store |
+| D-10: after a sign-in error the email stays and the password is cleared | The retry costs no retyping and the password does not linger | clearing both |
+| The colour 2.0 and 1.1 do not yet show D-9 and D-10: backlog H13-6 and H13-7 | Product pages are not edited during the handoff | editing the screens in this step |
+
+### Step 3: the map (2026-12-15)
+
+`handoff/docs/map.md` is generated by `scripts/handoff/map.js` from the code: the classes of the system worn on the 40
+colour pages (read rendered), the `var()` of every system css file, every visible text run found in `microcopy.md`; the
+reverse list token to pages is the inversion of the same data, two hops deep (a component, the role it reads, the primitive
+behind the role, both themes). Roll call: 22 screens = 20 in the map (40 pages) + 2 deliberately not (8.3, 8.4).
+
+| Decision | Why | Rejected |
+|---|---|---|
+| The map is a generated file with its script in the repo, not a hand table | A table written by hand goes stale with the first edit of a css file; the script reruns in a minute | a hand-written map; the script in a scratchpad (the Stage 08 census lesson) |
+| Tokens are listed once per component (section 3), not on every row of a screen | A component reads 10 to 25 tokens, the same on every page; repeating them on 400 rows hides the rows | the token column on every row |
+| `--bp-shell-wide` counts as reached: it is read as the literal of the two `@media` of the shell, never by `var()` | A media query cannot read `var()`; `tokens.css` writes the rule | listing it as dead |
+| The coverage check is per screen (a tile on `design/overview.html#coverage`), not per state page | The coverage map shows screens; a screen's states are one click away in its panel | a tile per state |
+| A composed line: its fixed words are the row's and voice governs them, the data inside is `[UGC]` (rollout Q-48) | The Legend of `microcopy.md` already says voice governs the interface around user content | a new rule |
+
+### Step 4: the accessibility checklist (2026-12-16)
+
+`handoff/docs/a11y.md`: 25 items from Stages 07 to 12, each with where it lives in the code, how to
+check it and its status, every "confirmed" from one run of `scripts/handoff/a11y.js` over the 40
+colour pages (contrast, a Tab walk, a width sweep with text at 200%, less motion, names, targets).
+Roll call: 25 = confirmed 18 + debt 7. Nothing was fixed; the debts are backlog H13-8 to H13-13 and
+R12-22.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| The checks run from one script in the repo, `scripts/handoff/a11y.js` | "Confirmed" has to mean a run now, and the next reader has to be able to repeat it | citing the Stage 08 to 11 measurements |
+| A target is measured by its hit box, the overlay included, not by its look | The avatar is a named exception precisely because its overlay extends it; measuring the look would fail it falsely, measuring the box found it at 42 | measuring the visual size |
+| The citation chip is exempt by name (`design/kit/citation.html`), as a chip in running text | The named exceptions of the 44px rule are written; the instrument reads them, it does not invent new ones | a generic "inline" test, which missed the chip's inline-flex |
+| The 6.3 dialog is a debt, not a pass and not out of scope | A static prototype cannot hold focus, so no instrument can confirm it; the build must, and nothing in the kit says so | leaving it unmentioned |
+
+### Step 5: the route, the handoff page and README (2026-12-16)
+
+`handoff/handoff.html` is the one page given out instead of an explanation: the product in one
+sentence, the three links (repository, product, system) visible without scrolling at 360, the route
+folder by folder, the boundary of the package, the theme, who decides, what was left out on purpose,
+and the four documents of `handoff/docs/` rendered by `scripts/handoff/page.py`. `/_nav.js` points
+Handoff at it with `done:true`; `wip` stays until Step 8. README is rewritten as a route around the
+one status table. The route check: 61 links, 0 broken, every anchor found, the page one click from
+the root entry, 360 wide at 360, no markdown mark left in the html. Onboarding gaps N-1 (route),
+N-4, N-9, N-11, N-12 and U-20 closed.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| The page borrows the hub's frame (`design/_panel.css`) and writes no style | A stage page that describes its own look is a second look to keep in step; the hub's classes already render tables, prose and link cards | a `<style>` block on the page |
+| The four md sections are rendered by a script between markers; the rest of the page is written by hand | The md has one author and the page has to follow it in the same step; the boundary, the route and the theme have no md, so the page is their author | rendering the whole page from a new md, a third copy of the route |
+| The map is rendered whole, each screen folded into a `<details>` | 40 screen tables open would bury the reverse list under them | linking to the md only, which GitHub Pages serves as raw text |
+| The product sentence is the one already in README and `CLAUDE.md` | It comes from the brief and the Problem of `research/docs/research.md`; neither `concept.md` nor the research holds a shorter line, and a new one would be invented | a new tagline for the page |
+| The theme: dark is the product, light a switch in the prototype panel; whether light becomes a product setting is the owner's | `DESIGN.md` "Two themes" and Stage 08 Step 7 left exactly that open ("What happens on no") | calling light a product feature |
+| When the owner cannot be reached, an open line stays `[?]` and the screen is built as the spec draws it | A guessed answer looks like a decision and nobody can tell it apart later | letting the developer fill it in |
+| README keeps no document lists and no stage reports beyond the one table | Those lists retold the files; the route links them | keeping the Research and IA document lists |
+
+**Step 5, the owner's answers (2026-12-16, "as you recommend"):** the rule of "Who decides" on
+`handoff/handoff.html` stands as written (an open line keeps its `[?]` and the screen is built as the
+spec draws it); the small text of the prototype chrome that the design hook found on the page is
+backlog H13-14, not a fix in this stage.

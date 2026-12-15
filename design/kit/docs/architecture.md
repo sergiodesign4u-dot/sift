@@ -50,7 +50,7 @@ organisms    contain molecules, OR are a shell     app header, dialog, account s
    |                                               shell
    v
 patterns     compose components, no style of their own;   grouped list, filtered list
-             from three grey screens (Stage 09)
+             from three screens (grey at Stage 09; colour since Stage 13)
 ```
 
 **Three is the ceiling.** The deepest nesting in this product is a dialog holding a form, and a
@@ -137,8 +137,8 @@ addresses missing is not ready, and a screen does not use it yet.*
 | What is new | Where it goes, in this order | Ready when |
 |---|---|---|
 | A component | the five things below | all five exist, and its states stand in both themes |
-| A usage rule | a row in "Usage rules" on this page, then a "Limits" line on the page of every component it names | "Where it was taken from" is filled: counted on the grey screens, decided in a named file, or caught by a critique on two screens or more |
-| A composition | three grey screens first; then the pattern's five things | the colour screens that carry it moved onto it with a pixel proof; on two screens it stays markup, a row in the candidates on `patterns.html` |
+| A usage rule | a row in "Usage rules" on this page, then a "Limits" line on the page of every component it names | "Where it was taken from" is filled: counted on the product's screens (the colour corpus since Stage 13), decided in a named file, or caught by a critique on two screens or more |
+| A composition | three screens of the colour product first (grey until Stage 12); then the pattern's five things | the colour screens that carry it moved onto it with a pixel proof; on two screens it stays markup, a row in the candidates on `patterns.html` |
 | A value | `tokens.css`, at its level | said out loud as "variable, value, why"; a role and a state token arrive with their light pair |
 | A block that stands on one screen | `design/system/one-off.css`, its own group after the organisms, and a row in "One-off blocks" on `overview.html`; no page, no registry entry, no inventory row | the owner said "keep"; a second occurrence moves it to `components/` with the five things |
 | A behaviour at width | a shared value in `tokens.css`; the brick in its place in the component's file through `@container`; a composition in its pattern's file; the shell in the shell's files through `@media`. **In a screen file: forbidden** | the threshold is measured and listed in "Container thresholds" of `responsive.md`; the placer declares `container-type`; 360 does not move |
@@ -165,7 +165,8 @@ file it looks harmless, and that is exactly how the ladder collapses.
 ### A usage rule
 
 A row in "Usage rules" below, with every column filled. The column "Where it was taken from" names
-one of three sources: the counter on the grey corpus (`wireframes/*.html`, with the numbers), a
+one of three sources: the counter on the product's corpus (`design/*.html` since Stage 13; the grey
+`wireframes/*.html` until Stage 12), with the numbers, a
 decision already written (`wireframes/docs/conventions.md`, `CLAUDE.md`, `docs/decisions.md`, with
 the line), or a defect a critique caught on two screens or more. Then the short copy goes into the
 "Limits" sub-point of the rule and anti-rule block on the page of every component the rule names,
@@ -174,13 +175,16 @@ next time.
 
 ### A composition
 
-Counted on the grey corpus, never on the colour sample. On three screens or more it becomes a
+Counted on the whole product. Until Stage 12 that was the grey corpus, never the colour sample; since
+the grey was frozen and the whole product stands in colour, it is the colour corpus, `design/*.html`
+(the owner, 2026-12-15, Stage 13 Step 1). On three screens or more it becomes a
 pattern, with the same five things one rung up: `design/system/patterns/<name>.css` holding only
 the space between its parts (no colour, no look, no new style; a style it needs is a missing
 component, built first), `design/kit/<name>.html` with its anatomy, rule, anti-rule and screens,
 an entry in PATTERNS in `design/kit/_nav.js`, an `@import` in `index.css` AFTER the components,
-and a row in the pattern register of `inventory.md`. A pattern with three grey screens and none in
-colour is still taken, and said out loud as waiting for Stage 12. On two screens a composition
+and a row in the pattern register of `inventory.md`. A new screen is written in IA first and built
+in colour; it never gets a grey page, so it counts toward a pattern from its colour page. On two
+screens a composition
 stays markup and is listed among the candidates on `patterns.html`.
 
 ### A value
@@ -338,8 +342,9 @@ Three classes of rule exist, and only two of them live here:
 - **Context**: the component is right in itself and in number, its PLACE is wrong. Checked against
   a list of screens.
 
-Counted on the grey corpus (`wireframes/*.html`, 37 pages), because a rule is a claim about the
-whole product and the colour sample is 22 pages of it; cross-checked on the colour pages. A rule
+Counted at Stage 09 on the grey corpus (`wireframes/*.html`, 37 pages), because a rule is a claim
+about the whole product and the colour sample was 22 pages of it; cross-checked on the colour pages.
+A rule taken since Stage 13 is counted on the colour corpus, `design/*.html`, the whole product. A rule
 with no source is not taken. A screen that breaks a rule is fixed on the screen, never in the
 system.
 
