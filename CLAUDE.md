@@ -39,7 +39,7 @@ file is wrong.
   it with stdin closed (`codex exec ... < /dev/null`): open, it waits for input and looks busy.
 - **Verify before you fix.** Re-read the line in the file before editing it. A finding that does not
   hold stays in the log marked "withdrawn on verification", with the reason, so it does not come back.
-- **Language:** internal markdown and html are English; chat is Russian (the owner's global rule).
+- **Language:** internal markdown and html are English; chat is in the language the owner writes in (Russian or Ukrainian) (the owner's global rule).
   **No em dash in any output file** (md or html): commas, periods, or a spaced hyphen. The check greps for the character itself,
   so it does not appear in this file either.
 
