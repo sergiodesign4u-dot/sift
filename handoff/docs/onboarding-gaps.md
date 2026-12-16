@@ -144,7 +144,49 @@ right but resting on something unwritten or incomplete (U-4, U-7, U-16).
 | 4 `a11y.md` | N-10 |
 | 5 `handoff.html` and README | N-1 (route), N-4, N-9 (route), N-11, N-12, U-20 |
 | 6 release, `CLAUDE.md` Handoff section | U-29 |
-| 7 `one-shot.md` and the exam | N-1, N-8 and U-16 (after the owner), U-7, U-20 |
+| 7 `one-shot.md` and the exam | N-1, N-8 and U-16 (after the owner), U-7, U-20; the exam's own gaps are section 4 |
 | `design/kit/docs/backlog.md` (a stand or product page this stage does not edit) | N-9 (the 3 head comments), Q-22 |
 | `docs/decisions.md` | U-4 |
 | **The owner** | N-8 and U-16 (the growth rule without grey), U-21 (the chat language) |
+
+## 4. The Step 7 exam, run 1 (a clean-context subagent, 8.3 Cookie consent, 2026-12-16)
+
+The reader got `handoff/docs/one-shot.md` with its two placeholders filled (8.3,
+`ia/docs/pages/system.md`), the repository and nothing else; forbidden by path:
+`onboarding-gaps.md`, `wireframes/docs/critique.md`, `design/kit/docs/critique.md`,
+`tokens-audit.md`, `census.md`, `rollout.md`, and the critique, before-after and rollout sections of
+`design/overview.html`. Its reading log (34 entries) holds none of them: the run is valid. It built
+2 pages (`design/cookie-consent.html`, `design/cookie-consent-manage.html`), registered 8.3 in
+`design/_nav.js`, widened one shell rule (`screen-shell.css`: a lone dialog is centred in
+`.public-main` as in `.appmain`) and added 8 rows to `microcopy.md` section 8. Every check clean,
+re-run by Claude: the gate 0 0 0 0 0 [] [] on both pages, `cover.js` 42 of 42, `textcheck.js` 0 not
+found. **17 gaps.** Classes: **docs** (closed by a line in the documentation), **owner** (a product
+decision no document can make), **product** (a fix of the product or the system: a backlog row).
+
+| # | Where the reader stumbled or guessed | Class | Closed by |
+|---|---|---|---|
+| E-1 | 8.3 has no States section, and the prompt says to stop then; the two states were found in the captions of the mockup `ia/system.html` | docs | |
+| E-2 | Whether widening a rule of an existing component (`screen-shell.css`) needs the owner's "keep" | docs | |
+| E-3 | A toggle drawn as a checkbox, guessed from 3.2 (`inventory.md`: radio and toggle do not exist) | docs | |
+| E-4 | Title and robots of a global component the node does not give; taken from the 8.x neighbours | docs | |
+| E-5 | Whether the measured "Where it stands" counts on kit pages are updated when a screen reuses a component | docs | |
+| E-6 | Where the decision of a feature is written: README says `docs/decisions.md`, the prompt says nothing | docs | |
+| E-7 | `handoff/docs/map.md` goes stale after a new screen; the prompt does not say to regenerate it | docs | |
+| E-8 | The policy link: no "Cookie policy" page; 9.0 was taken (`privacy.html#cookies`), as the node allows | docs | |
+| E-9 | `acct-row` used outside the account although its Limits say "a setting of the account" | docs | |
+| E-10 | A state that needs data (consent stored and reopened) cannot be drawn; the prompt does not say so | docs | |
+| E-11 | The node's Marketing cookie category against 9.0 "We do not use advertising cookies" | owner | |
+| E-12 | GDPR's equal Accept and Reject against "exactly one primary action": the banner was given no filled button | owner | |
+| E-13 | The dialog titles "Cookie consent" and "Cookie settings", invented from the IA names | owner | |
+| E-14 | Strings taken from the mockup that break the voice: a bare "Manage", US "Anonymized" against "anonymised" on 0.0 | owner | |
+| E-15 | The node asks for a bottom sheet at 360 and a bottom bar on the desktop; the system has no dialog over a page, so 6.3's form was used | product | |
+| E-16 | Usage rule R8 does not name 8.3 among the public pages | product | |
+| E-17 | The prototype panel always adds "Grey original" to `../wireframes/<file>`; for a screen with no grey page the link leads nowhere (`design/_nav.js:187`) | product | |
+
+Already in the backlog, named again by the reader: the footer's "Cookie settings" link (R12-12) and
+the dialog semantics (H13-10).
+
+**Recommended, waiting for the owner (2026-12-16):** the probe screen is deleted (fork B, see
+`docs/decisions.md`, Stage 13 Step 7); E-1 to E-10 are closed in `one-shot.md`, `behaviour.md`,
+`map.md` and `system.md`; E-11 to E-17 become backlog rows for when 8.3 is built properly; then run
+2 on 8.4 Toast, whose list has to be shorter than 17.

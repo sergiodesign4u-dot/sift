@@ -1954,3 +1954,53 @@ N-4, N-9, N-11, N-12 and U-20 closed.
 `handoff/handoff.html` stands as written (an open line keeps its `[?]` and the screen is built as the
 spec draws it); the small text of the prototype chrome that the design hook found on the page is
 backlog H13-14, not a fix in this stage.
+
+### Step 6: the release (2026-12-16)
+
+Tag `v1.0` on `b03fff0` (main), pushed: Steps 1 to 5 of this stage on top of the colour product.
+In it: 20 screens on 40 pages, 54 components, 2 patterns. Outside it: 8.3 and 8.4 (by the Stage 12
+decision) and the deferred items of `ia/docs/sitemap.md` "Under question". The three links answer
+200 live with no local server and match between `handoff/handoff.html` and README. The clean clone:
+`git clone --branch v1.0` from GitHub into a scratch folder, `index.html`, `design/index.html`,
+`design/kit/overview.html` and `handoff/handoff.html` opened from disk with the network off: 0
+failed requests, 0 errors, 0 missing local links (24, 40, 154, 30), the typefaces load from the
+repository; no absolute path to the author's machine in any page. The `CLAUDE.md` Handoff section
+and the U-29 wording are prepared and wait for the closing ritual of Step 8. Anything committed
+after the tag moves it to the final commit of Step 8, said aloud.
+
+### Step 7: the one-shot prompt and the exam, run 1 (2026-12-16) - stopped here, waiting for the owner
+
+**Done.** `handoff/docs/one-shot.md`: the ready prompt "how to add a feature", the rule in two steps
+(nothing invented in a screen file; what is missing enters the system first, as a full set), every
+source by path (35 paths, all exist), the two prohibitions copied word for word from
+`design/system/CLAUDE.md`, the way to all three handoff files, the file and its registration, the
+self-check commands. Not yet shown on `handoff/handoff.html` (section "How to add a feature" is
+still the Step 5 placeholder; it is filled in the same pass that closes the gaps).
+
+**The exam feature.** The standard source, LATER nodes of `ia/docs/sitemap.md`, is empty: every node
+is MVP and the deferred items have no node md. The two nodes Stage 12 left outside the rollout do
+have one (`ia/docs/pages/system.md`): run 1 on 8.3 Cookie consent, run 2 planned on 8.4 Toast.
+
+**Run 1.** A clean-context subagent, the prompt with its placeholders filled, the forbidden files
+named by path; its reading log holds none of them, so the run is valid. Result: 2 pages, every check
+clean (re-run by Claude), and 17 gaps, listed in `handoff/docs/onboarding-gaps.md` section 4: 10
+closed by documentation, 4 owner decisions, 3 product fixes.
+
+**The probe is still on disk, uncommitted,** until the owner decides its fate. Its files:
+`design/cookie-consent.html`, `design/cookie-consent-manage.html` (new), and edits in
+`design/_nav.js` (8.3 from `out` to `colour`), `design/system/components/screen-shell.css`,
+`design/kit/screen-shell.html`, `voice/docs/microcopy.md` (section 8 and 10 rows of section B).
+Fork B is `git checkout` of those four files plus deleting the two new pages.
+
+**Open questions for the owner, with the recommendation:**
+
+| # | Question | Recommended |
+|---|---|---|
+| 1 | The fate of the 8.3 probe: A (keep it, full acceptance as new work) or B (delete it, keep the gaps) | **B.** It stands on four open product questions (E-11 to E-14), a form the system lacks (E-15) and a footer link that does not exist (R12-12); the owner had put 8.3 after the handoff, through IA and a wireframe. Accepting it now would accept answers the agent invented |
+| 2 | Close E-1 to E-10 in the documentation now | **Yes:** `one-shot.md` (states from the mockup captions when one md covers several nodes; a change to an existing component is reported; a toggle is a checkbox; title and robots from the cluster's neighbours; recount "Where it stands"; record the decision in `docs/decisions.md`; regenerate `map.md` and the page; Limits that refuse a component are a remark, not a licence), `behaviour.md` (a state that needs data is not drawn), `ia/docs/pages/system.md` (a States section for 8.3 from its mockup) |
+| 3 | E-11 to E-17 | **Backlog rows** for the proper build of 8.3: Marketing category against 9.0, equal actions against one primary, the dialog titles, the strings against the voice, an overlay dialog (bottom sheet and bar), R8 naming 8.3, the "Grey original" link for a screen with no grey |
+| 4 | Run 2 | **8.4 Toast,** another clean subagent, its screen deleted afterwards by default (fork B); the gate: its list shorter than 17 |
+
+**Still pending from earlier steps:** the `CLAUDE.md` Handoff section and the U-29 wording, prepared
+at Step 6, written at the closing ritual of Step 8 after the owner's "go"; the tag `v1.0` moves to
+the final commit of Step 8.
