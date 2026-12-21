@@ -37,9 +37,17 @@ Sift serves the EU, so the banner follows GDPR and ePrivacy. Grounded in gdpr.eu
 - **Refuse as easily as accept:** Accept all and Reject all are equally prominent, side by side. The design must not favor acceptance (no hidden or greyed reject).
 - **Analytics and marketing are opt-in, off by default:** toggles start off; the person turns them on, they are never pre-checked.
 - **Granular categories:** Strictly necessary (always on, no toggle), Analytics (off), Marketing (off), each with a plain-language purpose.
-- **Policy link:** a link to the cookie or privacy policy (9.0).
+- **Policy link:** a link to the Cookies section of the privacy policy (9.0, `#cookies`). There is no separate cookie policy page; where the mockup says "Cookie policy", it means this section.
 - **Consent is stored** and re-openable later from the footer (0.2, Cookie settings) so the person can change it any time.
 - It is a **global component** (a banner, not a page), shown on first visit to the public surface; the private app inherits the same consent.
+
+### States (8.3)
+
+Taken from the captions of the mockup in `ia/system.html`.
+
+- **Banner (first visit),** the base state: the explanation, Accept all and Reject all with equal prominence, Manage, the policy link.
+- **Manage (opt-in off by default):** the three categories with their purposes, Strictly necessary always on, Analytics and Marketing off; Reject all and Save choices.
+- **Reopened with a stored choice** (from the footer, Cookie settings): the manage state showing what the person chose. It needs the stored data, so the prototype has no page for it; the build makes it (`handoff/docs/behaviour.md`, "How to read this file").
 
 ## 8.4 - Toast / notification
 

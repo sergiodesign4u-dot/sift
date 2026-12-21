@@ -80,7 +80,7 @@ def render(md, md_dir, details_level=None):
             flush(); rows = []
             while i < len(lines) and lines[i].startswith('|'):
                 rows.append(lines[i]); i += 1
-            cells = [[c.strip() for c in re.split(r'(?<!\\) \| ', r.strip()[1:-1].strip())] for r in rows]
+            cells = [[c.strip() for c in re.split(r'(?<!\\) \| ', r.strip()[1:-1])] for r in rows]
             head, data = cells[0], cells[2:]
             t = ['<div class="tbl-wrap"><table class="inv"><thead><tr>']
             t += ['<th>' + inline(c, md_dir) + '</th>' for c in head]
@@ -127,6 +127,7 @@ SECTIONS = {
     'map': render(body('map.md', stop='## 5. What moves') + body('map.md', start='## 6. Idle control'), DOCS, details_level=3),
     'moves': render(body('map.md', start='## 5. What moves', stop='## 6. Idle control'), DOCS),
     'a11y': render(body('a11y.md'), DOCS),
+    'oneshot': render(body('one-shot.md'), DOCS),
     'gaps': render(body('onboarding-gaps.md'), DOCS),
 }
 

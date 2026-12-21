@@ -1968,7 +1968,7 @@ repository; no absolute path to the author's machine in any page. The `CLAUDE.md
 and the U-29 wording are prepared and wait for the closing ritual of Step 8. Anything committed
 after the tag moves it to the final commit of Step 8, said aloud.
 
-### Step 7: the one-shot prompt and the exam, run 1 (2026-12-16) - stopped here, waiting for the owner
+### Step 7: the one-shot prompt and the exam, run 1 (2026-12-16, closed 2026-12-22)
 
 **Done.** `handoff/docs/one-shot.md`: the ready prompt "how to add a feature", the rule in two steps
 (nothing invented in a screen file; what is missing enters the system first, as a full set), every
@@ -2004,3 +2004,16 @@ Fork B is `git checkout` of those four files plus deleting the two new pages.
 **Still pending from earlier steps:** the `CLAUDE.md` Handoff section and the U-29 wording, prepared
 at Step 6, written at the closing ritual of Step 8 after the owner's "go"; the tag `v1.0` moves to
 the final commit of Step 8.
+
+**Step 7, the owner's answers (2026-12-22, "yes" to the recommendation):**
+
+| # | Decision | Why | Rejected |
+|---|---|---|---|
+| 1 | The 8.3 probe is deleted: the two pages, and the edits in `design/_nav.js`, `screen-shell.css`, `design/kit/screen-shell.html` and `microcopy.md` | It stood on answers the agent invented (E-11 to E-14) and on a form the system lacks (E-15) | keeping it and accepting it as new work |
+| 2 | E-1 to E-10 closed in `handoff/docs/one-shot.md`, `handoff/docs/behaviour.md` and `ia/docs/pages/system.md` (with `ia/system.html`) | The prompt is what the next builder reads; the 8.3 states belong to its node | - |
+| 3 | E-11 to E-17 are backlog rows H13-15 to H13-21 | They wait for the proper build of 8.3; H13-21 concerns every new screen | answering them now |
+| 4 | Run 2 on 8.4 Toast stays the next step | The new wording is tested only by another clean reader | - |
+
+The prompt now stands whole on `handoff/handoff.html`, section "How to add a feature", rendered from
+`one-shot.md` by `scripts/handoff/page.py`. The same script dropped the last empty cell of a table
+row and printed a stray bar instead; fixed there.

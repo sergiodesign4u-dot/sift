@@ -129,7 +129,7 @@ right but resting on something unwritten or incomplete (U-4, U-7, U-16).
 | # | The reader's decision | What is meant | Who found | Verdict | Step | Closed by |
 |---|---|---|---|---|---|---|
 | U-4 | Change an existing screen through the IA node, `microcopy.md` and the colour page; the grey is not touched | Right; but `wireframes/CLAUDE.md` rule 3 still says structure, text and states belong to the grey and a colour copy that changes them is a defect, against `CLAUDE.md` since Stage 12. The reader resolved it right by the source order | Step 1 reader | **deliberate, not written**: the grey is frozen history, and the superseded rule 3 is named nowhere (the audit of 2026-12-15 listed the stale grey docs, not this rule) | `docs/decisions.md` (by Step 8) | `docs/decisions.md`, Stage 13 Step 1 |
-| U-7 | Add a screen in six steps (node, microcopy rows, page on the nearest screen, DESIGN_NAV, `gate.sh`, browser at 360) | Right in outline; it misses what the contract of Stage 12 also binds: the title and robots row, the panel's `data-node` and `data-state`, `accept.js` and `textcheck.js`, the coverage map, the placer's `container-type` | Step 1 reader | **exists, not where looked** (as N-1) | 7 (`one-shot.md`, block "file and registration") | |
+| U-7 | Add a screen in six steps (node, microcopy rows, page on the nearest screen, DESIGN_NAV, `gate.sh`, browser at 360) | Right in outline; it misses what the contract of Stage 12 also binds: the title and robots row, the panel's `data-node` and `data-state`, `accept.js` and `textcheck.js`, the coverage map, the placer's `container-type` | Step 1 reader | **exists, not where looked** (as N-1) | 7 (`one-shot.md`, block "file and registration") | `one-shot.md`: the head, the panel attributes, the registry, the instruments, the placer |
 | U-20 | After a feature: a record in `docs/decisions.md`, a status row in `README.md` and a `done` flag in `/_nav.js` | **Understood wrongly.** The status table and `done` are per stage; a feature after the handoff registers in `design/_nav.js` (the panel and the coverage map), its states in the IA node, its decision in `docs/decisions.md` | Step 1 reader | **understood wrongly** | 7 (`one-shot.md`), 5 (README says what its table is) | Step 5: README status intro: a feature after the handoff gets no row, it registers in `design/_nav.js` (Step 7 writes the full procedure) |
 | U-21 | Files in English, no em dash; "the chat is Russian (global rules)" | **Understood wrongly, from outside the repository.** `CLAUDE.md:42` says the chat is Ukrainian; the owner's global instructions, outside the repository, say Russian, and this session's chat has been Russian. Two editions of one rule | Step 1 reader | **deliberate, not written**: which language the chat is in is the owner's call, and the repository says the other one | the owner, then `CLAUDE.md` | the owner, 2026-12-15: Russian, by the global rule; `CLAUDE.md` (Step 1) |
 | U-29 | Do not run Codex without the owner's explicit request | **Understood wrongly.** `CLAUDE.md:35-39`: every critique runs on Claude and Codex, Codex unavailable is a stop; "stated explicitly in the step" means the step names the instrument, not that the owner asks for it | Step 1 reader | **understood wrongly**: the wording of the rule reads two ways | 6 (`CLAUDE.md`, the Handoff section pass) | |
@@ -165,28 +165,29 @@ decision no document can make), **product** (a fix of the product or the system:
 
 | # | Where the reader stumbled or guessed | Class | Closed by |
 |---|---|---|---|
-| E-1 | 8.3 has no States section, and the prompt says to stop then; the two states were found in the captions of the mockup `ia/system.html` | docs | |
-| E-2 | Whether widening a rule of an existing component (`screen-shell.css`) needs the owner's "keep" | docs | |
-| E-3 | A toggle drawn as a checkbox, guessed from 3.2 (`inventory.md`: radio and toggle do not exist) | docs | |
-| E-4 | Title and robots of a global component the node does not give; taken from the 8.x neighbours | docs | |
-| E-5 | Whether the measured "Where it stands" counts on kit pages are updated when a screen reuses a component | docs | |
-| E-6 | Where the decision of a feature is written: README says `docs/decisions.md`, the prompt says nothing | docs | |
-| E-7 | `handoff/docs/map.md` goes stale after a new screen; the prompt does not say to regenerate it | docs | |
-| E-8 | The policy link: no "Cookie policy" page; 9.0 was taken (`privacy.html#cookies`), as the node allows | docs | |
-| E-9 | `acct-row` used outside the account although its Limits say "a setting of the account" | docs | |
-| E-10 | A state that needs data (consent stored and reopened) cannot be drawn; the prompt does not say so | docs | |
-| E-11 | The node's Marketing cookie category against 9.0 "We do not use advertising cookies" | owner | |
-| E-12 | GDPR's equal Accept and Reject against "exactly one primary action": the banner was given no filled button | owner | |
-| E-13 | The dialog titles "Cookie consent" and "Cookie settings", invented from the IA names | owner | |
-| E-14 | Strings taken from the mockup that break the voice: a bare "Manage", US "Anonymized" against "anonymised" on 0.0 | owner | |
-| E-15 | The node asks for a bottom sheet at 360 and a bottom bar on the desktop; the system has no dialog over a page, so 6.3's form was used | product | |
-| E-16 | Usage rule R8 does not name 8.3 among the public pages | product | |
-| E-17 | The prototype panel always adds "Grey original" to `../wireframes/<file>`; for a screen with no grey page the link leads nowhere (`design/_nav.js:187`) | product | |
+| E-1 | 8.3 has no States section, and the prompt says to stop then; the two states were found in the captions of the mockup `ia/system.html` | docs | `one-shot.md`, "Structure, states, SEO": the captions of the mockup when the md covers several nodes; `ia/docs/pages/system.md`, "States (8.3)" |
+| E-2 | Whether widening a rule of an existing component (`screen-shell.css`) needs the owner's "keep" | docs | `one-shot.md`, "Markup": widening a rule with no new look is the builder's, reported in list 3; a new look is the owner's |
+| E-3 | A toggle drawn as a checkbox, guessed from 3.2 (`inventory.md`: radio and toggle do not exist) | docs | `one-shot.md`, "Markup": an on and off choice is a checkbox |
+| E-4 | Title and robots of a global component the node does not give; taken from the 8.x neighbours | docs | `one-shot.md`, "The file and its registration": the form of the neighbours in the cluster |
+| E-5 | Whether the measured "Where it stands" counts on kit pages are updated when a screen reuses a component | docs | `one-shot.md`, "The record": recounted from the new `map.md`, dated |
+| E-6 | Where the decision of a feature is written: README says `docs/decisions.md`, the prompt says nothing | docs | `one-shot.md`, "The record": `docs/decisions.md` |
+| E-7 | `handoff/docs/map.md` goes stale after a new screen; the prompt does not say to regenerate it | docs | `one-shot.md`, "The record": `map.js`, then `page.py` |
+| E-8 | The policy link: no "Cookie policy" page; 9.0 was taken (`privacy.html#cookies`), as the node allows | docs | `ia/docs/pages/system.md`, 8.3 "Policy link": 9.0 `#cookies`, no separate page |
+| E-9 | `acct-row` used outside the account although its Limits say "a setting of the account" | docs | `one-shot.md`, "Markup": Limits that refuse are not a licence; the case goes to list 5 |
+| E-10 | A state that needs data (consent stored and reopened) cannot be drawn; the prompt does not say so | docs | `behaviour.md`, "How to read this file", and `one-shot.md`: not drawn, named in the roll call |
+| E-11 | The node's Marketing cookie category against 9.0 "We do not use advertising cookies" | owner | backlog H13-15 |
+| E-12 | GDPR's equal Accept and Reject against "exactly one primary action": the banner was given no filled button | owner | backlog H13-16 |
+| E-13 | The dialog titles "Cookie consent" and "Cookie settings", invented from the IA names | owner | backlog H13-17 |
+| E-14 | Strings taken from the mockup that break the voice: a bare "Manage", US "Anonymized" against "anonymised" on 0.0 | owner | backlog H13-18 |
+| E-15 | The node asks for a bottom sheet at 360 and a bottom bar on the desktop; the system has no dialog over a page, so 6.3's form was used | product | backlog H13-19 |
+| E-16 | Usage rule R8 does not name 8.3 among the public pages | product | backlog H13-20 |
+| E-17 | The prototype panel always adds "Grey original" to `../wireframes/<file>`; for a screen with no grey page the link leads nowhere (`design/_nav.js:187`) | product | backlog H13-21 |
 
 Already in the backlog, named again by the reader: the footer's "Cookie settings" link (R12-12) and
 the dialog semantics (H13-10).
 
-**Recommended, waiting for the owner (2026-12-16):** the probe screen is deleted (fork B, see
-`docs/decisions.md`, Stage 13 Step 7); E-1 to E-10 are closed in `one-shot.md`, `behaviour.md`,
-`map.md` and `system.md`; E-11 to E-17 become backlog rows for when 8.3 is built properly; then run
-2 on 8.4 Toast, whose list has to be shorter than 17.
+**Closed 2026-12-22, the owner took the recommendation:** the probe screen is deleted (fork B, see
+`docs/decisions.md`, Stage 13 Step 7); E-1 to E-10 are closed in the documents the table names;
+E-11 to E-17 are backlog rows H13-15 to H13-21, for when 8.3 is built properly. Whether the ten
+documentation answers work is not proved by writing them: run 2, on 8.4 Toast, tests that, and its
+list has to be shorter than 17.

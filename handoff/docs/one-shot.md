@@ -23,9 +23,13 @@ in a screen.
 
 WHERE EACH THING COMES FROM
 - Structure, states, SEO: the IA node ia/docs/pages/<node>.md. Its States section is the set of
-  pages you build, every one of them, not only empty, error, loading and success. If the node does
-  not name the feature or its states, stop: a new screen is written in IA first (CLAUDE.md,
-  "Wireframes stay grey"), and that is the owner's step, not yours. ia/docs/sitemap.md says whether
+  pages you build, every one of them, not only empty, error, loading and success. One md may cover
+  several nodes, and yours may have no States section of its own: then the states are the captions
+  of its mockup in ia/<node>.html, and you say so in your report. Named in neither place, the
+  feature or its states: stop, a new screen is written in IA first (CLAUDE.md, "Wireframes stay
+  grey"), and that is the owner's step, not yours. A state that exists only with data or memory (a
+  stored choice shown again) is not drawn: see handoff/docs/behaviour.md, "How to read this file";
+  name it in the roll call as not drawn, with the reason. ia/docs/sitemap.md says whether
   the node is MVP or LATER; ia/docs/flows.md says where it sits in a flow.
 - Behaviour: handoff/docs/behaviour.md. When an error appears, what counts as valid, what an empty
   list shows: from there. A line under "Not decided", or marked [?], is not built by common sense;
@@ -39,7 +43,10 @@ WHERE EACH THING COMES FROM
   (Screen | Zone | Line | Type), and then placed on the screen word for word.
 - Markup: the components and patterns of design/system/. For each one you place, read its page
   design/kit/<component>.html: "When to use" and "Limits" decide whether it is the right one, and
-  its markup is the markup you write. The shell (app header, bottom tabs, footers, the icon sprite)
+  its markup is the markup you write. If the Limits refuse the case you have, that is not a licence
+  to place it anyway: look for the component that allows it, and if none does, put the case in list
+  5 of your report. An on and off choice is a checkbox: radio and toggle do not exist in this
+  product (design/kit/docs/inventory.md), also where an IA mockup draws a toggle. The shell (app header, bottom tabs, footers, the icon sprite)
   comes from design/kit/shell.html, and on public pages also design/kit/site-footer.html and
   design/kit/public-bar.html.
   A component is missing: it enters the system as the five things of
@@ -49,6 +56,10 @@ WHERE EACH THING COMES FROM
   design/system/index.css, never at the end; its row in design/kit/docs/inventory.md with its
   level. Only then does it go on the screen. A block that stands on one screen only goes to
   design/system/one-off.css with no page; its second use makes it a component.
+  A component that exists but does not reach your place: widening its rule to one more place, with
+  no new look, is yours to make, in its css and on its page (the table that states the rule, and a
+  row in "Changes"), and it is reported in list 3. A new look, variant or value is the owner's
+  "keep": list 5.
 - Values: colour, spacing, type, radius and motion from design/system/tokens.css. Colour is read
   through a semantic role, never a primitive. A token is missing: it enters tokens.css first, a
   colour role at once in BOTH themes (:root and [data-theme="light"]), and only then is read
@@ -65,7 +76,8 @@ THE FILE AND ITS REGISTRATION (without this the screen exists only on disk)
   other state, one file per state.
 - Its head and the frame of the prototype panel are copied word for word from a neighbour screen
   of the same type (design/evidence.html is the reference): charset, viewport, robots and title
-  from the IA node, the links system/index.css and _panel.css, the script _theme.js in the head,
+  from the IA node (a node that gives none takes the form of its neighbours in the same cluster,
+  and your report says so), the links system/index.css and _panel.css, the script _theme.js in the head,
   the wrapper .ds-shell > <aside id="ds-panel" data-node="X.Y" data-state="<state key>"> plus
   .ds-stage > .ds-canvas, and <script src="_nav.js"></script> before </body>. No font link: the
   typefaces arrive through system/index.css.
@@ -77,6 +89,14 @@ THE FILE AND ITS REGISTRATION (without this the screen exists only on disk)
   state: 'out', that entry is the one you replace. The hub design/overview.html draws its flows and
   its coverage map from this registry, so the screen appears there by itself.
 - Links inside the page point at design/ file names, never into wireframes/.
+
+THE RECORD (after the checks below are clean)
+- node scripts/handoff/map.js rewrites handoff/docs/map.md, and python3 scripts/handoff/page.py
+  rebuilds handoff/handoff.html from it. Without them the map does not know your screen.
+- "Where it stands" on the page design/kit/<component>.html of each component you placed: recount it
+  from the new map.md and date the count.
+- docs/decisions.md: one section for the feature, what was decided, why, what was rejected. No row
+  in the README status table and no flag in /_nav.js: those are per stage.
 
 FORBIDDEN IN A SCREEN FILE: @media, transition, animation, @keyframes (and @starting-style,
 @view-transition, motion by script), a <style> tag, a style attribute, a hex value, a number in px
@@ -99,7 +119,8 @@ CHECK YOUR OWN WORK (from the repository root)
 HAND BACK, five lists:
 1. the files you made or changed;
 2. the roll call: pages N, of them states K, against the States section of the node;
-3. what you added to the system (component, token, one-off), each with its five or two places;
+3. what you added to the system (component, token, one-off), each with its five or two places, and
+   every existing component whose rule you widened;
 4. every place you stumbled or had to guess, with the document that should have answered it.
    A silent guess hides a defect of the documentation; a question costs less than a guess;
 5. what is missing and you did NOT invent: a component, a state, a string, a number, a decision.

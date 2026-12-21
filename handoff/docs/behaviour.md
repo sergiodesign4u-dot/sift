@@ -22,6 +22,10 @@ Its visible place: `handoff/handoff.html`, section "Behaviour" (Step 5).*
   between two files. Where the product would decide at run time (a request returns, a timer ends),
   the spec names the decision and the file of each outcome; the prototype shows each outcome as a
   page and links them the way the person would travel.
+- **A state that needs data is not drawn.** What exists only because the product remembers
+  something (a stored cookie choice shown again on 8.3, a form reopened with the person's own
+  values) has no file: the node describes it, the build makes it, and a page that drew it would
+  invent the data.
 
 ## Flow 1: Bring the signal in (first-run activation)
 
