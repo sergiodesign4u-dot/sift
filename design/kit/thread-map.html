@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sift design system - Thread map</title>
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  design/kit/thread-map.html - a component page in the card format (template: toast.html).
+  DRAFT, 2026-12-22: in the system when the owner says "keep". No em dash anywhere.
+-->
+<body>
+<div class="kit-shell">
+  <div id="kit-panel"></div>
+  <main class="kit-main">
+
+    <div id="kit-crumbs"></div>
+    <div id="kit-head"></div>
+    <p class="kit-note"><b>Draft.</b> Built for the redesign on 2026-12-22. It enters the system, and its first screen is built, when the owner keeps it.</p>
+
+    <div class="kit-tabs" role="tablist" aria-label="Thread map page">
+      <button class="kit-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+      <button class="kit-tab" role="tab" id="tab-tech" aria-controls="tech" aria-selected="false" tabindex="-1">Technical</button>
+      <button class="kit-tab" role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+      <section class="kit-sec" id="variants">
+        <h2 class="kit-h2">Variants and states</h2>
+        <p class="kit-note">Point at a theme or a claim, or tab to a citation: its own lines stay and the rest step back. The words and counts are the sample data of the product; the cards inside are placeholders, the map owns only the lines and the columns.</p>
+        <h3 class="kit-h3">Three columns: sources, themes, brief</h3>
+        <div class="scene"><div class="threadmap" data-thread-scope><svg class="threadmap-lines" aria-hidden="true"></svg><div class="threadmap-grid threadmap-grid--3">
+          <div class="threadmap-col"><div class="threadmap-node" id="src-i" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><b>Intercom</b><span>64 items</span></div><div class="threadmap-node" id="src-c" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><b>CSV</b><span>31 items</span></div></div>
+          <div class="threadmap-col"><div class="threadmap-node thread-1" data-from="src-i:30 src-c:12" data-to="brief:42" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><span class="thread-num">42</span><b>Onboarding is confusing</b></div><div class="threadmap-node thread-2" data-from="src-i:28" data-to="brief:28" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><span class="thread-num">28</span><b>Slow export on large accounts</b></div><div class="threadmap-node thread-3" data-from="src-c:19" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><span class="thread-num">19</span><b>Confusing billing and invoices</b></div><div class="threadmap-node thread-5" data-from="src-i:6" data-low style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><span class="thread-num">6</span><b>Wants Salesforce integration</b><span>low signal</span></div></div>
+          <div class="threadmap-col"><div id="brief" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-decision);color:var(--text-on-decision);display:flex;flex-direction:column;justify-content:center;gap:4px"><b>Your brief</b><span>2 themes, 70 items</span></div></div>
+        </div></div></div>
+        <h3 class="kit-h3">Two columns: a claim and the quote it rests on</h3>
+        <div class="scene"><div class="threadmap thread-1" data-thread-scope><svg class="threadmap-lines" aria-hidden="true"></svg><div class="threadmap-grid threadmap-grid--2">
+          <ol class="claims threadmap-col"><li class="claim threadmap-node" data-to="q1:11"><span class="bundle bundle--strip" data-n="11"></span><div class="claim-body"><p class="claim-text">New users cannot tell what to do first.</p><a class="citechip" href="#q1">Intercom +11</a></div></li><li class="claim threadmap-node" data-to="q1:8"><span class="bundle bundle--strip" data-n="8"></span><div class="claim-body"><p class="claim-text">The empty first-run screen is the most cited point of friction.</p><a class="citechip" href="#q1">Intercom +8</a></div></li><li class="claim threadmap-node" data-to="q2:6"><span class="bundle bundle--strip" data-n="6"></span><div class="claim-body"><p class="claim-text">Setup does not say that feedback has to be brought in first.</p><a class="citechip" href="#q2">CSV +6</a></div></li><li class="claim threadmap-node" data-to="q3:4"><span class="bundle bundle--strip" data-n="4"></span><div class="claim-body"><p class="claim-text">Several accounts abandoned setup.</p><a class="citechip" href="#q3">Intercom +4</a></div></li></ol>
+          <div class="threadmap-col"><div class="threadmap-node" id="q1" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><span>"I signed up and just stared at an empty dashboard. No idea what to do first, or where my data was supposed to come from."</span><small>Intercom, 2 days ago</small></div><div class="threadmap-node" id="q2" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><span>"The setup skipped right past connecting a source, so I landed on a blank screen with nothing to look at."</span><small>CSV import, 4 days ago</small></div><div class="threadmap-node" id="q3" style="padding:16px 18px;border:1px solid var(--line-hairline);border-radius:var(--radius-md);background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;gap:4px"><span>"My team gave up during setup because the first-run screen was blank with no guidance."</span><small>Intercom, 9 days ago</small></div></div>
+        </div></div></div>
+      </section>
+      <section class="kit-sec" id="props">
+        <h2 class="kit-h2">Properties</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
+          <tr><td>Map</td><td>class</td><td><code>.threadmap</code></td><td>required</td></tr>
+          <tr><td>Lines</td><td>slot</td><td>an empty <code>svg.threadmap-lines</code>, <code>aria-hidden="true"</code></td><td>required</td></tr>
+          <tr><td>Columns</td><td>class</td><td><code>.threadmap-grid--2</code> or <code>--3</code></td><td>required</td></tr>
+          <tr><td>Column</td><td>class</td><td><code>.threadmap-col</code></td><td>required</td></tr>
+          <tr><td>End</td><td>class</td><td><code>.threadmap-node</code> on anything a line meets that has no ground of its own for tracing</td><td>none</td></tr>
+          <tr><td>Ties</td><td>attributes</td><td><code>data-from="id:30 id:12"</code>, <code>data-to="id:42"</code> on the theme or the claim</td><td>required</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="kit-sec" id="when">
+        <h2 class="kit-h2">How to use it</h2>
+        <div class="kit-when">
+          <div><h3>When</h3><p>A reader has to see where the items came from or where they went: 2.0 and 4.0.</p></div>
+          <div><h3>When not</h3><ul><li>For navigation or a process: a line here is a feedback item, not a step.</li><li>When the same tie is not on the page as text or as a link.</li></ul></div>
+          <div class="kit-limits"><h3>Limits</h3><ul><li>One map on a screen.</li><li>Two or three columns.</li><li>The sum of the ties of a theme is its count.</li></ul></div>
+        </div>
+      </section>
+      <section class="kit-sec" id="where">
+        <h2 class="kit-h2">Where it stands</h2>
+        <p class="kit-note">No screen yet. First: 2.0 and 4.0 of the redesign.</p>
+      </section>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="tech" aria-labelledby="tab-tech">
+      <section class="kit-sec" id="anatomy">
+        <h2 class="kit-h2">Anatomy</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class</th><th>Rule</th></tr></thead><tbody>
+          <tr><td>the lines</td><td><code>.threadmap-lines</code></td><td>behind the columns, take no pointer</td></tr>
+          <tr><td>the columns</td><td><code>.threadmap-grid</code></td><td>centred on each other; the gap between them is where the lines run</td></tr>
+          <tr><td>an end</td><td><code>[data-lines]</code></td><td>written by the script: never shorter than its lines</td></tr>
+        </tbody></table></div><h3 class="kit-h3">Behaviour at width</h3><p class="kit-note">From 60rem of its OWN width the columns stand side by side and the lines show. Narrower, the columns stack, the lines leave, and each claim shows its strip.</p>
+      </section>
+      <section class="kit-sec" id="motion">
+        <h2 class="kit-h2">Motion</h2>
+        <p class="kit-note">RESPONSE: under the pointer or with focus the other lines go to 0.12 of opacity over <code>--dur-fast</code>. The lines never travel. Less motion: at once.</p>
+      </section>
+      <section class="kit-sec" id="tokens">
+        <h2 class="kit-h2">Tokens it reads</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
+          <tr><td><code>--line-thread-1</code> to <code>6</code></td><td>each line, from the element that states the tie</td></tr>
+          <tr><td><code>--bg-selected</code></td><td>the end that is traced</td></tr>
+          <tr><td><code>--thread-pitch</code></td><td>how tall an end has to be</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="kit-sec" id="build">
+        <h2 class="kit-h2">For the build</h2>
+        <p class="kit-note">The script redraws when the map or a column changes size. After a filter hides a card, call <code>SiftThreads.draw()</code>: a tie to a hidden card is not drawn.</p>
+      </section>
+      <section class="kit-sec" id="markup">
+        <h2 class="kit-h2">Copy this</h2>
+        <div class="scene"><pre class="kit-pre">&lt;div class="threadmap"&gt;
+  &lt;svg class="threadmap-lines" aria-hidden="true"&gt;&lt;/svg&gt;
+  &lt;div class="threadmap-grid threadmap-grid--3"&gt;
+    &lt;div class="threadmap-col"&gt; &lt;div id="intercom"&gt;...&lt;/div&gt; &lt;div id="csv"&gt;...&lt;/div&gt; &lt;/div&gt;
+    &lt;div class="threadmap-col"&gt;
+      &lt;article class="threadmap-node thread-1" data-from="intercom:30 csv:12" data-to="brief:42"&gt;...&lt;/article&gt;
+    &lt;/div&gt;
+    &lt;div class="threadmap-col"&gt; &lt;aside id="brief"&gt;...&lt;/aside&gt; &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+      </section>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="history" aria-labelledby="tab-history">
+      <section class="kit-sec" id="changes">
+        <h2 class="kit-h2">Changes, newest first</h2>
+        <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Drafted for the redesign</td><td><code>docs/decisions.md</code>, "The redesign: Threads 2"</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+
+    <div id="kit-pager"></div>
+
+  </main>
+</div>
+
+<script src="../system/threads.js"></script>
+<script src="_nav.js"></script>
+<script src="_states.js"></script>
+</body>
+</html>

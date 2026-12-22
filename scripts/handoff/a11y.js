@@ -45,7 +45,7 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
     for (const th of ['dark', 'light']) for (const w of [360, 1280]) {
       const p = await newPage(b, w);
       await p.goto(ORIGIN + '/design/' + f, { waitUntil: 'networkidle' });
-      if (th === 'light') await p.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+      if (th === 'dark') await p.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
       await p.waitForTimeout(100);
       const r = await p.evaluate(`(() => { ${LUM}
         const app = document.querySelector('.app') || document.body; const low = []; let n = 0;

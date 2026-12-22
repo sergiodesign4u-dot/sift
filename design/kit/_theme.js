@@ -14,6 +14,6 @@
 */
 (function () {
   try {
-    if (localStorage.getItem('sift-kit-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    if (localStorage.getItem('sift-kit-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) {}
 })();

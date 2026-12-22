@@ -50,11 +50,11 @@ const tokRaw = fs.readFileSync(path.join(SYS, 'tokens.css'), 'utf8');
 /* Levels by position in the commented file: before the SEMANTIC banner is primitive. */
 const semNames = new Set([...tokRaw.slice(tokRaw.indexOf('= SEMANTIC =')).matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
 const primNames = new Set([...strip(tokRaw.slice(0, tokRaw.indexOf('= SEMANTIC ='))).matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
-const lightAt = tok.indexOf('[data-theme="light"]'), lessAt = tok.indexOf('prefers-reduced-motion: reduce');
+const darkAt = tok.indexOf('[data-theme="dark"]'), lessAt = tok.indexOf('prefers-reduced-motion: reduce');
 const defs = {}; const edges = {}; const values = {};
 for (const m of tok.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
   const name = m[1];
-  const block = m.index > lightAt ? 'light' : (m.index > lessAt && lessAt > 0 ? 'less motion' : 'root');
+  const block = m.index > darkAt ? 'dark' : (m.index > lessAt && lessAt > 0 ? 'less motion' : 'root');
   defs[name] = defs[name] || { level: primNames.has(name) ? 'primitive' : 'semantic', blocks: new Set() };
   defs[name].blocks.add(block); if (block === 'root') values[name] = m[2].trim();
   for (const r of m[2].matchAll(/var\((--[\w-]+)/g)) (edges[name] = edges[name] || new Set()).add(r[1]);
@@ -297,7 +297,7 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
     const via = [...tokVia[t]]; const d = via.includes('direct');
     const th = via.filter(v => v !== 'direct' && v !== 'literal').sort().map(v => '`' + v + '`');
     const reached = [d ? 'direct' : '', via.includes('literal') ? 'as the literal of an `@media` in ' + [...mediaLits[values[t]]].map(u => '`' + u + '`').join(' and ') + ' (a media query cannot read `var()`)' : '', th.length ? 'through ' + th.slice(0, 5).join(' ') + (th.length > 5 ? ' and ' + (th.length - 5) + ' more' : '') : ''].filter(Boolean).join('; ');
-    const lvl = defs[t].level + (defs[t].blocks.has('light') ? ', light pair' : '') + (defs[t].blocks.has('less motion') ? ', less motion' : '');
+    const lvl = defs[t].level + (defs[t].blocks.has('dark') ? ', dark pair' : '') + (defs[t].blocks.has('less motion') ? ', less motion' : '');
     w(`| \`${t}\` | ${lvl} | ${reached} | ${pagesStr(tokPages[t])} |`);
   }
   w('');

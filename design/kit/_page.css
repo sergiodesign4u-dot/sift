@@ -18,13 +18,11 @@
 */
 
 :root {
-  --kit-accent: #7C6AF7;   /* showcase only. A hue the product does not own, so scaffolding reads as scaffolding */
+  --kit-accent: #5A46DC;   /* showcase only. A hue the product does not own, so scaffolding reads as scaffolding */
   --kit-panel-w: 252px;
 }
-/* The stand's accent needs its own light pair, like every product role. #7C6AF7 gave 3.99:1 on
-   the light page, under 4.5 for the small mono headings and crumbs it inks; #6250E6 gives 5.51
-   on --bg-page, 5.09 on --bg-surface, 4.86 on --bg-raised. Measured 2026-11-20. */
-[data-theme="light"] { --kit-accent: #6250E6; }
+/* The stand's accent has its own pair, like every product role. */
+[data-theme="dark"] { --kit-accent: #A99CFF; }
 
 /* ---------- shell ---------- */
 .kit-shell { display: flex; align-items: flex-start; min-height: 100vh; }
@@ -133,8 +131,8 @@ a.kit-link:hover { color: var(--text-primary); background: var(--bg-raised); }
    a pair has to be visible as material, not as the current position of a control. */
 .pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); overflow: hidden; }
 .pair-half { padding: 12px; min-height: 76px; }
-.pair-half.is-dark { background: #0B0E11; color: #EAEEF2; }
-.pair-half.is-light { background: #FFFFFF; color: #101418; }
+.pair-half.is-dark { background: #24101E; color: #FFF3F6; }
+.pair-half.is-light { background: #F3F1F7; color: #24101E; }
 .pair-t { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
 .pair-chip { display: inline-block; max-width: 100%; overflow-wrap: anywhere; margin-top: 8px; padding: 4px 9px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--type-3xs); }   /* Stage 10 Step 6, D16: an rgba() value breaks inside its half instead of being cut */
 

@@ -111,7 +111,7 @@ The pattern across competitors is a free tier designed to be genuinely useful fo
 *Note: The free limit was revised downward from v1 (500 to 250 items). Reasoning: 250 items is enough to produce a meaningful first synthesis (enough signal to create "aha"), but the typical mid-market team generates 500-2,000 items/month across channels. The limit is hit quickly once the team is actively using the product, creating the natural conversion moment.*
 
 **Pricing hypothesis (v2 - refined directional, not validated):**
-- Starter: ~$30-40/seat/month (billed annually), 1-3 seats
+- Starter: ~$30-40/seat/month (billed annually), up to 4 seats (the owner, 2026-12-22; was 1-3, which left a team of four with no plan)
 - Growth: ~$20-25/seat/month (billed annually), 5-20 seats, team features
 - Enterprise: custom
 

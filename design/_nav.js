@@ -153,7 +153,7 @@ window.DESIGN_FLOWS = [
     var h = '<aside class="ds-panel" aria-label="Design stage navigation">';
     h += '<div class="ds-panel-head">';
     h += '<a class="ds-panel-hub" href="overview.html"><span aria-hidden="true">&larr;</span> All screens</a>';
-    h += '<button class="ds-theme" type="button">Dark</button>';
+    h += '<button class="ds-theme" type="button">Light</button>';
     h += '<span class="ds-panel-badge">Design</span>';
     if (sc) {
       h += '<p class="ds-panel-sub"><span class="ds-panel-node">' + esc(sc.key) + '</span>' + esc(sc.label) +
@@ -288,9 +288,9 @@ window.DESIGN_FLOWS = [
      <head> before the first paint; this only toggles it and keeps the label true. The panel is
      prototype chrome on the --pf-* values and stays as it is in both themes. */
   var THEME_KEY = 'sift-theme';
-  function storedTheme() { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } }
+  function storedTheme() { try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
   function applyTheme(t) {
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.removeAttribute('data-theme');
     var bs = document.querySelectorAll('.ds-theme');
     for (var i = 0; i < bs.length; i++) {
@@ -302,7 +302,9 @@ window.DESIGN_FLOWS = [
     /* Only a screen carries the switch. The hub is chrome on --pf-* and stays dark in both themes
        (Stage 09 Step 6: a stored light choice turned the hub's page light under dark chrome text,
        1.22:1 on its section titles). */
-    if (!document.getElementById('ds-panel')) return;
+    /* Asks for the button and not for the mount: panel() has already replaced the mount, so the
+       switch did nothing on a screen from Stage 09 Step 6 until 2026-12-22. */
+    if (!document.querySelector('.ds-theme')) return;
     var bs = document.querySelectorAll('.ds-theme');
     for (var i = 0; i < bs.length; i++) bs[i].addEventListener('click', function () {
       var next = storedTheme() === 'light' ? 'dark' : 'light';

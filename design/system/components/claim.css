@@ -1,0 +1,29 @@
+/* design/system/components/claim.css - level 2, molecule. DRAFT until the owner keeps it.
+   Reads: --bg-surface, --bg-selected, --line-hairline, --text-primary, --radius-md, --dur-fast,
+          --ease-standard
+   Contains: .bundle--strip, .citechip
+   Page:  design/kit/claim.html
+   Stands on: no screen yet. The first is 4.0 of the redesign.
+
+   One sentence of the synthesis and the citation it rests on. The citation is a link to the
+   quote, so the tie works with no script and no drawing. In a wide thread map the lines run from
+   the claim to that quote; anywhere narrower the strip on its left edge shows how many items
+   stand behind it.
+   A claim with no citation is not a claim (Design principle 5): it leaves the screen.
+   No em dash anywhere in this file.
+*/
+
+.claims { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.claim {
+  display: flex; gap: var(--space-4); align-items: center;
+  padding: var(--space-4);
+  background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.claim:hover, .claim:focus-within, .claim.is-traced { background: var(--bg-selected); }
+.claim-body { min-width: 0; display: grid; gap: var(--space-2); justify-items: start; }
+.claim-text { margin: 0; font-size: var(--type-md); line-height: var(--leading-body); color: var(--text-primary); }
+
+@container threads (width >= 60rem) {
+  .claim > .bundle--strip { display: none; }
+}

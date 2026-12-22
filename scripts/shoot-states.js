@@ -36,7 +36,7 @@ const name = process.argv[2] || 'button';
     const p = await ctx.newPage();
     await p.goto(`http://localhost:${PORT}/design/kit/${name}.html`, { waitUntil: 'networkidle' });
     await p.evaluate(t => {
-      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
       else document.documentElement.removeAttribute('data-theme');
     }, theme);
     await p.waitForTimeout(250);

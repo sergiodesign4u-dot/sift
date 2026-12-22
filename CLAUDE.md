@@ -102,8 +102,8 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
 
 1. **Show your work.** Every conclusion links to the evidence behind it. Confidence is shown honestly;
    thin evidence is never dressed up as strong signal. The user can always drill down.
-2. **Calm under density.** Hierarchy, weight, and whitespace do the work of focus, not color, badges,
-   or alerts. The interface handles large volumes without becoming noisy.
+2. **Calm under density.** Hierarchy, weight and whitespace do the work of focus. Colour names a theme
+   and never carries meaning alone. The interface handles large volumes without becoming noisy.
 3. **Earn trust, do not assume it.** Be transparent about how the synthesis works, acknowledge
    ambiguity, and let the user challenge or override a conclusion.
 4. **One decision at a time.** Every view has a clear "what should I do next", not infinite data to
@@ -138,7 +138,7 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   exists only for a job (connection, status, response) on a state that exists, reads the motion
   tokens, travels only by `transform` and `opacity`, and obeys less motion through the token
   override in `tokens.css`. No `transition`, `animation`, `@keyframes` or motion by script in a
-  screen file; a new duration, curve or distance is the owner's decision.
+  screen file (the one script, `design/system/threads.js`, draws and does not move); a new duration, curve or distance is the owner's decision.
 - **Wireframes are history and stay grey.** A new screen or state is written in IA first, then built
   in colour under the contract of `design/kit/docs/rollout.md` section 4, never drawn grey. Something
   that appears first on a screen is an IA defect: fix it upstream in IA, then render.
@@ -158,7 +158,7 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   in `design/system/` (rules in `design/system/CLAUDE.md`), the showcase and its documents in
   `design/kit/`. Primitive holds raw values; semantic holds colour roles, and a component reads
   colour only through a role. A role or a state token exists only with its pair in
-  `[data-theme="light"]`.
+  `[data-theme="dark"]`; light is the default.
 - **A screen is assembled from the system, and a fix lands in the system.** The one stylesheet a
   product screen may use is `design/system/index.css`: no `style=` attribute, no `<style>` block,
   no appearance written on a page, no request outside the site (the typefaces live in

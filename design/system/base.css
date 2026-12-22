@@ -32,6 +32,9 @@ body {
    Consolidated drift, recorded in design/kit/docs/tokens-audit.md. */
 button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
 
+/* Headings carry the display face; a number that needs it asks for it in its own component. */
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+
 a { color: inherit; }
 
 ::placeholder { color: var(--text-secondary); opacity: 1; }

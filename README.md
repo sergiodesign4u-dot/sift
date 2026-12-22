@@ -75,3 +75,5 @@ A few rules for working in this repository are in [`CLAUDE.md`](CLAUDE.md) and [
 | Handoff | Done | The developer package, released as `v1.0` |
 
 The latest release is `v1.1`: 22 screens on 46 pages, 56 components. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
+
+A full visual redesign is in progress on the branch `redesign`: the [plan](design/concept/redesign-plan.html) says what is built and what comes next.

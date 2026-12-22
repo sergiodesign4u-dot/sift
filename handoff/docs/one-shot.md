@@ -80,7 +80,7 @@ WHERE EACH THING COMES FROM
   "keep": it is not drafted, it goes to list 5.
 - Values: colour, spacing, type, radius and motion from design/system/tokens.css. Colour is read
   through a semantic role, never a primitive. A token is missing: it enters tokens.css first, a
-  colour role at once in BOTH themes (:root and [data-theme="light"]), and only then is read
+  colour role at once in BOTH themes (:root, light, and [data-theme="dark"]), and only then is read
   through var(). architecture.md, "A value", and "How a role is named".
 - Usage rules: design/kit/docs/architecture.md, "Usage rules" (how many of a component on one
   screen, next to what, where never).

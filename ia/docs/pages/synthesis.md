@@ -32,9 +32,13 @@ PM does the work.*
    that fed it plus recency, the confidence indicator, a select control, and a drill affordance.
 6. **Load more, with the remaining count** (`Load 12 more`). The denominator stays visible as the
    list grows.
-7. **Selection action bar:** appears only when at least one theme is selected, and carries the count
-   selected and one action, Build brief (to 6.1): a priority is kept only in the order of the brief. While it is up, the head action in block 2 is
-   hidden, so the screen never shows two primary actions. On mobile it sits above the bottom tabs.
+7. **Brief panel:** what is selected, and one action, Build brief (to 6.1): a priority is kept only in the
+   order of the brief. On desktop it is a panel to the right of the list, always there: the names and
+   counts of the selected themes, their total, and, while nothing is selected, one line that says to
+   select a theme. On a phone it is a bar above the bottom tabs, and it appears only when at least one
+   theme is selected. While a theme is selected, the head action in block 2 is hidden, so the screen
+   never shows two primary actions. (Decided 2026-12-22 for the redesign; the colour screen of v1.1
+   still shows the bar at every width.)
 8. **App footer** (0.2, minimal).
 
 **What changed against the first Detail-layer pass (and why):** blocks 3, 6 and the counts in 4 are
@@ -83,8 +87,8 @@ Open a theme (drill to 4.0), or Build brief (to 6.1) after selecting themes.
   button carries the active-facet count so the narrowing stays visible. The scope line stays, because
   it is the honesty anchor and it is one short line. Theme cards stack full width; the rank number and
   the confidence indicator stay on the card; the representative quote clamps to two lines. The
-  selection bar rises above the bottom tabs. Bottom tabs carry the primary destinations.
-- **Desktop:** the filter row is inline with its counts and the clear-all; the scope line sits between
+  brief panel is a bar that rises above the bottom tabs. Bottom tabs carry the primary destinations.
+- **Desktop:** the brief panel stands to the right of the list. The filter row is inline with its counts and the clear-all; the scope line sits between
   the head and the row. Cards stay a single dense column (not a grid: the eye compares ranks down one
   axis), with the quote on its own line and provenance and confidence aligned right. The head keeps
   the Build brief action at rest.

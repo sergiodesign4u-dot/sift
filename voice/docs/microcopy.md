@@ -53,6 +53,7 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Bottom tabs | Synthesis / Sources / Briefs / Account | tab |
 | Bottom tabs | Sections | nav (aria-label of the bottom tab navigation; new, Stage 12 Step 1; one name for one navigation, backlog B-09, the four 2.0 colour screens are corrected from "Primary") |
 | App footer | Sift workspace · feedback from CSV and Intercom, PII scrubbed by default | footer `[DIV-1]` `[DIV-6]` |
+| All thread drawings | 1 line = 5 items | meta (written by `design/system/threads.js`, the number is the step; shown only when a line is more than one item) |
 
 ## B. Pre-login shell text (the public bar and the footers on public screens)
 
@@ -145,7 +146,7 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Pricing | 1 source | feature |
 | Pricing | Unlimited feedback volume | feature |
 | Pricing | Full synthesis with traceability | feature |
-| Pricing | 3 sources, 1 to 3 seats | feature |
+| Pricing | 3 sources, up to 4 seats | feature |
 | Pricing | 3 sources, 5 to 20 seats | feature (the owner, Stage 12 Step 7, D1, 2026-12-15: was "All sources, 5 to 15 seats"; the seats from `research/docs/strategy.md:115`, the sources to the canon of 7.0 and 7.1, "2 of 3") |
 | Pricing | Team collaboration | feature |
 | Pricing | Roadmap sync and usage analytics | feature |

@@ -1,0 +1,35 @@
+/* design/system/components/thread-map.css - level 3, organism. DRAFT until the owner keeps it.
+   Reads: --bg-selected, --thread-pitch, --dur-fast, --ease-standard
+   Contains: columns of any components; the lines take .thread from bundle.css
+   Page:  design/kit/thread-map.html
+   Stands on: no screen yet. The first are 2.0 (sources, themes, brief) and 4.0 (claims, quotes).
+
+   Lines between columns: where each item came from and where it went. The map holds no data of
+   its own. A theme or a claim says its ties in the markup, data-from="id:30 id:12" and
+   data-to="id:42", and design/system/threads.js draws them in the colour of that element.
+   The same ties are always readable as text or as a link, so the drawing is aria-hidden.
+
+   Under 60rem of its OWN width the columns stack and the lines leave: they would cross the text.
+   No em dash anywhere in this file.
+*/
+
+.threadmap { container: threads / inline-size; position: relative; }
+.threadmap-lines { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.threadmap-lines .thread { transition: opacity var(--dur-fast) var(--ease-standard); }
+.threadmap-grid { position: relative; display: grid; gap: var(--space-6); }
+.threadmap-col { min-width: 0; display: grid; gap: var(--space-2); align-content: start; }
+.threadmap-node { transition: background-color var(--dur-fast) var(--ease-standard); }
+.threadmap-node.is-traced { background: var(--bg-selected); }
+
+/* Tracing: the pointer or the focus on one element leaves its own lines and dims the rest. */
+.threadmap.is-tracing .thread { opacity: 0.12; }
+.threadmap.is-tracing .thread.is-traced { opacity: 1; }
+
+@container threads (width >= 60rem) {
+  .threadmap-lines { display: block; }
+  .threadmap-grid { gap: clamp(5.5rem, 10cqi, 10rem); align-items: center; }
+  .threadmap-grid--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  .threadmap-grid--3 { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.5fr) minmax(0, 0.8fr); }
+  /* An end is never shorter than the lines that meet it. --lines is written by the script. */
+  .threadmap [data-lines] { min-height: calc(var(--lines) * var(--thread-pitch) * 1px); }
+}

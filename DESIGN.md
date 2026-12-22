@@ -1,304 +1,164 @@
 ---
 name: Sift
-description: A calm dark instrument that turns scattered customer feedback into ranked, traceable product decisions.
+description: Customer feedback drawn as threads, from the source through a theme to the decision. Light by default, aubergine in the dark.
 colors:
-  canvas: "#0B0E11"
-  surface: "#151A1F"
-  elevated: "#1E252B"
-  line: "#262D34"
-  porcelain: "#EAEEF2"
-  ash: "#868F99"
-  cyan: "#33C4CC"
-  amber: "#D9A441"
-  red: "#E5484D"
+  page: "#F3F1F7"
+  surface: "#FFFFFF"
+  ink: "#24101E"
+  ink-soft: "#645062"
+  hairline: "#D5CEDD"
+  control: "#857286"
+  action: "#24101E"
+  decision: "#FFC4D6"
+  evidence: "#B83614"
+  evidence-ground: "#FFE9F0"
+  thread-1: "#F2603C"
+  thread-2: "#E5A50A"
+  thread-3: "#1FA371"
+  thread-4: "#3C86E8"
+  thread-5: "#DC5599"
+  thread-6: "#8F7A6A"
+  warning: "#8D6200"
+  danger: "#B3261E"
 typography:
   display:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-    fontSize: "29px"
-    fontWeight: 590
+    fontFamily: "Funnel Display, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)"
+    fontWeight: 650
     lineHeight: 1.2
     letterSpacing: "-0.022em"
   headline:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-    fontSize: "22px"
-    fontWeight: 590
-    lineHeight: 1.3
+    fontFamily: "Funnel Display, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)"
+    fontWeight: 650
+    lineHeight: 1.2
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 590
-    lineHeight: 1.4
+    fontFamily: "Funnel Display, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 650
+    lineHeight: 1.2
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-    fontSize: "14px"
+    fontFamily: "Funnel Sans, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.6
     letterSpacing: "-0.011em"
   label:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-    fontSize: "11px"
-    fontWeight: 590
-    lineHeight: 1.4
-    letterSpacing: "0.07em"
-  mono:
-    fontFamily: "IBM Plex Mono, ui-monospace, Menlo, monospace"
-    fontSize: "12.5px"
+    fontFamily: "Funnel Sans, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "16px"
     fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "normal"
+    lineHeight: 1.2
+    letterSpacing: "-0.011em"
 rounded:
-  sm: "4px"
-  md: "6px"
-  lg: "12px"
+  sm: "8px"
+  md: "14px"
+  lg: "22px"
 components:
   button-primary:
-    backgroundColor: "{colors.cyan}"
-    textColor: "{colors.canvas}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.surface}"
     rounded: "{rounded.md}"
-    padding: "0 16px"
     height: "44px"
-  button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.porcelain}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
-    height: "44px"
-  chip:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ash}"
-    rounded: "{rounded.md}"
-    padding: "0 12px"
-    height: "44px"
-  chip-on:
-    backgroundColor: "{colors.elevated}"
-    textColor: "{colors.porcelain}"
-    rounded: "{rounded.md}"
-    padding: "0 12px"
-    height: "44px"
-  checkbox:
-    backgroundColor: "{colors.elevated}"
-    rounded: "{rounded.sm}"
-    size: "24px"
-  checkbox-checked:
-    backgroundColor: "{colors.cyan}"
-    rounded: "{rounded.sm}"
-    size: "24px"
-  confidence-count:
-    textColor: "{colors.porcelain}"
-    typography: "{typography.mono}"
-  badge-low-signal:
-    backgroundColor: "rgba(217,164,65,0.10)"
-    textColor: "{colors.amber}"
-    rounded: "{rounded.sm}"
-    padding: "1px 6px"
   citation-marker:
-    backgroundColor: "rgba(51,196,204,0.10)"
-    textColor: "{colors.cyan}"
+    backgroundColor: "{colors.evidence-ground}"
+    textColor: "{colors.evidence}"
     rounded: "{rounded.sm}"
-    padding: "0 4px"
-    height: "17px"
-  theme-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.porcelain}"
-    padding: "13px 8px"
-  theme-row-hover:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.porcelain}"
-    padding: "13px 8px"
-  app-bar:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.porcelain}"
-    padding: "0 18px"
-    height: "52px"
 ---
 
 # Design System: Sift
 
-*Product design language, formed at Stage 07 from the real code of the colored screens in `design/`
-(`_theme.css`, `synthesis.html` and its three states, `shared-brief.html`) plus the Stage 06 draft
-`DESIGN-artifacts.md`. Brand decisions come from the draft and are not rewritten here, only expanded
-with the values the code actually carries. Where code and draft disagree, the disagreement is named
-in the Tokens section rather than smoothed over. From Stage 08 the values live in
-`design/system/tokens.css`, and this document's token section is read from it.*
+*Product design language. Rewritten on 2026-12-22 for the redesign (Threads 2, `docs/decisions.md`, "The
+redesign"). The values live in `design/system/tokens.css` and the tables below are generated from it. The
+language of v1.1 (dark, one cyan accent, Inter and IBM Plex Mono) stands in git under that tag.*
 
-*Internal document, English. No em dash anywhere in this file.*
+*In progress: the foundation is new; the form of the components is still that of v1.1 and is redrawn at
+the next step of `design/concept/redesign-plan.html`. Internal document, English. No em dash anywhere.*
 
 ## Overview
 
-**Creative North Star: "The Command Center That Shows Its Work"**
+**Creative North Star: "Every voice is a thread you can follow"**
 
-Sift is read at 9pm in a dim room by a product manager who has 40 minutes and 3,750 pieces of
-customer feedback. The screen is the only light source in that scene, so the interface recedes and
-the signal stands out. That is why the system is dark: not because dark is current, but because the
-one scene that fixes the product is a focused session in low light. Depth comes from four steps of
-layered neutral tone separated by a hairline, never from a diffuse shadow, and the only saturated
-color on a working screen is a single cool cyan spent on the one next action.
+One feedback item is one line. Lines leave their source, gather into a theme and run on into the brief,
+so a reader sees how much stands behind a conclusion before reading a number, and can follow any line
+back to the words it came from. That is the product's claim, traceability, drawn instead of asserted.
 
-The second half of the North Star is the part that cannot be traded away. This product's defensible
-claim is that every conclusion is traceable back to the customer voices behind it, so the visual
-system is built to show evidence rather than to assert authority. A count sits inside the claim, in
-a monospace face, because the number is what carries the weight. A representative customer quote
-reaches the eye before the click, set as plain recessed prose rather than dressed as a card. Thin
-evidence is marked with a quiet amber tag that reads as information, not as an alarm. A ranking with
-no denominator cannot be checked, so the denominator is on the screen even when it is zero.
-
-The system is deliberately unemphatic. It has one accent, three type weights and no more, no
-gradient, no illustration, and one contained shadow in the entire product. Confirmed visual
-rejections, carried from the Stage 06 anti-references: warm cozy AI (cream, terracotta, blush
-gradients, rounded consumer friendliness), and generic corporate SaaS (default blue, stock
-gradients, drop shadows, hero illustrations of small people). Both were rejected as the guessable
-answer for the category, and anonymity reads as untrustworthy for a tool whose whole job is trust.
+The ground is quiet: a pale lilac page, white cards, aubergine ink. The colour belongs to the themes.
+Pink belongs to the decision: what was chosen, and the brief. A thin theme is a thin bundle, dashed,
+with the words "low signal" beside it, so weak evidence looks weak without an alarm.
 
 **Key Characteristics:**
 
-- Dark by scene, not by fashion: four tonal steps from Canvas to Elevated, hairline separation.
-- Exactly one accent, and it is almost never on screen.
-- Grotesque plus monospace as a real contrast axis; the mono face is the trust surface.
-- Evidence before the click: quote, count, and provenance on the row itself.
+- Weight is honest: 42 items look ten times heavier than 4.
+- Six theme colours, each kept from the list to the brief. Never the only carrier of meaning.
+- Large, plain type. The customer's words are read, not deciphered.
+- Evidence before the click: quote, count and source on the row itself.
 - States name the next move; nothing is a dead end.
-- Type and whitespace carry hierarchy; color and badges do not.
+
+Rejected: the recoloured wireframe (new values on the old composition), warm cozy AI (cream, terracotta,
+blush gradients), generic corporate SaaS (default blue, hero illustrations of small people).
 
 ## Colors
 
-A restrained dark palette of four neutral surface steps, two text tones, and three semantic colors
-that only ever appear on their exact semantic.
+### Roles
 
-### Primary
-
-- **Cyan** (`#33C4CC`): the single accent. It marks the one primary next action per view, the
-  selected row (as a 2px inset rule on the left edge), the active bottom tab, the keyboard focus
-  ring, and the citation marker on the public brief. On a document with no action to spend it on,
-  the citation marker is where it lands, because there the citation is the trust surface. It is
-  deliberately absent from filter chips, phase steps, and rank numbers: spending it on a filter
-  would put the one accent in two places at once and dilute the primary action.
-
-### Secondary
-
-- **Amber** (`#D9A441`): low signal, and nothing else. It carries the `low signal` tag beside a
-  thin theme's count, at 10 percent fill and 32 percent border over the surface beneath. Sized and
-  toned to read as a fact about the evidence, never as a warning.
-- **Red** (`#E5484D`): a failure that **blocks or destroys**, paired with the next move. A failed
-  auth, a source that cannot be read, a disconnect confirmation. It is deliberately **not** used for
-  a recoverable run failure where the previous result survives: the synthesis-error screen is drawn
-  entirely in neutrals, because its own copy says the sources are still connected and nothing was
-  lost, and painting that red would overstate the failure. Overstating is the same defect as
-  understating, and A3 forbids both. This narrows the Stage 06 draft rule ("error is Red"), which
-  was written too broadly; the draft is left untouched as the first source, and the narrowing is
-  recorded in `docs/decisions.md`. Red has no live instance in the two seeded screens and gets one
-  in the Step 5 sample, on a screen that genuinely blocks.
-
-### Neutral
-
-- **Canvas** (`#0B0E11`): page background and the deepest surface. Also the text color on the
-  primary button, where cyan is the fill.
-- **Surface** (`#151A1F`): card, panel, app bar, app footer, and the hover state of a ranked row.
-  One step up from Canvas.
-- **Elevated** (`#1E252B`): raised panel, menus, the active navigation tab, the checkbox field, and
-  the chip that is switched on. Two steps up.
-- **Line** (`#262D34`): every hairline border and divider in the product. Separation is by tone, so
-  this token does more structural work than any other.
-- **Porcelain** (`#EAEEF2`): primary text and the wordmark.
-- **Ash** (`#868F99`): secondary text, metadata, provenance, inactive navigation, and the customer
-  quote. The dimmest tone that is ever allowed to carry text.
+- **Ground:** `--bg-page` under everything, `--bg-surface` for cards. In light a raised sheet is white
+  too, so its hairline and its one shadow part it from the card.
+- **Ink:** `--text-primary` and `--text-secondary`. Nothing dimmer carries text.
+- **Action:** `--bg-action`, aubergine on light and pink on dark. One filled action in a view.
+- **Decision:** `--bg-decision`, the same pink in both themes: the brief and what is in it. Never a
+  button's ground on light, never a hover.
+- **Evidence:** `--text-evidence` on `--bg-evidence`, the citation and nothing else.
+- **Threads 1 to 6:** `--line-thread-*` for lines, `--text-thread-*` for the number of the theme.
+- **Signals:** `--text-warning` for low signal, `--text-danger` for a failure that blocks.
 
 ### Named Rules
 
-**The One Accent Rule.** Cyan appears on at most one action per view. If a second element wants it,
-one of them is not the primary action, and the fix is to decide which, not to add a second accent.
+**The Theme Keeps Its Colour Rule.** A theme gets one of six when it appears and carries it to the brief,
+whatever its rank. The seventh starts the six again.
 
-**The Ash Floor Rule.** Ash (`#868F99`) is the dimmest tone that carries text anywhere in the
-product, at roughly 5.5:1 on Canvas. Nothing darker gets text on it. A new text-on-background pair
-is measured before it ships, not after.
+**The Never Alone Rule.** The name and the number stand beside every coloured line. Honey is both a
+theme colour and the low-signal colour, so low signal is always said in words and drawn dashed.
 
-**The Semantic-Only Rule.** Amber means low signal. Red means blocking failure. Neither is ever used
-for emphasis, decoration, category coding, or chart series. A color that has learned a second
-meaning has lost the first.
+**The Same Step Rule.** One line is one item up to 60 in the largest bundle; above that every bundle on
+the screen takes the same larger step, and the screen says so.
 
 ### Two themes
 
-The product ships dark. The light theme is the pair the semantic level owes: every role is
-redefined under `[data-theme="light"]` in `design/system/tokens.css`, and no primitive is. It was
-stress-tested at Stage 08 Step 7 on the whole stand, both frozen stands and all 22 colour screens,
-at 1440 and 360. Not one pair value had to move. Ratios below are WCAG contrast against the ground
-named; ink owes 4.5:1, a line or fill that identifies a control owes 3:1, a decorative divider
-owes nothing.
-
-| Pair | Dark | Light | Floor | Reading |
-|---|---|---|---|---|
-| `--text-primary` on the page | 16.60 | 19.35 | 4.5 | passes |
-| `--text-secondary` on a card | 5.34 | 5.66 | 4.5 | passes; the dimmest ink anywhere |
-| `--text-on-action` on `--bg-action` | 9.13 | 6.27 | 4.5 | passes; 10.85 / 8.20 on hover |
-| `--text-evidence` on the page | 9.13 | 6.27 | 4.5 | passes |
-| `--text-warning` on the page | 8.60 | 5.93 | 4.5 | passes |
-| `--text-danger` on a raised surface | 4.78 | 5.18 | 4.5 | passes |
-| `--text-warning` on its wash, over a card | 6.59 | 4.72 | 4.5 | passes |
-| `--text-warning` on its wash, over a raised surface | 5.77 | 4.44 | 4.5 | fails in light: never placed there |
-| `--text-danger` on its wash, over a raised surface | 4.36 | 4.30 | 4.5 | fails in both: never placed there |
-| `--line-control` on a raised surface | 3.14 | 3.10 | 3 | passes, at its narrowest |
-| `--line-focus` on a raised surface | 7.31 | 5.52 | 3 | passes |
-| `--line-warning-strong` / `--line-danger` on the page | 8.60 / 4.94 | 5.93 / 5.88 | 3 | passes |
-| `--line-hairline` on the page | 1.39 | 1.28 | none | decorative |
-| page to surface / surface to raised | 1.11 / 1.13 | 1.06 / 1.07 | none | a ground; see below |
-
-**The light ladder is half as steep.** Separation in this product is by tone plus the hairline,
-and in the light theme each tone step is about half the distance of the dark one. Nothing merges,
-because every surface that sits on a step also carries the hairline. The places that rely on tone
-alone are the weakest in the light theme: the current app-bar tab (1.07, also carried by its ink),
-the skeleton (1.06) and the account avatar's fill (1.07). The avatar is a control, and its edge
-read 1.20 light and 1.26 dark on the hairline: a role choice rather than a pair value. It now
-reads `--line-control`, 3.30 light and 3.55 dark, like every other control boundary (decided
-2026-11-24, `docs/decisions.md` under Stage 08 Step 7).
-
-**Two placements are forbidden by measurement, not by taste.** A warning or an error band never
-sits on a raised surface (a dialog, a menu): its ink on its own wash falls under 4.5 there. No
-screen does it today.
-
-**If the light theme is not kept as a feature,** only the product's switch goes: the button in
-`design/_nav.js`, the file `design/_theme.js` and its `<script>` line in the head of each colour
-screen (all three added at Stage 08 Step 8, with their own key `sift-theme`). The
-light block in `tokens.css`, this table, both themes on `design/kit/color.html` and the switch on
-the stand stay: the pair is the only proof that the semantic level is overridden separately from
-the primitives.
+The product ships light. Every role is redefined under `[data-theme="dark"]` in
+`design/system/tokens.css`, and no primitive is. The pair is not a mirror: contrast is measured against
+the opposite ground. The ratios stand in "Semantic roles" below, each the lowest on the grounds the role
+stands on.
 
 ## Typography
 
-**Display Font:** Inter (with `-apple-system`, `BlinkMacSystemFont`, `system-ui`, `sans-serif`)
-**Body Font:** Inter (same stack)
-**Label/Mono Font:** IBM Plex Mono (with `ui-monospace`, `Menlo`, `monospace`)
+**Display:** Funnel Display. **Everything else:** Funnel Sans. Both self-hosted, one variable file each.
 
-**Character:** a clean humanist grotesque paired with a true monospace, which is a real contrast axis
-rather than two similar sans faces. The grotesque is set tight (negative tracking that grows with
-size, from -0.011em at body to -0.022em at display) and never shouts; the mono is reserved for
-things that are counted or cited. The pairing is the typographic form of the product's argument: the
-prose states the finding, the mono states the evidence.
+**Character:** two cuts of one family, so the page has one voice at two volumes. Headings and the number
+of a theme are set in Display, tight. There is no monospace face: numbers that are compared down a
+column use tabular figures.
 
 ### Hierarchy
 
-- **Display** (590, 24 to 29px, 1.2, -0.022em): the public brief title, fluid (see Adaptive). The
-  largest type anywhere in the product, and it appears on the one surface a stranger opens cold.
-- **Headline** (590, 22 to 24px, -0.02em): the app screen H1, fluid. One per screen.
-- **Title** (590, 17px to 19px, -0.015em to -0.02em): section headings inside the public brief, and
-  the title line of an empty or error state.
-- **Body** (400, 14px, 1.5, -0.011em): the base. Theme labels step to 500 weight at the same size.
-  Reading measure is capped: continuous text stops at `--container-text` (52ch, about 70 characters
-  of Inter); a screen subtitle keeps 70ch and a theme card quote 78ch, both one sentence, by decision.
-- **Label** (590, 11px, 0.07em, uppercase): the eyebrow above a section of the public brief, and the
-  wordmark. The only uppercase in the product.
-- **Mono** (500, 12.5px): counts, ranks, provenance lines, citation numbers, timestamps, and the app
-  footer. Sizes step down to 11px for provenance and 10.5px inside a citation marker.
+- **`--type-3xl`** `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)`: 38 to 72px. The marketing first line, 0.0.
+- **`--type-2xl`** `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)`: 34 to 54px. Display: the shared brief, the name of a theme.
+- **`--type-xl`** `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)`: 28 to 36px. Headline: a screen H1.
+- **`--type-lg`** `1.375rem`: 22px. Title: a section, a dialog, the name of a theme in a list.
+- **`--type-md`** `1.125rem`: 18px. Reading size: a quote, a claim.
+- **`--type-base`** `1.0625rem`: 17px. Body.
+- **`--type-sm`** `1rem`: 16px. Every control label.
+- **`--type-xs`** `0.9375rem`: 15px. Secondary line, metadata.
+- **`--type-2xs`** `0.90625rem`: 14.5px. Provenance, the badge.
+- **`--type-3xs`** `0.875rem`: 14px. The smallest text.
 
 ### Named Rules
 
-**The Number Carries The Weight Rule.** Any quantity a user might quote or check is set in IBM Plex
-Mono: `n=42`, the rank number, the item counts in a scope line, the citation index. Prose never
-carries a number that the reader is expected to verify.
+**The Number Is The Meaning Rule.** The lines are a picture of the number, so the number is always text
+beside them, in the ink of the theme.
 
-**The Plain Finding Rule.** A theme statement is set in the grotesque at reading size in normal
-case, as an editorial finding. Never uppercase, never a colored label chip, never a marketing
-headline. The plainness of the type is how "the customer's words, not the product's" reads in a
-dark instrument.
+**The Plain Finding Rule.** A theme statement is an editorial finding in normal case. Never uppercase,
+never a chip.
 
 ## Layout
 
@@ -342,7 +202,7 @@ drew those widths. 360 is the base and did not move by a pixel at this stage; ev
 wide screen is a row of the width audit.
 
 **Three ways, read top down.** Fluid first (`clamp()` with a rem addend, `%`, `minmax()` with
-auto-fit, `flex-wrap`); then the container (a limit and a measure, `--container-page` 65rem and
+auto-fit, `flex-wrap`); then the container (a limit and a measure, `--container-page` 85rem and
 `--container-text` 52ch); a breakpoint last, only where the fluid physically cannot do the job.
 The number of grid columns is not a token: `auto-fit` from `--grid-col-min` counts them.
 
@@ -361,7 +221,7 @@ and the frame, the public column, the two patterns). A screen file holds no `@me
 
 **The shell, form A.** Three sections and an account in a corner (IA, Stage 03a): the sections move
 into the header from 37.5rem; no rail, because there is no second level that must stay visible.
-The page frame centres one 65rem column while the grounds of the header, page and footer run full
+The page frame centres one 85rem column while the grounds of the header, page and footer run full
 width.
 
 **Type and space follow the reader.** Every size and space is rem; the three heading steps and two
@@ -406,16 +266,13 @@ sheen moves by `transform` on a layer of its own; the bar under it is still.
 
 ## Elevation & Depth
 
-**This system does not use shadows for depth.** Depth is tonal: Canvas, Surface, Elevated, separated
-by the Line hairline. A raised element is raised because it is a lighter tone with a border, not
-because it casts light.
-
-Exactly one shadow exists in the entire product.
+**Shadows do not carry depth.** A card is white on the lilac page and wears a hairline; in the dark it is
+one step lighter than the page. Exactly one shadow exists in the product.
 
 ### Shadow Vocabulary
 
-- **Sheet** (`--shadow-sheet`: `0 2px 4px`, black at 40 percent in the dark theme, at 12 percent in
-  the light): the dialog, the one component in the system that reads it. Tight, low, and dark. It
+- **Sheet** (`--shadow-sheet`: `0 2px 4px`, black at 40 percent in the dark theme, aubergine at 14 percent in
+  the light): the dialog, the one component in the system that reads it. Tight and low. It
   is a containment device, not an elevation cue: the dialog also carries the hairline, and no
   separation rests on the shadow. The stand's frame around a screen (`.appframe` in
   `design/kit/_page.css`) borrows the same role; that frame is prototype chrome, not product.
@@ -426,18 +283,16 @@ Exactly one shadow exists in the entire product.
 Line border. Do not add a shadow. A second shadow in this product is a defect, not a variant.
 
 **The Inset Marker Rule.** State that belongs to a row is drawn as an inset rule on the leading edge
-(`box-shadow: inset 2px 0 0` in Cyan for the selected theme), not as a background wash. The row keeps
+(`box-shadow: inset 2px 0 0` in the action colour for the selected theme), not as a background wash. The row keeps
 its density and the marker survives at 360px.
 
 ## Shapes
 
-Corners are small and consistent: 4px for marks and controls that sit inside text or inside a row
-(citation marker, low-signal badge, checkbox, skeleton bar), 6px for anything a hand acts on
-(button, chip, panel), 12px for the one large container that holds the whole product surface. Circles
-are reserved for three things only: the avatar, the numbered step in the phase strip, and the icon
-disc in an empty or error state.
+Corners are soft and few: 8px for a mark or a control inside text, 14px for anything a hand acts on and
+for a row, 22px for a sheet (the frame, the dialog, the brief). Circles are reserved for the avatar, the
+numbered step and the icon disc of a state. A thread is 1.7px with a round cap.
 
-Borders are a single hairline at 1px in Line, and they are the primary structural device in the
+Borders are a single hairline at 1px in `--line-hairline`, and they are the primary structural device in the
 system. Where a border would have to carry meaning rather than structure, it steps up in tone
 instead of in weight or hue: the switched-on chip and the completed phase step take a lighter
 neutral outline, not a colored one.
@@ -447,6 +302,17 @@ Icons are Solar at Linear weight, inlined as SVG, on a 1.6 stroke with round cap
 product; mixing sets is a visual desync.
 
 ## Components
+
+*The form below is that of v1.1 and is redrawn at the next step. Its colour names read as roles: Cyan is
+now the action colour (and `--text-evidence` on a citation), Canvas the page, Surface and Elevated the card
+and the raised sheet, Line the hairline, Porcelain and Ash the two inks, Amber and Red the two signals.
+Sizes and radii come from the new tokens.*
+
+### Threads (draft, not kept yet)
+
+- **Bundle** (atom): one theme's items as lines, across a row or down the edge of a card.
+- **Claim** (molecule): a sentence of the synthesis with the citation it rests on.
+- **Thread map** (organism): lines between columns, from 60rem of its own width; narrower, the columns stack.
 
 ### Buttons
 
@@ -525,124 +391,124 @@ the error state it states what is still true and links to it.
 
 ### Do:
 
-- **Do** spend Cyan once per view, on the one primary next action, and let hierarchy carry
-  everything else.
-- **Do** set every quantity a reader might check in IBM Plex Mono, and keep prose numbers out of the
-  trust surface.
-- **Do** raise a surface one tonal step and give it a 1px Line border.
-- **Do** keep the scope line in every state, including empty and error, and state the denominator
-  even when it is zero.
-- **Do** put a representative customer quote on the row, recessed in Ash behind a leading hairline.
+- **Do** spend the filled action once in a view.
+- **Do** put the name and the number beside every bundle.
+- **Do** keep the scope line in every state, and state the denominator even when it is zero.
+- **Do** put a representative customer quote on the row.
 - **Do** give every state a named next move and a visible exit.
 - **Do** hold the 44px target floor, and write down any exception with its reason next to it.
-- **Do** measure a new text-on-background pair before shipping it, against the Ash floor.
+- **Do** measure a new pair of ink and ground in both themes before shipping it.
 
 ### Don't:
 
-- **Don't** add a second shadow. There is exactly one in the product and it is on the dialog.
-- **Don't** put Cyan on a filter chip, a rank number, a phase step, or a hover state. Those step up a
-  tone instead.
-- **Don't** use Amber or Red for emphasis, category, or decoration. They mean low signal and blocking
-  failure, and nothing else.
-- **Don't** set a theme statement in uppercase, in a colored label chip, or as a headline. It is an
-  editorial finding in the customer's words.
-- **Don't** dress a thin theme to look strong. The difference between strong and thin is weight and a
-  quiet tag, never decoration.
-- **Don't** introduce a gradient, an illustration, a stock photograph on an app surface, or an avatar
-  of an invented person. Feedback authors are PII-scrubbed, so a face would be a lie.
+- **Don't** use a thread colour for anything but its theme: not a button, not a chart, not decoration.
+- **Don't** use pink for anything but the decision (and the one action in the dark theme).
+- **Don't** give two bundles on one screen different steps.
+- **Don't** dress a thin theme to look strong.
+- **Don't** add a second shadow, a gradient, a stock photograph or an avatar of an invented person.
 - **Don't** mix icon sets. Solar Linear, inline SVG, `currentColor`, one stroke weight.
-- **Don't** write a value directly into a class. Every value belongs to a variable in `:root`.
+- **Don't** write a value into a class. Every value is a token.
 
 ## Tokens: two levels
 
 Tokens live on two levels in `design/system/tokens.css`. The **primitive** level holds raw values
 with no meaning: colour, type, geometry and motion. The **semantic** level holds the colour roles,
-each one a `var()` onto a primitive, each one redefined under `[data-theme="light"]`; the product
-ships dark, so `:root` carries the dark theme. Geometry has no semantic level by rule, because there
+each one a `var()` onto a primitive, each one redefined under `[data-theme="dark"]`; the product
+ships light, so `:root` carries the light theme. Geometry has no semantic level by rule, because there
 is nothing for a theme to override in a radius: a component reads radius, space and size straight
 from the primitive. A component reads colour ONLY through a semantic role. Origins are carried as
 the comment beside each token in `tokens.css` has them, shortened to key words, never invented.
 
 ### Primitive
 
-**Neutral ramp, dark instrument.**
+**Plum:** the neutral ramp: aubergine, from the dark ground up to the light one.
 
-| Token | Value | Origin |
+| Token | Value | Note |
 |---|---|---|
-| `--grey-950` | `#0B0E11` | plate B pixel. Was --canvas |
-| `--grey-900` | `#151A1F` | plate B pixel. Was --surface |
-| `--grey-850` | `#1E252B` | plate B pixel. Was --elevated |
-| `--grey-800` | `#262D34` | plate B pixel. Was --line |
-| `--grey-700` | `#3A444C` | plate B pixel, recovered from four in-class literals at Stage 07. Was --line-2 |
-| `--grey-600` | `#647280` | Step 4 review. The step the plate ramp did not have: --grey-700 reads 1.76 against a card, and a border that identifies a control owes 3:1 |
-| `--grey-400` | `#868F99` | plate B pixel. Was --ash |
-| `--grey-050` | `#EAEEF2` | plate B pixel. Was --porcelain |
+| `--plum-950` | `#24101E` | the ink on light, the page on dark |
+| `--plum-900` | `#331A2B` | the dark card |
+| `--plum-850` | `#3E2235` | the dark raised surface |
+| `--plum-800` | `#472A3D` | the dark selected row |
+| `--plum-750` | `#4A2740` | the hover of the filled action on light |
+| `--plum-700` | `#5A3B4F` | the dark hairline |
+| `--plum-600` | `#645062` | secondary ink on light |
+| `--plum-500` | `#857286` | a control edge on light |
+| `--plum-450` | `#9C7C8E` | a control edge on dark |
+| `--plum-400` | `#A493A8` | a heavier rule on light |
+| `--plum-300` | `#D3B4C4` | secondary ink on dark |
+| `--plum-200` | `#D5CEDD` | the light hairline |
+| `--plum-100` | `#F3F1F7` | the light page |
+| `--plum-075` | `#FBF7FD` | the light hover |
+| `--plum-050` | `#FFF3F6` | primary ink on dark |
+| `--white` | `#FFFFFF` | the light card |
 
-**Light ramp.** New primitives: a theme pair cannot be built from the dark ramp, because a role is
-measured against the opposite ground. No semantic meaning is stored here.
+**Rose:** the decision and the selection.
 
-| Token | Value | Origin |
+| Token | Value | Note |
 |---|---|---|
-| `--grey-000` | `#FFFFFF` | light pair of --grey-950 |
-| `--grey-025` | `#F6F8FA` | light pair of --grey-900 |
-| `--grey-075` | `#EDF1F5` | light pair of --grey-850 |
-| `--grey-150` | `#DFE4EA` | light pair of --grey-800 |
-| `--grey-450` | `#7E8A97` | Step 4 review. Light pair of --grey-600 |
-| `--grey-350` | `#8A96A3` | light pair of --grey-700 |
-| `--grey-550` | `#5A646E` | light pair of --grey-400 |
+| `--pink-300` | `#FFC4D6` | the brief: what was chosen. The filled action on dark |
+| `--pink-100` | `#FFE9F0` | the light selected row and the ground of a citation |
+| `--pink-200` | `#F2B8CB` | the edge of a citation on light |
+| `--pink-500` | `#8A5A72` | the edge of a citation on dark |
+| `--pink-700` | `#A3265F` | the accent as ink on light |
 
-**Hues.** One accent and two signals.
+**Threads:** six hues, each in three steps: 300 for a dark ground, 500 for a line on light, 700 for a number on light.
 
-| Token | Value | Origin |
+| Token | Value | Note |
 |---|---|---|
-| `--cyan-300` | `#5BD3DA` | Step 5. One step up the accent, for the hover of the action in the dark theme |
-| `--cyan-400` | `#33C4CC` | plate B pixel. The one accent. Was --cyan |
-| `--cyan-700` | `#0B6B70` | light pair: the same accent at a step that holds on white |
-| `--cyan-800` | `#08585C` | Step 5. One step down, for the hover of the action in the light theme: a pair is not a mirror |
-| `--amber-400` | `#D9A441` | attribute A3. Low signal and warning. Was --amber |
-| `--amber-700` | `#8A5A00` | light pair |
-| `--red-400` | `#E5484D` | attribute A3. Blocking failure. Was --red. FILL and LINE only |
-| `--red-300` | `#EB6266` | Step 4 review. The same signal one step lighter, for INK: --red-400 fails 4.5:1 on two of the three grounds it can land on |
-| `--red-700` | `#C0272D` | light pair |
+| `--coral-300` | `#FF7D5C` | see the group |
+| `--coral-500` | `#F2603C` | see the group |
+| `--coral-700` | `#B83614` | darker than the concept (#C63D1A read 4.4 on the citation ground) |
+| `--honey-300` | `#FFC94D` | see the group |
+| `--honey-500` | `#E5A50A` | see the group |
+| `--honey-700` | `#8D6200` | see the group |
+| `--jade-300` | `#7ADFB4` | see the group |
+| `--jade-500` | `#1FA371` | see the group |
+| `--jade-700` | `#0E7650` | see the group |
+| `--sky-300` | `#8CC8FF` | see the group |
+| `--sky-500` | `#3C86E8` | see the group |
+| `--sky-700` | `#1F63BE` | also the keyboard ring on light |
+| `--magenta-300` | `#FF9CCB` | see the group |
+| `--magenta-500` | `#DC5599` | see the group |
+| `--magenta-700` | `#B52F75` | see the group |
+| `--clay-300` | `#D9C7B8` | see the group |
+| `--clay-500` | `#8F7A6A` | see the group |
+| `--clay-700` | `#75604F` | see the group |
 
-**Alpha washes.** A hue used as a surface or an edge. Each was a literal inside a class until
-Stage 07 Step 3 named it.
+**Signals:** low signal and failure. Low signal shares the honey hue with thread 2 and never relies on it: the word says it.
 
-| Token | Value | Origin |
+| Token | Value | Note |
 |---|---|---|
-| `--cyan-a10` | `rgba(51,196,204,0.10)` | named at Stage 07 Step 3 |
-| `--cyan-a30` | `rgba(51,196,204,0.30)` | named at Stage 07 Step 3 |
-| `--amber-a10` | `rgba(217,164,65,0.10)` | named at Stage 07 Step 3 |
-| `--amber-a32` | `rgba(217,164,65,0.32)` | named at Stage 07 Step 3 |
-| `--red-a10` | `rgba(229,72,77,0.10)` | named at Stage 07 Step 3 |
-| `--black-a40` | `rgba(0,0,0,0.40)` | named at Stage 07 Step 3 |
-| `--cyan-a12` | `rgba(11,107,112,0.12)` | light pair: the same wash has to be darker to register on a white ground |
-| `--cyan-a35` | `rgba(11,107,112,0.35)` | light pair, as above |
-| `--amber-a12` | `rgba(138,90,0,0.12)` | light pair, as above |
-| `--amber-a35` | `rgba(138,90,0,0.35)` | light pair, as above |
-| `--red-a12` | `rgba(192,39,45,0.12)` | light pair, as above |
-| `--black-a12` | `rgba(16,20,24,0.12)` | light pair, as above |
+| `--honey-100` | `#FFF3D6` | the ground of a warning on light |
+| `--honey-200` | `#E5C67A` | its soft edge on light |
+| `--honey-900` | `#4A3420` | the ground of a warning on dark |
+| `--honey-800` | `#7A5A28` | its soft edge on dark |
+| `--red-700` | `#B3261E` | a failure on light |
+| `--red-300` | `#FF9A8A` | a failure on dark |
+| `--red-100` | `#FDE7E2` | its ground on light |
+| `--red-900` | `#4F1F24` | its ground on dark |
 
 **Type.** Two faces, and the scale the product actually renders, measured on the screens. The scale
 is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 
 | Token | Value | Origin |
 |---|---|---|
-| `--font-ui` | `"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif` | taste. Vercel / Geist, Linear; A5 |
-| `--font-mono` | `"IBM Plex Mono",ui-monospace,Menlo,monospace` | attribute A2. The count is the trust surface; A4 |
-| `--type-3xl` | 36px | the marketing first line, 0.0 only |
-| `--type-2xl` | 29px | display: the public document H1 |
-| `--type-xl` | 22px | headline: a screen H1 |
-| `--type-lg` | 17px | title: a dialog, a section of a document |
-| `--type-md` | 15px | reading size on a document |
-| `--type-base` | 14px | body |
-| `--type-sm` | 13.5px | every control label |
-| `--type-xs` | 12.5px | secondary line, metadata |
-| `--type-2xs` | 11px | mono provenance, the badge |
-| `--type-3xs` | 10px | the micro uppercase label |
+| `--font-display` | `"Funnel Display"`, system fallback | headings, the number of a theme |
+| `--font-ui` | `"Funnel Sans"`, system fallback | everything else |
+| `--font-mono` | `var(--font-ui)` | a name kept for the v1.1 components, gone with its last reader |
+| `--type-3xl` | `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)` | 38 to 72px. The marketing first line, 0.0 |
+| `--type-2xl` | `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)` | 34 to 54px. Display: the shared brief, the name of a theme |
+| `--type-xl` | `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)` | 28 to 36px. Headline: a screen H1 |
+| `--type-lg` | `1.375rem` | 22px. Title: a section, a dialog, the name of a theme in a list |
+| `--type-md` | `1.125rem` | 18px. Reading size: a quote, a claim |
+| `--type-base` | `1.0625rem` | 17px. Body |
+| `--type-sm` | `1rem` | 16px. Every control label |
+| `--type-xs` | `0.9375rem` | 15px. Secondary line, metadata |
+| `--type-2xs` | `0.90625rem` | 14.5px. Provenance, the badge |
+| `--type-3xs` | `0.875rem` | 14px. The smallest text |
 | `--weight-regular` | 400 | not stated |
 | `--weight-medium` | 500 | not stated |
-| `--weight-strong` | 590 | the one strong weight. 600 was folded into it at Stage 07 |
+| `--weight-strong` | 650 | the one strong weight |
 | `--leading-tight` | 1.2 | not stated |
 | `--leading-body` | 1.6 | not stated |
 | `--leading-loose` | 1.75 | document prose only |
@@ -656,9 +522,9 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 
 | Token | Value | Origin |
 |---|---|---|
-| `--radius-sm` | 4px | matched to character. A mark or a control that sits inside text |
-| `--radius-md` | 6px | matched to character. Anything a hand acts on |
-| `--radius-lg` | 12px | matched to character. A sheet: the frame, the dialog, the auth card |
+| `--radius-sm` | 8px | a mark or a control inside text |
+| `--radius-md` | 14px | anything a hand acts on, a row |
+| `--radius-lg` | 22px | a sheet: the frame, the dialog, the brief |
 | `--radius-pill` | 50% | the avatar and the numbered circle |
 | `--ring-width` | 2px | the keyboard ring's stroke, in `--line-focus` (Stage 09 Step 6: a literal until then) |
 | `--ring-offset` | 2px | the gap between a control and its ring |
@@ -693,79 +559,66 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--move-sm` | not declared | an arrival that says "this one" (table C row C4, 0.25rem); born with A11-3 or A11-6. Taken out at Stage 11 Step 6: no reader |
 | `--move-md` | `0.75rem` | the selection bar rising from its edge (C1) |
 | `--shadow-dark` | `0 2px 4px var(--black-a40)` | the one depth, on a dark ground |
-| `--shadow-light` | `0 2px 4px var(--black-a12)` | its light pair: on white a shadow is a hint, not a hole |
+| `--shadow-light` | `0 2px 4px var(--plum-a14)` | the same depth on a light ground |
 
-**Stage 07 brand names, still used in prose and in the front matter, and the primitive that holds
-each value now.**
+**Threads.** Geometry of a line, no theme pair.
 
-| Stage 07 name | Primitive |
-|---|---|
-| Canvas | `--grey-950` |
-| Surface | `--grey-900` |
-| Elevated | `--grey-850` |
-| Line | `--grey-800` |
-| Porcelain | `--grey-050` |
-| Ash | `--grey-400` |
-| Cyan | `--cyan-400` |
-| Amber | `--amber-400` |
-| Red | `--red-400` |
+| Token | Value | Note |
+|---|---|---|
+| `--thread-width` | `1.7px` | one line |
+| `--thread-pitch` | `2.6` | px from one line to the next, read by the script |
+| `--thread-max` | `60` | lines in the largest bundle before one line becomes more than one item |
 
 ### Semantic roles
 
-A role paints exactly one surface, and the prefix says which: `--bg-*` is a fill (3:1, WCAG 1.4.11),
-`--text-*` is ink (4.5:1, or 3:1 from 24px and from 19px bold), `--line-*` is a line (3:1 where it
-identifies a control or a state, exempt where decorative). The pair is not a mirror: contrast is
-measured against the opposite ground, so the light theme takes a different step. Numbers are the
-ones the comments in `tokens.css` state; where a comment gives none, the cell says "not stated".
-The "uses" column is the count and the examples as the comment gives them. The counts are a
-snapshot: measured when the roles were written, at Stage 08, over the 23 pages of that time, and not
-re-measured at Stage 12, when the product grew to 40 pages.
+A role paints one surface and the prefix says which. The ratio is the lowest on the grounds the role stands on.
 
-| Role | Surface | Dark | Light | Uses | Contrast dark / light |
+| Role | Surface | Light | Dark | Paints | Lowest contrast light / dark |
 |---|---|---|---|---|---|
-| `--bg-page` | fill | `--grey-950` | `--grey-000` | the ground of every screen: all 23 pages | not stated |
-| `--bg-surface` | fill | `--grey-900` | `--grey-025` | card, panel, bar, hover ground of a row: 31 rules, 20 screens | 1.11 / 1.06 off `--bg-page`; exempt as a ground, always with `--line-hairline` |
-| `--bg-raised` | fill | `--grey-850` | `--grey-075` | a surface above another surface: 10 rules (active tab, dialog, checkbox field, avatar) | 1.25 / 1.14 off `--bg-page`, 1.13 / 1.07 off `--bg-surface` |
-| `--bg-action` | fill | `--cyan-400` | `--cyan-700` | the one filled action: 36 controls across 12 screens | 9.13 / 6.27 on page |
-| `--bg-evidence` | fill | `--cyan-a10` | `--cyan-a12` | the accent as a surface, under a citation: 2 rules | 1.19 / 1.19 over `--bg-surface` |
-| `--bg-warning` | fill | `--amber-a10` | `--amber-a12` | low signal and a recoverable failure: 3 rules (low-signal badge, warning band, alert tag) | 1.18 / 1.18 over `--bg-surface` |
-| `--bg-danger` | fill | `--red-a10` | `--red-a12` | a failure that blocks or destroys: 1 rule (the error band) | 1.10 / 1.21 over `--bg-surface` |
-| `--text-primary` | ink | `--grey-050` | `--grey-950` | every heading, label and name: 78 rules, all 23 pages | 16.60 / 19.35 on page |
-| `--text-secondary` | ink | `--grey-400` | `--grey-550` | metadata, quote, placeholder, every recessed label: 104 rules, all 23 pages | 5.90 / 6.03 |
-| `--text-on-action` | ink | `--grey-950` | `--grey-000` | the ink ON the accent: the label of a filled button, the checkmark in a checked box | 9.13 / 6.27 against `--bg-action` |
-| `--text-evidence` | ink | `--cyan-400` | `--cyan-700` | the citation marker, and nothing else: 2 rules on 4.0 and 6.4 | 9.13 / 6.27 on page |
-| `--text-warning` | ink | `--amber-400` | `--amber-700` | the low-signal word and the alert tag: 4 rules | 8.60 / 5.93 |
-| `--text-danger` | ink | `--red-300` | `--red-700` | the field error, and nothing else: 1 rule (field.css) | 5.96 / 5.40 / 4.78 dark on page / surface / raised; 5.88 / 5.53 / 5.18 light |
-| `--line-hairline` | line | `--grey-800` | `--grey-150` | decorative. Every divider and card edge: 64 rules, all 23 pages | 1.39 / 1.28 on page, exempt |
-| `--line-control` | line | `--grey-600` | `--grey-450` | identifying. Input, chip, outlined button, account avatar: 15 rules | 3.93 / 3.55 / 3.14 dark on page / surface / raised; 3.52 / 3.30 / 3.10 light |
-| `--line-focus` | line | `--cyan-400` | `--cyan-700` | identifying. The keyboard ring, every focusable control on all 23 pages | 9.13 / 6.27 |
-| `--line-strong` | line | `--grey-700` | `--grey-350` | decorative. A rule one step heavier than the hairline: 2 rules (trust item on 0.0, reason on 4.0 and 4.1) | 1.76 on a card dark, exempt; light not stated |
-| `--line-evidence` | line | `--cyan-a30` | `--cyan-a35` | decorative. The edge of a citation chip: 3 rules | 1.87 / 1.71 over `--bg-surface` |
-| `--line-warning` | line | `--amber-a32` | `--amber-a35` | decorative. The dashed edge of an alert tag, the edge of the low-signal badge: 2 rules | 1.91 / 1.67 over `--bg-surface` |
-| `--line-warning-strong` | line | `--amber-400` | `--amber-700` | identifying. The solid left rule of a warning band and of a failed source row: 2 rules | 8.60 dark on page / 5.93 light on page |
-| `--line-danger` | line | `--red-400` | `--red-700` | identifying. The solid left rule of an error band: 1 rule | dark not stated / 5.88 light on page |
-
-### State tokens
-
-A state is a token, never a style. Every state token and every role has a pair in the light block or
-it does not exist.
-
-| Token | Dark | Light | Contrast dark / light | Against, and the floor | Reason, from the comment |
-|---|---|---|---|---|---|
-| `--bg-hover` | `--grey-900` | `--grey-025` | 1.11 / 1.06; 1.00 / 1.00 | off `--bg-page`; off `--bg-surface`. A ground: none owed | a row, a bare button or a card lifting under the pointer. A hover is a whisper and never the only signal; on a card it is carried by the border or the ink |
-| `--bg-action-hover` | `--cyan-300` | `--cyan-800` | 9.82 / 7.70; ink 10.85 / 8.20 | the fill on `--bg-surface`, 3; `--text-on-action` on it, 4.5 | the filled action only. Replaces `filter: brightness(1.08)`, the one state that was written as a style. The action lightens on hover in dark and darkens in light: a hover moves away from its ground |
-| `--line-hover` | `--grey-400` | `--grey-550` | 5.34 / 5.66 | on a card, 3 | the border of an outlined control under the pointer |
-| `--line-focus` | `--cyan-400` | `--cyan-700` | 7.31 / 5.52 | on a raised surface, its narrowest ground, 3 | the keyboard ring on every focusable control. A line role rather than a state token, listed here because focus is the state it draws |
-| `--opacity-disabled` | 0.45 | 0.50 | exempt | WCAG 1.4.3 and 1.4.11 exempt an inactive control | not a colour: a control that cannot act is dimmed, never repainted by hand. Light is a touch stronger because 45 percent on white reads as almost gone |
-
-### Depth and component tokens
-
-| Token | Surface | Dark | Light | Reason, from the comment | Contrast dark / light |
-|---|---|---|---|---|---|
-| `--shadow-sheet` | depth | `--shadow-dark` | `--shadow-light` | a role because a theme has to be able to change it. Two rules use it: the dialog in the system, and the stand's frame `.appframe`, which is chrome. No separation rests on it: both also carry `--line-hairline` | not stated |
-| `--step-current-line` | line | `--grey-050` | `--grey-950` | the ring of the current phase in the phase strip: 1 rule, 2.1 and 2.2. No line role carries that step | 16.60 / 19.35 on `--bg-page` |
-| `--text-accent` | ink | `--cyan-400` | `--cyan-700` | the accent as ink where it marks "this is the product" or "you are here": 2 rules (brand mark in the app header, current bottom tab). Not `--text-evidence`, which A2 keeps for the citation | 9.13 / 6.27 on `--bg-page` |
-| `--tier-mark` | fill | `--grey-700` | `--grey-350` | the square bullet of a tier feature on 0.0: 1 rule, decorative. A fill may not borrow a line role | 1.76 / 2.83 on `--bg-surface`, decorative |
+| `--bg-page` | fill | `--plum-100` | `--plum-950` | the ground of every screen | none of its own |
+| `--bg-surface` | fill | `--white` | `--plum-900` | card, panel, bar | none of its own |
+| `--bg-raised` | fill | `--white` | `--plum-850` | a surface above another: dialog, toast | none of its own |
+| `--bg-action` | fill | `--plum-950` | `--pink-300` | the one filled action | none of its own |
+| `--bg-decision` | fill | `--pink-300` | `--pink-300` | the brief: what was chosen. The same in both themes, and its ink is --text-on-decision | none of its own |
+| `--bg-selected` | fill | `--pink-100` | `--plum-800` | a row that is chosen or traced | none of its own |
+| `--bg-evidence` | fill | `--pink-100` | `--plum-800` | under a citation | none of its own |
+| `--bg-warning` | fill | `--honey-100` | `--honey-900` | low signal, a recoverable failure | none of its own |
+| `--bg-danger` | fill | `--red-100` | `--red-900` | a failure that blocks | none of its own |
+| `--text-primary` | ink | `--plum-950` | `--plum-050` | every heading, label and name | 16.04 / 13.07 |
+| `--text-secondary` | ink | `--plum-600` | `--plum-300` | metadata, placeholder, a recessed label | 6.54 / 7.47 |
+| `--text-on-action` | ink | `--white` | `--plum-950` | on --bg-action | 17.98 / 12.09 |
+| `--text-on-decision` | ink | `--plum-950` | `--plum-950` | on --bg-decision | 12.09 / 12.09 |
+| `--text-evidence` | ink | `--coral-700` | `--coral-300` | the citation marker | 5.08 / 5.00 |
+| `--text-warning` | ink | `--honey-700` | `--honey-300` | the low-signal word | 4.91 / 7.61 |
+| `--text-danger` | ink | `--red-700` | `--red-300` | the field error | 5.51 / 6.59 |
+| `--text-accent` | ink | `--pink-700` | `--pink-300` | the brand mark and "you are here" | 6.25 / 9.51 |
+| `--text-thread-1` | ink | `--coral-700` | `--coral-300` | a number or a word in the colour of theme 1 | 5.24 / 5.62 |
+| `--text-thread-2` | ink | `--honey-700` | `--honey-300` | a number or a word in the colour of theme 2 | 4.83 / 9.23 |
+| `--text-thread-3` | ink | `--jade-700` | `--jade-300` | a number or a word in the colour of theme 3 | 5.03 / 8.78 |
+| `--text-thread-4` | ink | `--sky-700` | `--sky-300` | a number or a word in the colour of theme 4 | 5.22 / 7.96 |
+| `--text-thread-5` | ink | `--magenta-700` | `--magenta-300` | a number or a word in the colour of theme 5 | 5.16 / 7.32 |
+| `--text-thread-6` | ink | `--clay-700` | `--clay-300` | a number or a word in the colour of theme 6 | 5.29 / 8.63 |
+| `--line-hairline` | line | `--plum-200` | `--plum-700` | DECORATIVE. Dividers and card edges | 1.37 / 1.46 |
+| `--line-control` | line | `--plum-500` | `--plum-450` | IDENTIFYING. An input, a chip, an outlined button | 3.95 / 3.83 |
+| `--line-focus` | line | `--sky-700` | `--honey-300` | IDENTIFYING. The keyboard ring | 5.22 / 9.23 |
+| `--line-strong` | line | `--plum-400` | `--plum-450` | DECORATIVE. Where a block starts | 2.56 / 3.83 |
+| `--line-evidence` | line | `--pink-200` | `--pink-500` | DECORATIVE. The edge of a citation | 1.50 / 2.55 |
+| `--line-warning` | line | `--honey-200` | `--honey-800` | DECORATIVE. The edge of the low-signal badge | 1.48 / 2.24 |
+| `--line-warning-strong` | line | `--honey-700` | `--honey-300` | IDENTIFYING. The rule of a warning band | 4.83 / 9.23 |
+| `--line-danger` | line | `--red-700` | `--red-300` | IDENTIFYING. The rule of an error band | 5.83 / 6.90 |
+| `--line-thread-1` | line | `--coral-500` | `--coral-300` | the lines of theme 1. A drawing: the name and the number beside it carry the meaning | 2.88 / 5.62 |
+| `--line-thread-2` | line | `--honey-500` | `--honey-300` | the lines of theme 2. A drawing: the name and the number beside it carry the meaning | 1.93 / 9.23 |
+| `--line-thread-3` | line | `--jade-500` | `--jade-300` | the lines of theme 3. A drawing: the name and the number beside it carry the meaning | 2.87 / 8.78 |
+| `--line-thread-4` | line | `--sky-500` | `--sky-300` | the lines of theme 4. A drawing: the name and the number beside it carry the meaning | 3.25 / 7.96 |
+| `--line-thread-5` | line | `--magenta-500` | `--magenta-300` | the lines of theme 5. A drawing: the name and the number beside it carry the meaning | 3.23 / 7.32 |
+| `--line-thread-6` | line | `--clay-500` | `--clay-300` | the lines of theme 6. A drawing: the name and the number beside it carry the meaning | 3.63 / 8.63 |
+| `--bg-hover` | fill | `--plum-075` | `--plum-850` | a row under the pointer | none of its own |
+| `--bg-action-hover` | fill | `--plum-750` | `--white` | the filled action under the pointer | none of its own |
+| `--line-hover` | line | `--plum-600` | `--plum-300` | an outlined control under the pointer | 6.54 / 7.47 |
+| `--step-current-line` | line | `--plum-950` | `--plum-050` | LINE. The ring of the current phase | 16.04 / 13.07 |
+| `--tier-mark` | fill | `--plum-400` | `--plum-450` | FILL. The bullet of a plan feature | none of its own |
+| `--opacity-disabled` | none | 0.50 | 0.50 | a control that cannot act is dimmed, never repainted | exempt (WCAG 1.4.3) |
+| `--shadow-sheet` | depth | `--shadow-light` | `--shadow-dark` | the dialog, the toast | no separation rests on it |
 
 ### Declared literals
 
@@ -785,28 +638,6 @@ them as drift.
 | `design/system/components/theme-card.css` | 18px (`.theme-drill`) | 43 |
 | `design/system/components/tier-card.css` | 1px radius (`.tier-feat li::before`) | 19 |
 
-### Resolved at Stage 07 Step 1 (kept here so the decision is not re-litigated)
-
-- `--bar-track` and `--bar-fill` were declared for the volume bar named in attribute A4 and used
-  zero times. The bar is dropped and both variables are removed from `design/_theme.css` before it
-  moves to the kit, so no dead token travels into the system. Reasoning in
-  `design/concept/docs/concept.md`, attribute A4.
-- Font weight 600 was in use at three product sites against a brand that declares 400, 500 and 590.
-  Folded to 590. The difference is invisible at 11px, so the only thing 600 added was a fourth
-  weight, and 590 is the number somebody chose while 600 is the number a reflex reaches for.
-
-### Tokens with no origin (resolved history)
-
-- `#333c44` and `#3a444c`: the two literal neutrals, one real step between Line and Ash that was
-  never declared. `tokens-audit.md` records the drift (`#333c44` in one rule against `#3a444c` in
-  four) as consolidated at Stage 07. The step is now the declared primitive `--grey-700`
-  (`#3A444C`, "recovered from four in-class literals at Stage 07"). It now carries `--line-strong`
-  and `--tier-mark`; the control boundary moved to `--grey-600` at the Step 4 review.
-- Font weight 600: folded into `--weight-strong` (590), see above.
-- `rgba(51,196,204,0.10 / 0.30)` and `rgba(217,164,65,0.10 / 0.32)`: now the named primitives
-  `--cyan-a10`, `--cyan-a30`, `--amber-a10` and `--amber-a32`, each with a light pair. The 0.08 cyan
-  value has no primitive in `tokens.css`.
-
 ### Not product tokens
 
 `--pf-*` (the purple roadmap rail, shared with `research/research.html`) is prototype chrome for the
@@ -820,7 +651,7 @@ screen second, never the other way round. A screen is where the language is used
 grows, so a screen carries no style of its own. There are five ways in, and each has its address:
 
 - **A value** goes into `design/system/tokens.css` at its level: a raw value as a primitive with
-  its origin, a colour as a semantic role with its light pair and its contrast measured in both
+  its origin, a colour as a semantic role with its dark pair and its contrast measured in both
   themes. A state is a token, never a style, and it arrives in both themes in the same edit. The
   decision is said out loud as "variable, value, why", and from the token it reaches every screen.
 - **A component** is five things before its first use: its css in `design/system/components/`, its
@@ -840,7 +671,7 @@ Anything a screen needs that none of the five covers is not drawn in by hand: it
 `design/kit/docs/backlog.md`, with its level and its priority. The addresses in full:
 `design/kit/docs/architecture.md`, "Contributing to the system".
 
-## Stage 12 additions to the system
+## Stage 12 additions to the system (history)
 
 2026-12-15, Stage 12 (Rollout) closed. What the rollout added to `design/system/`, from `docs/decisions.md`
 ("Stage 12 - Rollout") and `design/kit/docs/rollout.md` (section 5, the additions log):

@@ -33,7 +33,7 @@
    bottom-tabs.css), and its number is the register's literal (tokens.css): a media query cannot
    read var(). The hidden tabs are display:none, so they leave the accessibility tree too.
    The bar's content sits in the page frame (--frame-inset, screen-shell.css): the ground runs the
-   full width, the brand and the avatar stand over the 65rem column.
+   full width, the brand and the avatar stand over the 85rem column.
 
    .brand and .spacer are this file's, and the public bar uses both (public-bar.css only sets the
    brand's ink on its own bar). Kept as literals, byte for byte, because no primitive equals them:

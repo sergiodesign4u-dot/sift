@@ -1,7 +1,7 @@
 /* Pricing, round 2. Every price is a range times seats, from research/docs/strategy.md section 3 (hypotheses). */
 const P2=[
  {n:'Free',who:'One person trying a first synthesis.',p:'$0',u:'1 seat',cta:'Start free',inc:'Includes',f:['Up to 250 feedback items per month','Theme clusters, basic synthesis','1 source'],s:1},
- {n:'Starter',who:'A PM, or a PM with two close colleagues.',p:'$30 to $40',u:'per seat / month, billed annually',cta:'Choose Starter',inc:'Everything in Free, plus',f:['Unlimited feedback volume','Full synthesis with traceability','3 sources, 1 to 3 seats'],s:3},
+ {n:'Starter',who:'A PM, or a PM with two close colleagues.',p:'$30 to $40',u:'per seat / month, billed annually',cta:'Choose Starter',inc:'Everything in Free, plus',f:['Unlimited feedback volume','Full synthesis with traceability','3 sources, up to 4 seats'],s:3},
  {n:'Growth',who:'A product team that decides together.',p:'$20 to $25',u:'per seat / month, billed annually',cta:'Choose Growth',inc:'Everything in Starter, plus',f:['5 to 20 seats','Team collaboration','Roadmap sync and usage analytics'],s:20},
  {n:'Enterprise',who:'A company with its own security review.',p:'Custom',u:'more than 20 seats',cta:'Contact sales',inc:'Everything in Growth, plus',f:['Unlimited seats','SSO and audit log','Dedicated support and SLA'],s:0}];
 const STEPS=[100,250,500,1000,2000,3750,5000];

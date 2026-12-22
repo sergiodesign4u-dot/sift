@@ -45,7 +45,7 @@ The census number it replaces: 820px, the colour layer's viewport query since St
 
 | Token | Value | What | Origin | Read from |
 |---|---|---|---|---|
-| `--container-page` | `65rem` (1040px) | the widest the page frame grows; it stops, it does not switch | the one page container the product had, the marketing page | Step 3, the shell; round 3, the wide public column (`.public-main--wide`) |
+| `--container-page` | `85rem` (1360px; 65rem until the redesign, 2026-12-22) | the widest the page frame grows; it stops, it does not switch | the one page container the product had, the marketing page | Step 3, the shell; round 3, the wide public column (`.public-main--wide`) |
 | `--container-text` | `52ch` | the measure of continuous text | measured at Step 2: in Inter 1ch is about 1.35 characters, 52ch holds 70 characters a line on real product text (67 to 73), inside the 65 to 75 of S5-1; 92ch held 98 to 122 | round 1: the scope line; round 2: the snippet, the raw item, the notice; `--measure-prose` deleted; round 3: the theme summary and reason (88ch until then), the legal prose, the form |
 | `--gutter-page` | `clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)` (16 to 22px) | the gutter of the rules that switched from 22 to 16 at 820; it grows instead | owner's decision at Step 2, option A: 360 keeps its three edges (brand 18, breadcrumb 16, page 22), 0 pixels move; the page and the brand keep their fixed gutters | round 2: the breadcrumb, the static selection bar; round 3: a notice in the frame, the public column's sides (24px above 820 until then), the 0.0 footer. The app footer keeps the page's 22px: on the token it would move at 360 |
 | `--grid-col-min` | `15rem` (240px) | the narrowest a card gets in a grid | the source card grid, 3.0 | round 2: `.src-avail`. Not the marketing grids: withdrawn on verification, round 3 |
@@ -145,7 +145,7 @@ the layout changes.
 | Navigation carrier | bottom tabs: three sections and Account, sticky to the bottom | header text tabs: three sections; Account is the avatar | `bottom-tabs.css`, `app-header.css`, `@media (min-width: 37.5rem)`: the only legal `@media` in a component; `toast.css` follows the tabs with the same literal (2026-12-22) |
 | The hidden carrier | `display: none`, out of the accessibility tree too | same | same |
 | Header on scroll | scrolls away | sticky, above the page (`--layer-shell`); restores navigation.md:35, "Scrolled: navigation is sticky and persists", which grey and colour had lost | `app-header.css` |
-| Page frame | no breakpoint: grounds full width, content in one centred `--container-page` column; `--frame-inset` = max(0px, (100% - 65rem) / 2), 0 up to 1040px | same | `screen-shell.css`; read by the header, breadcrumb, page, notice, static selection bar, footer |
+| Page frame | no breakpoint: grounds full width, content in one centred `--container-page` column; `--frame-inset` = max(0px, (100% - 85rem) / 2), 0 up to 1360px | same | `screen-shell.css`; read by the header, breadcrumb, page, notice, static selection bar, footer |
 
 Rejected: B, a rail (three entries and no persistent second level: a column spent on nothing);
 C, no change (the carrier does change, so the one point stays).
@@ -391,6 +391,7 @@ Everything sits on one number, 820, which **a viewport** measures. Of 17 rules, 
 | source-row.css:45 | stats and actions take their own rows | point | `@container` | moves | moved, round 2: `@container (width < 36rem)` |
 | screen-head.css:42 | the head action goes full width | point | `@container` | moves | moved, round 2: `@container (width < 26rem)` |
 | theme-card.css:46 | the card becomes a grid, confidence on its own row, the quote clamps to 2 lines | point | `@container` | moves | moved, round 2: `@container (width < 29rem)` |
+| thread-map.css, claim.css | (new, 2026-12-22, draft) columns stand side by side and the lines show; the strip of a claim leaves | container | `@container` | new | `@container threads (width >= 60rem)` on the map itself |
 | toolbar.css:35 | full filter row swaps to the compact button | point | `@container` | moves | moved, round 2: `@container (width < 39rem)` |
 | account-shell.css:32 | (at 821 and up) the section list becomes a rail beside the content | point | fluid: `flex-wrap` with a minimum width, no point at all | moves into fluid | moved, round 3: `@container (width >= 35rem)` on the column (the wrap revised on verification) |
 | legal-doc.css:28 | `font-size` of the prose 15 to 14 | point on type | `clamp()` in the type scale | moves into the scale | moved, Step 2: --type-legal; the rule is gone |

@@ -17,9 +17,9 @@
 
 /* ---------- the ground ---------- */
 /* The typefaces load here and nowhere else (Stage 12 Step 1, decision 1): a product screen names
-   no typeface, so the font is changed in one line and not in every screen. Inter and IBM Plex
-   Mono, the weights tokens.css reads, served from the system since Stage 12 Step 7 (D10), not
-   from a third party: fonts.css. */
+   no typeface, so the font is changed in one line and not in every screen. Funnel
+   Display and Funnel Sans since the redesign, served from the system since Stage 12 Step 7 (D10),
+   not from a third party: fonts.css. */
 @import url("fonts.css");
 @import url("tokens.css");
 @import url("base.css");
@@ -43,6 +43,7 @@
 @import url("components/cardrow.css");
 @import url("components/group-heading.css");
 @import url("components/section-note.css");   /* Stage 12 Step 1, backlog S6-1 */
+@import url("components/bundle.css");   /* the redesign, 2026-12-22, draft */
 
 /* ---------- level 2: molecules. Contain atoms. ---------- */
 @import url("components/theme-card.css");
@@ -68,6 +69,7 @@
 @import url("components/tier-card.css");
 @import url("components/step-card.css");
 @import url("components/toast.css");   /* 2026-12-22, H13-22 */
+@import url("components/claim.css");   /* the redesign, 2026-12-22, draft */
 
 /* ---------- level 3: organisms. Contain molecules, or are a shell.
               Inside this group: the ones containing no other organism come first. ---------- */
@@ -78,6 +80,7 @@
 @import url("components/public-bar.css");
 @import url("components/state.css");
 @import url("components/form.css");
+@import url("components/thread-map.css");   /* the redesign, 2026-12-22, draft */
 @import url("components/panel.css");   /* Stage 12 Step 3, the 3.3 order: was the one-off .src-confirm */
 @import url("components/dialog.css");
 @import url("components/consent.css");   /* 2026-12-22, H13-19 */

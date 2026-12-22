@@ -109,7 +109,7 @@ repeating it.
 | 0.3 | Filters (component `chip`, in the `toolbar`): source, recency, confidence, each with its count (`mc §2 Synthesis · Toolbar`); they narrow the ranking in place and the scope line restates itself (`mc §2 Synthesis · Scope`). The recency default is the last 30 days | screen `synthesis.html`; node `synthesis.md` Filter / sort control, Scope line (the owner, 2026-12-15) |
 | 0.4 | "Load 6 more themes" (button, bare; `mc §2 Synthesis · List foot`): the rest of the ranking under the same denominator | screen `synthesis.html`; node `synthesis.md` block 6 |
 | 0.5 | Spot-check a theme: 4.0, then 5.0. Detailed in Flow 2 | flow (Drill, Raw, Trust) |
-| 0.6 | Select themes (component `checkbox` on each card): the selection bar (component `selbar`) rises with the count and "Build brief" (`mc §2 Synthesis · Action bar`; one action, D-9); while it is up, the head action "Build brief" stands down, so one primary action is on screen | screen `synthesis.html` (CSS, no script); node `synthesis.md` block 7 |
+| 0.6 | Select themes (component `checkbox` on each card): the selection bar (component `selbar`) rises with the count and "Build brief" (`mc §2 Synthesis · Action bar`; one action, D-9); while it is up, the head action "Build brief" stands down, so one primary action is on screen | screen `synthesis.html` (CSS, no script); node `synthesis.md` block 7. In the redesign the bar becomes a panel to the right of the list on desktop (the owner, 2026-12-22); the screen of v1.1 still shows the bar |
 | 0.7 | Build and share the brief: 6.1, 6.3, 6.4. Detailed in Flow 4 | flow (Prioritize, Brief, Share, Shared) |
 | 0.8 | In the session: the call stands, or it is pushed back and defended live. Detailed in Flow 3 | flow (Session, Challenge, Defend) |
 

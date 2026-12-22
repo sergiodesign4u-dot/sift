@@ -2170,3 +2170,40 @@ deleting them, because some facts stood only there.
 | Animation | **Done.** Stage 11 (2026-11-28 to 2026-12-02) put motion into the system, not onto the screens. Every movement does one of three jobs (connection, status, response) on a state that exists: 2 durations and a loop period, all tokens (`--dur-fast` 120ms, `--dur-base` 240ms, `--loop-period` 1.4s), 4 curves, 1 distance; 0 literals in components, 0 `transition: all`, 0 layout properties, motion only on `transform` and `opacity` where it travels. Less motion is a token override in `tokens.css`, proved on 92 pages at 360 and 1280 (0 elements above 1ms, no safety net, no state lost); the skeleton loop is replaced by its still bar. No motion between documents (fork A) and none on the viewport point. C1, the selection bar, is the one movement that travels; the head action waits for it to leave. Critique in five sets (computed style, Codex read-only, a clean-context reader, Claude, the detector): `design/kit/docs/critique.md`, "Stage 11"; proof on `design/kit/pixel-proof.html#s11`. Record: `design/kit/docs/motion.md` (the census, 41 moments, table C, the register, the tone check, what the override does not reach, the slice by screen for Stage 12), shown on `design/kit/motion.html`. 13 moments wait for a state: backlog A11-1 to A11-13 |
 | Rollout | **Done.** Stage 12 (2026-12-02 to 2026-12-15) put the whole product in colour: 40 of 40 pages, 0 grey linked from a screen body, 20 screens on the coverage map plus 8.3 and 8.4 shown as outside the rollout with the reason. 27 agents with a clean context built the pages from the documentation of Stages 08 to 11 under one contract (`design/kit/docs/rollout.md`, shown on `design/overview.html#rollout`); where the system was short they stopped and ordered the piece: 16 additions (A-1 to A-16), each with why the Stage 07 inventory missed it. The third census over 40 pages removed `.link--muted` and `.redacted` and gave `.bc-sep` its rule. The reconcile: `cover.js` 40 / 40 / 40, the gate clean on 40 of 40, `microcopy.md` current in every section, 0 lines not found on 40 pages. The critique on four instruments (Codex, Claude in the browser, `/impeccable audit`, the agents' 50 questions), merged in `design/kit/docs/critique.md` "Stage 12": 16 defects; fixed with the owner the Growth plan on 0.0, the footer at 200 percent text, a 44px "Back to log in", loading and the 3.2 warning announced, the typefaces self-hosted (no third-party request), the composer row adapting at 360; 7 deferred as R12-19 to R12-25; 26 documentation gaps go to Stage 13. The contract as a checklist: `rollout.md` section 8. Proof: `design/kit/pixel-proof.html#s12`. Instruments in `scripts/rollout/`. |
 | Handoff | **Done.** Stage 13 (2026-12-15 to 2026-12-22): a clean reader's audit, the behaviour spec of the 5 flows, the map generated from the code, the accessibility checklist with its debts in the backlog, the page given out (`handoff/handoff.html`), and the prompt for a new feature (`handoff/docs/one-shot.md`), tested by three exams with a clean reader: 17, 18 and 14 gaps, the third under its gate. The exams' error state of 3.2 is kept and a ready state added: 20 screens on 42 pages. The critique (Codex, Claude, `impeccable`) and the stage checklist are in `handoff/docs/onboarding-gaps.md`, sections 7 and 8. Release: tag `v1.0`, the handoff. After it, tag `v1.1` (2026-12-22): 8.3 and 8.4 built, so all 22 screens are in colour (46 pages, 56 components), and the accessibility debts closed. What is open stands in `design/kit/docs/backlog.md` |
+
+## The redesign: Threads 2 (2026-12-22)
+
+**The direction.** The owner found the product and its landing page dull, "recoloured wireframes". Three
+directions were drawn (Grains, Marker, Threads), two went to a second round, and the owner chose Threads 2 on a
+light ground, with the aubergine ground as the dark theme and pricing option A. The concept is
+`design/concept/redesign.html`, the plan is `design/concept/redesign-plan.html`. Rejected: Marker (its inner screen
+read badly), Grains (clear, with nothing of its own to remember), and new values on the old composition: tried on
+all 46 pages, it still read as a recoloured wireframe. The work goes on in the branch `redesign`; the live site
+stays on `v1.1` until the release.
+
+**Six decisions, all accepted as recommended.**
+
+1. **One line is one item** while the largest theme on the screen has 60 items or fewer. Above that every bundle on
+   the screen takes the same larger step and the screen says it ("1 line = 5 items"). Rejected: a step for each
+   bundle, because two bundles could no longer be compared.
+2. **A theme keeps its colour.** It gets one of six when it appears and carries it from the list to the brief,
+   whatever its rank; the seventh theme starts the six again. The name and the number always stand beside the
+   lines. Rejected: colour by rank, because it would change under the reader.
+3. **The selection bar of 2.0 becomes a brief panel on the right on desktop**; on a phone it stays the bar at the
+   bottom. Written in `ia/docs/pages/synthesis.md`, block 7. The colour screen follows with the first four screens.
+4. **One script in the system**, `design/system/threads.js`. It draws lines from numbers already in the markup.
+   Without it every name, number, quote and link still stands on the page.
+5. **Design principle 2 is reworded:** colour names a theme and never carries meaning alone. Until now colour did
+   no work of focus at all.
+6. **Starter is up to 4 seats** (was 1 to 3). Growth starts at 5, so a team of four fitted no plan.
+
+**The foundation, step 2 of the plan.** `:root` is light and the pair is `[data-theme="dark"]`. Funnel Display and
+Funnel Sans replace Inter and IBM Plex Mono; `--font-mono` stays as a name for the v1.1 components and points at
+Funnel Sans until its last reader is gone. The citation ink is `#B83614`, darker than in the concept, where it read
+4.4:1. The palette of v1.1 stands in git under its tag.
+
+**Three components are drafted:** the bundle, the claim, the thread map. They are in the system when the owner
+says "keep".
+
+**Found on the way.** The theme button of the prototype panel did nothing on a screen from Stage 09 Step 6 on: it
+looked for a mount that the panel had already replaced. Repaired in `design/_nav.js`.

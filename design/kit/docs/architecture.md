@@ -148,7 +148,7 @@ addresses missing is not ready, and a screen does not use it yet.*
 ### A component: five things, and the last two are the ones that get forgotten
 
 1. `design/system/components/<name>.css`, colour through a semantic role, geometry through the
-   primitive, every state a token with its pair in `[data-theme="light"]`
+   primitive, every state a token with its pair in `[data-theme="dark"]`
 2. `design/kit/<name>.html`, the page, with its five blocks: anatomy, variants, when to use it,
    rule and anti-rule, states, each state shown in both themes
 3. an entry in `design/kit/_nav.js` with its `level` and its `category`: the panel groups by
@@ -191,7 +191,7 @@ stays markup and is listed among the candidates on `patterns.html`.
 
 `tokens.css`, at its level. A raw value is a primitive and carries its origin comment; a colour
 role is semantic, reads a primitive through `var()`, and arrives with its pair in
-`[data-theme="light"]` and its contrast measured in both themes. A state token arrives in both
+`[data-theme="dark"]` and its contrast measured in both themes. A state token arrives in both
 themes in the same edit. Geometry has no semantic level. Nothing changes without "variable, value,
 why".
 
@@ -270,12 +270,12 @@ the system is used, never where it grows.
 
 ## How the theme is built
 
-- The product ships dark: `:root` in `tokens.css` IS the dark theme, and `[data-theme="light"]`
-  redefines every semantic role and state token, 29 of 29. Not one primitive is redefined.
+- The product ships light since the redesign (2026-12-22): `:root` in `tokens.css` IS the light theme,
+  and `[data-theme="dark"]` redefines every semantic role and state token. Not one primitive is redefined.
 - **A role or a state token without its pair does not exist.** Write both in the same edit; the
   check is a count of the two blocks, and Codex runs it at every critique.
-- The pair is not a mirror. Contrast is measured against the opposite ground, so the light theme
-  takes a different step: the hover goes darker, the focus ring a deeper cyan.
+- The pair is not a mirror. Contrast is measured against the opposite ground, so the dark theme
+  takes a different step: the action turns from aubergine to pink, the focus ring from blue to honey.
 - Where a theme lives: the stand's switch in `design/kit/_nav.js` (a key of its own), the
   product's in `design/_nav.js`, with `design/_theme.js` applying the stored choice before the
   first paint (key `sift-theme`). The root roadmap has no theme.

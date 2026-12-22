@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sift design system - Bundle</title>
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  design/kit/bundle.html - a component page in the card format (template: toast.html).
+  DRAFT, 2026-12-22: in the system when the owner says "keep". No em dash anywhere.
+-->
+<body>
+<div class="kit-shell">
+  <div id="kit-panel"></div>
+  <main class="kit-main">
+
+    <div id="kit-crumbs"></div>
+    <div id="kit-head"></div>
+    <p class="kit-note"><b>Draft.</b> Built for the redesign on 2026-12-22. It enters the system, and its first screen is built, when the owner keeps it.</p>
+
+    <div class="kit-tabs" role="tablist" aria-label="Bundle page">
+      <button class="kit-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+      <button class="kit-tab" role="tab" id="tab-tech" aria-controls="tech" aria-selected="false" tabindex="-1">Technical</button>
+      <button class="kit-tab" role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+      <section class="kit-sec" id="variants">
+        <h2 class="kit-h2">Variants and states</h2>
+        <p class="kit-note">One theme, drawn as its items. The number beside it is the meaning.</p>
+        <div class="scene" data-thread-scope style="display:grid;gap:18px"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-1"><span class="bundle" data-n="42" style="width:9rem"></span><span class="thread-num">42</span> <span>Onboarding is confusing</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-2"><span class="bundle" data-n="28" style="width:9rem"></span><span class="thread-num">28</span> <span>Slow export on large accounts</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-3"><span class="bundle" data-n="19" style="width:9rem"></span><span class="thread-num">19</span> <span>Confusing billing and invoices</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-5"><span class="bundle" data-n="6" data-low style="width:9rem"></span><span class="thread-num">6</span> <span>Wants Salesforce integration <span class="lowbadge">low signal</span></span></div></div>
+        <h3 class="kit-h3">The six theme colours</h3>
+        <div class="scene" data-thread-scope style="display:grid;gap:18px"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-1"><span class="bundle" data-n="12" style="width:9rem"></span><span class="thread-num">12</span> <span>Theme 1</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-2"><span class="bundle" data-n="12" style="width:9rem"></span><span class="thread-num">12</span> <span>Theme 2</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-3"><span class="bundle" data-n="12" style="width:9rem"></span><span class="thread-num">12</span> <span>Theme 3</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-4"><span class="bundle" data-n="12" style="width:9rem"></span><span class="thread-num">12</span> <span>Theme 4</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-5"><span class="bundle" data-n="12" style="width:9rem"></span><span class="thread-num">12</span> <span>Theme 5</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-6"><span class="bundle" data-n="12" style="width:9rem"></span><span class="thread-num">12</span> <span>Theme 6</span></div></div>
+        <h3 class="kit-h3">More than 60 in the largest theme: one step for all</h3>
+        <div class="scene" data-thread-scope style="display:grid;gap:18px"><p class="thread-scale" hidden></p><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-1"><span class="bundle" data-n="420" style="width:9rem"></span><span class="thread-num">420</span> <span>Onboarding is confusing</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-2"><span class="bundle" data-n="185" style="width:9rem"></span><span class="thread-num">185</span> <span>Slow export on large accounts</span></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap" class="thread-3"><span class="bundle" data-n="60" style="width:9rem"></span><span class="thread-num">60</span> <span>Confusing billing and invoices</span></div></div>
+        <h3 class="kit-h3">Down the edge of a card</h3>
+        <div class="scene" data-thread-scope><div class="thread-1" style="display:flex;gap:14px;align-items:center;min-height:96px"><span class="bundle bundle--strip" data-n="11"></span><span class="thread-num">11</span></div></div>
+      </section>
+      <section class="kit-sec" id="props">
+        <h2 class="kit-h2">Properties</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
+          <tr><td>Number</td><td>attribute</td><td><code>data-n</code>, the count of items</td><td>required</td></tr>
+          <tr><td>Theme</td><td>class</td><td><code>.thread-1</code> to <code>.thread-6</code> on the element that is the theme</td><td>required</td></tr>
+          <tr><td>Low signal</td><td>attribute</td><td><code>data-low</code>: dashed</td><td>none</td></tr>
+          <tr><td>Direction</td><td>class</td><td><code>.bundle</code> across, <code>.bundle--strip</code> down an edge</td><td>across</td></tr>
+          <tr><td>Scope</td><td>attribute</td><td><code>data-thread-scope</code> on an ancestor: its bundles share a step</td><td>the page</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="kit-sec" id="when">
+        <h2 class="kit-h2">How to use it</h2>
+        <div class="kit-when">
+          <div><h3>When</h3><p>A theme shows how much feedback stands behind it: a row of the list, a claim, a line of the brief.</p></div>
+          <div><h3>When not</h3><ul><li>For a quantity that is not feedback items: seats, days, money.</li><li>Without the number beside it.</li><li>As decoration or a divider.</li></ul></div>
+          <div class="kit-limits"><h3>Limits</h3><ul><li>Every bundle on a screen has the same step.</li><li>A low signal is dashed AND says so in words.</li><li>A theme keeps its colour on every screen.</li></ul></div>
+        </div>
+      </section>
+      <section class="kit-sec" id="where">
+        <h2 class="kit-h2">Where it stands</h2>
+        <p class="kit-note">No screen yet. First: 0.0, 2.0, 4.0 and 6.4 of the redesign.</p>
+      </section>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="tech" aria-labelledby="tab-tech">
+      <section class="kit-sec" id="anatomy">
+        <h2 class="kit-h2">Anatomy</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class</th><th>Rule</th></tr></thead><tbody>
+          <tr><td>the lines</td><td><code>.bundle</code></td><td>drawn by the script, hidden from a screen reader</td></tr>
+          <tr><td>one line</td><td><code>.thread</code></td><td>1.7px, round cap; <code>.thread--low</code> is dashed</td></tr>
+          <tr><td>the number</td><td><code>.thread-num</code></td><td>text, in the ink of the theme</td></tr>
+          <tr><td>the step</td><td><code>.thread-scale</code></td><td>one line of text, hidden while a line is an item</td></tr>
+        </tbody></table></div><h3 class="kit-h3">Behaviour at width</h3><p class="kit-note">The height comes from the count (2.6px a line, so 60 items make 156px); the width is the place it is given.</p>
+      </section>
+      <section class="kit-sec" id="motion">
+        <h2 class="kit-h2">Motion</h2>
+        <p class="kit-note">None. A bundle is a fact, not an event.</p>
+      </section>
+      <section class="kit-sec" id="tokens">
+        <h2 class="kit-h2">Tokens it reads</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
+          <tr><td><code>--line-thread-1</code> to <code>6</code></td><td>the lines</td></tr>
+          <tr><td><code>--text-thread-1</code> to <code>6</code></td><td>the number, 4.5:1 on page and card in both themes</td></tr>
+          <tr><td><code>--thread-width</code>, <code>--thread-pitch</code>, <code>--thread-max</code></td><td>the geometry; the script reads the last two</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="kit-sec" id="build">
+        <h2 class="kit-h2">For the build</h2>
+        <p class="kit-note">The page links <code>design/system/threads.js</code>. After the markup changes, call <code>SiftThreads.draw()</code>. With no script the place stays empty and nothing is lost.</p>
+      </section>
+      <section class="kit-sec" id="markup">
+        <h2 class="kit-h2">Copy this</h2>
+        <div class="scene"><pre class="kit-pre">&lt;div class="thread-1"&gt;
+  &lt;span class="bundle" data-n="42"&gt;&lt;/span&gt;
+  &lt;span class="thread-num"&gt;42&lt;/span&gt;
+&lt;/div&gt;</pre></div>
+      </section>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="history" aria-labelledby="tab-history">
+      <section class="kit-sec" id="changes">
+        <h2 class="kit-h2">Changes, newest first</h2>
+        <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Drafted for the redesign</td><td><code>docs/decisions.md</code>, "The redesign: Threads 2"</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+
+    <div id="kit-pager"></div>
+
+  </main>
+</div>
+
+<script src="../system/threads.js"></script>
+<script src="_nav.js"></script>
+<script src="_states.js"></script>
+</body>
+</html>

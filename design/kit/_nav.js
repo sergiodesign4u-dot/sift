@@ -121,6 +121,9 @@ window.KIT_NAV = {
     { file: 'confidence.html', css: 'confidence.css', title: 'Confidence indicator', category: 'evidence', level: 1, card: true,
       purpose: 'Mandatory in MVP. Never colour alone: the count and the word carry it.',
       uses: '11 pages', screens: '0.0, 2.0, 4.0, 4.1, 5.0, 5.1, 6.1, 6.2, 6.4', states: 'none, not interactive' },
+    { file: 'bundle.html', css: 'bundle.css', title: 'Bundle', category: 'evidence', level: 1, card: true, draft: true,
+      purpose: 'One theme drawn as its feedback items: one line is one item. The number beside it is the meaning.',
+      uses: 'no screen yet', screens: 'draft, 2026-12-22', states: 'none, not interactive; low signal is dashed' },
     { file: 'citation.html', css: 'citation.css', title: 'Citation marker', category: 'evidence', level: 1, card: true,
       purpose: 'Where the accent goes on a document: the evidence marker.',
       uses: '5 pages', screens: '4.0, 4.1, 5.0, 5.1, 6.4', states: 'hover and focus on the linked form' },
@@ -179,6 +182,9 @@ window.KIT_NAV = {
     { file: 'theme-card.html', css: 'theme-card.css', title: 'Theme card (ranked row)', category: 'evidence', level: 2, card: true,
       purpose: 'The ranked row of 2.0: the claim, the quote that stands for it, and its confidence.',
       uses: '1 page', screens: '2.0', states: 'hover, selected, focus-visible' },
+    { file: 'claim.html', css: 'claim.css', title: 'Claim', category: 'evidence', level: 2, card: true, draft: true,
+      purpose: 'A sentence of the synthesis and the citation it rests on.',
+      uses: 'no screen yet', screens: 'draft, 2026-12-22', states: 'hover, focus inside, traced' },
     { file: 'snippet.html', css: 'snippet.css', title: 'Evidence snippet', category: 'evidence', level: 2, card: true,
       purpose: 'The customer\'s words first, in primary ink; everything about them in mono. Owner 4.0.',
       uses: '2 pages', screens: '4.0, 4.1', states: 'hover, focus-visible' },
@@ -234,6 +240,9 @@ window.KIT_NAV = {
     { file: 'panel.html', css: 'panel.css', title: 'Panel', category: 'content', level: 3, card: true,
       purpose: 'A bordered surface around one step the person takes as a whole: what it does, and its action. Stage 12 Step 3.',
       uses: '2 pages', screens: '3.3, 3.6', states: 'none, not interactive' },
+    { file: 'thread-map.html', css: 'thread-map.css', title: 'Thread map', category: 'evidence', level: 3, card: true, draft: true,
+      purpose: 'Lines between columns: where each item came from and where it went.',
+      uses: 'no screen yet', screens: 'draft, 2026-12-22', states: 'at rest, tracing one element' },
     { file: 'state.html', css: 'state.css', title: 'Empty and error state', category: 'feedback', level: 3, card: true,
       purpose: 'Icon, title, one explanation and an exit: what a view says when it has nothing or failed.',
       uses: '8 pages', screens: '2.1, 2.3, 3.4, 4.0, 6.5, 8.0, 8.1, 8.2', states: 'none, not interactive; empty, error, first run' },
@@ -279,7 +288,8 @@ window.KIT_NAV = {
      history of the number in docs/inventory.md, "Totals" */
   total: 0,
 };
-window.KIT_NAV.total = window.KIT_NAV.components.length;
+/* a draft is on the stand and not in the system: it is not counted until the owner keeps it */
+window.KIT_NAV.total = window.KIT_NAV.components.filter(function (c) { return !c.draft; }).length;
 
 (function () {
   var K = window.KIT_NAV;
@@ -313,9 +323,9 @@ window.KIT_NAV.total = window.KIT_NAV.components.length;
      The pair was written into tokens.css at Step 3, and a pair nobody can see is a pair nobody
      checks. It lives on the stand only. The choice is remembered across pages. */
   var KEY = 'sift-kit-theme';
-  function stored() { try { return localStorage.getItem(KEY) || 'dark'; } catch (e) { return 'dark'; } }
+  function stored() { try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
   function apply(t) {
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.removeAttribute('data-theme');
     var bs = document.querySelectorAll('.kit-theme');
     for (var i = 0; i < bs.length; i++) {
@@ -357,10 +367,10 @@ window.KIT_NAV.total = window.KIT_NAV.components.length;
     h += '<div class="kit-panel-head">';
     h += '<a class="kit-panel-out" href="../../index.html"><span aria-hidden="true">&larr;</span> Project roadmap</a>';
     h += '<div class="kit-panel-title"><span>Design system</span><span class="kit-panel-count" title="components built, of the consolidated total">' +
-         K.components.length + '/' + K.total + '</span></div>';
+         K.total + (K.components.length > K.total ? ' + ' + (K.components.length - K.total) + ' drafts' : '') + '</span></div>';
     h += '<div class="kit-panel-tools"><label class="vh" for="kit-q">Find in the system</label>' +
          '<input class="kit-q" id="kit-q" type="search" placeholder="Find a component" autocomplete="off">' +
-         '<button class="kit-theme" type="button">Dark</button></div>';
+         '<button class="kit-theme" type="button">Light</button></div>';
     h += '</div>';
 
     /* On a phone the panel is a block above the page, folded, so the page is the first thing
@@ -495,7 +505,7 @@ window.KIT_NAV.total = window.KIT_NAV.components.length;
     h += '<div class="kit-chips">';
     h += '<span class="kit-chip"><span class="kit-chip-k">Code</span> ' + esc(c.css) + '</span>';
     h += '<span class="kit-chip">' + usesLine(c) + '</span>';
-    h += '<span class="kit-chip kit-chip--ok">Ready</span>';
+    h += c.draft ? '<span class="kit-chip">Draft</span>' : '<span class="kit-chip kit-chip--ok">Ready</span>';
     h += '</div></header>';
     mount.outerHTML = h;
   }

@@ -1,0 +1,38 @@
+/* design/system/components/bundle.css - level 1, atom. DRAFT until the owner keeps it.
+   Reads: --line-thread-1..6, --text-thread-1..6, --thread-width, --font-display
+   Page:  design/kit/bundle.html
+   Stands on: no screen yet. The first are 0.0, 2.0, 4.0 and 6.4 of the redesign.
+
+   One theme's feedback as lines: one line is one item. design/system/threads.js draws it from
+   data-n. Without the script the place stays empty and the page loses nothing, because the number
+   is text beside it (.thread-num), never inside the drawing.
+
+   .thread-1 to .thread-6 name the THEME, not a style: put the class on the element that is the
+   theme and everything inside reads its two colours. A low signal is dashed, and the word
+   "low signal" stands beside it.
+   No em dash anywhere in this file.
+*/
+
+.thread-1 { --thread: var(--line-thread-1); --thread-ink: var(--text-thread-1); }
+.thread-2 { --thread: var(--line-thread-2); --thread-ink: var(--text-thread-2); }
+.thread-3 { --thread: var(--line-thread-3); --thread-ink: var(--text-thread-3); }
+.thread-4 { --thread: var(--line-thread-4); --thread-ink: var(--text-thread-4); }
+.thread-5 { --thread: var(--line-thread-5); --thread-ink: var(--text-thread-5); }
+.thread-6 { --thread: var(--line-thread-6); --thread-ink: var(--text-thread-6); }
+
+/* The lines run along the longer job: across a row, or down the edge of a card (--strip). */
+.bundle { display: block; flex: none; min-width: 0; line-height: 0; }
+.bundle svg { display: block; width: 100%; height: 100%; }
+.bundle--strip { align-self: stretch; }
+
+.thread { fill: none; stroke: var(--thread); stroke-width: var(--thread-width); stroke-linecap: round; }
+.thread--low { stroke-dasharray: 5 6; }
+
+/* The number of the theme, in its colour. It is the meaning; the lines are the picture of it. */
+.thread-num {
+  font-family: var(--font-display); font-weight: var(--weight-strong);
+  font-size: var(--type-xl); line-height: 1; letter-spacing: var(--tracking-display);
+  color: var(--thread-ink); font-variant-numeric: tabular-nums;
+}
+/* Says the step when one line is more than one item. Empty and hidden while a line is an item. */
+.thread-scale { font-size: var(--type-xs); color: var(--text-secondary); }
