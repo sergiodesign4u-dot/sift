@@ -94,7 +94,7 @@ full footer draw it in capitals by style. The shell of the app screens is sectio
 
 ### 0.0 Home (marketing landing) - `index.html`
 
-*Redesign, 2026-12-22: the rows of `index.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+*Redesign, 2026-12-22: the rows of `index.html` follow the new screen. A count reads "42 items" on every screen.*
 
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
@@ -236,7 +236,7 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 
 ## 2 Synthesis - `synthesis.html` (+ empty / loading / error)
 
-*Redesign, 2026-12-22: the rows of `synthesis.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+*Redesign, 2026-12-22: the rows of `synthesis.html` follow the new screen. A count reads "42 items" on every screen.*
 
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
@@ -303,6 +303,8 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Sources (3.0), Empty (3.4), Sync-error (3.5) | Head | Sources | h1 |
 | Sources (3.0), Empty (3.4), Sync-error (3.5) | Head | Where your feedback comes from. Every source is scrubbed of personal details on the way in. | subhead `[DIV-6]` |
 | Sources (3.0) | Scope | 2 sources connected, 3,750 items in. This is the corpus every theme on Synthesis is counted from. | meta `[UGC]` (the counts) |
+| Sources (3.0), Sync-error (3.5) | Drawing | Intercom 2,910 items / CSV 840 items / 3,750 items | lines from each source to the corpus, aria-hidden: the scope line and the rows say the same `[UGC]` |
+| Sources (3.0), Sync-error (3.5), Manage (3.6) | Drawing | 1 line = 50 items | thread-scale, written by `threads.js` from the step of the screen |
 | Sources (3.0), Sync-error (3.5) | Group | Connected · 2 | group-title `[UGC]` (the count) |
 | Sources (3.0), Empty (3.4), Sync-error (3.5) | Group | Available to connect | group-title |
 | Sources (3.0), Sync-error (3.5) | Row | CSV import Imported / Batch import | source-name + tag / type `[UGC]` `[DIV-2]` |
@@ -379,7 +381,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 
 ## 4 Theme detail - `theme.html` (+ low-signal / loading / error)
 
-*Redesign, 2026-12-22: the rows of `theme.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+*Redesign, 2026-12-22: the rows of `theme.html` follow the new screen. A count reads "42 items" on every screen.*
 
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
@@ -415,25 +417,29 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Theme | List foot | Load 36 more items | button |
 | Low-signal (4.1) | Breadcrumb | Synthesis › Wants Salesforce integration | breadcrumb `[UGC]` |
 | Low-signal (4.1) | Head | Wants Salesforce integration | h1 `[UGC]` |
-| Low-signal (4.1) | Head meta | n=6 / low signal / latest feedback 9 days ago / rank 5 of 12 by signal | confidence / badge / meta `[DIV-1]` `[UGC]` |
 | Low-signal (4.1) | Head | Add to brief | button `[DIV-5]` |
-| Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6, CSV 0. First seen 5 weeks ago, latest 9 days ago. | helper `[UGC]` counts |
-| Low-signal (4.1) | Summary | Six accounts ask to push themes into Salesforce so their CS and RevOps teams can see them without a Sift seat Intercom +4. Two of the six name it as the reason a wider rollout is on hold Intercom +2. | body `[UGC]` synthesis output |
+| Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6, CSV 0. First seen 5 weeks ago, latest 9 days ago. Rank 5 of 12 by signal. low signal | helper `[UGC]` counts |
+| Low-signal (4.1) | Section | What they say | h2 |
+| Low-signal (4.1) | Claim | Six accounts ask to push themes into Salesforce so their CS and RevOps teams can see them without a Sift seat. / Two of the six name it as the reason a wider rollout is on hold. | body `[UGC]` synthesis output |
+| Low-signal (4.1) | Citation link | Evidence item 1, Intercom / Evidence item 2, Intercom / Evidence item 3, Intercom / Evidence item 4, Intercom / Evidence item 5, Intercom / Evidence item 6, Intercom | link label |
+| Low-signal (4.1) | Citation link | Intercom | link `[UGC]` |
+| Low-signal (4.1) | Citation number | 1 / 2 / 3 / 4 / 5 / 6 | mark on a claim and on its quote |
 | Low-signal (4.1) | Reason | Why these items are one theme: all six name Salesforce specifically and ask for the same direction of travel, out of Sift and into their CRM. Requests to import Salesforce records into Sift were left out: that is the opposite direction and it sits under "Wants CRM context on feedback", which has 2 items and is below the reporting floor. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Notice | Thin evidence. Six mentions is a weak signal, not a confirmed pattern, so treat this as a lead to watch rather than a decision. All six arrived through Intercom, which means this is one channel's view of the problem. What would change it is more of the same over time, and the count above is the thing to watch. Every item is open below, exactly as on a strong theme. | notice `[DIV-1]` |
-| Low-signal (4.1) | Section | Evidence · 6 items | h2 `[DIV-1]` |
+| Low-signal (4.1) | Section | Evidence, 6 items | h2 `[DIV-1]` |
 | Low-signal (4.1) | Evidence controls | Group by source / Intercom 6 / CSV 0 / Sort: most recent | chip / sort-label |
-| Low-signal (4.1) | Group heads | Intercom · 6 items / CSV · 0 items | h2 `[DIV-1]` |
+| Low-signal (4.1) | Group heads | Intercom, 6 items / CSV, 0 items | h2 `[DIV-1]` |
 | Low-signal (4.1) | Snippet | "We'd adopt this fully if it pushed themes into Salesforce so our CS team sees them." / "Any plan for a Salesforce integration? That is where our account data lives." / "Would be great to link feedback to Salesforce opportunities." / "Salesforce sync is the one thing keeping us from rolling this out wider." / "Can this connect to Salesforce? We do not want another silo." / "Plus one for Salesforce. Our RevOps team asked about it." | quote `[UGC]` |
-| Low-signal (4.1) | Snippet meta | 1 · Intercom · 9 days ago · Customer, enterprise / 2 · Intercom · 2 weeks ago · Sales call note / 3 · Intercom · 3 weeks ago · Customer, SMB / 4 · Intercom · 3 weeks ago · Customer, mid-market / 5 · Intercom · 1 month ago · Support ticket / 6 · Intercom · 1 month ago · Customer, enterprise | meta `[UGC]` |
+| Low-signal (4.1) | Snippet meta | Intercom, 9 days ago Customer, enterprise / Intercom, 2 weeks ago Sales call note / Intercom, 3 weeks ago Customer, SMB / Intercom, 3 weeks ago Customer, mid-market / Intercom, 1 month ago Support ticket / Intercom, 1 month ago Customer, enterprise | meta `[UGC]` |
 | Low-signal (4.1) | List note | No CSV item mentions Salesforce. The group is shown so the gap is visible rather than assumed. | helper |
 | Low-signal (4.1) | List note | All 6 items are on this screen. There is nothing further to load. | helper |
-| Loading (4.0) | Breadcrumb / head | Synthesis › Onboarding is confusing / n=42 / latest feedback 2 days ago / rank 1 of 12 by signal / Add to brief (as on 4.0) | breadcrumb / h1 / meta / button `[UGC]` |
+| Loading (4.0) | Breadcrumb / head | Synthesis › Onboarding is confusing / Add to brief (as on 4.0) | breadcrumb / h1 / meta / button `[UGC]` |
 | Loading (4.0) | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. Opening the items and their citations. | helper `[UGC]` counts |
-| Loading (4.0) | Section | Evidence · 42 items | h2 `[DIV-1]` |
+| Loading (4.0) | Section | What they say | h2 |
+| Loading (4.0) | Section | Evidence, 42 items | h2 `[DIV-1]` |
 | Loading (4.0) | Evidence controls | Sort: most recent | sort-label |
-| Loading (4.0) | Group heads | Intercom · 30 items / CSV · 12 items | h2 `[DIV-1]` |
-| Error (4.0) | Breadcrumb / head | Synthesis › Onboarding is confusing / n=42 / latest feedback 2 days ago / rank 1 of 12 by signal (as on 4.0, no action button) | breadcrumb / h1 / meta `[UGC]` |
+| Loading (4.0) | Group heads | Intercom, 30 items / CSV, 12 items | h2 `[DIV-1]` |
+| Error (4.0) | Breadcrumb / head | Synthesis › Onboarding is confusing (as on 4.0, no action button) | breadcrumb / h1 / meta `[UGC]` |
 | Error (4.0) | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. The count comes from the ranked list and still holds. What did not load is the items behind it. | helper `[UGC]` counts |
 | Error (4.0) | State | Could not load this theme | state-title |
 | Error (4.0) | State | The evidence for this theme did not come back this time. Nothing is lost and no item was removed. Until it opens, treat the count above as unverified: the point of this screen is that you can check it. | state-body |
@@ -459,7 +465,7 @@ The app chrome is section A.
 | Evidence | Section | Provenance | h2 |
 | Evidence | Provenance | Source: Intercom connection · synced 2 days ago | list `[DIV-2]` |
 | Evidence | Provenance | Author: not shown (PII scrubbed by default) · segment: mid-market | list `[DIV-6]` |
-| Evidence | Provenance | Supports theme: Onboarding is confusing n=42 · citation 1 | list; `n=42` is the confidence atom, usage rule R7 (Stage 09 Step 5) |
+| Evidence | Provenance | Supports theme: Onboarding is confusing 42 items · citation 1 | list; "42 items" is the confidence atom, usage rule R7 (Stage 09 Step 5) |
 | Evidence | Action | Back to theme | ghost-button |
 | Evidence | Action | Copy quote | button |
 | Evidence | Action, done | Quote copied | button label after the copy, then back to "Copy quote" |
@@ -469,7 +475,7 @@ The app chrome is section A.
 | Redacted (5.1) | Head | This item cannot be shown | state-title |
 | Redacted (5.1) | Body | The raw quote was scrubbed beyond display to protect personal data, so it is not available. Rather than show a broken or fabricated quote, Sift flags it. The theme still stands on its other evidence. | state-body `[DIV-6]` |
 | Redacted (5.1) | Section | Affected citation | h2 |
-| Redacted (5.1) | List | Theme: Onboarding is confusing n=42 · citation 7 is flagged as unresolved | list; `n=42` is the confidence atom, usage rule R7 (Stage 09 Step 5) |
+| Redacted (5.1) | List | Theme: Onboarding is confusing 42 items · citation 7 is flagged as unresolved | list; "42 items" is the confidence atom, usage rule R7 (Stage 09 Step 5) |
 | Redacted (5.1) | List | Reason: PII scrubbed beyond display (GDPR) | list `[DIV-6]` |
 | Redacted (5.1) | List | Source: Intercom connection · synced 9 days ago | list `[DIV-2]` |
 | Redacted (5.1) | Action | Back to theme | button |
@@ -478,7 +484,7 @@ The app chrome is section A.
 
 ## 6 Decide and defend / Briefs - `briefs.html` (+ empty / build-brief / thin-warning / share-link / share-link-loading / shared-brief)
 
-*Redesign, 2026-12-22: the rows of `shared-brief.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+*Redesign, 2026-12-22: the rows of `shared-brief.html` follow the new screen. A count reads "42 items" on every screen.*
 
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
@@ -517,7 +523,7 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Build (6.1), Thin-warning (6.2) | Toolbar | Order = recommended priority | helper |
 | Build (6.1), Thin-warning (6.2) | Theme rows | Onboarding is confusing / Slow export on large accounts / Confusing billing and invoices / Dark mode requested (6.2 only, rank 2) | theme-label `[UGC]` |
 | Build (6.1), Thin-warning (6.2) | Theme meta | CSV, Intercom · latest feedback 2 days ago / Intercom · latest feedback 5 days ago / CSV · latest feedback 3 days ago / CSV only · latest feedback 12 days ago (6.2 only) | meta |
-| Build (6.1), Thin-warning (6.2) | Theme rows | n=42 / n=28 / n=19 / n=4 (6.2 only; the "low signal" badge beside n=4 is the canonical confidence indicator, owner 2.0) | confidence count `[UGC]` |
+| Build (6.1), Thin-warning (6.2) | Theme rows | 42 items / 28 items / 19 items / 4 items (6.2 only; the "low signal" badge beside it is the canonical confidence indicator, owner 2.0) | confidence count `[UGC]` |
 | Build (6.1), Thin-warning (6.2) | Theme rows | Remove Onboarding is confusing from this brief / Remove Slow export on large accounts from this brief / Remove Confusing billing and invoices from this brief / Remove Dark mode requested from this brief (6.2 only) | button (aria-label), one per row, the pattern Remove (theme name) from this brief |
 | Build (6.1), Thin-warning (6.2) | Field | Why this order (your words, kept separate from the evidence) | field-label |
 | Build (6.1) | Field | Onboarding blocks activation for every new account, so it leads. Export and billing are high volume but affect existing users, so they follow. | textarea `[UGC]` |

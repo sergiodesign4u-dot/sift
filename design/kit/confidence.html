@@ -36,8 +36,8 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <span class="conf"><span class="conf-n">n=42</span></span>
-        <span class="conf"><span class="conf-n">n=6</span> <span class="badge-low">low signal</span></span>
+        <span class="conf"><span class="conf-n">42 items</span></span>
+        <span class="conf"><span class="conf-n">6 items</span> <span class="badge-low">low signal</span></span>
         <span class="conf thread-1"><span class="thread-num">42</span> <span class="conf-u">items</span></span>
         <span class="conf thread-5"><span class="thread-num">6</span> <span class="conf-u">items</span></span>
         <p class="kit-hero-note">Not interactive, so there is nothing to hover</p>
@@ -55,8 +55,8 @@
             <thead><tr><th>Component</th><th>Signal</th><th>Count only</th><th>Count plus low signal</th></tr></thead>
             <tbody>
               <tr><th rowspan="2">Confidence<code>.conf</code></th><td class="kit-st">Specimen</td>
-                <td><span class="conf"><span class="conf-n">n=42</span></span></td>
-                <td><span class="conf"><span class="conf-n">n=6</span> <span class="badge-low">low signal</span></span></td></tr>
+                <td><span class="conf"><span class="conf-n">42 items</span></span></td>
+                <td><span class="conf"><span class="conf-n">6 items</span> <span class="badge-low">low signal</span></span></td></tr>
               <tr><td class="kit-st">Hover, focus, pressed, disabled</td>
                 <td colspan="2" class="kit-cell-none">None. A confidence indicator is information, not a control: a hover would tell the person it does something.</td></tr>
             </tbody>
@@ -68,7 +68,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Frame</td><td>own class</td><td><code>.conf</code>: no box, no border</td><td>none: the class is required</td></tr>
-          <tr><td>Count</td><td>slot</td><td><code>.conf-n</code>, primary ink: <code>42 items</code>. The screens not yet redrawn still say <code>n=42</code></td><td>required</td></tr>
+          <tr><td>Count</td><td>slot</td><td><code>.conf-n</code>, primary ink: <code>42 items</code></td><td>required</td></tr>
           <tr><td>Low-signal badge</td><td>slot</td><td><code>.badge-low</code> carrying the words "low signal"</td><td>absent</td></tr>
           <tr><td>Emphasis</td><td><b>not a property</b></td><td>A confidence indicator is never emphasised</td><td>none</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
@@ -104,7 +104,7 @@
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
               <span class="kit-dd-aside">Wants Salesforce integration</span>
-              <span class="conf"><span class="conf-n">n=6</span> <span class="badge-low">low signal</span></span>
+              <span class="conf"><span class="conf-n">6 items</span> <span class="badge-low">low signal</span></span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">The count, and the word</div>
               <div class="kit-dd-d">A reader who cannot separate amber from ash still reads "low signal", and a printed page still carries it.</div></div>
@@ -112,7 +112,7 @@
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
               <span class="kit-dd-aside">Wants Salesforce integration</span>
-              <span class="conf"><span class="conf-n">n=6</span></span>
+              <span class="conf"><span class="conf-n">6 items</span></span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A thin theme with no badge, or a bar in its place</div>
               <div class="kit-dd-d">Confidence as a bar encodes the same quantity a third time, cannot be read aloud, and turns a number somebody can check into an impression.  The badge appears below the reporting floor and not by taste: a six-item theme printed as a bare count is thin evidence dressed up as a strong signal.</div></div>
@@ -170,8 +170,8 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;span class="conf"&gt;&lt;span class="conf-n"&gt;n=42&lt;/span&gt;&lt;/span&gt;
-&lt;span class="conf"&gt;&lt;span class="conf-n"&gt;n=6&lt;/span&gt; &lt;span class="badge-low"&gt;low signal&lt;/span&gt;&lt;/span&gt;</pre>
+          <pre class="kit-pre">&lt;span class="conf"&gt;&lt;span class="conf-n"&gt;42 items&lt;/span&gt;&lt;/span&gt;
+&lt;span class="conf"&gt;&lt;span class="conf-n"&gt;6 items&lt;/span&gt; &lt;span class="badge-low"&gt;low signal&lt;/span&gt;&lt;/span&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/confidence.css</code>. 9 screens: 2.0, 4.0, 4.1, 6.1, 6.2, 6.4, 0.0. 24 occurrences. No snapshots: there is no state to photograph.</p>
       </section>

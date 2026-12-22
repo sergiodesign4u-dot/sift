@@ -43,7 +43,9 @@
 connected sources and the ones still available to connect sit on the same screen, so the empty state
 is not a separate design and the next action is never one navigation away.
 
-- **Populated list** (default): the Connected group with its rows, then Available to connect.
+- **Populated list** (default): the Connected group with its rows, then Available to connect. The head draws
+  each source as lines into the one corpus, in neutral ink, because the items have no theme yet; the step is
+  written beside it (redesign, 2026-12-22). On 3.5 the lines of the failed source are dashed.
 - **3.4 empty:** the same screen with Connected at 0. The explanation sits in the flow of the list
   rather than taking the canvas, and the single primary action is on the CSV card, because CSV is the
   path that does not wait on anyone else (D3, and the As-Is barrier that a PM cannot get an admin to

@@ -68,46 +68,61 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="synthesis.html">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Wants Salesforce integration</span></nav>
 
         <main class="appmain">
-          <header class="screenhead">
-            <div class="screenhead-row">
-              <div class="head-text">
-                <h1 class="h1">Wants Salesforce integration</h1>
-                <div class="head-meta">
-                  <span class="conf"><span class="conf-n">n=6</span> <span class="badge-low">low signal</span></span>
-                  <span>latest feedback 9 days ago</span>
-                  <span>rank 5 of 12 by signal</span>
-                </div>
-              </div>
-              <div class="head-action"><a class="btn" href="build-brief.html">Add to brief</a></div>
-            </div>
-
-            <p class="scope">
+          <header class="screenhead screenhead--split thread-5">
+            <div>
+              <h1 class="h1">Wants Salesforce integration</h1>
+              <p class="scope">
               <b>6</b> items in the last 30 days, from 1 source: <b>Intercom 6</b>, <b>CSV 0</b>.
-              First seen 5 weeks ago, latest 9 days ago.
+              First seen 5 weeks ago, latest 9 days ago. Rank 5 of 12 by signal. <span class="badge-low">low signal</span>
             </p>
+              <a class="btn btn--lg" href="build-brief.html">Add to brief</a>
+            </div>
+            <div class="threadmap threadmap--flow" aria-hidden="true">
+              <svg class="threadmap-lines"></svg>
+              <div class="threadmap-grid">
+                <div class="threadmap-col">
+                  <p class="threadmap-end" id="flow-intercom">Intercom <span>6 items</span></p>
+                  <p class="threadmap-end" id="flow-csv">CSV <span>0 items</span></p>
+                </div>
+                <p class="threadmap-total" data-from="flow-intercom:6" data-low><span class="thread-num">6</span> items</p>
+              </div>
+            </div>
+          </header>
 
-            <p class="summary">
-              Six accounts ask to push themes into Salesforce so their CS and RevOps teams can see
-              them without a Sift seat
-              <span class="cited"><a class="citechip" href="#e1">Intercom +4</a>.</span>
-              Two of the six name it as the reason a wider rollout is on hold
-              <span class="cited"><a class="citechip" href="#e4">Intercom +2</a>.</span>
-            </p>
+        <p class="notice notice--warn">Thin evidence. Six mentions is a weak signal, not a confirmed pattern, so treat this as a lead to watch rather than a decision. All six arrived through Intercom, which means this is one channel's view of the problem. What would change it is more of the same over time, and the count above is the thing to watch. Every item is open below, exactly as on a strong theme.</p>
 
-            <p class="reason">
+        <div class="threadmap thread-5">
+          <svg class="threadmap-lines" aria-hidden="true"></svg>
+          <div class="threadmap-grid threadmap-grid--2">
+            <section class="threadmap-col threadmap-col--hold" aria-labelledby="claims-t">
+              <div class="toolbar"><h2 id="claims-t">What they say</h2></div>
+              <ol class="claims">
+                <li class="claim" data-to="e1:1 e2:1 e3:1 e4:1 e5:1 e6:1" data-low>
+                  <span class="bundle bundle--strip" data-n="6" data-low aria-hidden="true"></span>
+                  <div class="claim-body">
+                    <p class="claim-text">Six accounts ask to push themes into Salesforce so their CS and RevOps teams can see them without a Sift seat.</p>
+                    <div class="claim-cites"><a class="citechip" href="#e1" aria-label="Evidence item 1, Intercom"><span class="cite">1</span> Intercom</a> <a class="citechip" href="#e2" aria-label="Evidence item 2, Intercom"><span class="cite">2</span> Intercom</a> <a class="citechip" href="#e3" aria-label="Evidence item 3, Intercom"><span class="cite">3</span> Intercom</a> <a class="citechip" href="#e4" aria-label="Evidence item 4, Intercom"><span class="cite">4</span> Intercom</a> <a class="citechip" href="#e5" aria-label="Evidence item 5, Intercom"><span class="cite">5</span> Intercom</a> <a class="citechip" href="#e6" aria-label="Evidence item 6, Intercom"><span class="cite">6</span> Intercom</a></div>
+                  </div>
+                </li>
+                <li class="claim" data-to="e1:1 e4:1" data-low>
+                  <span class="bundle bundle--strip" data-n="2" data-low aria-hidden="true"></span>
+                  <div class="claim-body">
+                    <p class="claim-text">Two of the six name it as the reason a wider rollout is on hold.</p>
+                    <div class="claim-cites"><a class="citechip" href="#e1" aria-label="Evidence item 1, Intercom"><span class="cite">1</span> Intercom</a> <a class="citechip" href="#e4" aria-label="Evidence item 4, Intercom"><span class="cite">4</span> Intercom</a></div>
+                  </div>
+                </li>
+              </ol>
+              <p class="reason">
               <b>Why these items are one theme:</b> all six name Salesforce specifically and ask for
               the same direction of travel, out of Sift and into their CRM. Requests to import
               Salesforce records into Sift were left out: that is the opposite direction and it sits
               under "Wants CRM context on feedback", which has 2 items and is below the reporting
               floor.
             </p>
-          </header>
-
-          <p class="notice notice--warn">Thin evidence. Six mentions is a weak signal, not a confirmed pattern, so treat this as a lead to watch rather than a decision. All six arrived through Intercom, which means this is one channel's view of the problem. What would change it is more of the same over time, and the count above is the thing to watch. Every item is open below, exactly as on a strong theme.</p>
-
-          <div class="filtered-list">
+            </section>
+            <section class="threadmap-col filtered-list" aria-labelledby="evidence-t">
             <div class="toolbar">
-              <h2 class="group-t group-t--inline">Evidence &middot; 6 items</h2>
+              <h2 id="evidence-t">Evidence, 6 items</h2>
               <div class="toolbar-row">
                 <button class="chip is-on" aria-pressed="true">Group by source</button>
                 <button class="chip" aria-pressed="false">Intercom <span class="chip-count">6</span></button>
@@ -117,52 +132,59 @@
             </div>
 
             <div class="grouped-list">
-              <div class="group-t">Intercom &middot; 6 items</div>
+              <h3 class="group-t">Intercom, 6 items</h3>
               <ul class="list">
                 <li id="e1">
-                  <a class="snippet" href="evidence.html">
-                    <div class="snippet-quote">"We'd adopt this fully if it pushed themes into Salesforce so our CS team sees them."</div>
-                    <div class="snippet-meta"><span class="cite">1</span> Intercom &middot; 9 days ago &middot; Customer, enterprise</div>
-                  </a>
-                </li>
-                <li>
-                  <a class="snippet" href="evidence.html">
-                    <div class="snippet-quote">"Any plan for a Salesforce integration? That is where our account data lives."</div>
-                    <div class="snippet-meta"><span class="cite">2</span> Intercom &middot; 2 weeks ago &middot; Sales call note</div>
-                  </a>
-                </li>
-                <li>
-                  <a class="snippet" href="evidence.html">
-                    <div class="snippet-quote">"Would be great to link feedback to Salesforce opportunities."</div>
-                    <div class="snippet-meta"><span class="cite">3</span> Intercom &middot; 3 weeks ago &middot; Customer, SMB</div>
-                  </a>
-                </li>
+                      <a class="snippet" href="evidence.html">
+                        <span class="cite">1</span>
+                        <div class="snippet-quote">"We'd adopt this fully if it pushed themes into Salesforce so our CS team sees them."</div>
+                        <div class="snippet-meta"><b>Intercom, 9 days ago</b> <span>Customer, enterprise</span></div>
+                      </a>
+                    </li>
+                <li id="e2">
+                      <a class="snippet" href="evidence.html">
+                        <span class="cite">2</span>
+                        <div class="snippet-quote">"Any plan for a Salesforce integration? That is where our account data lives."</div>
+                        <div class="snippet-meta"><b>Intercom, 2 weeks ago</b> <span>Sales call note</span></div>
+                      </a>
+                    </li>
+                <li id="e3">
+                      <a class="snippet" href="evidence.html">
+                        <span class="cite">3</span>
+                        <div class="snippet-quote">"Would be great to link feedback to Salesforce opportunities."</div>
+                        <div class="snippet-meta"><b>Intercom, 3 weeks ago</b> <span>Customer, SMB</span></div>
+                      </a>
+                    </li>
                 <li id="e4">
-                  <a class="snippet" href="evidence.html">
-                    <div class="snippet-quote">"Salesforce sync is the one thing keeping us from rolling this out wider."</div>
-                    <div class="snippet-meta"><span class="cite">4</span> Intercom &middot; 3 weeks ago &middot; Customer, mid-market</div>
-                  </a>
-                </li>
-                <li>
-                  <a class="snippet" href="evidence.html">
-                    <div class="snippet-quote">"Can this connect to Salesforce? We do not want another silo."</div>
-                    <div class="snippet-meta"><span class="cite">5</span> Intercom &middot; 1 month ago &middot; Support ticket</div>
-                  </a>
-                </li>
-                <li>
-                  <a class="snippet" href="evidence.html">
-                    <div class="snippet-quote">"Plus one for Salesforce. Our RevOps team asked about it."</div>
-                    <div class="snippet-meta"><span class="cite">6</span> Intercom &middot; 1 month ago &middot; Customer, enterprise</div>
-                  </a>
-                </li>
+                      <a class="snippet" href="evidence.html">
+                        <span class="cite">4</span>
+                        <div class="snippet-quote">"Salesforce sync is the one thing keeping us from rolling this out wider."</div>
+                        <div class="snippet-meta"><b>Intercom, 3 weeks ago</b> <span>Customer, mid-market</span></div>
+                      </a>
+                    </li>
+                <li id="e5">
+                      <a class="snippet" href="evidence.html">
+                        <span class="cite">5</span>
+                        <div class="snippet-quote">"Can this connect to Salesforce? We do not want another silo."</div>
+                        <div class="snippet-meta"><b>Intercom, 1 month ago</b> <span>Support ticket</span></div>
+                      </a>
+                    </li>
+                <li id="e6">
+                      <a class="snippet" href="evidence.html">
+                        <span class="cite">6</span>
+                        <div class="snippet-quote">"Plus one for Salesforce. Our RevOps team asked about it."</div>
+                        <div class="snippet-meta"><b>Intercom, 1 month ago</b> <span>Customer, enterprise</span></div>
+                      </a>
+                    </li>
               </ul>
 
-              <div class="group-t">CSV &middot; 0 items</div>
+              <h3 class="group-t">CSV, 0 items</h3>
               <p class="listnote">No CSV item mentions Salesforce. The group is shown so the gap is visible rather than assumed.</p>
             </div>
+          </section>
           </div>
-
-          <p class="listnote">All 6 items are on this screen. There is nothing further to load.</p>
+        </div>
+        <p class="listnote">All 6 items are on this screen. There is nothing further to load.</p>
         </main>
 
         <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
@@ -179,6 +201,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

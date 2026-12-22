@@ -22,6 +22,15 @@
 */
 
 .auth-wrap { max-width: 27.5rem; margin: 2.125rem auto; }
+.auth-scene { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+.auth-scene > .auth-wrap { width: 100%; }
+.public-main:has(> .auth-scene) { max-width: var(--container-page); }
+.auth-scene > .weave { display: none; }
+@container (width >= 56rem) {   /* the card, and beside it what the account is for */
+  .auth-scene { grid-template-columns: minmax(0, 27.5rem) minmax(0, 1fr); gap: 4rem; }
+  .auth-scene > .auth-wrap { margin-inline: 0; }
+  .auth-scene > .weave.is-drawn { display: block; position: sticky; inset: auto; top: var(--space-9); height: 34rem; margin: var(--space-9) 0 0; }
+}
 .auth-card { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem); }
 .auth-card + .auth-card { margin-top: var(--space-7); }
 .auth-title { font-size: var(--type-xl); line-height: 1.1; font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.3125rem; }

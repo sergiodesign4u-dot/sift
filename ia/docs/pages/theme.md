@@ -59,10 +59,11 @@ and 13.
   finding, not a detail: all six items arrived through one channel, and the empty second group is
   rendered with its zero rather than omitted, so the gap is visible instead of assumed. And the list
   closes with a stated end instead of a Load more, because an unterminated list reads as truncated
-  and "all of it is here" is the point on a thin theme.
+  and "all of it is here" is the point on a thin theme. Its lines are dashed, one for each item, and
+  every item is tied to a claim (redesign, 2026-12-22).
 - **Loading:** what the ranked list already knows is drawn as itself, not as a grey bar: the name, the
-  confidence indicator, the rank, the denominator. Only the summary and the evidence groups are
-  skeletons. The head action stays live, because adding a theme to a brief does not wait on its
+  count with its lines from each source, the denominator. Only the claims and the evidence groups are
+  skeletons, in the two columns they will fill. The head action stays live, because adding a theme to a brief does not wait on its
   evidence list.
 - **Error:** the same known facts stay drawn, so the reader can see which theme failed, and the state
   says the count is unverified until the items open. The head action is absent here, unlike on

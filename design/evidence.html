@@ -61,16 +61,23 @@
             <p class="sub">The raw customer voice behind "Onboarding is confusing", in context.</p>
           </div>
 
-          <article>
+          <div class="threadmap thread-1">
+          <svg class="threadmap-lines" aria-hidden="true"></svg>
+          <div class="threadmap-grid threadmap-grid--3">
+            <div class="threadmap-col threadmap-col--ends"><p class="threadmap-end" id="from" data-to="item:1">Intercom <span>synced 2 days ago</span></p></div>
+            <article class="rawitem threadmap-node" id="item" data-to="whole:1">
             <div class="rawitem-meta"><span class="cite">1</span> Intercom &middot; 2 days ago &middot; Customer, mid-market</div>
             <blockquote class="rawitem-quote">"I signed up and just stared at an empty dashboard. No idea what to do first, or where my data was supposed to come from. I expected some kind of guided setup, but it was just a blank screen. I eventually found the Sources page on my own, but a first-time user should not have to hunt for that."</blockquote>
           </article>
+            <a class="panel threadmap-node trace-theme" id="whole" href="theme.html"><span class="panel-t">Onboarding is confusing</span> <span class="bundle bundle--slim" data-n="42" aria-hidden="true"></span> <span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span></a>
+          </div>
+        </div>
 
           <h2 class="group-t group-t--section">Provenance</h2>
           <ul class="provlist">
             <li>Source: <b>Intercom connection</b> &middot; synced 2 days ago</li>
             <li>Author: <b>not shown</b> (PII scrubbed by default) &middot; segment: mid-market</li>
-            <li>Supports theme: <a href="theme.html">Onboarding is confusing</a> <span class="conf"><span class="conf-n">n=42</span></span> &middot; citation <span class="cite">1</span></li>
+            <li>Supports theme: <a href="theme.html">Onboarding is confusing</a> <span class="conf"><span class="conf-n">42 items</span></span> &middot; citation <span class="cite">1</span></li>
           </ul>
 
           <div class="actionbar">
@@ -94,6 +101,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

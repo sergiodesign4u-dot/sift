@@ -52,15 +52,22 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="synthesis.html">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <a href="theme.html">Onboarding is confusing</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Evidence</span></nav>
 
         <main class="appmain">
-          <article aria-labelledby="redacted-t">
+          <div class="threadmap thread-1">
+          <svg class="threadmap-lines" aria-hidden="true"></svg>
+          <div class="threadmap-grid threadmap-grid--3">
+            <div class="threadmap-col threadmap-col--ends"><p class="threadmap-end" id="from" data-to="item:1">Intercom <span>synced 9 days ago</span></p></div>
+            <article class="rawitem threadmap-node" id="item" data-to="whole:1" data-low aria-labelledby="redacted-t">
             <div class="rawitem-meta">Intercom &middot; 9 days ago</div>
             <h1 class="h1" id="redacted-t">This item cannot be shown</h1>
             <p class="notice">The raw quote was scrubbed beyond display to protect personal data, so it is not available. Rather than show a broken or fabricated quote, Sift flags it. The theme still stands on its other evidence.</p>
           </article>
+            <a class="panel threadmap-node trace-theme" id="whole" href="theme.html"><span class="panel-t">Onboarding is confusing</span> <span class="bundle bundle--slim" data-n="42" aria-hidden="true"></span> <span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span></a>
+          </div>
+        </div>
 
           <h2 class="group-t group-t--section">Affected citation</h2>
           <ul class="provlist">
-            <li>Theme: <a href="theme.html">Onboarding is confusing</a> <span class="conf"><span class="conf-n">n=42</span></span> &middot; citation <span class="cite">7</span> is flagged as unresolved</li>
+            <li>Theme: <a href="theme.html">Onboarding is confusing</a> <span class="conf"><span class="conf-n">42 items</span></span> &middot; citation <span class="cite">7</span> is flagged as unresolved</li>
             <li>Reason: <b>PII scrubbed beyond display</b> (GDPR)</li>
             <li>Source: Intercom connection &middot; synced 9 days ago</li>
           </ul>
@@ -84,6 +91,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

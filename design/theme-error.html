@@ -67,25 +67,28 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="synthesis.html">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Onboarding is confusing</span></nav>
 
         <main class="appmain">
-          <header class="screenhead">
-            <div class="screenhead-row">
-              <div class="head-text">
-                <h1 class="h1">Onboarding is confusing</h1>
-                <div class="head-meta">
-                  <span class="conf"><span class="conf-n">n=42</span></span>
-                  <span>latest feedback 2 days ago</span>
-                  <span>rank 1 of 12 by signal</span>
-                </div>
-              </div>
-            </div>
-            <p class="scope">
+          <header class="screenhead screenhead--split thread-1">
+            <div>
+              <h1 class="h1">Onboarding is confusing</h1>
+              <p class="scope">
               <b>42</b> items in the last 30 days, from 2 sources: <b>Intercom 30</b>, <b>CSV 12</b>. The count comes from
               the ranked list and still holds. What did not load is the items behind it.
             </p>
+            </div>
+            <div class="threadmap threadmap--flow" aria-hidden="true">
+              <svg class="threadmap-lines"></svg>
+              <div class="threadmap-grid">
+                <div class="threadmap-col">
+                  <p class="threadmap-end" id="flow-intercom">Intercom <span>30 items</span></p>
+                  <p class="threadmap-end" id="flow-csv">CSV <span>12 items</span></p>
+                </div>
+                <p class="threadmap-total" data-from="flow-intercom:30 flow-csv:12"><span class="thread-num">42</span> items</p>
+              </div>
+            </div>
           </header>
 
           <div class="state">
-            <div class="state-ic"><svg class="ic" aria-hidden="true"><use href="#i-evidence"></use></svg></div>
+            <div class="thread-art thread-1" data-art="cut" data-n="42" aria-hidden="true"><svg></svg></div>
             <h2 class="state-t">Could not load this theme</h2>
             <div class="state-d">The evidence for this theme did not come back this time. Nothing is lost and no item was removed. Until it opens, treat the count above as unverified: the point of this screen is that you can check it.</div>
             <div class="state-actions">
@@ -109,6 +112,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

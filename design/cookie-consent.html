@@ -10,7 +10,7 @@
 <script src="_theme.js"></script>
 </head>
 <!--
-  8.3 Cookie consent. DRAFT, written in IA first (ia/docs/pages/system.md, 8.3) and built in colour.
+  8.3 Cookie consent. Written in IA first (ia/docs/pages/system.md, 8.3) and built in colour.
   The consent strip (kit/consent.html) over 0.0 Home, where a first visit starts. The page behind
   is 0.0 unchanged but for "Cookie settings" in the footer. Strings: voice/docs/microcopy.md
   section 8. No button is filled (R1). No em dash anywhere.
@@ -57,131 +57,164 @@
           </div>
         </section>
 
-        <header class="public-bar">
+        <header class="public-bar public-bar--bands">
           <span class="brand">Sift</span>
           <span class="spacer"></span>
-          <span class="public-tag">Turn customer feedback into decisions you can defend</span>
+          <nav class="public-nav" aria-label="Page">
+            <a href="#product">Product</a>
+            <a href="#pricing">Pricing</a>
+            <a href="auth.html">Log in</a>
+            <a class="btn" href="auth-signup.html">Start free</a>
+          </nav>
         </header>
 
-        <main class="public-main public-main--wide">
+        <main class="public-main public-main--bands">
 
           <section class="mk-hero">
-            <div class="public-eyebrow">For product teams drowning in scattered signal</div>
             <h1 class="mk-h1">Turn scattered customer feedback into decisions you can defend.</h1>
             <p class="mk-lead">Sift reads your support tickets, sales calls, reviews, and interviews, and gives you a ranked, evidence-backed picture of what customers need most, with every claim traceable to the quote behind it.</p>
             <div class="mk-cta">
               <a class="btn btn--lg" href="auth-signup.html">Start free</a>
-              <a class="btn--ghost btn--lg" href="auth.html">Log in</a>
+              <a class="btn--ghost btn--lg" href="synthesis.html">See the app</a>
             </div>
             <p class="mk-note">Free plan, no card required. Start with a CSV export or connect Intercom.</p>
+            <div class="weave"><svg aria-hidden="true"></svg><ul aria-label="Example themes and the feedback behind them"><li class="thread-1" data-n="42"><a href="synthesis.html">Onboarding is confusing <span>42 items</span></a></li><li class="thread-2" data-n="28"><a href="synthesis.html">Slow export on large accounts <span>28 items</span></a></li><li class="thread-3" data-n="19"><a href="synthesis.html">Confusing billing and invoices <span>19 items</span></a></li><li class="thread-4" data-n="14"><a href="synthesis.html">Mobile app crashes on upload <span>14 items</span></a></li><li class="thread-5" data-n="6" data-low><a href="synthesis.html">Wants Salesforce integration <span>6 items, low signal</span></a></li><li class="thread-6" data-n="4" data-low><a href="synthesis.html">Dark mode requested <span>4 items, low signal</span></a></li></ul></div>
+          </section>
+
+          <section class="mk-section" id="product">
+            <h2 class="mk-h2">Follow a thread to the decision</h2>
+            <p class="mk-section-sub">This is the product on example data. Tick a theme and its evidence runs into the brief.</p>
+            <div class="mk-frame"><iframe src="synthesis.html" title="Sift on example data" loading="lazy"></iframe></div>
           </section>
 
           <section class="mk-section">
             <h2 class="mk-h2">The evidence is there. It just never makes it into the room.</h2>
             <p class="mk-section-sub">Feedback sits in four tools. You read for two days, build the deck, and someone says "but my biggest account told me the opposite" and the room turns. You know they are one account. You cannot show it in the next ten seconds.</p>
-            <ul class="mk-trust">
-              <li class="mk-trust-item"><h3 class="mk-trust-t">Scattered</h3><p class="mk-trust-d">Tickets, calls, reviews and interviews live in separate tools, and none of them counts the same thing twice.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t">Unciteable</h3><p class="mk-trust-d">A summary you cannot trace is a summary you cannot defend. So it loses to a story somebody remembers.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t">Undated</h3><p class="mk-trust-d">Nobody can tell whether a theme is a pattern this quarter or three loud tickets from last year.</p></li>
+            <ul class="mk-problems">
+              <li><svg viewBox="0 0 460 96" preserveAspectRatio="none" aria-hidden="true"><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 59.8C140 81.3 260 89.3 460 90.5"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 71C140 108.3 260 -25.6 460 44.7"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 90.6C140 67.3 260 105.1 460 10.9"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M0 45C140 7 260 51.6 460 55.1"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M0 1.3C140 2.5 260 11.9 460 88"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 73.5C140 -6.1 260 89.6 460 13.3"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 59.3C140 -11 260 -29.7 460 83.7"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 20.1C140 2.3 260 117.4 460 83.8"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M0 27.8C140 114.2 260 50.9 460 65.1"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M0 19.7C140 111.1 260 73.6 460 92.8"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 85.8C140 14.8 260 24.2 460 15.9"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 14C140 -20.2 260 15.2 460 57.9"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 0.3C140 71.7 260 20.7 460 29.8"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M0 78.6C140 42.1 260 17.4 460 46.2"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M0 67.6C140 -21.4 260 116.3 460 2.2"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 72C140 96.7 260 -27.3 460 75.6"/></svg><h3>Scattered</h3><p>Tickets, calls, reviews and interviews live in separate tools, and none of them counts the same thing twice.</p></li>
+              <li><svg viewBox="0 0 460 96" preserveAspectRatio="none" aria-hidden="true"><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 30.0H201M282.4 30.0H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 34.5H190.3M266.4 34.5H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 39.0H195.4M293.7 39.0H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 43.5H195.9M287.7 43.5H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 48.0H217.9M293.3 48.0H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 52.5H200.3M275.6 52.5H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 57.0H205.7M288.3 57.0H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 61.5H193.2M287.5 61.5H460"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 66.0H213.9M290.8 66.0H460"/></svg><h3>Unciteable</h3><p>A summary you cannot trace is a summary you cannot defend. So it loses to a story somebody remembers.</p></li>
+              <li><svg viewBox="0 0 460 96" preserveAspectRatio="none" aria-hidden="true" class="is-fading"><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 30.0H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 34.5H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 39.0H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 43.5H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 48.0H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 52.5H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 57.0H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 61.5H460"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 66.0H460"/></svg><h3>Undated</h3><p>Nobody can tell whether a theme is a pattern this quarter or three loud tickets from last year.</p></li>
             </ul>
           </section>
 
           <section class="mk-section">
             <h2 class="mk-h2">How Sift works</h2>
             <p class="mk-section-sub">Three steps from scattered signal to a call you can stand behind. It mirrors the path you take inside the app.</p>
-            <ol class="mk-grid">
-              <li class="mk-step">
-                <span class="mk-step-n">1</span>
-                <h3 class="mk-step-t">Connect a source</h3>
-                <p class="mk-step-d">Import a CSV export or connect Intercom. Feedback is normalized on the way in, and PII is scrubbed by default.</p>
-              </li>
-              <li class="mk-step">
-                <span class="mk-step-n">2</span>
-                <h3 class="mk-step-t">See ranked themes with confidence</h3>
-                <p class="mk-step-d">Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one.</p>
-                <span class="conf"><span class="conf-n">n=42</span></span>
-              </li>
-              <li class="mk-step">
-                <span class="mk-step-n">3</span>
-                <h3 class="mk-step-t">Trace every claim to evidence</h3>
-                <p class="mk-step-d">Open any theme to read the exact customer quotes behind it. If a claim cannot be traced, it is marked, not dressed up.</p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="mk-section">
-            <h2 class="mk-h2">Read a real one before you sign up</h2>
-            <p class="mk-section-sub">This is an evidence brief exactly as a stakeholder receives it: recommended priority, the count behind each theme, the customer quotes, and the citations. No login, nothing hidden, including the themes we marked as thin.</p>
-            <div class="mk-cta">
-              <a class="btn btn--lg" href="shared-brief.html">Open an example brief</a>
-              <a class="btn--ghost btn--lg" href="synthesis.html">See the app</a>
+            <div class="threadmap thread-1 mk-steps">
+              <svg class="threadmap-lines" aria-hidden="true"></svg>
+              <ol class="threadmap-grid threadmap-grid--even">
+                <li class="mk-step">
+                  <div class="mk-step-card" id="how-item">"I signed up and just stared at an empty dashboard. No idea what to do first."<small>One item, PII scrubbed</small></div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">1</span> Connect a source</h3>
+                  <p class="mk-step-d">Import a CSV export or connect Intercom. Feedback is normalized on the way in, and PII is scrubbed by default.</p>
+                </li>
+                <li class="mk-step">
+                  <div class="mk-step-card" id="how-theme" data-from="how-item:1" data-to="how-brief:42"><b>Onboarding is confusing</b>42 items: Intercom 30, CSV 12</div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">2</span> See ranked themes with confidence</h3>
+                  <p class="mk-step-d">Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one.</p>
+                </li>
+                <li class="mk-step">
+                  <div class="mk-step-card on-decision" id="how-brief"><b>Q3 roadmap: what customers need most</b>First priority: Onboarding is confusing<small>Backed by 42 items you can open</small></div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">3</span> Trace every claim to evidence</h3>
+                  <p class="mk-step-d">Open any theme to read the exact customer quotes behind it. If a claim cannot be traced, it is marked, not dressed up.</p>
+                </li>
+              </ol>
             </div>
-            <p class="mk-note">The example uses anonymised feedback. Personal details are scrubbed here the same way they are scrubbed in the product.</p>
           </section>
 
-          <section class="mk-section">
-            <h2 class="mk-h2">Built to be trusted, not taken on faith</h2>
-            <p class="mk-section-sub">Sift handles sensitive feedback, so the same commitments appear here and in the footer.</p>
-            <ul class="mk-trust">
-              <li class="mk-trust-item"><h3 class="mk-trust-t">Transparency</h3><p class="mk-trust-d">No black box. Every synthesis conclusion links to the evidence behind it, and confidence is shown honestly. Thin evidence is never dressed up as strong signal.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t">Traceability</h3><p class="mk-trust-d">Theme, to evidence items (n=X), to the verbatim quote. Every priority traces to the real user voice behind it, so you can defend the call under challenge.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t">PII scrubbed by default</h3><p class="mk-trust-d">Names and email addresses are scrubbed from feedback on import. GDPR-ready with EU data residency, so sensitive customer data stays safe.</p></li>
-            </ul>
+          <section class="mk-section mk-example on-decision">
+            <div class="mk-example-in">
+              <div>
+                <h2 class="mk-h2">Read a real one before you sign up</h2>
+                <p class="mk-section-sub">This is an evidence brief exactly as a stakeholder receives it: recommended priority, the count behind each theme, the customer quotes, and the citations. No login, nothing hidden, including the themes we marked as thin.</p>
+                <div class="mk-cta"><a class="btn btn--lg" href="shared-brief.html">Open an example brief</a></div>
+                <p class="mk-note">The example uses anonymised feedback. Personal details are scrubbed here the same way they are scrubbed in the product.</p>
+              </div>
+              <div class="mk-doc">
+                <h3>Q3 roadmap: what customers need most</h3>
+                <ol><li class="thread-1"><span class="bundle bundle--slim" data-n="42" aria-hidden="true"></span><span>Onboarding is confusing</span> <span class="conf"><span class="conf-n">42 items</span></span></li><li class="thread-2"><span class="bundle bundle--slim" data-n="28" aria-hidden="true"></span><span>Slow export on large accounts</span> <span class="conf"><span class="conf-n">28 items</span></span></li><li class="thread-3"><span class="bundle bundle--slim" data-n="19" aria-hidden="true"></span><span>Confusing billing and invoices</span> <span class="conf"><span class="conf-n">19 items</span></span></li></ol>
+              </div>
+            </div>
           </section>
 
-          <section class="mk-section">
-            <h2 class="mk-h2">Pricing</h2>
-            <p class="mk-section-sub">Start free with a monthly feedback limit. Upgrade when you need full coverage and traceability. Plan names, limits, and prices are early hypotheses, not final.</p>
-            <ul class="mk-grid">
+          <section class="mk-section mk-split">
+            <div>
+              <h2 class="mk-h2">Built to be trusted, not taken on faith</h2>
+              <p class="mk-section-sub">Sift handles sensitive feedback, so the same commitments appear here and in the footer.</p>
+            </div>
+            <ul class="mk-promises"><li><h3>Transparency</h3><p>No black box. Every synthesis conclusion links to the evidence behind it, and confidence is shown honestly. Thin evidence is never dressed up as strong signal.</p></li><li><h3>Traceability</h3><p>Theme, to evidence items (n=X), to the verbatim quote. Every priority traces to the real user voice behind it, so you can defend the call under challenge.</p></li><li><h3>PII scrubbed by default</h3><p>Names and email addresses are scrubbed from feedback on import. GDPR-ready with EU data residency, so sensitive customer data stays safe.</p></li></ul>
+          </section>
+
+          <section class="mk-section" id="pricing">
+            <h2 class="mk-h2">Start with one thread. Add your team later.</h2>
+            <p class="mk-section-sub">Every line is a seat. Start free with a monthly feedback limit. Upgrade when you need full coverage and traceability. Plan names, limits, and prices are early hypotheses, not final.</p>
+            <ul class="tiers">
               <li class="tier">
+                <p class="tier-tab"></p>
+                <div class="tier-art"><svg viewBox="0 0 340 170" preserveAspectRatio="none" aria-hidden="true"><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 85H340"/></svg></div>
                 <h3 class="tier-name">Free</h3>
+                <p class="tier-who">One person trying a first synthesis</p>
                 <p class="tier-price">$0</p>
-                
+                <p class="tier-unit">1 seat</p>
+                <a class="btn--ghost" href="auth-signup.html">Start free</a>
+                <p class="tier-inc">Includes</p>
                 <ul class="tier-feat"><li>Up to 250 feedback items per month</li><li>Theme clusters, basic synthesis</li><li>1 source</li></ul>
               </li>
               <li class="tier">
+                <p class="tier-tab"></p>
+                <div class="tier-art"><svg viewBox="0 0 340 170" preserveAspectRatio="none" aria-hidden="true"><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 85C130 85 170 76 340 76"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M-16.7 178C73.3 170 150 85 340 85"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M65.1 -8C155.1 0 150 94 340 94"/></svg></div>
                 <h3 class="tier-name">Starter</h3>
+                <p class="tier-who">A PM, or a PM with a few close colleagues</p>
                 <p class="tier-price">$30 to $40</p>
-                <span class="tier-unit">per seat / month</span>
+                <p class="tier-unit">per seat / month, billed annually</p>
+                <a class="btn--ghost" href="auth-signup.html">Choose Starter</a>
+                <p class="tier-inc">Everything in Free, plus</p>
                 <ul class="tier-feat"><li>Unlimited feedback volume</li><li>Full synthesis with traceability</li><li>3 sources, up to 4 seats</li></ul>
               </li>
-              <li class="tier">
+              <li class="tier is-fit on-decision">
+                <p class="tier-tab">Fits 5 people</p>
+                <div class="tier-art"><svg viewBox="0 0 340 170" preserveAspectRatio="none" aria-hidden="true"><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 76C130 76 170 35.6 340 35.6"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 85C130 85 170 40.8 340 40.8"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 94C130 94 170 46 340 46"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M-11.8 178C78.2 170 150 51.2 340 51.2"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M10.7 -8C100.7 0 150 56.4 340 56.4"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M35 178C125 170 150 61.6 340 61.6"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M62.6 -8C152.6 0 150 66.8 340 66.8"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M10.6 178C100.6 170 150 72 340 72"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M63.2 -8C153.2 0 150 77.2 340 77.2"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M29.1 178C119.1 170 150 82.4 340 82.4"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M8.1 -8C98.1 0 150 87.6 340 87.6"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M8.5 178C98.5 170 150 92.8 340 92.8"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M-4 -8C86 0 150 98 340 98"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M-13 178C77 170 150 103.2 340 103.2"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M-6.6 -8C83.4 0 150 108.4 340 108.4"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M42 178C132 170 150 113.6 340 113.6"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M69.7 -8C159.7 0 150 118.8 340 118.8"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M-5.5 178C84.5 170 150 124 340 124"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M-15.6 -8C74.4 0 150 129.2 340 129.2"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M68.8 178C158.8 170 150 134.4 340 134.4"/></svg></div>
                 <h3 class="tier-name">Growth</h3>
+                <p class="tier-who">A product team that decides together</p>
                 <p class="tier-price">$20 to $25</p>
-                <span class="tier-unit">per seat / month</span>
-                <ul class="tier-feat"><li>3 sources, 5 to 20 seats</li><li>Team collaboration</li><li>Roadmap sync and usage analytics</li></ul>
+                <p class="tier-unit">per seat / month, billed annually</p>
+                <a class="btn" href="auth-signup.html">Choose Growth</a>
+                <p class="tier-inc">Everything in Starter, plus</p>
+                <ul class="tier-feat"><li>5 to 20 seats</li><li>Team collaboration</li><li>Roadmap sync and usage analytics</li></ul>
               </li>
               <li class="tier">
+                <p class="tier-tab"></p>
+                <div class="tier-art"><svg viewBox="0 0 340 170" preserveAspectRatio="none" aria-hidden="true"><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 35.6C130 35.6 170 34.2 340 34.2"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 40.8C130 40.8 170 36.5 340 36.5"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 46C130 46 170 38.9 340 38.9"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M0 51.2C130 51.2 170 41.3 340 41.3"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M0 56.4C130 56.4 170 43.6 340 43.6"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 61.6C130 61.6 170 46 340 46"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 66.8C130 66.8 170 48.4 340 48.4"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 72C130 72 170 50.7 340 50.7"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M0 77.2C130 77.2 170 53.1 340 53.1"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M0 82.4C130 82.4 170 55.5 340 55.5"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 87.6C130 87.6 170 57.8 340 57.8"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 92.8C130 92.8 170 60.2 340 60.2"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 98C130 98 170 62.5 340 62.5"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M0 103.2C130 103.2 170 64.9 340 64.9"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M0 108.4C130 108.4 170 67.3 340 67.3"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M0 113.6C130 113.6 170 69.6 340 69.6"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M0 118.8C130 118.8 170 72 340 72"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M0 124C130 124 170 74.4 340 74.4"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M0 129.2C130 129.2 170 76.7 340 76.7"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M0 134.4C130 134.4 170 79.1 340 79.1"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M28 -8C118 0 150 81.5 340 81.5"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M16.5 178C106.5 170 150 83.8 340 83.8"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M1.4 -8C91.4 0 150 86.2 340 86.2"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M33.5 178C123.5 170 150 88.5 340 88.5"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M54.4 -8C144.4 0 150 90.9 340 90.9"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M21 178C111 170 150 93.3 340 93.3"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M18 -8C108 0 150 95.6 340 95.6"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M-15 178C75 170 150 98 340 98"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M62.4 -8C152.4 0 150 100.4 340 100.4"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M-17.1 178C72.9 170 150 102.7 340 102.7"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M24.4 -8C114.4 0 150 105.1 340 105.1"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M55.5 178C145.5 170 150 107.5 340 107.5"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M-8.2 -8C81.8 0 150 109.8 340 109.8"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M45.8 178C135.8 170 150 112.2 340 112.2"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M65.5 -8C155.5 0 150 114.5 340 114.5"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M36.7 178C126.7 170 150 116.9 340 116.9"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M50.9 -8C140.9 0 150 119.3 340 119.3"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M-10.4 178C79.6 170 150 121.6 340 121.6"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M19.1 -8C109.1 0 150 124 340 124"/><path class="thread thread-5" vector-effect="non-scaling-stroke" d="M-6.6 178C83.4 170 150 126.4 340 126.4"/><path class="thread thread-1" vector-effect="non-scaling-stroke" d="M56 -8C146 0 150 128.7 340 128.7"/><path class="thread thread-2" vector-effect="non-scaling-stroke" d="M6.5 178C96.5 170 150 131.1 340 131.1"/><path class="thread thread-3" vector-effect="non-scaling-stroke" d="M20.8 -8C110.8 0 150 133.5 340 133.5"/><path class="thread thread-4" vector-effect="non-scaling-stroke" d="M69.9 178C159.9 170 150 135.8 340 135.8"/></svg></div>
                 <h3 class="tier-name">Enterprise</h3>
+                <p class="tier-who">A company with its own security review</p>
                 <p class="tier-price">Custom</p>
-                
+                <p class="tier-unit">more than 20 seats</p>
+                <a class="btn--ghost" href="auth-signup.html">Contact sales</a>
+                <p class="tier-inc">Everything in Growth, plus</p>
                 <ul class="tier-feat"><li>Unlimited seats</li><li>SSO and audit log</li><li>Dedicated support and SLA</li></ul>
               </li>
             </ul>
-            <div class="mk-cta">
-              <a class="btn btn--lg" href="auth-signup.html">Start free</a>
-              <a class="btn--ghost btn--lg" href="account-plan.html">See plans and limits</a>
+            <div class="mk-calc" hidden>
+              <div class="mk-dials">
+                <h3>Not sure which one? Set your numbers.</h3>
+                <div class="mk-dial"><label for="plan-items">Feedback items a month</label><output for="plan-items">3,750</output><input type="range" id="plan-items" min="0" max="6" step="1" value="5"></div>
+                <div class="mk-dial"><label for="plan-seats">People who need a seat</label><output for="plan-seats">5</output><input type="range" id="plan-seats" min="1" max="21" step="1" value="5"></div>
+              </div>
+              <div class="mk-answer">
+                <div role="status"><p class="mk-answer-total">$100 to $125 a month</p><p class="mk-answer-why">Growth, 5 seats, billed annually.</p></div>
+                <a class="btn btn--lg" href="auth-signup.html">Choose Growth</a>
+              </div>
             </div>
           </section>
 
           <section class="mk-section">
             <h2 class="mk-h2">Questions people ask before they trust this</h2>
-            <ul class="mk-trust">
-              <li class="mk-trust-item"><h3 class="mk-trust-t">How do you decide a theme is strong?</h3><p class="mk-trust-d">By counting. Each theme shows how many feedback items sit behind it and which sources they came from. When the count is low the theme is labelled low signal, and you can still open every item.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t">What happens to personal details?</h3><p class="mk-trust-d">Names, addresses and contact fields are scrubbed before anything is stored, on every source, by default. On a CSV you also choose which columns are read at all.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t">What if the AI gets a theme wrong?</h3><p class="mk-trust-d">Every claim carries the citations it was built from, so you can check it in seconds rather than take it on trust. A claim that cannot be traced is removed, not smoothed over.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t">Who can see a brief I share?</h3><p class="mk-trust-d">Anyone with the link, without logging in. The dialog says so before you copy it, and you can disable the link at any time, which stops it working for everyone.</p></li>
-            </ul>
+            <div class="mk-faq"><details open><summary><h3>How do you decide a theme is strong?</h3><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>By counting. Each theme shows how many feedback items sit behind it and which sources they came from. When the count is low the theme is labelled low signal, and you can still open every item.</p></details><details><summary><h3>What happens to personal details?</h3><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Names, addresses and contact fields are scrubbed before anything is stored, on every source, by default. On a CSV you also choose which columns are read at all.</p></details><details><summary><h3>What if the AI gets a theme wrong?</h3><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Every claim carries the citations it was built from, so you can check it in seconds rather than take it on trust. A claim that cannot be traced is removed, not smoothed over.</p></details><details><summary><h3>Who can see a brief I share?</h3><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Anyone with the link, without logging in. The dialog says so before you copy it, and you can disable the link at any time, which stops it working for everyone.</p></details></div>
           </section>
 
           <section class="mk-section">
             <h2 class="mk-h2">More about how Sift handles your data</h2>
-            <ul class="mk-trust">
-              <li class="mk-trust-item"><h3 class="mk-trust-t"><a href="privacy.html">Privacy policy</a></h3><p class="mk-trust-d">What is collected, what is scrubbed, and the rights you can exercise.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t"><a href="security.html">Security and GDPR</a></h3><p class="mk-trust-d">Security posture, data residency, and how to request a DPA.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t"><a href="terms.html">Terms of service</a></h3><p class="mk-trust-d">The agreement, acceptable use, and liability.</p></li>
-              <li class="mk-trust-item"><h3 class="mk-trust-t"><a href="shared-brief.html">Example evidence brief</a></h3><p class="mk-trust-d">The public artifact, exactly as a stakeholder receives it.</p></li>
-            </ul>
+            <ul class="mk-links"><li><h3><a href="privacy.html">Privacy policy</a></h3><p>What is collected, what is scrubbed, and the rights you can exercise.</p></li><li><h3><a href="security.html">Security and GDPR</a></h3><p>Security posture, data residency, and how to request a DPA.</p></li><li><h3><a href="terms.html">Terms of service</a></h3><p>The agreement, acceptable use, and liability.</p></li><li><h3><a href="shared-brief.html">Example evidence brief</a></h3><p>The public artifact, exactly as a stakeholder receives it.</p></li></ul>
           </section>
 
         </main>
@@ -213,6 +246,8 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
+<script src="_plans.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

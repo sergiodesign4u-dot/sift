@@ -295,7 +295,7 @@
 }
 
 /* .on-decision: the pink ground of what was chosen is paper in both themes, so everything on it takes the light
-   values again. No role is redefined for it, the same block is read twice. */
+   values again: the same block is read twice. One role differs, at the end of this file: the line of a control. */
 :root,
 .on-decision {
   /* ============================ SEMANTIC ============================ */
@@ -443,3 +443,6 @@
   /* DEPTH */
   --shadow-sheet: var(--shadow-dark);
 }
+
+/* On the pink ground --plum-500 is 2.97:1, under the 3:1 a field owes. One step darker. */
+.on-decision { --line-control: var(--plum-600); }

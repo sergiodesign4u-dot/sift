@@ -39,3 +39,4 @@
    over its 10 percent wash. Step 6, owner's decision. */
 .notice--warn { border-color: var(--line-warning-strong); background: var(--bg-warning); }
 .notice--error { border-color: var(--line-danger); background: var(--bg-danger); }
+.notice + .threadmap, .notice + .brief-compose { margin-top: var(--space-12); }

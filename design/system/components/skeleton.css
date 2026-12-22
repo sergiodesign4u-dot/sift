@@ -30,11 +30,11 @@
 .skel {
   position: relative; overflow: hidden;
   height: 10px; border-radius: var(--radius-sm);
-  background: var(--bg-surface);
+  background: var(--line-hairline);
 }
 .skel::after {
   content: ""; position: absolute; top: 0; bottom: 0; left: -400%; width: 600%;
-  background: linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-raised) 50%, var(--bg-surface) 100%);
+  background: linear-gradient(90deg, var(--line-hairline) 0%, var(--bg-page) 50%, var(--line-hairline) 100%);
   background-size: calc(100% / 3) 100%;
   animation: shimmer var(--loop-period) var(--ease-loop) infinite;   /* an even repeat, the tone of loading: linear since Step 4, the period a token since Step 5 */
 }

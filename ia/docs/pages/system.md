@@ -13,6 +13,8 @@
 
 *Registered in _nav.js as one system node (8.0) whose file documents all five; 8.3 and 8.4 are global components living in this file.*
 
+**A state is drawn, and the drawing counts nothing** (redesign, 2026-12-22): loose lines when nothing has come in (2.1, 3.4, 6.5), lines being gathered while work goes on (2.2, 8.2), a cut bundle when something failed (2.3, 3.3, the error of 4.0, 8.0, 8.1). It is hidden from a screen reader, because the title says it.
+
 ## 8.0 - 404 not found
 
 - **Full page,** not a bare message: it carries the header and footer, a short explanation, a search or quick links (Synthesis, Sources, Briefs, Home), and it is **never a dead-end** (never a soft-404 that returns 200).

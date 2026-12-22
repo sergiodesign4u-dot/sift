@@ -63,10 +63,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="sources.html">Sources</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Intercom</span></nav>
 
         <main class="appmain">
-          <header class="main-head">
+          <header class="screenhead screenhead--split">
+          <div>
             <h1 class="h1">Connect Intercom</h1>
             <p class="sub">Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in.</p>
-          </header>
+          </div>
+          <div class="thread-art" data-art="cut" aria-hidden="true"><svg></svg></div>
+        </header>
 
           <div class="notice notice--error" role="alert">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
 
@@ -100,6 +103,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

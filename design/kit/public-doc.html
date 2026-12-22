@@ -251,8 +251,8 @@
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>Fluid padding, one container threshold</b> (Stage 10 Step 4, round 3). The column is 45rem (720px). Its padding is fluid: the sides are <code class="kit-mono">--gutter-page</code> (16 to 22px), the top grows from 22 to 34px and the bottom from 34 to 44px between a 360 and a 1040 window; until Stage 10 all three switched at an 820 viewport and the sides were 24 above it. <code class="kit-mono">.public-main</code> is the place of what it holds (the shared document, the marketing rows, the legal document), so it declares <code class="kit-mono">container-type</code>, with <code class="kit-mono">width: 100%</code>: a flex item centred by auto margins is sized by its content, which inline-size containment would take to zero. One query, <code class="kit-mono">@container (width &lt; 21rem)</code> on the column: below it the confidence follows the theme label (margin-left 0) instead of standing at the right edge; measured, a key row breaks in two under a 320px column. On this stand the box is the place. The same theme title, live, in two places:</p>
         <div class="kit-widths">
-          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the pill follows the label</div><section class="pub-theme"><h3>1 &middot; Onboarding is confusing <span class="conf"><span class="conf-n">n=42</span></span></h3></section></div>
-          <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: the pill at the right edge</div><section class="pub-theme"><h3>1 &middot; Onboarding is confusing <span class="conf"><span class="conf-n">n=42</span></span></h3></section></div>
+          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the pill follows the label</div><section class="pub-theme"><h3>1 &middot; Onboarding is confusing <span class="conf"><span class="conf-n">42 items</span></span></h3></section></div>
+          <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: the pill at the right edge</div><section class="pub-theme"><h3>1 &middot; Onboarding is confusing <span class="conf"><span class="conf-n">42 items</span></span></h3></section></div>
         </div>
       </section>
 
@@ -295,7 +295,7 @@
   &lt;/header&gt;
   &lt;div class="pub-key"&gt;
     &lt;h2&gt;Recommended priority&lt;/h2&gt;
-    &lt;ol&gt;&lt;li&gt;&lt;span class="rank"&gt;1&lt;/span&gt; Onboarding is confusing &lt;span class="conf"&gt;&lt;span class="conf-n"&gt;n=42&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;
+    &lt;ol&gt;&lt;li&gt;&lt;span class="rank"&gt;1&lt;/span&gt; Onboarding is confusing &lt;span class="conf"&gt;&lt;span class="conf-n"&gt;42 items&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;
   &lt;/div&gt;
   &lt;p class="pub-rationale"&gt;&lt;b&gt;Why this order, from Alex:&lt;/b&gt; ...&lt;/p&gt;
   &lt;h2 class="pub-h2"&gt;Themes and evidence&lt;/h2&gt;

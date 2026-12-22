@@ -15,6 +15,7 @@
    <svg class="threadspine"> beside [data-spine] sections with data-n: every bundle runs down the
      page and turns into its own section (6.4)
    <div class="weave"><svg></svg><ul><li data-n="42">: loose items gather into themes (0.0)
+   <div class="thread-art" data-art="loose | gather | cut" data-n="36"><svg></svg></div>: feedback with no theme
    <p class="thread-scale" hidden>                 says the step when a line is more than one item
 
    ONE LINE IS ONE ITEM while the largest bundle has --thread-max items or fewer. Above that every
@@ -186,6 +187,25 @@
     svg.appendChild(out);
   }
 
+  /* A state, not a count: loose lines, lines being gathered, or a bundle that is cut. */
+  function drawArt(box) {
+    var svg = box.querySelector('svg'), W = box.clientWidth, H = box.clientHeight, kind = box.getAttribute('data-art'); if (!svg || !W || !H) return;
+    var seed = 9, R = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    var n = Math.max(1, +box.getAttribute('data-n') || 36), g = Math.min(2.4, H * 0.8 / n), stroke = threadVar(box), out = document.createDocumentFragment();
+    var add = function (d, low) { var p = path(d, low); if (stroke) p.style.stroke = stroke; out.appendChild(p); };
+    svg.textContent = '';
+    for (var i = 0; i < n; i++) {
+      var y = H / 2 + (i - (n - 1) / 2) * g, a = H * (0.04 + 0.92 * R()), b = H * (0.04 + 0.92 * R());
+      if (kind === 'gather') add('M-10 ' + f(a) + 'C' + f(W * 0.32) + ' ' + f(a) + ' ' + f(W * 0.36) + ' ' + f(y) + ' ' + f(W * 0.66) + ' ' + f(y) + 'H' + f(W + 10));
+      else if (kind === 'cut') {
+        var u = W * (0.4 + 0.07 * R()), v = W * (0.6 - 0.07 * R());
+        add('M-10 ' + f(y) + 'H' + f(W * 0.24) + 'C' + f(W * 0.34) + ' ' + f(y) + ' ' + f(W * 0.36) + ' ' + f((y + a) / 2) + ' ' + f(u) + ' ' + f((y + a) / 2));
+        add('M' + f(v) + ' ' + f((y + b) / 2) + 'C' + f(W * 0.64) + ' ' + f((y + b) / 2) + ' ' + f(W * 0.66) + ' ' + f(y) + ' ' + f(W * 0.76) + ' ' + f(y) + 'H' + f(W + 10), true);
+      } else if (i % 2) add('M-10 ' + f(a) + 'C' + f(W * 0.35) + ' ' + f(a) + ' ' + f(W * 0.6) + ' ' + f(b) + ' ' + f(W + 10) + ' ' + f(b), true);
+    }
+    svg.appendChild(out);
+  }
+
   function draw() {
     picks();
     var pitch = token('--thread-pitch') || 2.6, ceiling = token('--thread-max') || 60, max = new Map(), steps = new Map();
@@ -198,6 +218,7 @@
     maps.forEach(function (m) { listen(m); if (steps.has(scopeOf(m))) drawMap(m, steps, pitch); });
     all('.threadspine').forEach(function (s) { drawSpine(s, steps.get(scopeOf(s)) || 1); });
     all('.weave').forEach(function (w) { drawWeave(w, steps.get(scopeOf(w)) || 1); });
+    all('.thread-art').forEach(drawArt);
     all('.thread-scale').forEach(function (el) {
       var s = steps.get(scopeOf(el)) || 1; el.hidden = s === 1; el.textContent = s === 1 ? '' : '1 line = ' + s + ' items';
     });

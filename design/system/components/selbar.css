@@ -43,4 +43,5 @@
 .selbar-note { font-size: var(--type-xs); color: var(--text-secondary); margin-right: auto; }
 @container (width < 42rem) {
   .selbar--static > a { flex: 1; }
+  .selbar--static > .btn { flex-basis: 100%; }
 }

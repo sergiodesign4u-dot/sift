@@ -86,7 +86,7 @@
 /* The drop zone. Dashed, because dashed is what the whole product uses for "nothing here yet, and
    something goes here". The icon slot inside is centred: layout on the block's own child, not a
    variant of the slot. kit.css:691 */
-.src-drop { border: 1px dashed var(--line-control); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-10) 1.25rem; text-align: center; margin: var(--space-2) 0 var(--space-5); }
+.src-drop { display: grid; justify-items: center; border: 1px dashed var(--line-control); border-radius: var(--radius-lg); background: var(--bg-surface); padding: var(--space-8); text-align: center; margin: var(--space-2) 0 var(--space-5); }
 .src-drop .iconslot { margin: 0 auto var(--space-6); }
 .src-drop-t { font-size: var(--type-base); font-weight: var(--weight-medium); color: var(--text-primary); }
 .src-drop-d { font-size: var(--type-xs); color: var(--text-secondary); margin: 0.3125rem 0 var(--space-7); }
@@ -97,9 +97,10 @@
    it is a form that has to be trusted rather than checked. kit.css:700
    The head stands outside .src-map, so the map's place is the page column, which the screen
    shell declares; the head and the rows read the same container. */
-.src-map { display: block; }
+.src-map { display: block; background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: 0 var(--space-8); }
+.src-map > :last-child { border-bottom: 0; }
 .src-map-head, .src-map-row { display: grid; grid-template-columns: 1fr 1.3fr 1fr 66px; gap: var(--space-6); align-items: center; }
-.src-map-head { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-hairline); }
+.src-map-head { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); padding: 0 var(--space-8) var(--space-3); }
 .src-map-row { padding: 0.6875rem 0; border-bottom: 1px solid var(--line-hairline); }
 .src-map-col { font-size: var(--type-xs); color: var(--text-primary); }
 .src-sample { font-size: var(--type-3xs); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -107,8 +108,8 @@
 
 /* The review summary: the count, and the two facts about privacy that the default makes true,
    said before the import rather than in a settings screen afterwards. kit.css:710 */
-.src-review { border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-7) var(--space-8); margin-top: 1.25rem; }
-.src-review h2 { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); margin-bottom: var(--space-4); }
+.src-review { border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); background: var(--bg-surface); padding: var(--space-7) var(--space-8); margin-top: 1.25rem; }
+.src-review h2 { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-head); color: var(--text-primary); margin-bottom: var(--space-4); }
 .src-review ul { list-style: none; display: grid; gap: 0.125rem; }
 .src-review li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-6); padding: 0.4375rem 0; font-size: var(--type-xs); color: var(--text-secondary); border-bottom: 1px solid var(--line-hairline); }
 .src-review li:last-child { border-bottom: 0; }
@@ -150,9 +151,8 @@
    and over-limit stay in the backlog (B-15). KEPT AS A LITERAL: the 5px radius, half the 10px
    track, so the ends are round; no radius primitive equals it. The label reads like .acct-row-d
    (account-row.css), including its 1.55 line. */
-.acct-meter { height: var(--space-4); border-radius: 5px; background: var(--bg-raised); border: 1px solid var(--line-hairline); overflow: hidden; margin: var(--space-3) 0 var(--space-2); }
-.acct-meter-fill { height: 100%; background: var(--text-secondary); }
-.acct-meter-fill--full { width: 100%; }
+/* 7.1: every line is a seat, as on 0.0 */
+.acct-seats { --thread: var(--text-accent); --thread-width: 3px; display: grid; gap: var(--space-3); max-width: 20rem; margin: var(--space-5) 0; }
 .acct-meter-label { font-size: var(--type-xs); color: var(--text-secondary); line-height: 1.55; }
 
 /* ---------- behaviour at width (Stage 10 Step 4, round 3). Until Stage 10 all of it was one
@@ -164,8 +164,8 @@
    is unchanged. */
 @container (width < 41rem) {
   .src-map-head { display: none; }
-  .src-map-row { grid-template-columns: 1fr auto; gap: var(--space-3) var(--space-5); padding: 0.8125rem 0; }
-  .src-sample { grid-column: 1 / -1; white-space: normal; }
+  .src-map-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-5); padding: 0.8125rem 0; }
+  .src-sample { grid-column: 1 / -1; white-space: normal; overflow-wrap: anywhere; }
   .src-map-row .input { grid-column: 1; }
 }
 
@@ -185,7 +185,7 @@
    Reading and tab order are unchanged: the selection first, then why. */
 @container (width >= 55rem) {
   .brief-compose { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--space-12); align-items: start; }
-  .brief-compose > .block { margin-top: 0; }
+  .brief-compose > .block { margin-top: 0; position: sticky; top: calc(var(--size-bar) + var(--space-5)); }
 }
 
 /* ---- 0.0, the landing page of Threads 2 (2026-12-22). Behaviour of the calculator: design/_plans.js ---- */
@@ -247,3 +247,15 @@
   .mk-split { grid-template-columns: 1fr 1.4fr; align-items: start; }
   .mk-calc { grid-template-columns: 1.25fr 1fr; }
 }
+/* 6.1, 6.2: the author's own words stand on the decision surface, apart from the evidence. */
+.brief-compose > .block { padding: var(--space-10); border-top: 0; border-radius: var(--radius-lg); background: var(--bg-decision); color: var(--text-on-decision); }
+@container (width >= 44rem) {   /* 3.2: a file is already chosen, so the drop zone is one line */
+  .src-drop { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; justify-items: start; align-items: center; column-gap: var(--space-7); text-align: left; }
+  .src-drop .iconslot, .src-drop > .btn--ghost { grid-row: 1 / span 2; margin: 0; }
+  .src-drop > .btn--ghost { grid-column: 3; }
+  .src-drop-t, .src-drop-d { grid-column: 2; margin: 0; }
+}
+/* 5.0, 5.1: the theme at the end of the trail. */
+.trace-theme { display: grid; gap: var(--space-6); justify-items: start; text-decoration: none; }
+.trace-theme .bundle { width: 100%; }
+@container threads (width < 56rem) { .trace-theme { margin-top: var(--space-6); } }

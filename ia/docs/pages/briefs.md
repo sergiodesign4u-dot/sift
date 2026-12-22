@@ -62,6 +62,9 @@ break the chain the whole product rests on (Design principle 5). What the PM add
 
 ## States
 
+- **A brief shows the lines of its themes** (redesign, 2026-12-22): in its row on 6.0, on each row of 6.1
+  and 6.2, and in the dialog of 6.3. The author's own words on 6.1 stand on the decision surface, apart
+  from the evidence.
 - **6.0 populated and 6.5 empty are one screen** with the groups filled or not (`blocks.md` Type 3,
   row 2), the same rule that joins 3.0 and 3.4. A saved brief is a managed object with a lifecycle,
   so the list splits into Shared and Drafts: that split already exists in the data and it decides

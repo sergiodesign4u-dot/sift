@@ -75,19 +75,30 @@
         </header>
 
         <main class="appmain">
-          <header class="screenhead">
-            <div class="screenhead-row">
-              <div class="head-text">
+          <header class="screenhead screenhead--split">
+          <div>
+            
                 <h1 class="h1">Sources</h1>
                 <p class="sub">Where your feedback comes from. Every source is scrubbed of personal details on the way in.</p>
-              </div>
-            </div>
+              
             <p class="scope">
               <b>2</b> sources connected, <b>3,750</b> items in. Intercom was last reached
               <b>2 days ago</b>, so nothing new has been added since then and today's ranking is
               counted from the same corpus as two days ago.
             </p>
-          </header>
+          </div>
+          <div><div class="threadmap threadmap--flow" aria-hidden="true">
+              <svg class="threadmap-lines"></svg>
+              <div class="threadmap-grid">
+                <div class="threadmap-col">
+                  <p class="threadmap-end" id="flow-intercom" data-to="flow-total:2910" data-low>Intercom <span>2,910 items</span></p>
+                  <p class="threadmap-end" id="flow-csv" data-to="flow-total:840">CSV <span>840 items</span></p>
+                </div>
+                <p class="threadmap-total" id="flow-total"><span class="thread-num">3,750</span> items</p>
+              </div>
+            </div>
+          <p class="thread-scale" hidden></p></div>
+        </header>
 
           <div class="notice notice--warn">Intercom sync failed. 3 themes cite Intercom evidence, including "Onboarding is confusing" and "Slow export on large accounts". Those citations still open, because the items already ingested are stored in Sift. What is paused is new feedback arriving.</div>
 
@@ -158,6 +169,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

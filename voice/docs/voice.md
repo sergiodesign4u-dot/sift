@@ -34,7 +34,7 @@ more certainty than the evidence gives, and say so out loud when it is thin.
 
 **Example (written to the rule).**
 - "Thin evidence. Six mentions is a weak signal, not a confirmed pattern."
-- "n=42" shown next to the theme, "low signal" shown next to "n=4".
+- "42 items" shown next to the theme, "low signal" shown next to "4 items".
 - "If a claim cannot be traced, it is marked, not dressed up."
 
 **Anti-example (breaks the rule).**
@@ -141,7 +141,7 @@ not new inventions. This section settles the twelve divergences found in the Ste
 | **build** (the verb for a brief) | create, generate, make a brief | One verb to make a brief. "generate" stays only for the share link. (DIV-5) |
 | **priority** (the noun); **Recommended priority** (the brief's ranking) | mixing "priority" with "rank" or "ranking" as the noun | Core entity "Prioritization". "signal rank" is the sort; "priority" is the decision. "Set priority" left 2.0 on 2026-12-22 (H13-6): a priority is set by the order of the themes in the brief. (DIV-12) |
 | **workspace** | account (as the team container), org, tenant | Core entity "Workspace". A person signs up and gets a workspace. (DIV-7) |
-| **confidence** shown as **n=X** plus **low signal** | score, rating, "AI confidence %" | D2 day-one scope is item count plus the low-signal badge. No invented score. |
+| **confidence** shown as **X items** plus **low signal** | score, rating, "AI confidence %" | D2 day-one scope is item count plus the low-signal badge. No invented score. |
 | **scrub** / **scrubbed** (PII) | redact, strip, mask, anonymize | "PII scrubbed by default" is the locked product phrase (CLAUDE.md). One verb for the action and its result, including field values (Author: scrubbed). (DIV-6) |
 | **Log in** / **Log out** (session); **Sign up** (once, to join); **Start free** (Home CTA only) | Sign in; Sign out for log out; Register | Sessions use log in and log out; acquisition uses sign up; the marketing entry is "Start free". (DIV-7) |
 | **Create your workspace** / **Create workspace** (the sign-up action) | Create your account (as the button or h1) | Sign-up creates a workspace, the product's unit. (DIV-7) |
@@ -161,7 +161,7 @@ not new inventions. This section settles the twelve divergences found in the Ste
 
 - Capitalize the nav destinations as proper section names: **Synthesis, Sources, Briefs, Account**.
   Lowercase the same words as common nouns: "your synthesis", "a source", "a brief".
-- Confidence is lowercase **n=42**. Thousands take a comma: **3,750**, **2,904**.
+- A count is a number and its word, **42 items**. Thousands take a comma: **3,750**, **2,904**.
 - **PII** is uppercase, as are **CSV, OAuth, SSO, GDPR, CCPA, SOC 2, DPA**. Product names stay as
   given: **Intercom, Zendesk, Gong, Salesforce**.
 - Time reads "**2 days ago**"; name the event where it helps ("synced 2 days ago", "imported 2 days
@@ -183,7 +183,7 @@ enthusiasm, exclamation marks, emoji, and celebration. Each row gives the fix.
 | Exclamation marks in system copy | "Intercom connected!" to "Intercom connected." | Level voice. Principle 3. |
 | Emoji in system messages | "Import complete ✅" to "Import complete." | Calm under density; no decoration in copy. Principle 3. |
 | Motivational or marketing tone in-app | "Start your journey to better decisions." / "Let's get you started!" to "Connect a source to see your first synthesis." | In-app copy points at the next step; it does not sell. The Home marketing page is the one place a value line lives. Principle 4. |
-| Overclaiming the AI | "AI identified your top priority." / "Our AI thinks..." to "Onboarding is confusing. n=42." | Let the evidence make the claim; never assert AI authority. Principle 1. |
+| Overclaiming the AI | "AI identified your top priority." / "Our AI thinks..." to "Onboarding is confusing. 42 items." | Let the evidence make the claim; never assert AI authority. Principle 1. |
 | Hype adjectives (powerful, seamless, effortless, delightful, blazing) | "Powerful, seamless synthesis." to "Feedback clustered into ranked themes, each with the evidence behind it." | Specifics earn trust; adjectives ask for it. Principle 1. |
 | "just" / "simply" as minimizers | "Just connect a source." to "Connect a source." | Minimizers presume it is easy for the reader. Principle 3. |
 | Blaming the reader | "You entered an invalid email." to "Enter a work email." | Say what to fix, not what they did wrong. Principle 4. |
@@ -248,7 +248,7 @@ State the strength as a number, and when it is thin, say so plainly right next t
 note tells the reader what to do with a weak signal; it never hides it. This is Principle 1 as
 microcopy, and it is mandatory (D2), not optional.
 
-- Badge written to the rule: "n=6  low signal".
+- Badge written to the rule: "6 items, low signal".
 - Note written to the rule: "Thin evidence. Six mentions is a weak signal, not a confirmed pattern.
   Treat it as a lead to watch, not a decision. The items are still fully open below."
 

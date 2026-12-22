@@ -63,10 +63,22 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="sources.html">Sources</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Intercom</span></nav>
 
         <main class="appmain">
-          <header class="main-head">
+          <header class="screenhead screenhead--split">
+          <div>
             <h1 class="h1">Manage Intercom</h1>
             <p class="sub">Live connection, synced 2 days ago. PII is scrubbed by default.</p>
-          </header>
+          </div>
+          <div><div class="threadmap threadmap--flow" aria-hidden="true">
+              <svg class="threadmap-lines"></svg>
+              <div class="threadmap-grid">
+                <div class="threadmap-col">
+                  <p class="threadmap-end" id="flow-intercom" data-to="flow-total:2910">Intercom</p>
+                </div>
+                <p class="threadmap-total" id="flow-total"><span class="thread-num">2,910</span> items</p>
+              </div>
+            </div>
+          <p class="thread-scale" hidden></p></div>
+        </header>
 
           <h2 class="group-t group-t--section">Source detail</h2>
           <ul class="provlist">
@@ -105,6 +117,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

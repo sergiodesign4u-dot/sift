@@ -155,9 +155,9 @@
               <tr class="kit-group-end"><th>On selection<code>.brieftray</code></th><td class="kit-st">2.0, 1 theme</td>
                 <td class="kit-cell-none">Live above. It needs the thread map around it, so it is not repeated in a cell.</td></tr>
               <tr><th rowspan="2">Always present<code>.selbar--static</code></th><td class="kit-st">6.1 Build brief</td>
-                <td><div class="selbar selbar--static"><span class="selbar-note">3 themes, 89 feedback items behind them</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div></td></tr>
+                <td><div class="selbar--static"><span class="selbar-note">3 themes, 89 feedback items behind them</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div></td></tr>
               <tr><td class="kit-st">6.2 thin warning</td>
-                <td><div class="selbar selbar--static"><span class="selbar-note">4 themes, 93 feedback items behind them &middot; 1 low signal</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div></td></tr>
+                <td><div class="selbar--static"><span class="selbar-note">4 themes, 93 feedback items behind them &middot; 1 low signal</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div></td></tr>
             </tbody>
           </table>
         </div>
@@ -213,14 +213,14 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <div class="selbar selbar--static u-full"><span class="selbar-note">4 themes, 93 feedback items behind them &middot; 1 low signal</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div>
+              <div class="selbar--static u-full"><span class="selbar-note">4 themes, 93 feedback items behind them &middot; 1 low signal</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">The same bar as 6.1, with the warning in the note</div>
               <div class="kit-dd-d">6.2 is 6.1 plus a notice, so it carries 6.1's bar. The thin theme is counted in the note.</div></div>
           </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
-              <div class="selbar selbar--static u-full"><span class="selbar-note">3 themes selected &middot; 1 low signal</span><a class="btn--ghost" href="#">Review selection</a><a class="btn" href="#">Label and generate link</a></div>
+              <div class="selbar--static u-full"><span class="selbar-note">3 themes selected &middot; 1 low signal</span><a class="btn--ghost" href="#">Review selection</a><a class="btn" href="#">Label and generate link</a></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A second bar for the warning state</div>
               <div class="kit-dd-d">This was the 6.2 action line before the rewrite. "Label and generate link" promised a labelling step that does not exist.</div></div>
@@ -255,13 +255,13 @@
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A container query, threshold 42rem</b> (672px) of the frame. Below it the static bar's buttons share their line. The measured reason: the note and the buttons hold one line from about 650px of frame and wrap under it. The place is the frame, not the column: the static bar stands in <code class="kit-mono">.app</code>, which <code class="kit-mono">screen-shell.css</code> declares a container, and on this stand the box stands for it. Its side gutter is now <code class="kit-mono">--gutter-page</code>, 16px at a 360 window growing to 22px at 1040 and up; it used to switch from 22 to 16 at 820. Until Stage 10 both were a viewport query at 820. The same bar, live, in two frames:</p>
         <div class="kit-widths">
-          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><div class="selbar selbar--static">
+          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><div class="selbar--static">
               <span class="selbar-note">3 themes, 89 feedback items behind them</span>
               <a class="btn--ghost" href="#">Save draft</a>
               <a class="btn--ghost" href="#">Preview</a>
               <a class="btn" href="#">Generate share link</a>
             </div></div>
-          <div class="kit-width kit-width--full"><div class="kit-width-cap">the rest of this column: the wide form</div><div class="selbar selbar--static">
+          <div class="kit-width kit-width--full"><div class="kit-width-cap">the rest of this column: the wide form</div><div class="selbar--static">
               <span class="selbar-note">3 themes, 89 feedback items behind them</span>
               <a class="btn--ghost" href="#">Save draft</a>
               <a class="btn--ghost" href="#">Preview</a>
@@ -306,7 +306,7 @@
 &lt;/div&gt;
 
 &lt;!-- on the composer: always present --&gt;
-&lt;div class="selbar selbar--static"&gt;
+&lt;div class="selbar--static"&gt;
   &lt;span class="selbar-note"&gt;3 themes, 89 feedback items behind them&lt;/span&gt;
   &lt;a class="btn--ghost" href="briefs.html"&gt;Save draft&lt;/a&gt;
   &lt;a class="btn--ghost" href="shared-brief.html"&gt;Preview&lt;/a&gt;
@@ -322,6 +322,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>On a narrow place the primary action of 6.1 takes its own row</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>On 2.0 the bar carries one action, "Build brief": "Set priority" left it</td><td><code>design/kit/docs/backlog.md</code>, H13-6; <code>handoff/docs/behaviour.md</code>, D-9</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the grey/colour status sentence.</td><td><code>design/kit/docs/census.md</code></td></tr>

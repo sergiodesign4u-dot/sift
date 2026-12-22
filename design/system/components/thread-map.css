@@ -52,5 +52,5 @@
 .threadmap--flow .threadmap-col { gap: clamp(var(--space-7), 6cqi, 2.5rem); }
 .threadmap--flow [data-lines] { min-height: calc(var(--lines) * var(--thread-pitch) * 1px); align-content: center; }
 .threadmap--flow .threadmap-end { padding-right: var(--space-5); }
-.threadmap--flow .thread-num { display: block; font-size: clamp(3.5rem, 2.5rem + 6cqi, 5.75rem); line-height: 0.9; letter-spacing: -0.05em; font-family: var(--font-display); font-weight: var(--weight-strong); color: var(--thread-ink); }
+.threadmap--flow .thread-num { display: block; font-size: clamp(3.5rem, 2.5rem + 6cqi, 5.75rem); line-height: 0.9; letter-spacing: -0.05em; font-family: var(--font-display); font-weight: var(--weight-strong); color: var(--thread-ink, var(--text-primary)); }
 .threadmap--flow .threadmap-total { padding-left: var(--space-5); }

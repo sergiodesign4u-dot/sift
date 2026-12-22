@@ -30,6 +30,7 @@
 .weave li { padding-left: var(--band); }
 .weave.is-drawn li { position: absolute; transform: translateY(-50%); padding: 0; line-height: 1.2; }
 .weave a { display: grid; align-content: center; min-height: var(--size-target); font-weight: var(--weight-strong); text-decoration: none; }
+.weave b { display: block; font-weight: var(--weight-strong); }
 .weave a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .weave span { display: block; font-weight: var(--weight-regular); font-size: var(--type-3xs); color: var(--text-secondary); }
 @container (width >= 68rem) {   /* under it the lines would cross the text, so they stand under it */

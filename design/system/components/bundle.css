@@ -1,7 +1,7 @@
 /* design/system/components/bundle.css - level 1, atom. Kept by the owner on 2026-12-22.
    Reads: --line-thread-1..6, --text-thread-1..6, --thread-width, --font-display
    Page:  design/kit/bundle.html
-   Stands on: no screen yet. The first are 0.0, 2.0, 4.0 and 6.4 of the redesign.
+   Stands on: every screen that names a theme or a corpus; .thread-art in the states with nothing to count.
 
    One theme's feedback as lines: one line is one item. design/system/threads.js draws it from
    data-n. Without the script the place stays empty and the page loses nothing, because the number
@@ -26,14 +26,23 @@
 .bundle--strip { align-self: stretch; }
 .bundle--strip .thread, .bundle--slim .thread { stroke-width: 1px; }   /* half the pitch, half the line */
 
-.thread { fill: none; stroke: var(--thread); stroke-width: var(--thread-width); stroke-linecap: round; }
+.thread { fill: none; stroke: var(--thread, var(--line-strong)); stroke-width: var(--thread-width); stroke-linecap: round; }
 .thread--low { stroke-dasharray: 5 6; }
 
 /* The number of the theme, in its colour. It is the meaning; the lines are the picture of it. */
 .thread-num {
   font-family: var(--font-display); font-weight: var(--weight-strong);
   font-size: var(--type-xl); line-height: 1; letter-spacing: var(--tracking-display);
-  color: var(--thread-ink); font-variant-numeric: tabular-nums;
+  color: var(--thread-ink, var(--text-primary)); font-variant-numeric: tabular-nums;
 }
 /* Says the step when one line is more than one item. Empty and hidden while a line is an item. */
 .thread-scale { font-size: var(--type-xs); color: var(--text-secondary); }
+
+/* Feedback with no theme yet, or whose theme cannot be opened: neutral lines, or the colour of the theme it stands
+   for. A picture of the state and not a count: aria-hidden, and the words beside it say everything.
+   data-art="loose" nothing has come in, "gather" work in progress, "cut" the trail is broken. */
+.thread-art { display: block; width: 100%; height: 7rem; min-width: 0; }
+.thread-art svg { display: block; width: 100%; height: 100%; }
+.thread-art[data-art="loose"] { mask-image: linear-gradient(90deg, black 20%, transparent 95%); -webkit-mask-image: linear-gradient(90deg, black 20%, transparent 95%); }
+/* The themes of one brief as a small stack: a row of the list, the dialog of the link. */
+.brief-threads { display: grid; gap: 3px; min-width: 0; }

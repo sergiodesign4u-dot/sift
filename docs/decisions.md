@@ -2226,3 +2226,23 @@ composition until the owner approves the look.
 - **Contact sales goes to 1.0.** The project has no contact page.
 - **8.3 still stands over the v1.1 landing.** Both cookie pages carry a copy of the old 0.0 and follow in their batch; until then
   the handoff map marks six of their lines as missing from the texts.
+
+## The other 42 pages (2026-12-22)
+
+Step 6 of the plan, on the branch `redesign`. The owner approved the look of the first four screens and the wording
+"42 items". No new component: what was missing became a part of one that exists.
+
+- **Feedback with no theme is drawn in neutral ink** (3.0, 3.5, 3.6, 2.2). A thread colour means a theme, and a corpus has none.
+- **A state is drawn and counts nothing** (`.thread-art` in `bundle.css`): loose, gathered or cut lines. It replaces the glyph
+  in the state block. The words beside it carry the meaning.
+- **5.0 is the trail of one item:** source, quote, theme. On 5.1 the line past the item is dashed.
+- **A brief carries the lines of its themes** (`.brief-threads`) on 6.0 and in the dialog of 6.3; on 6.1 and 6.2 each row has its strip.
+- **The author's words on 6.1 stand on the decision surface,** apart from the evidence.
+- **The sign-in pages show the drawing of 0.0 beside the card** on a wide screen, and the card alone on a narrow one. It repeats
+  the example themes of 0.0 and is hidden from a screen reader.
+- **On 7.1 a line is a seat,** as in the pricing of 0.0: no feedback bundle stands on that screen.
+- **4.1 lost its summary paragraph** for two claims, each tied to its quotes, as on 4.0.
+- **4.0 drew one line too few for each claim:** "Intercom +11" means twelve items. The counts now agree with the chips.
+- **The skeleton bars were almost invisible** on the white cards of the light theme. They take the hairline colour.
+- **8.3 stands over the new 0.0.**
+- **`--line-control` is one step darker on the decision surface** (`--plum-600`): the field of 6.1 read 2.97:1 there.

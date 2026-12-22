@@ -16,8 +16,9 @@
    No em dash anywhere in this file.
 */
 
-.acct-row { display: flex; align-items: flex-start; gap: var(--space-5); padding: var(--space-6) 0; border-bottom: 1px solid var(--line-hairline); }
+.acct-row { display: flex; align-items: flex-start; gap: var(--space-5); padding: var(--space-7) var(--space-8); background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); }
+.acct-row + .acct-row { margin-top: var(--space-2); }
 .acct-row-main { flex: 1; min-width: 0; }
-.acct-row-t { display: block; font-size: var(--type-sm); font-weight: var(--weight-medium); color: var(--text-primary); }
+.acct-row-t { display: block; font-size: var(--type-md); font-weight: var(--weight-strong); color: var(--text-primary); }
 .acct-row-d { display: block; font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-1); line-height: 1.55; }
 label.acct-row { cursor: pointer; }

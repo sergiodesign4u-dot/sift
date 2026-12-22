@@ -123,7 +123,7 @@ window.KIT_NAV = {
       uses: '11 pages', screens: '0.0, 2.0, 4.0, 4.1, 5.0, 5.1, 6.1, 6.2, 6.4', states: 'none, not interactive' },
     { file: 'bundle.html', css: 'bundle.css', title: 'Bundle', category: 'evidence', level: 1, card: true,
       purpose: 'One theme drawn as its feedback items: one line is one item. The number beside it is the meaning.',
-      uses: '4 screens', screens: '0.0, 2.0, 4.0, 6.4', states: 'none, not interactive; low signal is dashed' },
+      uses: 'every screen that names a theme', screens: '0.0, 2.0, 4.0, 5.0, 6.0 to 6.4, 7.1', states: 'none, not interactive; low signal is dashed' },
     { file: 'citation.html', css: 'citation.css', title: 'Citation marker', category: 'evidence', level: 1, card: true,
       purpose: 'Where the accent goes on a document: the evidence marker.',
       uses: '5 pages', screens: '4.0, 4.1, 5.0, 5.1, 6.4', states: 'hover and focus on the linked form' },
