@@ -77,10 +77,11 @@ A few rules for working in this repository are in [`CLAUDE.md`](CLAUDE.md) and [
 | Animation | Done | Motion rules, with a reduced-motion version |
 | Rollout | Done | The rest of the product in colour |
 | Handoff | Done | The developer package, released as `v1.0` |
-| Visual redesign | Done | A new look for every screen, released as `v2.0`, with motion and a logo in `v2.1` |
+| Visual redesign | Done | A new look for every screen, released as `v2.0`, with motion and a logo in `v2.1` and an audit with its fixes in `v2.2` |
 
-The latest release is `v2.1`: 22 screens on 49 pages. After it, not released yet: the audit of 2026-12-22 and its fixes, 51 pages. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
+The latest release is `v2.2`: 22 screens on 51 pages. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
 
+- **`v2.2`** is an audit of all pages and its fixes: the main action stands on the first screen of the empty states, choosing a CSV file and connecting Intercom have their own steps, the numbers agree from screen to screen, messages and facts take less room, and deleting or disconnecting asks first.
 - **`v2.1`** adds a logo, threads that can be pulled, a landing page that moves and has a board to try with your own feedback, lines that run from a chosen theme into the brief, a theme page that draws itself, a loading screen where a ball of yarn unwinds, and a password reset that goes step by step.
 - **`v2.0`** gave every screen a new look. The look before it is kept under the tag `v1.1`.
 

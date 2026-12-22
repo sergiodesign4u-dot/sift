@@ -277,7 +277,8 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Head | Synthesis | h1 |
 | Synthesis | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
 | Synthesis | Head | Build brief | button `[DIV-5]` |
-| Synthesis | Scope | 12 themes from 2,904 of 3,750 feedback items in the last 30 days, across 2 sources. The six themes below hold 113 of them. The rest are in smaller themes or do not repeat enough to make one. Synthesized 2 hours ago. | helper `[UGC]` counts |
+| Synthesis | Scope | 12 themes from 2,904 of 3,750 feedback items in the last 30 days, across 2 sources. Synthesized 2 hours ago. | helper `[UGC]` counts |
+| Synthesis | Scope, more | Where the 2,904 items are / The six themes below hold 113 of them. The rest are in smaller themes or do not repeat enough to make one. | disclosure / helper `[UGC]` counts |
 | Synthesis | Toolbar | Source: all / Last 30 days / Confidence: all | filter-chip |
 | Synthesis | Toolbar | 2 / 2,904 / 12 (the chip counts: sources, items in range, themes) | chip-count `[UGC]` |
 | Synthesis | Toolbar | Clear filters | ghost-button |
@@ -452,7 +453,7 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Low-signal (4.1) | Breadcrumb | Synthesis › Wants Salesforce integration | breadcrumb `[UGC]` |
 | Low-signal (4.1) | Head | Wants Salesforce integration | h1 `[UGC]` |
 | Low-signal (4.1) | Head | Add to brief | button `[DIV-5]` |
-| Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6, CSV 0. First seen 5 weeks ago, latest 9 days ago. Rank 5 of 12 by signal. low signal | helper `[UGC]` counts |
+| Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6. First seen 5 weeks ago, latest 9 days ago. Rank 5 of 12 by signal. low signal | helper `[UGC]` counts |
 | Low-signal (4.1) | Section | What they say | h2 |
 | Low-signal (4.1) | Claim | Six accounts ask to push themes into Salesforce so their CS and RevOps teams can see them without a Sift seat. / Two of the six name it as the reason a wider rollout is on hold. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Citation link | Evidence item 1, Intercom / Evidence item 2, Intercom / Evidence item 3, Intercom / Evidence item 4, Intercom / Evidence item 5, Intercom / Evidence item 6, Intercom | link label |
@@ -461,11 +462,11 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Low-signal (4.1) | Reason | Why these items are one theme: all six name Salesforce specifically and ask for the same direction of travel, out of Sift and into their CRM. Requests to import Salesforce records into Sift were left out: that is the opposite direction and it sits under "Wants CRM context on feedback", which has 2 items and is below the reporting floor. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Notice | Thin evidence. Six mentions is a weak signal, not a confirmed pattern, so treat this as a lead to watch rather than a decision. All six arrived through Intercom, which means this is one channel's view of the problem. What would change it is more of the same over time, and the count above is the thing to watch. Every item is open below, exactly as on a strong theme. | notice `[DIV-1]` |
 | Low-signal (4.1) | Section | Evidence, 6 items | h2 `[DIV-1]` |
-| Low-signal (4.1) | Evidence controls | Group by source / Intercom 6 / CSV 0 / Sort: most recent | chip / sort-label |
-| Low-signal (4.1) | Group heads | Intercom, 6 items / CSV, 0 items | h2 `[DIV-1]` |
+| Low-signal (4.1) | Evidence controls | Group by source / Intercom 6 / Sort: most recent | chip / sort-label |
+| Low-signal (4.1) | Group heads | Intercom, 6 items | h2 `[DIV-1]` |
 | Low-signal (4.1) | Snippet | "We'd adopt this fully if it pushed themes into Salesforce so our CS team sees them." / "Any plan for a Salesforce integration? That is where our account data lives." / "Would be great to link feedback to Salesforce opportunities." / "Salesforce sync is the one thing keeping us from rolling this out wider." / "Can this connect to Salesforce? We do not want another silo." / "Plus one for Salesforce. Our RevOps team asked about it." | quote `[UGC]` |
 | Low-signal (4.1) | Snippet meta | Intercom, 9 days ago Customer, enterprise / Intercom, 2 weeks ago Sales call note / Intercom, 3 weeks ago Customer, SMB / Intercom, 3 weeks ago Customer, mid-market / Intercom, 1 month ago Support ticket / Intercom, 1 month ago Customer, enterprise | meta `[UGC]` |
-| Low-signal (4.1) | List note | No CSV item mentions Salesforce. The group is shown so the gap is visible rather than assumed. | helper |
+| Low-signal (4.1) | List note | No CSV item mentions Salesforce, so this rests on one source. | helper |
 | Low-signal (4.1) | List note | All 6 items are on this screen. There is nothing further to load. | helper |
 | Loading (4.0) | Breadcrumb / head | Synthesis › Onboarding is confusing / Add to brief (as on 4.0) | breadcrumb / h1 / meta / button `[UGC]` |
 | Loading (4.0) | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. Opening the items and their citations. | helper `[UGC]` counts |
@@ -497,9 +498,8 @@ The app chrome is section A.
 | Evidence | Raw meta | 1 · Intercom · 2 days ago · Customer, mid-market | meta `[UGC]` |
 | Evidence | Raw quote | "I signed up and just stared at an empty dashboard. No idea what to do first, or where my data was supposed to come from. I expected some kind of guided setup, but it was just a blank screen. I eventually found the Sources page on my own, but a first-time user should not have to hunt for that." | quote `[UGC]` |
 | Evidence | Section | Provenance | h2 |
-| Evidence | Provenance | Source: Intercom connection · synced 2 days ago | list `[DIV-2]` |
-| Evidence | Provenance | Author: not shown (PII scrubbed by default) · segment: mid-market | list `[DIV-6]` |
-| Evidence | Provenance | Supports theme: Onboarding is confusing 42 items · citation 1 | list; "42 items" is the confidence atom, usage rule R7 (Stage 09 Step 5) |
+| Evidence | Source, drawn | Intercom / synced 2 days ago | end of the thread `[DIV-2]` |
+| Evidence | Provenance | Source Intercom connection / Author Not shown, PII scrubbed / Segment Mid-market / Supports theme Onboarding is confusing / Citation 1 | label / value `[DIV-2]` `[DIV-6]` |
 | Evidence | Action | Back to theme | ghost-button |
 | Evidence | Action | Copy quote | button |
 | Evidence | Action, done | Quote copied | button label after the copy, then back to "Copy quote" |
@@ -509,9 +509,8 @@ The app chrome is section A.
 | Redacted (5.1) | Head | This item cannot be shown / Citation 7 behind "Onboarding is confusing". | h1 / subhead `[UGC]` |
 | Redacted (5.1) | Body | The raw quote was scrubbed beyond display to protect personal data, so it is not available. Rather than show a broken or fabricated quote, Sift flags it. The theme still stands on its other evidence. | state-body `[DIV-6]` |
 | Redacted (5.1) | Section | Affected citation | h2 |
-| Redacted (5.1) | List | Theme: Onboarding is confusing 42 items · citation 7 is flagged as unresolved | list; "42 items" is the confidence atom, usage rule R7 (Stage 09 Step 5) |
-| Redacted (5.1) | List | Reason: PII scrubbed beyond display (GDPR) | list `[DIV-6]` |
-| Redacted (5.1) | List | Source: Intercom connection · synced 9 days ago | list `[DIV-2]` |
+| Redacted (5.1) | Source, drawn | Intercom / synced 9 days ago | end of the thread `[DIV-2]` |
+| Redacted (5.1) | List | Theme Onboarding is confusing / Citation 7 unresolved / Reason PII scrubbed beyond display (GDPR) / Source Intercom connection | label / value `[DIV-2]` `[DIV-6]` |
 | Redacted (5.1) | Action | Back to theme | button |
 
 ---
@@ -610,9 +609,10 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Account | Head | Account | h1 |
 | Account | Head | Your plan, your data controls, and your profile for the Northwind workspace. | subhead `[UGC]` |
 | Account | Identity | Alex Rivera / alex@northwind.io · Northwind workspace | id `[UGC]` |
-| Account | Card | Plan and limits / Growth plan. 3,750 feedback items this month, 2 of 3 sources. Review usage and seats. | card-title / body (the owner, Q-49, 2026-12-15: the grey's "Free plan. 3,750 of 5,000 items used this month. Review usage and upgrade." contradicted the canonical Growth plan of 7.1; the line is built from 7.1's own strings) |
-| Account | Card | Data and privacy / PII scrub on by default, data stored in the United States, export or delete your data. | card-title / body `[DIV-6]` |
-| Account | Card | Profile / Your name, email, and password. Log out of this workspace. | card-title / body |
+| Account | Card | Plan and limits / All 5 seats are taken. Add one before you invite anyone else. / Plan Growth / Sources 2 of 3 / Seats 5 of 5 / See plan and limits | card-title / body / values / ghost-button `[UGC]` |
+| Account | Card | Data and privacy / Choose how personal details are handled. Export or delete your data. / PII scrub On / Stored in United States / Manage data | card-title / body / values / ghost-button `[DIV-6]` |
+| Account | Card | Profile / Your name, email, and password. / Name Alex Rivera / Email alex@northwind.io / Edit profile | card-title / body / values / ghost-button `[UGC]` |
+| Account | Identity | Log out | ghost-button, beside the identity |
 | Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) | Account nav | Account sections (aria-label of the account navigation) | nav |
 | Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) | Account nav | Account / Plan and limits / Data and privacy / Profile. No node numbers: the grey sets the prototype numbers 7.1, 7.2, 7.3 before the three names, the colour copies do not (the owner, Stage 12 Step 3; the number of a node is in the panel) | nav |
 | Plan (7.1) | Head | Plan and limits | h1 |
@@ -620,7 +620,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Plan (7.1) | Section | Current plan / Growth | h2 / value |
 | Plan (7.1) | Body | Full synthesis with evidence drill-down, up to 3 sources, team workspace, shareable briefs. 5 seats, billed annually. Renews 1 September 2026. | body `[DIV-2]` `[UGC]` |
 | Plan (7.1) | Section | This month | h2 |
-| Plan (7.1) | Limit labels | Feedback items ingested / Connected sources / Seats used / Evidence drill-down / Shareable briefs | table-label `[DIV-1]` `[DIV-2]` |
+| Plan (7.1) | Limit labels | Feedback items / Sources / Seats / Evidence drill-down / Shareable briefs | table-label `[DIV-1]` `[DIV-2]` |
 | Plan (7.1) | Limit values | 3,750, unlimited / 2 of 3 / 5 of 5 / Included / Included | value |
 | Plan (7.1) | Section | Seats | h2 |
 | Plan (7.1) | Meter label | All 5 seats are taken. Anyone you invite now needs a seat added first. | meta |
@@ -634,14 +634,16 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Data (7.2) | Row | Data residency / Your workspace data is stored in the United States. EU data residency is available for European teams. | row-title / body |
 | Data (7.2) | Section | Your data | h2 |
 | Data (7.2) | Row | Export data / Download your feedback, themes, and briefs. Meets GDPR and CCPA access requests. / Export data | row-title / body / ghost-button |
-| Data (7.2) | Row | Delete account / Permanently remove this workspace and all its data. You will be asked to confirm. / Delete account | row-title / body / ghost-button |
+| Data (7.2) | Row | Delete account / Permanently remove this workspace and all its data. You will be asked to confirm. / Delete account | row-title / body / danger-button, outlined; opens the dialog |
+| Data (7.2) | Dialog | Delete this account? / The Northwind workspace goes for good, with its 3,750 feedback items, its themes and its briefs. Shared links stop working. / Keep account / Delete account | dialog-title / body / ghost-button / danger-button `[UGC]` (the name and the count) |
 | Data (7.2) | Link | Read how Sift stores and protects your data on the Security and GDPR page. | link |
 | Data (7.2) | Action bar | Save data settings | button |
 | Profile (7.3) | Head | Profile | h1 |
 | Profile (7.3) | Head | Your name, email, and password for the Northwind workspace. | subhead `[UGC]` |
 | Profile (7.3) | Fields | Name / Email / Password | field-label |
 | Profile (7.3) | Values | Alex Rivera / alex@northwind.io / (password) | value `[UGC]` |
-| Profile (7.3) | Actions | Log out / Save changes | ghost-button / button `[DIV-7]` |
+| Profile (7.3) | Action | Save changes | button `[DIV-7]` |
+| Profile (7.3) | Row | This session / Log out / You are logged in as alex@northwind.io. / Log out | h2 / row-title / body / ghost-button `[UGC]` |
 
 ---
 
@@ -658,8 +660,7 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | 500 (8.1) | State | A server error stopped this from loading. This is on our side, not yours, and your sources and data are safe. Try again in a moment, or contact us if it keeps happening. | state-body |
 | 500 (8.1) | State | Contact support / Try again | ghost-button / button `[DIV-4]` |
 | Maintenance (8.2) | State | Down for maintenance | state-title |
-| Maintenance (8.2) | State | Sift is briefly offline for planned maintenance. Your workspace and data are safe. We expect to be back shortly. Check back in a few minutes. | state-body |
-| Maintenance (8.2) | Notice | This is planned downtime. Nothing to do on your end, check back shortly. | notice |
+| Maintenance (8.2) | State | Sift is briefly offline for planned maintenance. Your workspace and data are safe, and there is nothing to do on your end. Check back in a few minutes. | state-body |
 | Maintenance (8.2) | State | Try again | ghost-button `[DIV-4]` |
 | Cookie consent (8.3) | Banner | Cookies on Sift | h2 |
 | Cookie consent (8.3) | Banner | Strictly necessary cookies sign you in and keep your session. With your consent, analytics cookies also show us how Sift is used. | body |

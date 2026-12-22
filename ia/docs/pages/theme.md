@@ -52,7 +52,7 @@ and 13.
 ## States (nodes)
 
 - **4.0 default:** a strong theme with a full evidence list.
-- **4.1 low-signal / thin-evidence variant:** **carries every block 4.0 carries and drops none.** A
+- **4.1 low-signal / thin-evidence variant:** **carries every block 4.0 carries and drops none** (a source with no item is not drawn as an empty one: one line under the evidence says that it has none, 2026-12-23). A
   thin theme is labelled, not thinned further: the confidence indicator shows the low-signal badge, a
   caution line explains the evidence is thin, and the items are still fully drillable (transparency,
   not suppression). Two things are specific to this state. The denominator split (block 5) is the

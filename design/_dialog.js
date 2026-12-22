@@ -3,3 +3,12 @@
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-dialog]'); if (b) document.getElementById(b.getAttribute('data-dialog')).showModal();
 });
+/* a press outside closes it where the browser does not know closedby yet */
+document.querySelectorAll('dialog.dialog').forEach(d => {
+  if ('closedBy' in d) return;
+  d.addEventListener('click', e => {
+    if (e.target !== d) return;
+    const r = d.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+  });
+});

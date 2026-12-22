@@ -58,6 +58,10 @@
   .src-rowactions { width: 100%; }
   .src-rowactions .btn--ghost, .src-rowactions .btn { flex: 1; }
 }
+.src-card > .src-stats { margin: var(--space-3) 0 var(--space-4); }
+.src-card > .src-stats > .src-stat { max-width: 100%; overflow-wrap: anywhere; }
+/* a link among the facts: the target is 44, the row keeps its height */
+.src-stat-v > a { display: inline-block; padding-block: var(--space-5); margin-block: calc(-1 * var(--space-5)); }
 /* the same facts as a band of their own (3.6): one row where there is room, so they take the width and not the height */
 .src-stats--band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr)); gap: var(--space-7) var(--space-9); padding: var(--space-8); margin-bottom: var(--space-7); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); background: var(--bg-surface); }
 .src-stats--band + .src-avail { padding-top: 0; gap: var(--space-7); }

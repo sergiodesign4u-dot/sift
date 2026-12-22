@@ -40,7 +40,7 @@ html:has(.consent:is(.app > *)) { scroll-padding-bottom: min(24rem, 50vh); }
 .consent-d { max-width: var(--container-text); font-size: var(--type-xs); line-height: var(--leading-body); color: var(--text-secondary); }
 .consent-on { flex: none; font-size: var(--type-xs); color: var(--text-secondary); }
 .consent-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.consent-actions > * { text-align: center; }
+.consent-actions > * { text-align: center; padding-inline: var(--space-4); }
 .consent-actions > :nth-child(3) { grid-column: 1 / -1; }
 .consent-rows + .consent-actions { margin-top: var(--space-7); }
 

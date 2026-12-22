@@ -24,8 +24,8 @@ PM does the work.*
    anchor for everything below it: a ranking with no denominator cannot be checked. The recency
    facet narrows the ranking, not only the list: its default is the last 30 days, and the line names
    the window and the corpus it came from. It restates itself when a filter narrows the list
-   (the owner, 2026-12-15, closing the question left open in August 2026). It also says how many items stand in the themes shown
-   and that the rest are in smaller themes or make none, so the two numbers do not look like a mistake (2026-12-22).
+   (the owner, 2026-12-15, closing the question left open in August 2026). A line under it opens and says how many items stand in the themes
+   shown and where the rest is, so the two numbers do not look like a mistake (2026-12-23).
 4. **Filter and sort bar** (canonical filter / sort control): facets carry counts, an active facet is
    visibly on, and a clear-all appears only while something is filtered. Sort names its default.
 5. **Ranked theme list:** the canonical theme card, one per theme, in signal-rank order. The card

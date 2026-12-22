@@ -2357,3 +2357,18 @@ The owner took all six groups of `design/concept/audit.html`, the block `slot`, 
 - **The step of the lines stands under the lines** on 3.0, 3.5 and 3.6. Under the last source it read as a fact about that source.
 - **3.6 is one screen:** the facts are one band, Re-import and Disconnect are two cards. The rows with one short value each were as wide as the page.
 - **A message is as low as its words.** The first sentence is bold and runs on. On 3.3 the error is inside the card, by "Try again".
+
+### Eight smaller fixes (2026-12-23)
+
+The owner took points 1 to 8 of the review of all screens. The ninth, 6.4 on a wide screen, is a step of its own.
+
+- **7.0 is three cards with facts**, and no rail that repeats them. Log out stands beside the person, and on 7.3 in its own row, away from Save changes.
+- **Delete account asks like Disconnect:** outlined in the danger ink, a modal dialog, the focus on the way back.
+- **5.0, 5.1 and 7.1 use the band of facts** of 3.6 in place of rows as wide as the page.
+- **2.0 keeps one scope line.** Where the rest of the items is stands behind a line that opens. Rejected: a tooltip, which a phone cannot open.
+- **4.1 does not draw a source with no items.** One line under the evidence still says that the CSV has none, so the gap stays visible.
+- 8.2 says a thing once. The cookie buttons keep their words on one line.
+
+### Release v2.2 (2026-12-23)
+
+The audit of v2.1 with its six groups, the lines that close up, and the eight smaller fixes: 22 screens on 51 pages, tag `v2.2`. Open: 6.4 on a wide screen, and whether `provlist` and `cardrow`, worn by no screen now, leave the system. Not checked: a real iPhone, Safari, touch, a screen reader.

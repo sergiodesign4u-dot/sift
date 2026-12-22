@@ -14,7 +14,7 @@
 .head-action { flex: none; }
 .main-head { padding: var(--space-7) 0 var(--space-9); }
 .h1 { font-size: var(--type-2xl); font-weight: var(--weight-strong); line-height: 1.04; letter-spacing: -0.035em; overflow-wrap: break-word; }
-.sub { color: var(--text-secondary); font-size: var(--type-base); margin-top: var(--space-4); max-width: 62ch; }
+.sub { color: var(--text-secondary); font-size: var(--type-base); margin-top: var(--space-4); max-width: 62ch; text-wrap: pretty; }
 .screenhead--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-9) var(--space-12); }
 .screenhead--split .btn { margin-top: var(--space-9); }
 @container (width >= 48rem) {

@@ -18,13 +18,9 @@
   7.0 Account. COLOUR COPY of wireframes/account.html. Stage 12 Step 6, rebuilt under the contract (Q-49).
 
   Checked line by line against the contract, design/kit/shell.html and design/kit/account-shell.html; changed: the plan card body (Q-49) and this comment.
-  Shell: app header with no current tab (the header has three tabs, Account is the avatar), bottom
-  tab Account current; brand mark and tab glyphs aria-hidden (R12-5). Identity block stands above
-  the layout on this page only (Q-41). Account nav has no node numbers and no current link: the
-  shell itself is the page (owner, Stage 12 Step 3; microcopy.md section 7). The panel is the list
-  of three row links (.cardrow). The plan card body is the owner's Q-49 line from microcopy.md
-  section 7 (Growth plan, 3,750 feedback items this month, 2 of 3 sources), not the grey's Free
-  plan line. Nothing animated, no width rule, no style of its own.
+  Shell: app header with no current tab, bottom tab Account current. The person and Log out, then
+  three cards (.src-card) with their facts (.src-stats) and one way in each. No rail here: the
+  cards are the section list (the owner, 2026-12-23). Text from microcopy.md section 7.
 -->
 <body>
 
@@ -77,32 +73,38 @@
               <div class="acct-id-name">Alex Rivera</div>
               <div class="acct-id-meta">alex@northwind.io &middot; Northwind workspace</div>
             </div>
+            <a class="btn--ghost" href="index.html">Log out</a>
           </div>
 
-          <div class="acct-layout">
-            <nav class="acct-nav" aria-label="Account sections">
-              <a class="acct-nav-home" href="account.html" aria-current="page">Account</a>
-              <a class="acct-nav-link" href="account-plan.html">Plan and limits</a>
-              <a class="acct-nav-link" href="account-data.html">Data and privacy</a>
-              <a class="acct-nav-link" href="account-profile.html">Profile</a>
-            </nav>
-
-            <div class="acct-panel">
-              <ul class="list">
-                <li><a class="cardrow" href="account-plan.html">
-                  <strong class="cardrow-t">Plan and limits</strong>
-                  <span class="cardrow-d">Growth plan. 3,750 feedback items this month, 2 of 3 sources. Review usage and seats.</span>
-                </a></li>
-                <li><a class="cardrow" href="account-data.html">
-                  <strong class="cardrow-t">Data and privacy</strong>
-                  <span class="cardrow-d">PII scrub on by default, data stored in the United States, export or delete your data.</span>
-                </a></li>
-                <li><a class="cardrow" href="account-profile.html">
-                  <strong class="cardrow-t">Profile</strong>
-                  <span class="cardrow-d">Your name, email, and password. Log out of this workspace.</span>
-                </a></li>
-              </ul>
-            </div>
+          <div class="src-avail">
+            <section class="src-card" aria-labelledby="go-plan">
+              <h2 class="src-card-name" id="go-plan">Plan and limits</h2>
+              <p class="src-card-d">All 5 seats are taken. Add one before you invite anyone else.</p>
+              <dl class="src-stats">
+                <div class="src-stat"><dt class="src-stat-l">Plan</dt><dd class="src-stat-v">Growth</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Sources</dt><dd class="src-stat-v">2 of 3</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Seats</dt><dd class="src-stat-v">5 of 5</dd></div>
+              </dl>
+              <a class="btn--ghost" href="account-plan.html">See plan and limits</a>
+            </section>
+            <section class="src-card" aria-labelledby="go-data">
+              <h2 class="src-card-name" id="go-data">Data and privacy</h2>
+              <p class="src-card-d">Choose how personal details are handled. Export or delete your data.</p>
+              <dl class="src-stats">
+                <div class="src-stat"><dt class="src-stat-l">PII scrub</dt><dd class="src-stat-v">On</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Stored in</dt><dd class="src-stat-v">United States</dd></div>
+              </dl>
+              <a class="btn--ghost" href="account-data.html">Manage data</a>
+            </section>
+            <section class="src-card" aria-labelledby="go-profile">
+              <h2 class="src-card-name" id="go-profile">Profile</h2>
+              <p class="src-card-d">Your name, email, and password.</p>
+              <dl class="src-stats">
+                <div class="src-stat"><dt class="src-stat-l">Name</dt><dd class="src-stat-v">Alex Rivera</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Email</dt><dd class="src-stat-v">alex@northwind.io</dd></div>
+              </dl>
+              <a class="btn--ghost" href="account-profile.html">Edit profile</a>
+            </section>
           </div>
         </main>
 

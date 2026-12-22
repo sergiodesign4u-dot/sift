@@ -25,10 +25,10 @@
   label around the checkbox, so the whole strip is the target. The account nav carries no node
   numbers (the owner, Step 3). The identity block is not drawn: the grey 7.2 has none. The row
   text says "scrubbed on ingest" as the grey does; the 7.2 row in microcopy.md still says
-  "redacted" (a question to the parent). "Export data" and "Delete account" are ghost buttons in
-  their rows, "Save data settings" is the one filled button, closing the panel in .actionbar. The
-  delete confirm and the export busy form are states the system does not have yet and the grey
-  does not draw, so neither is drawn. The link to the Security and GDPR page is an inline link
+  "redacted" (a question to the parent). "Export data" is a ghost button in
+  its row, "Delete account" is outlined in the danger ink and opens a modal dialog (dialog.html,
+  the owner, 2026-12-23). "Save data settings" is the one filled button. The export busy form is
+  not drawn. The link to the Security and GDPR page is an inline link
   in its sentence. Text from voice/docs/microcopy.md, section 7.
   No em dash anywhere.
 -->
@@ -115,8 +115,16 @@
                   <span class="acct-row-t">Delete account</span>
                   <span class="acct-row-d">Permanently remove this workspace and all its data. You will be asked to confirm.</span>
                 </span>
-                <button class="btn--ghost" type="button">Delete account</button>
+                <button class="btn--ghost btn--danger" type="button" data-dialog="delete" aria-haspopup="dialog">Delete account</button>
               </div>
+              <dialog class="dialog" id="delete" closedby="any" aria-labelledby="delete-t">
+                <h2 id="delete-t">Delete this account?</h2>
+                <p>The Northwind workspace goes for good, with its 3,750 feedback items, its themes and its briefs. Shared links stop working.</p>
+                <form class="dialog-actions" method="dialog">
+                  <button class="btn--ghost" autofocus>Keep account</button>
+                  <button class="btn--ghost btn--danger">Delete account</button>
+                </form>
+              </dialog>
 
               <p class="acct-seclink">Read how Sift stores and protects your data on the <a class="link" href="security.html">Security and GDPR</a> page.</p>
 
@@ -141,6 +149,7 @@
   </div>
 </div>
 
+<script src="_dialog.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

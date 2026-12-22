@@ -16,10 +16,10 @@ Account is a single shell with a section list that mirrors the account areas, no
 
 ## Nodes / sections
 
-- **7.0 Shell:** the frame, a section list (Plan and limits, Data and privacy, Profile) and the content area.
+- **7.0 Shell:** who is logged in, with Log out, and three cards (Plan and limits, Data and privacy, Profile), each with its facts and one way in. The cards are the section list here; on 7.1 to 7.3 it is a rail beside the content.
 - **7.1 Plan and limits (billing):** current plan, the feedback-volume usage against the limit, and upgrade. **The free-to-paid conversion surface**: the PM hits the volume wall here, at a moment of real need (aarrr conversion hypothesis).
-- **7.2 Data and privacy:** the PII-scrub default toggle (on by default), the data-residency note (EU), and export or delete of data (GDPR and CCPA). Links to 9.2 Security and GDPR.
-- **7.3 Profile / log out:** name, email, password, and log out (to 0.0).
+- **7.2 Data and privacy:** the PII-scrub default toggle (on by default), the data-residency note (the United States, the EU as an option), and export or delete of data (GDPR and CCPA). Delete asks once more in a dialog. Links to 9.2 Security and GDPR.
+- **7.3 Profile / log out:** name, email, password, and log out (to 0.0), in a row of its own, away from Save changes.
 
 ## Content blocks (priority, mobile-first)
 
@@ -45,7 +45,7 @@ Account is a single shell with a section list that mirrors the account areas, no
 
 ## Primary CTA
 
-- 7.1: Add seats (the conversion action), right under the plan it changes. 7.2: Save data settings. 7.3: Log out (the string `microcopy.md` owns; synced at Stage 12 Step 1, backlog B-30).
+- 7.1: Add seats (the conversion action), right under the plan it changes. 7.2: Save data settings. 7.3: Save changes (the string `microcopy.md` owns; synced at Stage 12 Step 1, backlog B-30).
 
 ## Adaptive
 

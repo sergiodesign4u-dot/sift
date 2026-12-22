@@ -18,3 +18,9 @@
 .scope { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); margin-top: var(--space-4); max-width: var(--container-text); }
 .scope b { font-weight: var(--weight-medium); color: var(--text-primary); }
 .scope a { color: var(--text-primary); }
+/* what the line above leaves out, one press away */
+.scope-more { font-size: var(--type-xs); color: var(--text-secondary); max-width: var(--container-text); }
+.scope-more > summary { width: fit-content; min-height: var(--size-target); display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
+.scope-more > summary::-webkit-details-marker { display: none; }
+.scope-more > summary:hover { color: var(--text-primary); }
+.scope-more > p { padding-bottom: var(--space-4); }
