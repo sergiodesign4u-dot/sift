@@ -1,0 +1,18 @@
+/* Round 2, shared by Grains 2 and Threads 2: header, live product frame, pricing. Colours come from the direction. */
+.top{display:flex;gap:4px}.btn.sm{min-height:44px;padding:0 18px}.bar .btn.sm{padding:0 18px}html{scroll-padding-top:20px}
+.dh{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 64px;align-items:end}.dh p{font-size:18.5px;max-width:34em;color:var(--soft)}
+.frame{margin-top:44px;border-radius:24px;overflow:hidden;border:1px solid var(--edge);background:var(--bg)}.frame iframe{display:block;width:100%;height:820px;border:0}
+.calc{display:grid;grid-template-columns:1.25fr 1fr;gap:32px clamp(32px,6vw,96px);align-items:center;margin-top:44px;padding:clamp(22px,3vw,40px);border-radius:24px;background:var(--panel);color:var(--panel-on)}
+.dials{display:grid;gap:26px}.dial{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 16px}.dial label{font-weight:600}.dial output{font-weight:700;font-size:25px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dial input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:pointer;--p:50%}
+.dial input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--fill) var(--p),var(--track) var(--p))}.dial input::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--fill) var(--p),var(--track) var(--p))}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--thumb);border:4px solid var(--fill)}.dial input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--thumb);border:4px solid var(--fill)}
+.ans .fitname{font-size:clamp(34px,4vw,56px);line-height:1;font-weight:700;letter-spacing:-.035em;margin-bottom:12px}.ans{min-height:150px;align-content:center;display:grid}
+#plans2{display:grid;gap:14px}#plans2>li{position:relative;border-radius:24px;padding:28px 26px;background:var(--card);color:var(--card-on);display:flex;flex-direction:column;transition:background .2s,color .2s}
+#plans2 h3{font-size:26px;letter-spacing:-.025em;line-height:1.1}#plans2 .who{margin-top:6px;font-size:16px;min-height:3em;opacity:.86}#plans2 .price{margin-top:14px;font-size:clamp(30px,2.7vw,40px);font-weight:720;letter-spacing:-.035em;line-height:1.1}#plans2 .unit{font-size:15px;color:inherit;opacity:.86;min-height:1.5em}#plans2 .btn{margin:20px 0 22px;width:100%}
+#plans2 .inc{font-weight:650;font-size:15.5px;margin-bottom:6px}#plans2 li li{padding:6px 0 6px 28px;position:relative;font-size:16px}#plans2 li li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:11px;border:solid var(--tick);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.fit-tag{position:absolute;top:-14px;left:24px;font-weight:700;font-size:14px;line-height:28px;border-radius:14px;padding:0 12px;background:var(--tag);color:var(--tag-on);visibility:hidden}.is-fit .fit-tag{visibility:visible}
+@media(max-width:1000px){.dh,.calc{grid-template-columns:minmax(0,1fr)}#plans2 .who,.ans{min-height:0}}
+@media(max-width:700px){.top{display:none}.frame{margin:28px -8px 0;border-radius:18px}.frame iframe{height:680px}}
+@media(max-width:400px){.bar a:not(.btn):not(.logo):not(.ava){font-size:15px}.btn.sm{padding:0 14px!important;font-size:15px}}
+@media(max-width:700px){.embed .bar,.embed .head p{display:none}.embed .head{padding-top:22px}}

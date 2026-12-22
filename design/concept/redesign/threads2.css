@@ -1,0 +1,23 @@
+/* Threads 2: three grounds, readable evidence, a brief that shows itself. Extends threads.css */
+:root{--edge:var(--line);--panel:var(--up);--panel-on:var(--on);--fill:var(--pink);--track:var(--line);--thumb:var(--bg);--card:var(--up);--card-on:var(--on);--tick:var(--t2);--tag:var(--t1);--tag-on:#24101E;--hov:#3E2235;--sel:#472A3D;--n0:var(--t0);--n1:var(--t1);--n2:var(--t2);--n3:var(--t3);--n4:var(--t4);--n5:var(--t5);--mark:#24101E}
+[data-ground=light]{--bg:#F3F1F7;--up:#fff;--line:#D5CEDD;--on:#24101E;--soft:#645062;--t0:#F2603C;--t1:#E5A50A;--t2:#1FA371;--t3:#3C86E8;--t4:#DC5599;--t5:#8F7A6A;--n0:#C63D1A;--n1:#8D6200;--n2:#0E7650;--n3:#1F63BE;--n4:#B52F75;--n5:#75604F;--hov:#FBF7FD;--sel:#FFE9F0;--fill:#C63D1A;--tick:#0E7650;--mark:#fff}
+[data-ground=light] .btn:not(.alt):not(.dark){background:#24101E;color:#fff}[data-ground=light] .btn:not(.alt):not(.dark):hover{background:#4a2740}
+[data-ground=light] .app .bar nav a[aria-current],[data-ground=light] .tabs a[aria-current]{color:#A3265F}[data-ground=light] .app .bar nav a[aria-current]{box-shadow:inset 0 -3px #A3265F}[data-ground=light] :focus-visible{outline-color:#1F63BE}
+.grounds{display:flex;gap:2px;align-items:center;margin-left:0}.grounds button{padding:13px 8px;font:inherit;color:inherit;display:flex;gap:7px;align-items:center;border-bottom:2px solid transparent}.grounds button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--k);border:1.5px solid #fff}.grounds button[aria-pressed=true]{color:#fff;border-color:#fff}
+.bar .btn.sm{border-radius:12px}.prob>p{color:var(--soft)}
+.flow{height:120px}.flow svg{width:100%;height:100%;overflow:visible;display:block}#plans2{grid-template-columns:repeat(4,1fr)}#plans2>li{padding:30px 22px 24px;border:1px solid var(--line)}.viz{display:none}#plans2>li.is-fit{background:var(--pink);color:#24101E;border-color:var(--pink);--tick:#24101E}.is-fit .btn,[data-ground=light] .is-fit .btn:not(.alt){background:#24101E;color:#fff}.is-fit .btn:hover{background:#4a2740}.dial output{color:var(--fill)}
+#plans2 .price{font-size:clamp(26px,2.35vw,35px)}
+/* 2.0 */
+.src li span{display:block;font:400 15px/1.3 "Funnel Sans";color:var(--soft)}.theme .n{color:var(--c)}.theme .n{color:var(--n)}.theme .low{border-color:var(--n)}.theme:hover{background:var(--hov)}.theme.is-on{background:var(--sel)}.theme input:checked{background:var(--n);border-color:var(--n);color:var(--mark)}
+[data-ground=light] .theme{box-shadow:0 0 0 1px var(--line)}.theme h2 button{text-align:left;font-weight:inherit;letter-spacing:inherit;line-height:inherit;display:inline-flex;gap:8px;align-items:center;min-height:28px}.theme h2 button:hover{text-decoration:underline;text-underline-offset:4px}.theme h2 button svg{flex:none;transition:transform .2s}.theme h2 button[aria-expanded=true] svg{transform:rotate(180deg)}
+.ev{grid-column:2/-1;margin-top:6px;padding-top:4px}.ev li{border-top:1px solid var(--line);padding:11px 0;font-size:16.5px;line-height:1.42}.ev small{display:block;color:var(--soft);font-size:14.5px;margin-top:2px}.ev a{display:inline-block;padding:11px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.map>svg path{transition:opacity .2s}.map.is-hover>svg path{opacity:.14}.map.is-hover>svg path.me{opacity:1}
+.tray .page{background:#fff;border-radius:14px;padding:18px;margin:16px 0 20px;flex:1}.tray ol{margin:0;flex:none}.tray ol li{border-color:#E9CBD6;display:grid;grid-template-columns:1fr auto;gap:6px 12px}.tray ol li:first-child{border:0;padding-top:0}.tray ol li i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--c);width:calc(var(--v)*1%)}.tray .sum{font-size:15px;margin-top:0;border-top:2px solid #24101E;padding-top:10px;display:flex;justify-content:space-between;font-weight:700}
+.tray{color:#24101E}.tray .btn,[data-ground=light] .tray .btn:not(.alt):not(.dark){background:#24101E;color:#fff}.tray h2+.hint{color:#5B3247}
+@media(max-width:1180px) and (min-width:1001px){.map{grid-template-columns:100px minmax(0,1fr) 260px;column-gap:80px}}
+@media(max-width:1000px){.flow{height:34px}.flow svg{display:none}#plans2{grid-template-columns:1fr 1fr;row-gap:26px}.tray .page{display:none}.embed .tray{bottom:0}}
+@media(max-width:600px){#plans2{grid-template-columns:minmax(0,1fr)}.pf .grounds{flex-basis:100%}.theme h2 button{min-height:44px;margin:-8px 0}}
+@media(min-width:601px) and (max-width:1000px){.tray{bottom:12px}}
+.chip[aria-pressed=true]{color:var(--bg)}
+.theme:has(button[aria-expanded=true]) .q{display:none}
+@media(max-width:600px){.theme h2 button{margin:-4px 0 0}.theme .q{margin-top:2px}.theme:has(button[aria-expanded=true]) .p{margin-top:4px}}
