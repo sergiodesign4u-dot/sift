@@ -592,6 +592,17 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Maintenance (8.2) | State | Sift is briefly offline for planned maintenance. Your workspace and data are safe. We expect to be back shortly. Check back in a few minutes. | state-body |
 | Maintenance (8.2) | Notice | This is planned downtime. Nothing to do on your end, check back shortly. | notice |
 | Maintenance (8.2) | State | Try again | ghost-button `[DIV-4]` |
+| Cookie consent (8.3) | Banner | Cookies on Sift | h2 |
+| Cookie consent (8.3) | Banner | Strictly necessary cookies sign you in and keep your session. With your consent, analytics cookies also show us how Sift is used. | body |
+| Cookie consent (8.3) | Banner | Accept all / Reject all / Choose cookies | ghost-button, all three: no filled button here (usage rule R1) |
+| Cookie consent (8.3) | Banner, settings | Privacy policy | link, to `#cookies` of 9.0 |
+| Cookie consent (8.3) | Settings | Cookie settings | h2 |
+| Cookie consent (8.3) | Settings | Strictly necessary cookies are always on. Analytics stays off until you turn it on. You can change this at any time from Cookie settings in the footer. | body |
+| Cookie consent (8.3) | Settings | Strictly necessary / Sign you in and keep your session. / Always on | row title / row body / row state |
+| Cookie consent (8.3) | Settings | Analytics / Anonymised usage data that shows us how Sift is used. | row title / row body, a checkbox, off |
+| Cookie consent (8.3) | Settings | Reject all / Save choices | ghost-button, both |
+
+The 8.3 rows were written on 2026-12-22 from the text of 9.0 (H13-17, H13-18), before the screen exists.
 
 ---
 

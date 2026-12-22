@@ -191,7 +191,7 @@
             <h3>Limits</h3>
             <p>Usage rules that name this component. Each is written once, on <a href="architecture.html#usage">Architecture, the usage rules</a>, with where it was taken from; this is the short copy.</p>
             <ul>
-              <li><b>R1.</b> At most one filled <code>.btn</code> visible on a screen; every other real action takes <code>.btn--ghost</code>. An action at rest and an action on selection are exclusive in CSS: a ticked theme card shows <code>.selbar</code> and hides <code>.head-action</code>. On 0.0 Home the count is per section; on 1.2 Reset, three step cards of one flow, it is per <code>.auth-card</code>.</li>
+              <li><b>R1.</b> At most one filled <code>.btn</code> visible on a screen; every other real action takes <code>.btn--ghost</code>. An action at rest and an action on selection are exclusive in CSS: a ticked theme card shows <code>.selbar</code> and hides <code>.head-action</code>. On 0.0 Home the count is per section; on 1.2 Reset, three step cards of one flow, it is per <code>.auth-card</code>. On 8.3 Cookie consent the count is 0: Accept all, Reject all and the rest are outlines, because a fill would favour one answer (the owner, 2026-12-22, H13-16).</li>
               <li><b>S6-2.</b> A destructive action that is itself the confirm (3.6 "Disconnect Intercom") is the plain filled <code>.btn</code>, the one filled action of the screen (R1). Sift has no danger tone on a button: the words say what is lost.</li>
             </ul>
           </div>
@@ -358,6 +358,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Limits, R1: on 8.3 Cookie consent no button is filled (the owner, H13-16)</td><td><code>docs/decisions.md</code>, "8.3: buttons, titles, strings"</td></tr>
           <tr><td>2026-12-22</td><td>The glyph beside a word is <code>aria-hidden</code> (H13-8). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 34 pages, measured in a browser. Corrected: the wireframe count and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>Limits, R1: on 1.2 Reset the count is per step card, as on 0.0 it is per section (the owner, Stage 12 Step 4, Q-21)</td><td><code>design/kit/docs/rollout.md</code>, Q-21</td></tr>

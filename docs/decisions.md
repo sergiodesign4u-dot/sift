@@ -2101,3 +2101,9 @@ token was added; tag `v1.0` stays where the handoff closed.
 optional category, Analytics, as the text of 9.0 already says. Changed in `ia/docs/pages/system.md`,
 `ia/system.html` and `ia/docs/sitemap.md`; the legal text did not move and the screen is not built.
 Rejected: rewriting 9.0 to allow advertising cookies the product has no use for.
+
+**8.3: buttons, titles, strings (2026-12-22, the owner accepted, H13-16 to H13-18).** No button of 8.3 is
+filled, in either state: a fill favours one answer, and refusing must be as easy as accepting. It is an
+exception written into usage rule R1. Titles: "Cookies on Sift" and "Cookie settings". "Manage" became
+"Choose cookies". The body lines follow the Cookies section of 9.0. Open: "anonymised" is not in 9.0
+(H13-32). Rejected: a filled Accept all, as the mockup drew it.
