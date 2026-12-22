@@ -93,7 +93,7 @@ window.KIT_NAV = {
   components: [
     { file: 'button.html', css: 'button.css', title: 'Button', category: 'actions', level: 1, card: true,
       purpose: 'The control that does something. One filled button per screen, and it is the next move.',
-      uses: '38 pages', screens: '38 pages', states: 'hover, pressed, focus-visible, disabled' },
+      uses: '40 pages', screens: '40 pages', states: 'hover, pressed, focus-visible, disabled' },
     { file: 'link.html', css: 'link.css', title: 'Inline text link', category: 'actions', level: 1, card: true,
       purpose: 'A link travels, a button acts. The family for the 88 anchors that had no declaration.',
       uses: '10 pages', screens: '1.0, 1.1, 1.2, 2.0, 7.2, 8.3', states: 'hover, focus-visible' },
@@ -192,6 +192,9 @@ window.KIT_NAV = {
     { file: 'notice.html', css: 'notice.css', title: 'Notice band', category: 'feedback', level: 2, card: true,
       purpose: 'One statement about the screen, and the tone is the claim: neutral, amber, red.',
       uses: '10 pages', screens: '1.1, 1.2, 3.2, 3.3, 3.5, 4.1, 5.1, 6.2, 8.2', states: 'none, not interactive' },
+    { file: 'toast.html', css: 'toast.css', title: 'Toast', category: 'feedback', level: 2, card: true,
+      purpose: 'One line that says an action took effect. Success only, and it leaves by itself.',
+      uses: '2 pages', screens: '8.4', states: 'none of its own; arrives and leaves' },
     { file: 'phase-strip.html', css: 'phase-strip.css', title: 'Phase strip', category: 'feedback', level: 2, card: true,
       purpose: 'The phases of a process, named before the user commits. Never the accent.',
       uses: '9 pages', screens: '2.1, 2.2, 3.2, 6.1, 6.2, 6.3', states: 'per step: upcoming, current, done' },
@@ -248,7 +251,7 @@ window.KIT_NAV = {
       uses: '1 page', screens: '6.4', states: 'none, not interactive' },
     { file: 'screen-shell.html', css: 'screen-shell.css', title: 'Screen shell', category: 'shell', level: 3, card: true,
       purpose: 'The frame a screen stands in: header, main, footer, tabs. It owns the selection trigger.',
-      uses: '44 pages', screens: '44 pages', states: 'none of its own; it shows the selection bar on a tick' },
+      uses: '46 pages', screens: '46 pages', states: 'none of its own; it shows the selection bar on a tick' },
     { file: 'app-header.html', css: 'app-header.css', title: 'App header', category: 'shell', level: 3, card: true,
       purpose: 'Brand, three sections and the account. The text tabs show from 37.5rem (600px); below it the bottom tabs carry them.',
       uses: '29 pages', screens: '29 pages', states: 'per tab: rest, hover, current, focus-visible' },
@@ -272,7 +275,7 @@ window.KIT_NAV = {
       uses: '1 page', screens: '0.0', states: 'none, not interactive' },
   ],
 
-  /* the count is the length of the components array: 55 since 2026-12-22 (18 atoms, 22 molecules, 15 organisms: the consent strip), 54 at Stage 12 Step 5;
+  /* the count is the length of the components array: 56 since 2026-12-22 (18 atoms, 23 molecules, 15 organisms: the consent strip and the toast), 54 at Stage 12 Step 5;
      history of the number in docs/inventory.md, "Totals" */
   total: 0,
 };

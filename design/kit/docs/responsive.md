@@ -142,7 +142,7 @@ the layout changes.
 
 | What | Below 37.5rem | From 37.5rem | Code |
 |---|---|---|---|
-| Navigation carrier | bottom tabs: three sections and Account, sticky to the bottom | header text tabs: three sections; Account is the avatar | `bottom-tabs.css`, `app-header.css`, `@media (min-width: 37.5rem)`: the only legal `@media` in a component |
+| Navigation carrier | bottom tabs: three sections and Account, sticky to the bottom | header text tabs: three sections; Account is the avatar | `bottom-tabs.css`, `app-header.css`, `@media (min-width: 37.5rem)`: the only legal `@media` in a component; `toast.css` follows the tabs with the same literal (2026-12-22) |
 | The hidden carrier | `display: none`, out of the accessibility tree too | same | same |
 | Header on scroll | scrolls away | sticky, above the page (`--layer-shell`); restores navigation.md:35, "Scrolled: navigation is sticky and persists", which grey and colour had lost | `app-header.css` |
 | Page frame | no breakpoint: grounds full width, content in one centred `--container-page` column; `--frame-inset` = max(0px, (100% - 65rem) / 2), 0 up to 1040px | same | `screen-shell.css`; read by the header, breadcrumb, page, notice, static selection bar, footer |
@@ -298,6 +298,8 @@ screens with a grouped list change: the headings and the note align with the row
 2px taller (14 to 16 on top), the page 4px longer; at 640 the same. Width sweep: 17 screens, 54
 widths, 918 frames, 0 overflow, one carrier where there is navigation. Switch: 319px of list, 16;
 320px, 8, for the heading and both list notes.
+
+*Since 2026-12-22 there are three: `toast.css` reads the same point, because the toast stands above the bottom tabs only where they are drawn.*
 
 **The product's width queries now: exactly the register.** Two `@media` on width, both
 `@media (min-width: 37.5rem)`, in `app-header.css` and `bottom-tabs.css`; 0 in a screen file. The

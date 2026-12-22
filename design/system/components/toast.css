@@ -1,0 +1,45 @@
+/* design/system/components/toast.css - level 2, molecule.
+   Reads: --bg-raised, --line-hairline, --radius-md, --shadow-sheet, --text-primary, --text-secondary,
+          --type-sm, --leading-body, --space-4, --space-5, --space-6, --space-9, --gutter-page, --size-tabs,
+          --container-text, --layer-shell, --dur-base, --ease-enter, --ease-exit, --move-md
+   Page:  design/kit/toast.html
+   Stands on: 2 pages: 8.4 Toast, over 2.2 and over 6.3.
+   Contains: the button atom, icon only.
+
+   The toast. One line that says an action has taken effect, over a screen that goes on working.
+   Success only: an error stays on its screen, as a notice or a state. It wears the dialog's ground,
+   edge and shadow; it is a line and not a sheet, so its corner is the notice's --radius-md. There is
+   no success hue in the system and none is added: the check and the words say it.
+
+   ANNOUNCED: role="status" (polite) stands on .toast-line alone, so the name of the close button is
+   not read out with it. It never takes focus.
+
+   THE PLACE, .toast-dock. A line of no height between the footer and the bottom tabs, sticky to the
+   bottom edge: the toast hangs above it, so nothing on the page moves and nothing beside the toast
+   is covered from the pointer. Under --bp-shell-wide it stands over the bottom tabs, whose height
+   is --size-tabs; from it the tabs are gone and so is the offset. The dock's place inside .app is a
+   shell matter, and the @media is the shell's one point, the same literal as in bottom-tabs.css.
+
+   BEHAVIOUR AT WIDTH: a CONTAINER. As wide as its line, stops at --container-text, wraps in the frame.
+   MOTION: CONNECTION, the values of C1: it rises --move-md from the edge it lives on and fades in
+   over --dur-base; taken away with the hidden attribute it leaves the same way. Opacity and
+   transform only; under less motion the tokens give 1ms and 0px. The 6 seconds are the build's timer.
+   No em dash anywhere in this file.
+*/
+
+.toast-dock { position: sticky; bottom: calc(var(--size-tabs) + var(--space-5)); z-index: var(--layer-shell); height: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 calc(var(--frame-inset, 0px) + var(--gutter-page)); }
+
+.toast {
+  display: flex; align-items: center; gap: var(--space-4); max-width: var(--container-text); padding-left: var(--space-6);
+  font-size: var(--type-sm); line-height: var(--leading-body); color: var(--text-primary);
+  background: var(--bg-raised); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); box-shadow: var(--shadow-sheet);
+  transition: opacity var(--dur-base) var(--ease-enter), transform var(--dur-base) var(--ease-enter), display var(--dur-base) allow-discrete;
+}
+.toast[hidden] { display: none; opacity: 0; transform: translateY(var(--move-md)); transition-timing-function: var(--ease-exit); }
+@starting-style { .toast { opacity: 0; transform: translateY(var(--move-md)); } }
+.toast-ic { flex: none; width: 16px; height: 16px; color: var(--text-secondary); }
+.toast-line { flex: 1; min-width: 0; padding: var(--space-5) 0; }
+
+@media (min-width: 37.5rem) {   /* --bp-shell-wide */
+  .toast-dock { bottom: var(--space-9); }
+}

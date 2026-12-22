@@ -65,7 +65,11 @@
 /* ---------- 6.3 Share link ---------- */
 
 /* The row that holds the value and the one control that copies it. kit.css:676 */
-.linkrow { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); }
+.linkrow { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6); }
+/* 8.4, 2026-12-22: the button keeps "Link copied" on one line, the field gives way; with the text at
+   200% on a phone the button goes under the field. */
+.linkrow > :first-child { flex: 1 1 6rem; min-width: 0; }
+.linkrow > :last-child { flex: none; max-width: 100%; }
 
 /* ---------- 4.0 and 4.1 Theme detail ---------- */
 

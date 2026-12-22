@@ -171,6 +171,9 @@
   --size-target: 44px;   /* the target floor. Three named exceptions, all in conventions.md */
   --size-check:  24px;   /* the checkbox, at the AA floor by a named exception */
   --size-bar:    52px;   /* the app bar and the public bar */
+  --size-tabs:   calc(21px + 2.125rem);   /* 55px. The bottom tabs: the 20px glyph and the 1px edge do not grow
+                            with the text, the paddings and the label do. Read by the bar and by the toast that
+                            stands above it (2026-12-22, H13-23, the owner) */
 
   /* --- width. Stage 10 Step 2. Geometry, so these have NO theme pair: a width does not change
          with the theme. Source: design/kit/docs/responsive.md (census, audit, register).

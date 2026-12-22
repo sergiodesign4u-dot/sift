@@ -109,6 +109,7 @@ column is what Step 3 sorts by. "Dur." is the duration the job asks for, not a n
 | C7 | 6.2 | a thin theme placed high: the warning band appears | CONNECTION | Notice band | 2 | base | partial: the after exists, the before does not (A11-6) |
 | C8 | 3.6 | "Disconnect Intercom": the inline confirm opens from the button | CONNECTION | `.src-confirm`, one-off (B-08) | one-off | base | **STATE NEEDED**: the collapsed form (A11-7) |
 | C9 | 7.2 | "Delete account" asks to confirm | CONNECTION | Dialog or inline, undecided (S6-2) | 3 | base | **STATE NEEDED**: the confirm (A11-8) |
+| C10 | 8.4 | an action took effect: the toast rises from the bottom edge, and leaves the same way | CONNECTION | Toast | 2 | base | exists since 2026-12-22, the values of C1: `--dur-base`, `--ease-enter` in, `--ease-exit` out, `--move-md` |
 | S1 | 2.2 | skeleton cards while 3,750 items are clustered, far above 300 ms | STATUS | Skeleton card and bar | 2 + 1 | loop | exists |
 | S2 | 2.2 | the phase strip: done, current, upcoming | STATUS | Phase strip | 2 | base | exists (per-step states). **No motion** (Step 6, the owner's decision): each step is drawn as its own document and arrives with it (fork A); a live advance inside one document is a state that does not exist, A11-13 |
 | S3 | 4.2 | skeletons while 42 items and their citations open | STATUS | Skeleton card and bar | 2 + 1 | loop | exists |
@@ -123,7 +124,7 @@ column is what Step 3 sorts by. "Dur." is the duration the job asks for, not a n
 its done form already exists in the system (`kit/button.html:143`, Stage 09).
 
 Rejected, with the reason: the theme quote unclamp (no expand control, the whole row is a link); a
-dialog scrim (no underlay anywhere); a toast (none exists; the done forms are button labels); the
+dialog scrim (no underlay anywhere); a toast (none existed; built 2026-12-22 as C10); the
 FAQ on 0.0 (a static list); "Disable link" on 6.3 (no state or confirm drawn, an open question);
 remove and reorder in the composer (no job; dragging is A11-11); chip toggles and CSV mapping
 (an instant recompute; the chip's `on` is its own RESPONSE); the sort control (a plain label); the

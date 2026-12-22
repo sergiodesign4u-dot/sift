@@ -1,5 +1,6 @@
 /* design/system/components/bottom-tabs.css - level 3, organism (shell).
-   Reads: --text-secondary, --text-accent, --type-3xs, --space-3, --line-hairline, --bg-surface
+   Reads: --text-secondary, --text-accent, --type-3xs, --space-3, --line-hairline, --bg-surface,
+          --size-tabs
    Page:  design/kit/bottom-tabs.html
    Stands on: 27 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5,
           3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its
@@ -28,7 +29,7 @@
    No em dash anywhere in this file.
 */
 
-.bottomtabs { display: flex; position: sticky; bottom: 0; border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
+.bottomtabs { display: flex; min-height: var(--size-tabs); position: sticky; bottom: 0; border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
 .btab { display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; text-decoration: none; color: var(--text-secondary); font-size: var(--type-3xs); flex: 1; padding: var(--space-3) 0; }
 .btab .ico { width: 20px; height: 20px; color: var(--text-secondary); }
 .btab .ico svg { width: 20px; height: 20px; display: block; }

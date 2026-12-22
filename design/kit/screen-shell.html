@@ -175,7 +175,7 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">44 of the 44 pages, measured in a browser on 2026-12-22, after 8.3 was added: 35 screens linked below, plus the unmapped-column and ready states of 3.2, the mismatch and SSO states of 1.1, the expired state of 1.2, the loading and error states of 4.0 and the generating state of 6.3 and the settings of 8.3. 8.3 is 0.0 with the strip over it: the page behind is not counted a second time, only what the strip adds. <code class="kit-mono">.app</code> on 44, <code class="kit-mono">.appmain</code> on 29, <code class="kit-mono">.public-main</code> on 15. <code class="kit-mono">.appframe</code> holds no product screen; it stands on the frozen Stage 07 stands <code class="kit-mono">design/kit/kit.html</code> and <code class="kit-mono">design/kit/shell.html</code>, and on this page.</p>
+        <p class="kit-note">46 of the 46 pages, measured in a browser on 2026-12-22, after 8.4 was added: 36 screens linked below, plus the unmapped-column and ready states of 3.2, the mismatch and SSO states of 1.1, the expired state of 1.2, the loading and error states of 4.0 and the generating state of 6.3, the settings of 8.3 and the link-copied state of 8.4. 8.3 is 0.0 with the strip over it: the page behind is not counted a second time, only what the strip adds. 8.4 is 2.2 and 6.3 with the toast over them, counted the same way. <code class="kit-mono">.app</code> on 46, <code class="kit-mono">.appmain</code> on 31, <code class="kit-mono">.public-main</code> on 15. <code class="kit-mono">.appframe</code> holds no product screen; it stands on the frozen Stage 07 stands <code class="kit-mono">design/kit/kit.html</code> and <code class="kit-mono">design/kit/shell.html</code>, and on this page.</p>
         <div class="kit-where">
           <a href="../index.html">0.0 Home</a>
           <a href="../auth-signup.html">1.0 Sign up</a>
@@ -209,6 +209,7 @@
           <a href="../500.html">8.1 Server error</a>
           <a href="../maintenance.html">8.2 Maintenance</a>
           <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../toast.html">8.4 Toast</a>
           <a href="../privacy.html">9.0 Privacy Policy</a>
           <a href="../terms.html">9.1 Terms of Service</a>
           <a href="../security.html">9.2 Security and GDPR</a>
@@ -238,8 +239,8 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td>neighbour</td><td><code>.app</code> 44 pages &middot; <code>.appframe</code> 0 product screens, 2 stands</td><td><b>Same zones, different neighbour.</b> A screen that is the page takes <code>.app</code>; a screen shown as an exhibit takes <code>.appframe</code></td></tr>
-          <tr><td>header</td><td>app header 29 &middot; public bar 15, measured on the 44 pages</td><td>Signed in or not. A reader with no session has nothing to navigate to</td></tr>
+          <tr><td>neighbour</td><td><code>.app</code> 46 pages &middot; <code>.appframe</code> 0 product screens, 2 stands</td><td><b>Same zones, different neighbour.</b> A screen that is the page takes <code>.app</code>; a screen shown as an exhibit takes <code>.appframe</code></td></tr>
+          <tr><td>header</td><td>app header 31 &middot; public bar 15, measured on the 46 pages</td><td>Signed in or not. A reader with no session has nothing to navigate to</td></tr>
           <tr><td>selection</td><td>nothing checked &middot; a checkbox checked</td><td>The trigger reads ANY checked <code>.check</code> in the shell. It fires on 2.0 when a theme is ticked, and also on 3.2 and 7.2, which hold checked settings boxes but no selection bar and no head action, so nothing moves there [?]</td></tr>
           <tr><td>centring</td><td>a lone dialog: 6.3 and its generating state &middot; a lone state block: 8.0, 8.1, 8.2</td><td><code>:only-child</code>, never a class on the main</td></tr>
         </tbody></table></div>

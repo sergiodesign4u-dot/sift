@@ -99,7 +99,9 @@ window.DESIGN_NAV = [
     { key: '8.3', label: 'Cookie consent', file: 'cookie-consent.html', state: 'colour', states: [
       { key: 'base', label: 'banner, first visit', file: 'cookie-consent.html' },
       { key: 'manage', label: 'cookie settings', file: 'cookie-consent-manage.html' } ] },
-    { key: '8.4', label: 'Toast / notification', file: null, state: 'out', why: 'no grey page; after the handoff', states: [] },
+    { key: '8.4', label: 'Toast / notification', file: 'toast.html', state: 'colour', states: [
+      { key: 'base', label: 'source connected', file: 'toast.html' },
+      { key: 'copied', label: 'link copied', file: 'toast-link-copied.html' } ] },
   ]},
   { id: '9', title: 'Content / legal', screens: [
     { key: '9.0', label: 'Privacy policy', file: 'privacy.html', state: 'colour', states: [ { key: 'base', label: 'policy', file: 'privacy.html' } ] },

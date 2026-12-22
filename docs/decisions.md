@@ -2121,3 +2121,11 @@ with a close button. One at a time, the new one replaces the old. The surface, e
 dialog. On a phone it stands above the bottom tabs, whose height becomes a token. Rejected: an error toast
 (it would leave before the person has recovered) and a stack of toasts. On 6.3 the toast IS the status
 region of Stage 09 Step 5, so the copy is announced once. Still open: D-5.
+
+**The toast is kept (2026-12-22, the owner's "yes", H13-22, H13-23).** A new molecule, `toast`, in a dock
+of no height between the footer and the bottom tabs, so the page does not move. One new token,
+`--size-tabs`: the bar takes it as its least height and the toast stands above it by the same value. The
+third `@media` on the shell's one point, because the toast follows the tabs. Motion is C10, the values of
+C1. 8.4 has two pages, over 2.2 and over 6.3; the pages behind are not counted a second time. The link row
+of 6.3 keeps "Link copied" on one line and wraps at 200% text. Accepted: at 360 on 6.3 the toast touches a
+corner of "See what they see" for its 6 seconds. All 22 screens of the product are now in colour.
