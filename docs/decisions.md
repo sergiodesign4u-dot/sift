@@ -2057,3 +2057,21 @@ in IA first (`ia/docs/pages/sources.md`, States). It gives back the click from 3
 file" on 3.0, 3.4 and 3.5 leads to it, because the prototype has no script to turn the warning page
 into the ready one. Rejected: a link hidden on the warning page's disabled button; mapping "priority"
 to "Rating", which it is not.
+
+---
+
+## Stage 13, Step 8: the critique (2026-12-22)
+
+Codex, Claude and the `impeccable` audit; the log is `handoff/docs/onboarding-gaps.md` section 7, the
+picture is `handoff/handoff.html#unclear`. 12 rows: 6 fixed, 1 kept, 5 withdrawn on verification.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| Control labels stay quoted in `behaviour.md`, with `microcopy.md` right where they differ (K-6) | The reader sees which control is meant without opening a second file | keys only |
+| The gap log is folded and the comparison stands above it (K-7) | The page shows the picture, the md keeps the log | cutting the log |
+| A table takes keyboard focus only while it overflows (K-5) | On a desktop most tables fit, and each would be an empty tab stop | focus on every table |
+| The hub's missing main region goes to the backlog (H13-30) | Handoff does not edit `design/` | fixing it here |
+
+**`CLAUDE.md` (2026-12-22, the owner's "yes").** Added: the Handoff section. Shortened: the
+empty-folder rule (every stage has its folder now) and the wireframes rule (`wireframes/_wf.css` is no
+longer a living contract, the grey is history).

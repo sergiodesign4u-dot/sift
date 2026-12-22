@@ -83,7 +83,7 @@ def render(md, md_dir, details_level=None):
             cells = [[c.strip() for c in re.split(r'(?<!\\) \| ', r.strip()[1:-1])] for r in rows]
             head, data = cells[0], cells[2:]
             t = ['<div class="tbl-wrap"><table class="inv"><thead><tr>']
-            t += ['<th>' + inline(c, md_dir) + '</th>' for c in head]
+            t += ['<th scope="col">' + inline(c, md_dir) + '</th>' for c in head]
             t.append('</tr></thead><tbody>')
             for r in data:
                 t.append('<tr>' + ''.join('<td>' + inline(c, md_dir) + '</td>' for c in r) + '</tr>')
@@ -128,7 +128,7 @@ SECTIONS = {
     'moves': render(body('map.md', start='## 5. What moves', stop='## 6. Idle control'), DOCS),
     'a11y': render(body('a11y.md'), DOCS),
     'oneshot': render(body('one-shot.md'), DOCS),
-    'gaps': render(body('onboarding-gaps.md'), DOCS),
+    'gaps': render(body('onboarding-gaps.md'), DOCS, details_level=2),
 }
 
 page = open(PAGE, encoding='utf-8').read()

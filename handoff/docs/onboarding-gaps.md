@@ -132,7 +132,7 @@ right but resting on something unwritten or incomplete (U-4, U-7, U-16).
 | U-7 | Add a screen in six steps (node, microcopy rows, page on the nearest screen, DESIGN_NAV, `gate.sh`, browser at 360) | Right in outline; it misses what the contract of Stage 12 also binds: the title and robots row, the panel's `data-node` and `data-state`, `accept.js` and `textcheck.js`, the coverage map, the placer's `container-type` | Step 1 reader | **exists, not where looked** (as N-1) | 7 (`one-shot.md`, block "file and registration") | `one-shot.md`: the head, the panel attributes, the registry, the instruments, the placer |
 | U-20 | After a feature: a record in `docs/decisions.md`, a status row in `README.md` and a `done` flag in `/_nav.js` | **Understood wrongly.** The status table and `done` are per stage; a feature after the handoff registers in `design/_nav.js` (the panel and the coverage map), its states in the IA node, its decision in `docs/decisions.md` | Step 1 reader | **understood wrongly** | 7 (`one-shot.md`), 5 (README says what its table is) | Step 5: README status intro: a feature after the handoff gets no row, it registers in `design/_nav.js` (Step 7 writes the full procedure) |
 | U-21 | Files in English, no em dash; "the chat is Russian (global rules)" | **Understood wrongly, from outside the repository.** `CLAUDE.md:42` says the chat is Ukrainian; the owner's global instructions, outside the repository, say Russian, and this session's chat has been Russian. Two editions of one rule | Step 1 reader | **deliberate, not written**: which language the chat is in is the owner's call, and the repository says the other one | the owner, then `CLAUDE.md` | the owner, 2026-12-15: Russian, by the global rule; `CLAUDE.md` (Step 1) |
-| U-29 | Do not run Codex without the owner's explicit request | **Understood wrongly.** `CLAUDE.md:35-39`: every critique runs on Claude and Codex, Codex unavailable is a stop; "stated explicitly in the step" means the step names the instrument, not that the owner asks for it | Step 1 reader | **understood wrongly**: the wording of the rule reads two ways | 6 (`CLAUDE.md`, the Handoff section pass) | |
+| U-29 | Do not run Codex without the owner's explicit request | **Understood wrongly.** `CLAUDE.md:35-39`: every critique runs on Claude and Codex, Codex unavailable is a stop; "stated explicitly in the step" means the step names the instrument, not that the owner asks for it | Step 1 reader | **understood wrongly**: the wording of the rule reads two ways | 6 (`CLAUDE.md`, the Handoff section pass) | Step 8: `CLAUDE.md`, "How we work": every critique runs on both instruments and needs no separate request (the owner, 2026-12-22) |
 | U-16 | A new composition becomes a pattern after three grey screens | Right by the documents, impossible since the grey is frozen (as N-8) | Step 1 reader | **truly absent** (as N-8) | the owner, then 7 | as N-8 |
 
 ## 3. Orders to the steps of this stage
@@ -255,3 +255,24 @@ button, which is exempt. **14 gaps, against a gate of fewer than 16: passed.**
 **Closed 2026-12-22, on the owner's yes:** 9 in the documents, 3 by the owner's decision D-11, 2 in the
 backlog. The page is kept, and redrawn for the case the owner chose. The new wording of this round is
 not tested by a fourth run.
+
+## 7. The Step 8 critique (2026-12-22)
+
+Three sets, taken apart and merged after: Codex (read-only, the sources), Claude (scripts and a
+browser at 360, 768 and 1280), and the `impeccable` audit of `handoff/handoff.html` (15 of 20). The
+two reader sets are sections 2 and 4 to 6. Severity: none high.
+
+| # | Class | What was found | Who found | Severity | Status |
+|---|---|---|---|---|---|
+| K-1 | gap without closing | U-29 had no "closed by": the Codex rule in `CLAUDE.md` read two ways | several (Codex, Step 1 reader) | medium | fixed: the rule reworded |
+| K-2 | accessibility | `handoff/handoff.html` had no main region; `design/overview.html` has none either | Claude | medium | fixed on the handoff page; the hub is backlog H13-30 |
+| K-3 | spec against code | The 3.2 validation rows in `behaviour.md` did not know the split of D-11 | Claude | medium | fixed |
+| K-4 | accessibility | 207 table heads with no `scope` | Claude | low | fixed in `scripts/handoff/page.py` |
+| K-5 | accessibility | A table that scrolls sideways could not be reached by keyboard in every browser | Claude | low | fixed: it takes focus and a name while it overflows |
+| K-6 | copy instead of link | `behaviour.md` quotes control labels beside their keys | Codex | low | kept, and written as a rule in "How to read this file" |
+| K-7 | form | The page was 55,000px tall at 1280 and 78,000px at 360 | several (impeccable, Claude) | low | fixed: this log is folded, the comparison stands above it |
+| K-8 | spec against code | "Button" in the spec, a link in the markup | Codex | medium | withdrawn on verification: "button" is the component, and a move to another page is a link; the reading rule now says so |
+| K-9 | copy instead of link | `one-shot.md` repeats rule syntax | Codex | low | withdrawn on verification: the prompt is pasted whole and has to carry its bans |
+| K-10 | form | The U-29 row is a broken table row | Codex | medium | withdrawn on verification: seven cells, the last one empty; the same finding as K-1 |
+| K-11 | form | 877 em dashes on the page | impeccable | low | withdrawn on verification: the character is not in the file |
+| K-12 | form | Tables flush against their border | impeccable | low | withdrawn on verification: the inset is in the cells |

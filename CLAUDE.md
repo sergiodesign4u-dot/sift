@@ -32,8 +32,8 @@ file is wrong.
   through the documents: the line is written on the component page first, then a new agent applies
   it reading only that page, and its question is a defect of the page. A hand edit does not survive
   the next clone.
-- **Critique runs on two instruments,** Claude and Codex (plugin `codex`, read-only, stated explicitly
-  in the step). Sets are collected independently and deduped afterwards. The critique log carries a
+- **Every critique runs on two instruments,** Claude and Codex (plugin `codex`, read-only); it needs no
+  separate request from the owner. Sets are collected independently and deduped afterwards. The critique log carries a
   "who found it" column. Codex owns source-level classes; "breaks at 360" and pixel comparisons stay
   with Claude and a browser. Codex unavailable is a stop and a question, not a quiet single pass. Run
   it with stdin closed (`codex exec ... < /dev/null`): open, it waits for input and looks busy.
@@ -65,8 +65,7 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   collect several stages: `research/` (01, 02, 02+) and `design/` (06 and everything after).
 - **`index.html` is the product home page; `overview.html` is the hub.** In the repo root `index.html`
   is the project entry page. There is no third meaning of either word.
-- **No empty folders ahead of their stage,** and no `.gitkeep`. A stage creates its folder together
-  with its first file. The route through the project is shown by the registry, not the file system.
+- **No empty folders and no `.gitkeep`.** A folder appears together with its first file.
 - **The roadmap sidebar is rendered from `/_nav.js`, styled by `/_nav.css`.** A page carries an empty
   `<aside id="sidebar">`, declares `window.NAV_BASE`, optionally `NAV_SECTIONS`, and for pages outside
   the registry `NAV_ACTIVE` plus `NAV_ACTIVE_LABEL`. A page never describes a `nav-*` class itself.
@@ -140,11 +139,9 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   tokens, travels only by `transform` and `opacity`, and obeys less motion through the token
   override in `tokens.css`. No `transition`, `animation`, `@keyframes` or motion by script in a
   screen file; a new duration, curve or distance is the owner's decision.
-- **Wireframes stay grey and are never colored in place.** `wireframes/_wf.css` is the structural
-  contract. Since Stage 12 every product page is in colour in `design/` and the grey is history: a
-  new screen or state is written in IA first, then built in colour under the contract of
-  `design/kit/docs/rollout.md` section 4, never drawn grey. Something that appears first on a
-  screen is an IA defect: fix it upstream in IA, then render.
+- **Wireframes are history and stay grey.** A new screen or state is written in IA first, then built
+  in colour under the contract of `design/kit/docs/rollout.md` section 4, never drawn grey. Something
+  that appears first on a screen is an IA defect: fix it upstream in IA, then render.
 - **States are first class and there are more than four.** Floor: empty, error, loading, success. The
   real set is the States section of the node spec, and each state is its own page. No dead ends.
 - **Text ownership after stage 05.** SEO copy (title, description, H1, the block C body) belongs to the
@@ -192,3 +189,11 @@ owner says "keep" («залишаємо»):
   a component.
 A new usage rule is a row in "Usage rules" with its source plus a "Limits" line on each page it
 names. Addresses and details: `design/kit/docs/architecture.md`, "Contributing to the system".
+
+## Handoff
+
+- `handoff/handoff.html` is the one page given out; its sections are rendered from `handoff/docs/`.
+- A new screen or state starts from `handoff/docs/one-shot.md`, pasted whole.
+- After a change of the product: the row in `behaviour.md`, then `node scripts/handoff/map.js` and
+  `python3 scripts/handoff/page.py`.
+- A gap found by a reader is closed by a line in the documents and logged in `onboarding-gaps.md`.

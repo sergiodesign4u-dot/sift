@@ -22,6 +22,10 @@ Its visible place: `handoff/handoff.html`, section "Behaviour" (Step 5).*
   between two files. Where the product would decide at run time (a request returns, a timer ends),
   the spec names the decision and the file of each outcome; the prototype shows each outcome as a
   page and links them the way the person would travel.
+- **A control is named by its label in quotes, beside its key.** The quote says which control is meant;
+  the wording belongs to `microcopy.md`, and where the two differ, `microcopy.md` is right.
+- **"Button" is the component, not the element.** A control that leads to another page is a link in
+  the markup (`a.btn`), and that is correct; one that acts in place is a `button`.
 - **A state that needs data is not drawn.** What exists only because the product remembers
   something (a stored cookie choice shown again on 8.3, a form reopened with the person's own
   values) has no file: the node describes it, the build makes it, and a page that drew it would
@@ -83,9 +87,9 @@ branches, CSV and Intercom, meet at the same loading and the same success.
 
 | Form | Rule | Source |
 |---|---|---|
-| CSV mapping (3.2) | every column set to import needs a Sift field; a column without one raises the warning and is counted in the action bar | screen `connect-csv.html` |
+| CSV mapping (3.2) | every column set to import needs a Sift field. An optional column without one raises the warning and is counted in the action bar; no column set as "Feedback text" raises the error in its place, and the action bar names that field | screens `connect-csv.html`, `connect-csv-unmapped-error.html`; the owner, 2026-12-22 (D-11) |
 | CSV mapping (3.2) | every column control has a label (the select and the switch, each named after the column) | node `sources.md` SEO and accessibility; screen `connect-csv.html` (`mc §3 CSV (3.2) · Field labels`) |
-| CSV mapping (3.2) | "Import N items" is unavailable while the action bar counts a column that still needs a field; it becomes available at 0. Drawn as a disabled button | the owner, 2026-12-15 (decided D-1 below) |
+| CSV mapping (3.2) | "Import N items" is unavailable while a column set to import has no field, or while no column is set as "Feedback text"; it becomes available when neither is true. Drawn as a disabled button | the owner, 2026-12-15 and 2026-12-22 (D-1, D-11 below) |
 | CSV mapping (3.2) | an import is valid with "Feedback text" mapped; every other field is optional | the owner, 2026-12-15 (D-2) |
 | CSV file (3.2) | the accepted file type, size, row limit and encoding, and a file over the plan's monthly limit | `[?]` open for the build (D-3) |
 | Intercom (3.3) | access is confirmed by Intercom, not by a form in Sift | screen `connect-intercom.html`; flow (Auth) |
