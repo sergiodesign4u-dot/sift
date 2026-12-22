@@ -75,7 +75,7 @@ flowchart TD
     Pick -->|CSV| Upload["Connect: upload CSV (A2)"]
     Upload --> Map{"Columns map cleanly?"}
     Map -->|no| MapErr["Error: unmapped columns, fix mapping"]
-    MapErr --> Upload
+    MapErr --> Map
     Map -->|yes| Ingesting["Loading: normalize, PII scrub, cluster"]
     Pick -->|Intercom| OAuth["Connect: authorize Intercom (A2)"]
     OAuth --> Auth{"Authorized?"}

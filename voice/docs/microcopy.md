@@ -326,12 +326,15 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | CSV (3.2) | Field labels | Sift field for customer_message / Sift field for created_at / Sift field for channel / Sift field for email / Sift field for priority | aria-label of the field select `[UGC]` (the column name) |
 | CSV (3.2) | Field labels | Import customer_message / Import created_at / Import channel / Import email / Import priority | aria-label of the import checkbox `[UGC]` (the column name) |
 | CSV (3.2) | Notice | "priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off. | notice `[UGC]` (the column name) |
+| CSV (3.2) | Notice (unmapped-column error) | No column is set as "Feedback text", so there is nothing to import. Choose it for the column that holds your customers' words. | notice (new, 2026-12-22); screen: `connect-csv-unmapped-error.html`, in place of the row above |
 | CSV (3.2) | Section | What will be imported | h2 |
 | CSV (3.2) | Review | Feedback items / 840 | table-label / value `[UGC]` `[DIV-1]` |
 | CSV (3.2) | Review | Columns imported / 4 of 5 | table-label / value `[UGC]` |
 | CSV (3.2) | Review | "email" is off, so no contact data is read / skipped | table-label / value `[UGC]` (the column name) |
 | CSV (3.2) | Review | Names and addresses found in the text are removed before storage / scrubbed | table-label / value `[DIV-6]` |
 | CSV (3.2) | Action bar | 1 column still needs a field / Back to sources / Import 840 items | helper / ghost-button / button `[UGC]` (the count) `[DIV-1]` |
+| CSV (3.2) | Review (unmapped-column error) | Feedback items / 0; Columns imported / 3 of 5 | table-label / value `[UGC]` (the counts) (new, 2026-12-22). "Columns imported" counts the columns with Import on |
+| CSV (3.2) | Action bar (unmapped-column error) | Feedback text needs a column / Back to sources / Import 0 items | helper / ghost-button / button `[UGC]` (the count) (new, 2026-12-22) |
 | Intercom (3.3), Manage (3.6) | Breadcrumb | Sources › Intercom | breadcrumb |
 | Intercom (3.3), Manage (3.6) | Breadcrumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
 | Intercom (3.3) | Head | Connect Intercom | h1 |

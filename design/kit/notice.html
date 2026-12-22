@@ -107,6 +107,7 @@
               <li><b>R4.</b> At most one <code>.notice</code> on a screen.</li>
               <li><b>R5.</b> A <code>.notice--warn</code> or <code>.notice--error</code> never sits on a raised surface such as <code>.dialog</code>: its ink falls under 4.5 there.</li>
               <li><b>R12-4.</b> A <code>.notice--error</code> carries <code>role="alert"</code>: a screen reader says the failure when the page shows it. The warning and information tones carry no role and are read in place; an alert on every notice would make each of them an interruption. <b>One exception, Stage 12 Step 7 (D6):</b> a warning that appears in answer to the reader's own action on the screen (3.2, "priority" set to import with no Sift field, after a mapping change) carries <code>role="status"</code>, polite, so the answer is heard where it is seen. A warning that stands from the first paint keeps no role.</li>
+              <li><b>Warning or error on 3.2 (the owner, 2026-12-22).</b> A column the import can do without is a warning: it can be mapped or left out. No column set as "Feedback text" is an error: there is nothing to import and it cannot be left out. Both hold the import back, so blocking alone does not choose the tone.</li>
               <li><b>B-04, B-19.</b> <code>.notice--error</code> stands on 3.3 ("Authorization failed") and inside the auth card as the form-level message of the 1.1 and 1.2 error states. The auth card is <code>--bg-surface</code>, not raised, so R5 holds; the contrast of the danger band on <code>--bg-surface</code> is measured at the rollout's first gate.</li>
             </ul>
           </div>
@@ -135,7 +136,7 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">9 of the 40 pages, measured in a browser at Stage 12 Step 5: 7 screens linked below, plus the SSO state of 1.1 and the expired state of 1.2. 9 notices: 4 <code class="kit-mono">.notice--warn</code> and 3 <code class="kit-mono">.notice--error</code>.</p>
+        <p class="kit-note">10 of the 41 pages, measured in a browser on 2026-12-22, after the unmapped-column state of 3.2 was added: 7 screens linked below, plus the unmapped-column state of 3.2, the SSO state of 1.1 and the expired state of 1.2. 10 notices: 4 <code class="kit-mono">.notice--warn</code> and 4 <code class="kit-mono">.notice--error</code>.</p>
         <div class="kit-where">
           <a href="../connect-csv.html">3.2 Import a CSV</a>
           <a href="../connect-intercom.html">3.3 Connect Intercom</a>

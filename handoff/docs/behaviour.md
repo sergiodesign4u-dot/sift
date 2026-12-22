@@ -41,7 +41,7 @@ branches, CSV and Intercom, meet at the same loading and the same success.
 |---|---|---|
 | 1.1 | First run: 2.1 Synthesis empty (`synthesis-empty.html`), the one action "Connect a source" (button, primary; `mc §2 Empty (2.1) · State`) leads to 3.4 | screen `synthesis-empty.html`; flow (Start, Sources) |
 | 1.2 | 3.4 Sources, none connected (`sources-empty.html`): the CSV card carries the one primary action "Import a file" and leads to 3.2; the Intercom card's "Connect" is a ghost button and leads to 3.3 | screen `sources-empty.html`; node `sources.md` States, 3.4 (the primary on the CSV card) |
-| 1.3a | CSV branch: 3.2 (`connect-csv.html`), upload, map columns, review; "Import N items" (button, primary; `mc §3 CSV (3.2) · Action bar`) leads to 2.2 | screen `connect-csv.html`; flow (Upload, Map, Ingesting) |
+| 1.3a | CSV branch: 3.2 (`connect-csv.html`), upload, map columns, review; "Import N items" (button, primary; `mc §3 CSV (3.2) · Action bar`) leads to 2.2. Both drawn moments hold the button back, so the prototype has no link here: backlog H13-29 | screen `connect-csv.html`; flow (Upload, Map, Ingesting) |
 | 1.3b | Intercom branch: 3.3 (`connect-intercom.html`), authorize in Intercom's own window; on success the flow goes to 2.2 | flow (OAuth, Auth, Ingesting); node `sources.md` 3.3 |
 | 1.4 | 2.2 Synthesizing (`synthesis-loading.html`): ingest, scrub and cluster, rank | screen `synthesis-loading.html`; flow (Ingesting) |
 | 1.5 | Usable feedback found: 2.0 Synthesis, populated (`synthesis.html`). The job is closed | flow (Enough yes, Synth); screen `synthesis.html` |
@@ -58,7 +58,7 @@ branches, CSV and Intercom, meet at the same loading and the same success.
 | 3.2 | mapping | one row per column of the file: its sample, a Sift field (component `input`, dense select), an Import switch (component `checkbox`). A contact column maps to "Contact (scrubbed)" | screen `connect-csv.html`; node `sources.md` 3.2 |
 | 3.2 | a column set to import with no field | a warning (component `notice`, warn; announced, `role="status"`) names the column and the two ways out (`mc §3 CSV (3.2) · Notice`); the action bar counts what still needs a field (`mc §3 CSV (3.2) · Action bar`) | screen `connect-csv.html` |
 | 3.2 | review | what will be imported: items, columns, which columns are off and what that means for contact data, what is scrubbed (`mc §3 CSV (3.2) · Review`) | screen `connect-csv.html` |
-| 3.2 | unmapped-column error | a recoverable error that loops back to the mapping | node `sources.md` 3.2; flow (MapErr, Upload). **No page in colour or grey:** backlog R12-26 |
+| 3.2 | unmapped-column error | no column with Import on is set as "Feedback text" (D-2, D-11): an error (component `notice`, error; announced, `role="alert"`) takes the place of the warning and says what to choose (`mc §3 CSV (3.2) · Notice (unmapped-column error)`); the select it speaks of is invalid and tied to it (`aria-invalid`, `aria-describedby`); the item count is 0 and "Import N items" is unavailable. It goes when a column gets the field: the way back is the mapping, not the upload | screen `connect-csv-unmapped-error.html`; node `sources.md` States; flow (MapErr, Map) |
 | 3.3 | authorize | what Sift will be allowed to do, as a list (`mc §3 Intercom (3.3) · Scopes`), before Intercom's window opens | screen `connect-intercom.html` |
 | 3.3 | auth failed | an error (component `notice`, error; announced, `role="alert"`) says nothing was connected and what to check (`mc §3 Intercom (3.3) · Notice`); "Try again" (button, primary) and "Back to sources" | screen `connect-intercom.html` (the page draws this state); flow (AuthErr, OAuth) |
 | 3.3 | sync loading | the first sync after authorization | node `sources.md` 3.3. **No page:** the prototype goes from 3.3 to 2.2; backlog R12-26 |
@@ -84,7 +84,7 @@ branches, CSV and Intercom, meet at the same loading and the same success.
 |---|---|---|
 | CSV mapping (3.2) | every column set to import needs a Sift field; a column without one raises the warning and is counted in the action bar | screen `connect-csv.html` |
 | CSV mapping (3.2) | every column control has a label (the select and the switch, each named after the column) | node `sources.md` SEO and accessibility; screen `connect-csv.html` (`mc §3 CSV (3.2) · Field labels`) |
-| CSV mapping (3.2) | "Import N items" is unavailable while the action bar counts a column that still needs a field; it becomes available at 0. The colour page draws the button enabled beside the count: backlog H13-4 | the owner, 2026-12-15 (decided D-1 below) |
+| CSV mapping (3.2) | "Import N items" is unavailable while the action bar counts a column that still needs a field; it becomes available at 0. Drawn as a disabled button | the owner, 2026-12-15 (decided D-1 below) |
 | CSV mapping (3.2) | an import is valid with "Feedback text" mapped; every other field is optional | the owner, 2026-12-15 (D-2) |
 | CSV file (3.2) | the accepted file type, size, row limit and encoding, and a file over the plan's monthly limit | `[?]` open for the build (D-3) |
 | Intercom (3.3) | access is confirmed by Intercom, not by a form in Sift | screen `connect-intercom.html`; flow (Auth) |
@@ -206,7 +206,7 @@ their screen files; Step 2 covers the flows, as the pack asks.
 
 | # | Question | Decision | Where it shows |
 |---|---|---|---|
-| D-1 | Is "Import N items" blocked while a column set to import has no field? | Yes: unavailable while the count is above 0 | Flow 1, Validation; the colour 3.2 draws it enabled: backlog H13-4 |
+| D-1 | Is "Import N items" blocked while a column set to import has no field? | Yes: unavailable while the count is above 0 | Flow 1, Validation; drawn since 2026-12-22 |
 | D-2 | Which fields are required for an import? | "Feedback text" only | Flow 1, Validation |
 | D-3 | Accepted files; a file over the plan's monthly limit | `[?]`, open for the build | Flow 1, Validation |
 | D-4 | When does "nothing usable found" fire? | 0 items left after scrubbing | Flow 1, States |
@@ -216,8 +216,9 @@ their screen files; Step 2 covers the flows, as the pack asks.
 | D-8 | 4.0 under the 30-day window | 4.0 inherits the window it was opened from and names it in its scope line; "first seen" stays a fact about the theme | Flow 2; the colour 4.0 does not name it yet: backlog H13-5 |
 | D-9 | What "Set priority" on the selection bar of 2.0 does, and where a priority is kept | The priority is kept in one place, the order of the themes in the brief (6.1); "Set priority" leaves the selection bar, so the bar carries one action, "Build brief" | Flow 0; the colour 2.0 still draws the button: backlog H13-6 |
 | D-10 | What the fields keep after a sign-in error (1.1) | The email stays in its field, the password is cleared | 1.x, outside the five flows; the colour 1.1 error and SSO error draw the email as a placeholder only, an empty field: backlog H13-7 |
+| D-11 | When is a missing field on 3.2 a warning, and when an error? (the owner, 2026-12-22) | A warning when the column is optional: map it or turn its Import off. An error when no column is set as "Feedback text". "Import N items" is unavailable in both | Flow 1, Validation |
 
 ## Not decided
 
-None. Every row with no source was answered by the owner on 2026-12-15 (D-1 to D-10 above); the
+None. Every row with no source was answered by the owner on 2026-12-15 (D-1 to D-10 above; D-11 on 2026-12-22); the
 three answered `[?]` (D-3, D-5, D-7) are open for the build, not for this package.

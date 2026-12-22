@@ -2028,3 +2028,26 @@ row and printed a stray bar instead; fixed there.
 | 2 | A builder may draft a missing component in its five places, uncommitted; it is in the system only after the owner's "keep" | The prompt and `CLAUDE.md` disagreed (F-5). A draft shows the owner something to judge without letting an agent's taste into the system | a builder who adds on their own; a builder who stops with nothing to show |
 | 3 | 13 gaps closed in the documents, F-6, F-7 and F-14 as backlog H13-22 to H13-24 | F-12 and F-15 were in the backlog already | - |
 | 4 | Run 3, short, on the unmapped-column error of 3.2 (R12-26), gate: fewer than 16. Passed, the stage goes to Step 8 | A state the product needs, on a screen that exists | accepting run 2 as "16 without the repeats" |
+
+---
+
+## Feature: the unmapped-column error of 3.2 (2026-12-22)
+
+`design/connect-csv-unmapped-error.html`, a new state of 3.2, built after the handoff from the
+prompt in `handoff/docs/one-shot.md`. It draws one of the states in backlog R12-26. Nothing was added
+to `design/system/`. Accepted by the owner 2026-12-22, with the split below.
+
+The agent drew "priority" with no field, the same moment the base page already shows as a warning. The
+owner took the recommendation to part them:
+
+| # | Decision | Why | Rejected |
+|---|---|---|---|
+| 1 | An optional column with no field is a warning; no column set as "Feedback text" is the error (D-11) | The first can be left out, the second cannot: with no feedback there is nothing to import (D-2) | one problem in two tones, as built; dropping the page |
+| 2 | Import is unavailable in both, a disabled button, and the base page follows (D-1, H13-4 closed) | The page showed a moment the rule forbids | leaving the link for the walk's sake. The cost: 3.2 no longer clicks through to 2.2 until a ready state is drawn (H13-29) |
+| 3 | The error loops back to the mapping, not to the upload | The file is fine; the choice is wrong | the arrow of `flows.md`, corrected |
+| 4 | "Columns imported" counts the columns with Import on | It is the switch the person set | - |
+
+- **The select is `aria-invalid` and tied to the notice,** as on `auth-error.html`. A visible mark on
+  the row is a look the system does not have (H13-26).
+- **Exam run 3 passed:** 14 gaps against fewer than 16 (`handoff/docs/onboarding-gaps.md`, section 6).
+  Step 7 is closed; next is Step 8.

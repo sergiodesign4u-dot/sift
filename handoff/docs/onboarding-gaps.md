@@ -226,3 +226,32 @@ and run 1 did not.
 **Closed 2026-12-22, on the owner's yes:** the probe is deleted, 13 gaps are closed in the documents,
 3 are new backlog rows, 2 were there already. Run 3 tests the new wording on a state the product
 needs anyway: the unmapped-column error of 3.2 (R12-26). Its gate: fewer than 16.
+
+## 6. The Step 7 exam, run 3 (a clean-context subagent, the unmapped-column error of 3.2, 2026-12-22)
+
+The same terms; also forbidden: sections 4 and 5 above and the rows H13-15 to H13-24. Its calls were
+scanned: no forbidden file was opened; it reported seeing the tail of one backlog row (H13-24), which
+has no bearing on the task. One page, no new component. Re-run by Claude: the gate, `textcheck.js` and
+`cover.js` clean; `a11y.js` three failures older than the run (H13-8, H13-9, H13-12) and the disabled
+button, which is exempt. **14 gaps, against a gate of fewer than 16: passed.**
+
+| # | Where the reader stumbled or guessed | Class | Closed by |
+|---|---|---|---|
+| G-1 | The same column is a warning on the base page and an error in the flow and the mockup | owner | D-11: an optional column warns, a missing "Feedback text" is the error; `sources.md`, `ia/sources.html`, `behaviour.md` |
+| G-2 | The tone: `notice.html` gives a recoverable failure the warning and a blocking one the error, and this is both | docs | `design/kit/notice.html`, "Limits" |
+| G-3 | Which column is the unmapped one: the mockup says Channel, the data says priority | owner | D-11 |
+| G-4 | Where the error loops back to: `flows.md` said the upload, `sitemap.md` the mapping | docs | `ia/docs/flows.md` and `ia/flows.html`: the mapping |
+| G-5 | The bar shows its action only as an available link | docs | `design/kit/actionbar.html`; `one-shot.md`, "Markup" |
+| G-6 | How a message outside the field is tied to its select | docs | `one-shot.md`, "Markup"; a visible mark on the row is backlog H13-26 |
+| G-7 | "Columns imported 4 of 5" counts a column with no field | owner | it counts the columns with Import on; `microcopy.md` section 3 |
+| G-8 | File name, key, label and title of a new state; the neighbours disagree on titles (R12-21) | docs | `one-shot.md`, "The file and its registration" |
+| G-9 | `why.html` says it shows the whole backlog and lacks the H13 rows | product | backlog H13-28 |
+| G-10 | The record list leaves out the `behaviour.md` row and the backlog row a page changes | docs | `one-shot.md`, "The record" |
+| G-11 | `a11y.md` lists the roles and counts 40 pages | docs | the roles updated; dated counts stay, `one-shot.md`, "The record" |
+| G-12 | Untouched kit pages say "of the 40 pages" | docs | the same line: a dated count stays |
+| G-13 | The tools count a disabled button as a contrast failure | docs | `one-shot.md`, "Check your own work" |
+| G-14 | "Grey original" opens the grey of the base state | product | backlog H13-21, extended |
+
+**Closed 2026-12-22, on the owner's yes:** 9 in the documents, 3 by the owner's decision D-11, 2 in the
+backlog. The page is kept, and redrawn for the case the owner chose. The new wording of this round is
+not tested by a fourth run.

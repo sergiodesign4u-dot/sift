@@ -190,7 +190,7 @@
     <li><b>Populated list</b> (default): the Connected group with its rows, then Available to connect.</li>
     <li><b><code>3.4</code> empty:</b> the same screen with Connected at 0. The explanation sits in the flow of the list rather than taking the canvas, and the one primary action is on the CSV card, because CSV is the path that does not wait on anyone else (D3, and the As-Is barrier that a PM cannot get an admin to authorize an integration before they know the product works).</li>
     <li><b><code>3.5</code> sync error:</b> the same screen with the failed source carrying its own status, its own explanation and the retry. One source failing is not the screen failing, and blanking the list would overstate the failure and hide the half that still works. The scope line carries the consequence: the corpus has not moved since the last successful sync, so today's ranking is counted from two-day-old data.</li>
-    <li>Plus the recoverable errors inside the flows (unmapped columns in <code>3.2</code>, auth failed in <code>3.3</code>). Recoveries loop back into the connect step; the only true dead-end lives in Flow 1, not on a screen.</li>
+    <li>Plus the recoverable errors inside the flows (in <code>3.2</code>, no column set as "Feedback text", the one required field, fixed on the mapping itself; in <code>3.3</code>, auth failed). Recoveries loop back into the connect step; the only true dead-end lives in Flow 1, not on a screen.</li>
   </ul>
 </section>
 
@@ -249,10 +249,10 @@
     <div class="wsite">
       <div class="state-cap">3.2 CSV column mapping (+ unmapped error)</div>
       <div class="wstep-head">Map your columns to Sift fields</div>
-      <div class="wmaprow"><span class="wmap-col">"Body"</span><span class="wmap-arrow">-&gt;</span><span class="wmap-field">Feedback text</span></div>
+      <div class="wmaprow"><span class="wmap-col">"Body"</span><span class="wmap-arrow">-&gt;</span><span class="wmap-field unset">Not mapped</span></div>
       <div class="wmaprow"><span class="wmap-col">"Created"</span><span class="wmap-arrow">-&gt;</span><span class="wmap-field">Date received</span></div>
-      <div class="wmaprow"><span class="wmap-col">"Channel"</span><span class="wmap-arrow">-&gt;</span><span class="wmap-field unset">Not mapped</span></div>
-      <div class="wwarn"><b>Unmapped:</b> the required field Feedback text is set, but "Channel" is not mapped. Map it or skip it to continue.</div>
+      <div class="wmaprow"><span class="wmap-col">"Channel"</span><span class="wmap-arrow">-&gt;</span><span class="wmap-field">Source channel</span></div>
+      <div class="wwarn"><b>Unmapped:</b> no column is set as Feedback text, the one required field. Choose it to continue.</div>
       <div style="padding:0 16px 14px;display:flex;justify-content:flex-end;gap:8px"><span class="wbtn-ghost">Back</span><span class="wbtn">Import</span></div>
     </div>
   </div>

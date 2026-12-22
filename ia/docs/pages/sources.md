@@ -53,7 +53,7 @@ is not a separate design and the next action is never one navigation away.
   list would overstate the failure and hide the half that still works. The scope line carries the
   consequence a PM actually needs: the corpus has not moved since the last successful sync, so
   today's ranking is counted from two-day-old data.
-- Plus the recoverable errors inside the flows (unmapped columns in 3.2, auth failed in 3.3) and the loading state during normalize and cluster. Recoveries loop back into the connect step; the only true dead-end (no usable feedback anywhere) lives in Flow 1, not on a screen.
+- Plus the recoverable errors inside the flows (in 3.2, no column set as "Feedback text", the one required field, fixed on the mapping itself; in 3.3, auth failed) and the loading state during normalize and cluster. Recoveries loop back into the connect step; the only true dead-end (no usable feedback anywhere) lives in Flow 1, not on a screen.
 
 ## Primary CTA
 

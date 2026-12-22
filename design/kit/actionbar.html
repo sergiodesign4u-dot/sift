@@ -39,7 +39,7 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <div class="actionbar"><span class="actionbar-note">1 column still needs a field</span><a class="btn--ghost" href="#">Back to sources</a><a class="btn" href="#">Import 840 items</a></div>
+        <div class="actionbar"><span class="actionbar-note">1 column still needs a field</span><a class="btn--ghost" href="#">Back to sources</a><button class="btn" type="button" disabled>Import 840 items</button></div>
         <p class="kit-hero-note">Live. The note takes the left, the actions follow</p>
       </div>
       <p class="kit-note">Text from 3.2 Import a CSV, the one screen in colour that carries the note.</p>
@@ -52,7 +52,7 @@
             <thead><tr><th>Content form</th><th>Bar</th></tr></thead>
             <tbody>
               <tr><th>Actions only<code>.actionbar</code></th><td><div class="actionbar"><button class="btn" type="button">Save data settings</button></div></td></tr>
-              <tr><th>With a note<code>.actionbar-note</code></th><td><div class="actionbar"><span class="actionbar-note">1 column still needs a field</span><a class="btn--ghost" href="#">Back to sources</a><a class="btn" href="#">Import 840 items</a></div></td></tr>
+              <tr><th>With a note<code>.actionbar-note</code></th><td><div class="actionbar"><span class="actionbar-note">1 column still needs a field</span><a class="btn--ghost" href="#">Back to sources</a><button class="btn" type="button" disabled>Import 840 items</button></div></td></tr>
             </tbody>
           </table>
         </div>
@@ -96,7 +96,7 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <div class="actionbar"><span class="actionbar-note">1 column still needs a field</span><a class="btn--ghost" href="#">Back to sources</a><a class="btn" href="#">Import 840 items</a></div>
+              <div class="actionbar"><span class="actionbar-note">1 column still needs a field</span><a class="btn--ghost" href="#">Back to sources</a><button class="btn" type="button" disabled>Import 840 items</button></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">One filled action, the rest ghost</div>
               <div class="kit-dd-d">The next move is the one filled button, and the note says why it may wait.</div></div>
@@ -113,7 +113,7 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">8 of the 40 pages, measured in a browser at Stage 12 Step 5: 8 screens linked below. 8 <code class="kit-mono">.actionbar</code>, 1 with a note (<code class="kit-mono">.actionbar-note</code>). 6.1, which the inventory lists, wears none.</p>
+        <p class="kit-note">9 of the 41 pages, measured in a browser on 2026-12-22, after the unmapped-column state of 3.2 was added: 8 screens linked below, plus the unmapped-column state of 3.2. 9 <code class="kit-mono">.actionbar</code>, 2 with a note (<code class="kit-mono">.actionbar-note</code>). 6.1, which the inventory lists, wears none.</p>
         <div class="kit-where">
           <a href="../connect-csv.html">3.2 Import a CSV</a>
           <a href="../connect-intercom.html">3.3 Connect Intercom</a>
@@ -188,7 +188,7 @@
           <pre class="kit-pre">&lt;div class="actionbar"&gt;
   &lt;span class="actionbar-note"&gt;1 column still needs a field&lt;/span&gt;
   &lt;a class="btn--ghost" href="sources.html"&gt;Back to sources&lt;/a&gt;
-  &lt;a class="btn" href="synthesis-loading.html"&gt;Import 840 items&lt;/a&gt;
+  &lt;button class="btn" type="button" disabled&gt;Import 840 items&lt;/button&gt;   &lt;!-- a link, &lt;a class="btn" href="..."&gt;, once nothing is missing --&gt;
 &lt;/div&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/actionbar.css</code>, with its container query inside it.</p>
@@ -201,6 +201,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>While the note says what is missing, the filled action is a disabled button, not a link (the owner, D-1). The examples and Copy this showed it available</td><td><code>design/kit/docs/backlog.md</code>, H13-4</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 8 pages, measured in a browser. Corrected: the grey/colour status sentence and the inventory's 6.1.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-02</td><td>Limits: the action bar also closes a panel or a block inside a screen, on 7.1 Seats and in the 3.6 disconnect confirm (B-16, Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, B-16</td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the action bar measures its place. The 820 viewport query became a container query at 29rem (464px): below it the bar wraps, the note takes its own line and the buttons share the next. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>

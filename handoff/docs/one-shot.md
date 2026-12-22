@@ -60,7 +60,9 @@ WHERE EACH THING COMES FROM
   The hidden name of an icon-only button is a .vh text inside it, as design/kit/button.html shows.
   Announcing: a notice of an error carries role="alert"; a line that names a wait, or answers what
   the person just did, carries role="status"; everything else carries no role
-  (design/kit/notice.html, "Limits").
+  (design/kit/notice.html, "Limits"). A control the message speaks of carries aria-invalid="true" and
+  aria-describedby with the id of the message, also where the message is a notice and not .field-err.
+  An action that is unavailable is <button class="btn" type="button" disabled>, never a link.
   A component is missing: you DRAFT it, as the five things of
   design/kit/docs/architecture.md, "A component: five things": its css with its states in
   design/system/components/<name>.css; its page design/kit/<name>.html; its entry in
@@ -102,6 +104,9 @@ THE FILE AND ITS REGISTRATION (without this the screen exists only on disk)
   label: '...', file: '<screen>.html' }, ... ] }. If the node already stands there as
   state: 'out', that entry is the one you replace. The hub design/overview.html draws its flows and
   its coverage map from this registry, so the screen appears there by itself.
+- Names nobody gives you: the file is <screen>-<state>.html with the state in the IA's own word, the
+  key is that word, the label is short, and the title is the base title plus ", <state>". Where the
+  neighbours disagree on titles, name the state.
 - Links inside the page point at design/ file names, never into wireframes/.
 
 THE RECORD (after the checks below are clean)
@@ -114,6 +119,10 @@ THE RECORD (after the checks below are clean)
 - The same counts stand in four more places: the component's row in design/kit/docs/inventory.md, its
   twin on design/kit/overview.html, `uses` in design/kit/_nav.js, and the hand-written totals of
   handoff/handoff.html (components, pages, screens). The "Stands on" comments in the css are history.
+- What your page made untrue: the row of handoff/docs/behaviour.md that said it has no page, the list
+  of roles in handoff/docs/a11y.md if you placed one, and the backlog row it closes or half closes
+  (say which half). Counts with a date on them (the runs of a11y.md, "of the 40 pages" on a kit page
+  whose component you did not place) stay: they were true on that date.
 - docs/decisions.md: one section for the feature, what was decided, why, what was rejected. No row
   in the README status table and no flag in /_nav.js: those are per stage.
 
@@ -132,7 +141,8 @@ CHECK YOUR OWN WORK (from the repository root)
 - Accessibility of what YOU added, the instruments of handoff/docs/a11y.md (contrast of pairs in
   both themes, a Tab walk, text at 200%, emulated reduced motion, names, targets):
   node scripts/handoff/a11y.js <file>.html ...
-  A failure is fixed, or, if it lies outside your work, written down in your report.
+  A failure is fixed, or, if it lies outside your work, written down in your report. A disabled
+  control is exempt from contrast, but accept.js and a11y.js still list it: say so, change nothing.
 - A component or token you added: its page in design/kit/ opens with no error in the console, and
   node scripts/rollout/accept.js and node scripts/handoff/a11y.js run on kit/<name>.html find nothing
   that the same run on kit/notice.html does not find too (the stand's own panel and tables fail
