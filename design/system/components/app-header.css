@@ -9,7 +9,12 @@
 */
 
 .appbar { display: flex; align-items: center; gap: var(--space-9); height: var(--size-bar); padding: 0 calc(var(--frame-inset, 0px) + var(--space-9)); background: var(--bg-page); }
-.brand { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: 1.625rem; line-height: 1; letter-spacing: -0.03em; color: var(--text-primary); }
+.brand { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: 1.625rem; line-height: 1; letter-spacing: -0.03em; color: var(--text-primary); text-decoration: none; display: inline-flex; align-items: center; }
+/* The mark: a ball of yarn and the four threads that leave it. Two files, one for a theme, written by scripts/brand.js.
+   It shows where the window has 17rem. A phone with doubled text has not: there the name stands alone. */
+.brand::before { content: ""; flex: none; width: clamp(0rem, (100vw - 17rem) * 99, 3.22rem); height: 2.125rem; margin-right: clamp(0rem, (100vw - 17rem) * 99, 0.5rem); background: url("../brand/mark-light.svg") center / contain no-repeat; }
+[data-theme="dark"] .brand::before { background-image: url("../brand/mark-dark.svg"); }
+a.brand { min-height: var(--size-target); }   /* the way home: 2.0 when signed in, 0.0 when not (ia/docs/pages/navigation.md) */
 .navtabs { display: none; align-self: stretch; }
 .navtabs a { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: var(--type-base); color: var(--text-primary); text-decoration: none; padding: 0 var(--space-6); box-shadow: inset 0 0 0 transparent; transition: color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .navtabs a:hover { box-shadow: inset 0 -3px var(--line-hairline); }

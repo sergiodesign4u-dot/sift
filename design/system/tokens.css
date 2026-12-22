@@ -91,6 +91,8 @@
 
   --black-a40: rgba(0,0,0,0.40);
   --plum-a14:  rgba(36,16,30,0.14);
+  --black-a60: rgba(0,0,0,0.60);
+  --plum-a22:  rgba(36,16,30,0.22);
 
   /* --- type. Two faces of one family: Funnel Display for headings and large numbers, Funnel Sans
          for everything else. No monospace face: numbers that are compared down a column use
@@ -244,6 +246,12 @@
                           action waiting for it); C7 and S5 wait for their states (A11-6, A11-12), and S2
                           and S4 arrive with their documents (fork A, Step 4) */
 
+  --dur-flow: 700ms;    /* CONNECTION: lines running from a theme to the brief, a theme opening into its page (motion.md
+                           section 9, the owner, 2026-12-22). Half of the gathering, because it answers a press */
+  --dur-gather: 1400ms; /* CONNECTION: loose lines running into their themes, and a drawing uncovered along its length
+                          (the owner, 2026-12-22). Once for each drawing, the first time it is seen. Long because the
+                          eye follows 113 lines and not one box; never read by a control */
+
   /* ONE PERIOD, and it is not a step of the ladder above. A loop is a cycle for as long as a
      process lasts, not a change from one state to another, and under less motion it is not
      shortened (1ms on a loop is flicker): it is replaced by its still state, by the loop's own
@@ -282,6 +290,8 @@
 
   --shadow-dark:  0 2px 4px var(--black-a40);
   --shadow-light: 0 2px 4px var(--plum-a14);
+  --shadow-lift-dark:  0 2px 6px var(--black-a40), 0 18px 36px -8px var(--black-a60), 0 60px 90px -24px var(--black-a60);
+  --shadow-lift-light: 0 2px 6px var(--plum-a14), 0 18px 36px -12px var(--plum-a14), 0 60px 90px -30px var(--plum-a22);
 
   /* --- threads. Geometry of a line, so no theme pair. The script reads the pitch and the ceiling
          from here, so a change is made once. --- */
@@ -355,6 +365,7 @@
 
   /* --- DEPTH --- */
   --shadow-sheet: var(--shadow-light);  /* the dialog, the toast, the stand frame. No separation rests on it: a sheet also carries --line-hairline */
+  --shadow-lift: var(--shadow-lift-light);  /* a thing that stands above the page: the browser of 0.0, the card of 1.x */
 }
 
 /* ============================ LESS MOTION ============================
@@ -384,6 +395,8 @@
   :root {
     --dur-fast: 1ms;
     --dur-base: 1ms;
+    --dur-gather: 1ms;
+    --dur-flow: 1ms;
     --move-md: 0px;
   }
 }
@@ -392,6 +405,7 @@
    Only SEMANTIC roles are redefined, not one primitive. Every colour role above has its line here,
    and a role without one is a defect. */
 [data-theme="dark"] {
+  color-scheme: dark;   /* what the browser draws itself: the fill of a saved login, a native list */
   /* FILL */
   --bg-page: var(--plum-950);
   --bg-surface: var(--plum-900);
@@ -442,6 +456,7 @@
   --opacity-disabled: 0.50;
   /* DEPTH */
   --shadow-sheet: var(--shadow-dark);
+  --shadow-lift: var(--shadow-lift-dark);
 }
 
 /* On the pink ground --plum-500 is 2.97:1, under the 3:1 a field owes. One step darker. */

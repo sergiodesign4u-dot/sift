@@ -136,9 +136,9 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   moves 360 by 0 px, and every wide difference is a row of the width audit.
   **Motion lives in the system the same way** (Stage 11, `design/kit/docs/motion.md`): a movement
   exists only for a job (connection, status, response) on a state that exists, reads the motion
-  tokens, travels only by `transform` and `opacity`, and obeys less motion through the token
-  override in `tokens.css`. No `transition`, `animation`, `@keyframes` or motion by script in a
-  screen file (the one script, `design/system/threads.js`, draws and does not move); a new duration, curve or distance is the owner's decision.
+  tokens, travels by `transform` and `opacity` (a thread also by its own path), and obeys less motion.
+  No `transition`, `animation`, `@keyframes` or motion by script in a screen file: `design/system/threads.js`
+  alone draws and moves threads (motion.md section 9), and GSAP is for the entrance of 0.0 only (section 10); a new value is the owner's decision.
 - **Wireframes are history and stay grey.** A new screen or state is written in IA first, then built
   in colour under the contract of `design/kit/docs/rollout.md` section 4, never drawn grey. Something
   that appears first on a screen is an IA defect: fix it upstream in IA, then render.

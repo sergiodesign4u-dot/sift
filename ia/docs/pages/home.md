@@ -19,6 +19,7 @@ here, an IA defect fixed upstream. The number in brackets is the block bank row.
 
 1. **Hero (first screen)** (row 1). H1 value proposition, one-line subhead, primary CTA Start free, secondary See the app (to 2.0), and a note under them ("Free plan, no card required. Start with a CSV export or connect Intercom."). Carries the state-dependent personal strip (below). Beside or under the text stands the drawing: loose lines, one for each feedback item, gather into six named themes, each a link to its screen. The header carries Product, Pricing, Log in and Start free. The eyebrow of v1.1 is gone (redesign, 2026-12-22).
    **1a. The live product** (new, 2026-12-22). H2, one sentence, and the 2.0 screen itself in a frame, on example data: ticking a theme sends its lines into the brief. It shows the claim of block 1 before the page explains it.
+   **1b. The reader's own feedback** (new, 2026-12-22; made again the same day). H2, two sentences and one board: a field for one piece of feedback, three examples to add with one press, the notes on the left, the six themes on the right and a thread from each note to its theme. It turns a claim into something tried in ten seconds, and the answer comes with every line, not after a form. It sorts by words, in the page, and says so; nothing is sent. An item no theme fits goes to "No theme yet" and is not forced into one. A note can be removed. At most 9 notes, the oldest leaves. Emails and phone numbers are scrubbed. Without the script the block is not shown.
 2. **The problem** (row 2). H2, a paragraph in the persona's own scene (cjm-as-is Phase 6), and three columns: Scattered, Unciteable, Undated.
 3. **How it works, 3 steps** (row 3). Connect a source, see ranked themes with confidence, trace every claim to evidence. Mirrors the main flow (Flow 0). Each step shows its object: one item, one theme with its count by source, one brief.
 4. **A real shared brief, linked live** (row 5). The public 6.4 page as the example, with Open an example brief and See the app; the referral artifact shown, not described.
@@ -73,6 +74,7 @@ edition. Block numbers below are the block bank rows the page traces to.
 
 - **H1:** Turn scattered customer feedback into decisions you can defend.
 - **H2:** Follow a thread to the decision (block 1a, the live product)
+- **H2:** Try it on your own feedback (block 1b)
 - **H2:** The evidence is there. It just never makes it into the room. (row 2, problem)
 - **H2:** How Sift works (row 3)
 - **H2:** Read a real one before you sign up (row 5, the live example brief)
@@ -87,6 +89,7 @@ edition. Block numbers below are the block bank rows the page traces to.
 
 - **Hero subhead:** Sift reads your support tickets, sales calls, reviews, and interviews, and gives you a ranked, evidence-backed picture of what customers need most, with every claim traceable to the quote behind it.
 - **Live product:** This is the product on example data. Tick a theme and its evidence runs into the brief.
+- **Your own feedback:** Write what a customer told you and see where it goes. This demo sorts by words, here in your browser, and sends nothing. Sift itself groups feedback by meaning.
 - **Problem:** Feedback sits in four tools. You read for two days, build the deck, and someone says "but my biggest account told me the opposite" and the room turns. You know they are one account. You cannot show it in the next ten seconds.
 - **How it works:** Three steps from scattered signal to a call you can stand behind. It mirrors the path you take inside the app. (The three step bodies are interface strings, `voice/docs/microcopy.md` section 0.)
 - **Differentiator** (the trust block's Traceability card): Theme, to evidence items (n=X), to the verbatim quote. Every priority traces to the real user voice behind it, so you can defend the call under challenge.

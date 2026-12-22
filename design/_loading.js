@@ -1,0 +1,15 @@
+/* design/_loading.js - the work of 2.2 played out, one state on one screen. The product takes the share from the server.
+   Opened from an import, a connection or "Try again" the work runs to its end and opens 2.0, as ia/docs/pages/synthesis.md
+   says. Opened any other way it stops at the state the page draws, so the state can be looked at. No em dash in this file. */
+(function () {
+  var ball = document.querySelector('.thread-art[data-art="ball"]'), steps = Array.prototype.slice.call(document.querySelectorAll('.steps .step')); if (!ball || steps.length < 3) return;
+  var from = document.referrer.split(/[?#]/)[0].split('/').pop(); if (!/^(connect-csv-ready|connect-intercom|synthesis-error)\.html$/.test(from)) return;
+  var LENGTH = 7000, t0 = Date.now(), timer = setInterval(function () {
+    var share = Math.min(1, (Date.now() - t0) / LENGTH); ball.setAttribute('data-done', share.toFixed(3));
+    if (share >= 0.7 && steps[1].classList.contains('is-current')) {
+      steps[1].classList.remove('is-current'); steps[1].removeAttribute('aria-current'); steps[1].classList.add('is-done'); steps[1].querySelector('.step-n').textContent = '\u2713';
+      steps[2].classList.add('is-current'); steps[2].setAttribute('aria-current', 'step');
+    }
+    if (share === 1) { clearInterval(timer); setTimeout(function () { location.replace('synthesis.html'); }, 700); }
+  }, 150);
+})();

@@ -62,7 +62,8 @@ carry counts (block 4), and a control that cannot state its counts is a control 
 - **2.2 Loading / synthesizing:** the scope line states what is already known (the item count and the
   source count) and what is not (the themes). The step strip carries the phase, ingest already
   ticked. Skeleton rows are shaped like the real theme card, label, quote, provenance, so the
-  skeleton is a promise the screen keeps (Flow 0, Flow 1).
+  skeleton is a promise the screen keeps (Flow 0, Flow 1). A ball of yarn unwinds by the share of the
+  work done, a picture of the strip and never the only sign of it. When the work ends 2.0 opens by itself.
 - **2.3 Error:** synthesis failed; retry (to 2.2) or go to Sources (3.0). Never a dead-end. The scope
   line states what is still true and links to it: the last complete synthesis did not disappear
   because this run failed, and design principle 3 makes that a thing to say rather than to imply.

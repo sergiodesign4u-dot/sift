@@ -240,7 +240,7 @@ theme.
 A moment with none of the three has no animation. Motion lands on states that exist; it never
 invents one.
 
-**Two durations.** `--dur-fast` 120ms for a response, `--dur-base` 240ms for a change
+**Two durations for controls, two for threads** (`--dur-flow` 700ms, `--dur-gather` 1400ms, motion.md section 9). `--dur-fast` 120ms for a response, `--dur-base` 240ms for a change
 inside a component, plus one loop period, `--loop-period` 1.4s, off the ladder. The slow step for the appearance of a large element is not introduced: every
 such appearance waits for a state that does not exist yet (backlog A11-1, A11-4, A11-5). Four
 curves, no spring: `--ease-standard`, `--ease-enter`, `--ease-exit` for a change of state, and
@@ -340,7 +340,7 @@ Values are read from `design/system/components/`; the form of v1.1 stands in git
 
 ### Navigation
 
-- **Desktop:** a 68px bar on the page ground with the wordmark, three text tabs and the avatar. The active tab is in the
+- **Desktop:** a 68px bar on the page ground with the mark and the wordmark (`design/system/brand/`), three text tabs and the avatar. The active tab is in the
   accent, in the strong weight, over a 3px line.
 - **Narrow (under 37.5rem, 600px):** the tabs move to a bar at the bottom of the screen, 61px high.
 - **Public surfaces:** 6.4 carries the wordmark and a read-only line; 0.0 carries Product, Pricing, Log in and Start free.
@@ -525,6 +525,8 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 |---|---|---|
 | `--dur-fast` | `120ms` | RESPONSE; the census's one job on 150 and 120, the lower kept (motion.md, section 4) |
 | `--dur-base` | `240ms` | a change inside a component; twice the fast step, under ~300 ms |
+| `--dur-flow` | `700ms` | lines running to where they were sent, a theme opening into its page |
+| `--dur-gather` | `1400ms` | loose lines finding their themes, a drawing uncovered along its length; once, on first sight |
 | `--ease-standard` | `cubic-bezier(0.22,1,0.36,1)` | the former `--ease`, technical decision. Ease out, restrained |
 | `--ease-enter` | `cubic-bezier(0.16,1,0.3,1)` | an arrival; table C row C4, perplexity.ai measured |
 | `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure; the mirror of the enter curve |
@@ -534,6 +536,7 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--move-md` | `0.75rem` | the selection bar rising from its edge (C1) |
 | `--shadow-dark` | `0 2px 4px var(--black-a40)` | the one depth, on a dark ground |
 | `--shadow-light` | `0 2px 4px var(--plum-a14)` | the same depth on a light ground |
+| `--shadow-lift-dark`, `--shadow-lift-light` | three layers, down to `0 60px 90px` | a thing that stands well above the page |
 
 **Threads.** Geometry of a line, no theme pair.
 
@@ -593,6 +596,7 @@ A role paints one surface and the prefix says which. The ratio is the lowest on 
 | `--tier-mark` | fill | `--plum-400` | `--plum-450` | FILL. The bullet of a plan feature | none of its own |
 | `--opacity-disabled` | none | 0.50 | 0.50 | a control that cannot act is dimmed, never repainted | exempt (WCAG 1.4.3) |
 | `--shadow-sheet` | depth | `--shadow-light` | `--shadow-dark` | the dialog, the toast | no separation rests on it |
+| `--shadow-lift` | depth | `--shadow-lift-light` | `--shadow-lift-dark` | the browser of 0.0, the card of 1.x | no separation rests on it |
 
 ### Declared literals
 

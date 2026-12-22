@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Sift design system - Motion</title>
+<link rel="icon" href="../system/brand/icon-48.png" sizes="48x48">
+<link rel="icon" href="../system/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../system/brand/icon-180.png">
 <link rel="stylesheet" href="../system/index.css">
 <link rel="stylesheet" href="_page.css">
 <script src="_theme.js"></script>
@@ -37,7 +40,7 @@
      never replaces it, so under less motion the product of 1ms and 6 is still no motion. */
   :root { --mo-k: 1; }
   html.mo-slow { --mo-k: 6; }
-  html.mo-reduce { --dur-fast: 1ms; --dur-base: 1ms; --move-md: 0px; }
+  html.mo-reduce { --dur-fast: 1ms; --dur-base: 1ms; --dur-gather: 1ms; --dur-flow: 1ms; --move-md: 0px; }
   /* The real components in "Components" read --dur-fast itself, not a demo multiple, so the slow
      switch redefines the token on their scene only: 720ms, six times the fast step, written
      through the base step because a custom property cannot read itself. Under less motion
@@ -278,12 +281,41 @@
     <p class="kit-lead"><b>A: no motion between documents.</b> The owner's decision, 2026-12-01. Every screen is its own html document, so a move from a list to its detail is a navigation that no <code class="kit-mono">transition</code> sees. The connection work stays inside a document: the selection bar (C1), a citation landing on its evidence (C4), the band (C7).</p>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Result</th><th>What it gives</th><th>Why taken or not</th></tr></thead><tbody>
       <tr><td><b>A. No motion between documents</b></td><td>the connection stays in the document</td><td><b>taken</b>: zero code, zero risk, no promise that silently fails</td></tr>
-      <tr><td>B. <code>@view-transition { navigation: auto }</code></td><td>a cross-fade of the whole page on every navigation, tabs included</td><td>not taken: a cross-fade does not say where a thing came from; the row becoming the header needs a name on both ends of each pair; a beat on every click; it cannot run on the <code>file://</code> stand</td></tr>
+      <tr><td>B. <code>@view-transition { navigation: auto }</code></td><td>a cross-fade of the whole page on every navigation, tabs included</td><td>not taken: a cross-fade does not say where a thing came from; the row becoming the header needs a name on both ends of each pair; a beat on every click; it cannot run on the <code>file://</code> stand. Since 2026-12-22 one pair has its names, T8 below, and every other transition is called off</td></tr>
       <tr><td>C. One flow of its own</td><td>list to theme to item (X1, X2)</td><td>not taken: the price of B plus a pair of names per move, for one flow</td></tr>
     </tbody></table></div>
     <p class="kit-note">So a state that is its own page (empty, error, loading, success) arrives with its document and does not move. <b>The viewport point:</b> no motion. The 37.5rem shell swap (<a href="responsive.html#shell">Responsive</a>) happens while a person drags the window edge, and nothing exists wide that is missing narrow.</p>
     </section>
 
+    <section class="kit-sec" id="threads"><h2 class="kit-h2">Threads that move</h2>
+    <p class="kit-lead">Section 9 of <code class="kit-mono">motion.md</code>, asked for by the owner on 2026-12-22. Draw the pointer across the lines: one follows, slips off and swings back.</p>
+    <div class="scene"><div style="position:relative;height:26rem"><div class="weave"><svg aria-hidden="true"></svg><ul aria-label="Example themes"><li class="thread-1" data-n="42"><b>Onboarding is confusing</b> <span>42 items</span></li><li class="thread-2" data-n="28"><b>Slow export on large accounts</b> <span>28 items</span></li><li class="thread-5" data-n="6" data-low><b>Wants Salesforce integration</b> <span>6 items, low signal</span></li></ul></div></div></div>
+    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>Where</th><th>Job</th><th>Less motion</th></tr></thead><tbody>
+      <tr><td>T1. Loose lines run into their themes, once</td><td>0.0, 1.x</td><td>CONNECTION, <code>--dur-gather</code> 1400ms</td><td>gathered from the start</td></tr>
+      <tr><td>T2. A drawing is uncovered from left to right, once</td><td>0.0, <code>[data-draw]</code></td><td>CONNECTION, <code>--dur-gather</code></td><td>never covered</td></tr>
+      <tr><td>T3. A crossed line follows the pointer, slips off at 20 to 44 px and swings to rest within 0.95 s</td><td>every drawing of threads except a bundle</td><td>RESPONSE</td><td>off</td></tr>
+      <tr><td>T4. A typed character swings three lines</td><td>1.x</td><td>RESPONSE</td><td>off</td></tr>
+      <tr><td>T5. A theme name leaves its lines and dims the rest</td><td>0.0, 1.x</td><td>CONNECTION, <code>--dur-fast</code></td><td>1ms</td></tr>
+      <tr><td>T6. The browser rises to the page while it scrolls into view</td><td>0.0, <code>.mk-frame</code></td><td>CONNECTION, on the scroll</td><td>flat</td></tr>
+      <tr><td>T7. A ticked theme sends its lines into the brief; cleared, they withdraw</td><td>2.0</td><td>CONNECTION, <code>--dur-flow</code> 700ms</td><td>at once</td></tr>
+      <tr><td>T8. A theme opens: its name, number and lines travel to the head of its page, and back</td><td>2.0, 4.0</td><td>CONNECTION, <code>--dur-flow</code></td><td>a plain step</td></tr>
+      <tr><td>T9. The ball of yarn unwinds by the share of the work done</td><td>2.2</td><td>STATUS</td><td>a still ball</td></tr>
+      <tr><td>T10. A line grows from each added item to its theme</td><td>0.0</td><td>CONNECTION, <code>--dur-flow</code></td><td>at once</td></tr>
+    </tbody></table></div>
+    <p class="kit-note">Text and cards still do not fade in on scroll. A line at rest asks for no frame.</p>
+    </section>
+
+    <section class="kit-sec" id="entrance"><h2 class="kit-h2">The entrance of the landing page</h2>
+      <p>0.0 only, with GSAP, by the owner's decision of 2026-12-22. An exception to the three jobs: no screen of the application may use it.</p>
+      <div class="kit-tablewrap"><table class="kit-table"><thead><tr><th>What moves</th><th>Values</th><th>Less motion</th></tr></thead><tbody>
+      <tr><td>E1. Each line of a heading rises out of its own edge</td><td>1s, 0.09s between lines</td><td>in place</td></tr>
+      <tr><td>E2. The text and buttons under it rise and fade in</td><td>20 to 24px, 0.8s</td><td>in place</td></tr>
+      <tr><td>E3. Rows, tiers, promises, questions, links and the board follow</td><td>36px, 0.8s, 0.08s between</td><td>in place</td></tr>
+      <tr><td>E4. The three steps fade in one by one, with no travel</td><td>1s, 0.35s between</td><td>in place</td></tr>
+      <tr><td>E5. The pink band opens to the edges and its brief straightens, by the scroll</td><td>5% and 3 degrees to 0</td><td>in place</td></tr>
+      <tr><td>E6. An answer of the FAQ opens by its height</td><td><code>--dur-base</code></td><td>at once</td></tr>
+      </tbody></table></div>
+    </section>
     <section class="kit-sec" id="cost"><h2 class="kit-h2">Frame cost</h2>
     <p class="kit-lead">On every frame of a movement the browser may do three jobs: <b>layout</b> (where every box is), <b>paint</b> (the pixels of the boxes that changed) and <b>composite</b> (put the painted layers together). <code class="kit-mono">width</code>, <code class="kit-mono">height</code>, <code class="kit-mono">top</code>, <code class="kit-mono">left</code>, <code class="kit-mono">margin</code> and <code class="kit-mono">padding</code> ask for all three, every frame. A colour, a ground or a shadow asks for paint and composite. <code class="kit-mono">transform</code> and <code class="kit-mono">opacity</code> ask for composite only, and the compositor runs on its own thread: the movement goes on even while the page's script is busy.</p>
     <div class="scene">

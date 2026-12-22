@@ -15,9 +15,9 @@
    No em dash anywhere in this file.
 */
 
-.public-bar { display: flex; align-items: center; gap: var(--space-5); height: var(--size-bar); padding: 0 var(--space-9); background: var(--bg-page); }
+.public-bar { display: flex; align-items: center; gap: var(--space-5); height: var(--size-bar); padding: 0 calc(var(--frame-inset, 0px) + var(--space-9)); background: var(--bg-page); }
 .public-bar .brand { color: var(--text-primary); }
-.public-tag { font-size: var(--type-2xs); color: var(--text-secondary); }
+.public-tag { text-wrap: balance; font-size: var(--type-2xs); color: var(--text-secondary); }
 /* 0.0 only: the ways into the page and into the product. The two links to the page itself leave first. */
 .public-bar--bands { flex-wrap: wrap; height: auto; min-height: var(--size-bar); padding: 0 max(clamp(1rem, 4cqi, 3.5rem), calc((100% - var(--container-page)) / 2)); }
 .public-bar .spacer ~ .public-tag { margin-left: auto; }

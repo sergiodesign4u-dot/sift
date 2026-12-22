@@ -12,7 +12,8 @@
 */
 
 .theme {
-  position: relative; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center;
+  position: relative; isolation: isolate;   /* what is stacked inside a row stays inside it: the check came out over the sticky header */
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center;
   gap: var(--space-1) var(--space-7); padding: var(--space-5) var(--space-8) var(--space-5) var(--space-7);
   background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md);
   transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);

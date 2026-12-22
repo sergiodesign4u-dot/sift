@@ -183,9 +183,26 @@
 }
 
 /* ---- 0.0, the landing page of Threads 2 (2026-12-22). Behaviour of the calculator: design/_plans.js ---- */
-.mk-frame { margin-top: var(--space-12); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); overflow: hidden; }
-.mk-frame iframe:focus-visible { outline: 2px solid var(--line-focus); outline-offset: -2px; border-radius: var(--radius-lg); }
-.mk-frame iframe { display: block; width: 100%; height: 51rem; border: 0; }
+/* The product in a browser that stands above the page. The dots are a drawing; the address, Start over and the link are
+   real (design/_frame.js keeps the first two true). It rises to the page while it scrolls into view. */
+.mk-frame { margin-top: var(--space-12); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-page); box-shadow: var(--shadow-lift); }
+.mk-frame-bar { display: flex; align-items: center; gap: var(--space-5); min-height: 3.25rem; padding: 0 var(--space-5) 0 var(--space-8); background: var(--bg-raised); border-bottom: 1px solid var(--line-hairline); font-size: var(--type-xs); }
+.mk-frame-dots { display: flex; gap: 0.5rem; }
+.mk-frame-dots i { width: 0.75rem; height: 0.75rem; border-radius: var(--radius-pill); background: var(--thread); }
+.mk-frame-url { flex: 1; min-width: 0; max-width: 26rem; margin: 0 auto; padding: 0.375rem var(--space-7); border-radius: var(--radius-md); background: var(--bg-page); color: var(--text-secondary); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-frame-url b { font-weight: var(--weight-medium); color: var(--text-primary); }
+.mk-frame-act { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-4); border: 0; background: none; font-size: var(--type-xs); color: var(--text-primary); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.mk-frame-act[hidden] { display: none; }
+.mk-frame-act:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mk-frame iframe { display: block; width: 100%; height: 48rem; border: 0; }
+.mk-frame iframe:focus-visible { outline: 2px solid var(--line-focus); outline-offset: -2px; }
+@container (width < 40rem) { .mk-frame-dots { display: none; } .mk-frame-bar { padding-left: var(--space-5); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .mk-frame { transform-origin: 50% 0; animation: frame-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes frame-rise { from { transform: perspective(90rem) rotateX(14deg) scale(0.93); } to { transform: none; } }
 .mk-problems { list-style: none; margin-top: clamp(2.5rem, 2rem + 2cqi, 4.375rem); }
 .mk-problems li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2) var(--space-12); align-items: center; padding: var(--space-9) 0; border-top: 1px solid var(--line-hairline); }
 .mk-problems svg { display: block; width: 100%; height: 4.5rem; }
@@ -197,6 +214,56 @@
 .mk-steps ol { list-style: none; }
 .mk-steps .mk-step + .mk-step { margin-top: var(--space-12); }
 .public-main--bands > .mk-example { margin-top: clamp(4.5rem, 3rem + 5cqi, 8.5rem); padding-block: clamp(3.5rem, 2.5rem + 4cqi, 7rem); background: var(--bg-decision); color: var(--text-on-decision); }
+/* 0.0, the reader's own feedback (block 1b, the owner, 2026-12-22): one board. A line on top, what customers said on
+   the left as notes, the themes on the right, and a thread from each note to its theme. The threads are thicker here,
+   because there are nine at most. A theme with nothing in it stands back in the second ink. */
+.mk-try[hidden] { display: none; }
+.try-board { margin-top: var(--space-12); padding: clamp(1.25rem, 0.5rem + 2.6cqi, 3rem); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.try-bar { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+.try-bar .input { min-height: 3.5rem; padding-inline: var(--space-7); background: var(--bg-page); font-size: var(--type-md); }
+.try-bar .input::placeholder { text-overflow: ellipsis; }
+.try-bar .input { flex: 1 1 10rem; width: auto; min-width: 0; text-overflow: ellipsis; }
+.try-bar .btn { min-height: 3.5rem; padding-inline: var(--space-9); }
+.try-ideas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.try-ideas .chip { max-width: 100%; height: auto; white-space: normal; text-align: left; }
+.try-ideas .chip::before { content: "+"; font-weight: var(--weight-strong); }
+.try-map { --thread-pitch: 7; --thread-width: 4px; margin-top: var(--space-12); }
+.try-notes, .try-themes { list-style: none; }
+.try-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-left: var(--space-6); border-radius: var(--radius-md); background: var(--bg-page); }
+.try-text { padding-block: var(--space-4); font-size: var(--type-sm); line-height: 1.4; overflow-wrap: anywhere; }
+.try-tag { display: block; font-size: var(--type-2xs); font-weight: var(--weight-strong); color: var(--thread-ink, var(--text-secondary)); }
+.try-off { display: grid; place-items: center; width: var(--size-target); height: var(--size-target); border: 0; border-radius: var(--radius-md); background: none; color: var(--text-secondary); cursor: pointer; }
+.try-off:hover { color: var(--text-primary); }
+.try-off .ic { stroke-width: 2.4; }
+.try-theme { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-5); min-height: 2.75rem; padding-block: var(--space-2); color: var(--text-secondary); }
+.try-name { font-family: var(--font-display); font-size: var(--type-lg); line-height: 1.2; letter-spacing: var(--tracking-head); }
+.try-theme.is-lit .try-name { font-weight: var(--weight-strong); color: var(--text-primary); }
+.try-count { font-size: var(--type-xs); white-space: nowrap; }
+.try-count .thread-num { display: inline-block; }
+.try-said { min-height: 1.5em; margin-top: var(--space-7); font-size: var(--type-xs); color: var(--text-secondary); }
+@container threads (width < 38rem) {   /* no threads: the answer first, then the notes with the name of their theme */
+  .try-map > .threadmap-grid.threadmap-grid { display: flex; flex-direction: column-reverse; gap: var(--space-9); }
+  .try-map .threadmap-col + .threadmap-col { margin-top: 0; }
+  .try-map .threadmap-col { width: 100%; }
+  .try-themes { gap: 0; }
+  .try-theme:not(.is-lit) { display: none; }
+}
+@container threads (width >= 38rem) {   /* earlier than a map of the product (56rem): a note and a name are short */
+  .try-map .threadmap-lines { display: block; }
+  .try-map > .threadmap-grid.threadmap-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(7rem, 20cqi, 15rem); align-items: center; }
+  .try-map > .threadmap-grid > .threadmap-col.threadmap-col { margin-top: 0; }
+  .try-map .try-notes { justify-items: end; min-height: 27rem; align-content: center; }
+  .try-map .try-theme { align-items: center; padding-left: var(--space-5); }
+  .try-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* the thread says it; the words stay for a screen reader */
+  .try-note { position: relative; }
+}
+
+/* The entrance of 0.0 (design/_motion.js). The text of the hero waits for it, so it is not seen twice; _theme.js lifts the
+   wait by itself after two seconds. The mask of a line is a little taller than the line, or it would cut the tails. */
+[data-enter="wait"] .mk-hero > :not(.weave) { visibility: hidden; }
+.public-main--bands > .mk-example { overflow: clip; }   /* its brief comes in at an angle and must not widen a phone */
+.mk-line-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
 .mk-example .mk-section-sub, .mk-example .mk-note { color: var(--text-on-decision); }
 .mk-example-in, .mk-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12) 4rem; align-items: center; }
 .mk-doc { min-width: 0; background: var(--bg-surface); border-radius: var(--radius-lg); padding: clamp(1.25rem, 0.8rem + 2cqi, 2.125rem); }
@@ -220,7 +287,11 @@
 .mk-answer { display: grid; gap: var(--space-9); justify-items: start; }
 .mk-answer-total { font-family: var(--font-display); font-size: var(--type-2xl); font-weight: var(--weight-strong); line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; text-wrap: balance; }
 .mk-answer-why { margin-top: var(--space-5); }
-.mk-faq { max-width: 60rem; margin-top: var(--space-12); }
+.mk-faq { interpolate-size: allow-keywords; }
+.mk-faq details:first-child summary { padding-top: 0; }
+.mk-faq details::details-content { height: 0; overflow: clip; transition: height var(--dur-base) var(--ease-standard), content-visibility var(--dur-base) allow-discrete; }
+.mk-faq details[open]::details-content { height: auto; }
+.mk-faq summary .ic { transition: transform var(--dur-base) var(--ease-standard); }
 .mk-faq details { border-bottom: 1px solid var(--line-hairline); }
 .mk-faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-9); padding: var(--space-9) 0; list-style: none; cursor: pointer; }
 .mk-faq summary::-webkit-details-marker { display: none; }
@@ -239,6 +310,7 @@
   .mk-steps .mk-step-card { align-self: center; }
   .mk-example-in { grid-template-columns: 1fr 1fr; }
   .mk-split { grid-template-columns: 1fr 1.4fr; align-items: start; }
+  .mk-split--faq > .mk-h2 { position: sticky; top: var(--space-12); max-width: 8.5em; }   /* the question of the block stays while its answers open */
   .mk-calc { grid-template-columns: 1.25fr 1fr; }
 }
 /* 6.1, 6.2: the author's own words stand on the decision surface, apart from the evidence. */

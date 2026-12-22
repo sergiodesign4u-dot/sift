@@ -392,6 +392,7 @@ Everything sits on one number, 820, which **a viewport** measures. Of 17 rules, 
 | screen-head.css:42 | the head action goes full width | point | `@container` | moves | moved, round 2: `@container (width < 26rem)` |
 | theme-card.css:46 | the card becomes a grid, confidence on its own row, the quote clamps to 2 lines | point | `@container` | moves | moved, round 2: `@container (width < 29rem)` |
 | thread-map.css, claim.css | (new, 2026-12-22) columns stand side by side and the lines show; the strip of a claim leaves | container | `@container` | new | `@container threads (width >= 56rem)` on the map itself |
+| one-off.css, `.try-map` | (new, 2026-12-22) the notes stand beside the themes and the threads show; below it the themes come first and each note names its theme | container | `@container` | new | `@container threads (width >= 38rem)` on the map itself |
 | toolbar.css:35 | full filter row swaps to the compact button | point | `@container` | moves | moved, round 2: `@container (width < 39rem)` |
 | account-shell.css:32 | (at 821 and up) the section list becomes a rail beside the content | point | fluid: `flex-wrap` with a minimum width, no point at all | moves into fluid | moved, round 3: `@container (width >= 35rem)` on the column (the wrap revised on verification) |
 | legal-doc.css:28 | `font-size` of the prose 15 to 14 | point on type | `clamp()` in the type scale | moves into the scale | moved, Step 2: --type-legal; the rule is gone |

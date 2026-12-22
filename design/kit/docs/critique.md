@@ -624,3 +624,31 @@ Collected apart: Claude in a browser, by script and in the iPhone simulator; Cod
 | R-6 | Four forms no screen uses: `.mk-trust`, `.mk-grid`, `.state-ic`, `.head-meta` | Claude, script | Dropped from the css and the pages |
 | R-7 | 4.0: the paragraph on why the items are one theme has no citation | Codex | Withdrawn on verification: it speaks of all 42 items and the list stands beside it |
 | R-8 | Inline styles in the specimen of the thread map | Codex | Withdrawn on verification: the ban is on product screens, not on the stand |
+
+## After v2.0: threads that move (2026-12-22)
+
+| # | Finding | Who found it | Outcome |
+|---|---|---|---|
+| T-1 | A sign in puts the password into the address of the next page (a form sent with GET) | Claude, script | Fixed for every form with an email: `design/_auth.js` goes on by the address alone |
+| T-2 | Typing can swing fewer than three lines: one line picked twice | Codex | Fixed in `threads.js` |
+| T-3 | The full names of "Show" and "Hide" have no row in the microcopy | Codex | Fixed: a row in section 1 |
+| T-4 | `auth-card.css` reads `--shadow-lift` and does not say so | Codex | Fixed |
+| T-5 | A line in hand stays bent while the mouse rests | Codex | Withdrawn on verification: that is the pull; `motion.md` section 9 now says it |
+| T-6 | Names of themes read 1.00 in the contrast check | Claude, script | Withdrawn on verification: they were still arriving. The instruments now measure at rest |
+
+### The five ideas (2026-12-22)
+
+| # | Finding | Who found it | Outcome |
+|---|---|---|---|
+| T-7 | Under less motion the ball of 2.2 stays at 0.6 while the work goes on | Codex | Fixed: it follows `data-done` with no turning |
+| T-8 | The ball asks for frames while it is out of view, and a redraw could add a second observer | Codex | Fixed: one observer, and it stops the frames |
+| T-9 | An empty field on 0.0 leaves the last result under the error line | Codex | Withdrawn on verification: the result belongs to what was sorted last, and taking it away would punish a slip |
+| T-10 | The first sorting on 0.0 is not announced | Codex | Withdrawn on verification: the reader did not ask for it; what they sort themselves is announced |
+| T-11 | A view transition that is called off throws an error into the console | Claude, script | Fixed |
+| T-12 | The error line of the field stood visible beside a full field | Claude, screenshot | Fixed: `.field-err[hidden]` |
+| T-13 | A checkbox of a theme row is painted over the sticky header on scroll | the owner, screenshot | Fixed: `isolation: isolate` on `.theme` |
+| T-14 | A paste of several lines leaves the draft in the field, and Add would send it again | Codex | Fixed: the draft goes in with them |
+| T-15 | When the typeface is late the hero is shown, hidden and shown again | Codex | Fixed: the wait for it ends at 1.2s, and a hero already read is left alone |
+| T-16 | The board, shown by its script, shifts the page | Codex | Withdrawn on verification: the shifts measured on load come from the prototype panel, none from the board |
+| T-17 | The board had no threads on a tablet or beside the open panel | Claude, screenshot | Fixed: its own threshold, 38rem |
+| T-18 | The tilted brief widened a phone at 200% text | Claude, script | Fixed: the band clips |

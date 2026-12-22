@@ -1,5 +1,5 @@
 /* design/system/components/auth-card.css - level 2, molecule.
-   Reads: --bg-surface, --bg-page, --line-hairline, --text-primary, --text-secondary, --radius-lg, --radius-md, --space-*, --type-*, --weight-*, --tracking-title, --leading-body
+   Reads: --bg-surface, --bg-page, --line-hairline, --text-primary, --text-secondary, --shadow-lift, --radius-lg, --radius-md, --space-*, --type-*, --weight-*, --tracking-title, --leading-body
    Page:  design/kit/auth-card.html
    Stands on: 6 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
           with its expired state. Per class: auth-wrap 6, auth-card 10, auth-value 6, auth-or 4,
@@ -26,17 +26,27 @@
 .auth-scene > .auth-wrap { width: 100%; }
 .public-main:has(> .auth-scene) { max-width: var(--container-page); }
 .auth-scene > .weave { display: none; }
+@container (width < 56rem) {   /* a phone: a band above the card, from the top edge into it; no names, the drawing is only a picture here */
+  .public-main:has(> .auth-scene) { padding-top: 0; }
+  .auth-scene { gap: 0; }
+  .auth-scene > .auth-wrap { position: relative; z-index: 1; margin-top: 0; }
+  .auth-scene > .weave.is-drawn { --weave: down; display: block; order: -1; height: 7rem; margin: 0 calc(var(--gutter-page) * -1); }
+  .auth-scene > .weave > :is(ul, .weave-note) { display: none; }
+}
 @container (width >= 56rem) {   /* the card, and beside it what the account is for */
   .auth-scene { grid-template-columns: minmax(0, 27.5rem) minmax(0, 1fr); gap: 4rem; }
   .auth-scene > .auth-wrap { margin-inline: 0; }
-  .auth-scene > .weave.is-drawn { display: block; position: sticky; inset: auto; top: var(--space-9); height: 34rem; margin: var(--space-9) 0 0; }
+  .auth-scene > .weave.is-drawn { display: block; position: sticky; inset: auto; top: var(--space-9); height: 34rem; margin: 2.125rem 0 0 -4.5rem; }   /* its left end lies under the card, so the lines come out of the form */
+  .auth-scene > .auth-wrap { position: relative; z-index: 1; }
 }
 .auth-card { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem); }
+.auth-scene .auth-card { box-shadow: var(--shadow-lift); }
 .auth-card + .auth-card { margin-top: var(--space-7); }
 .auth-title { font-size: var(--type-xl); line-height: 1.1; font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.3125rem; }
 .auth-step { display: block; font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); margin-bottom: var(--space-3); }
 .auth-value { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); margin: var(--space-1) 0 var(--space-8); }
 .auth-or { display: flex; align-items: center; gap: var(--space-4); font-size: var(--type-3xs); color: var(--text-secondary); margin: var(--space-7) 0; }
 .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line-hairline); }
+.weave-note { position: absolute; top: 100%; right: 0; left: 0; margin-top: var(--space-6); text-align: right; font-size: var(--type-xs); color: var(--text-secondary); }
 .auth-switch { font-size: var(--type-xs); color: var(--text-secondary); text-align: center; margin-top: 1.25rem; }
 .auth-sent { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); background: var(--bg-page); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); padding: var(--space-6); }

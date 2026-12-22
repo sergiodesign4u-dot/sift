@@ -2255,3 +2255,53 @@ Two instruments, eight findings, six fixed; the table is in `design/kit/docs/cri
 - **Four forms left the system** (`.mk-trust`, `.mk-grid`, `.state-ic`, `.head-meta`): no screen stands on them.
 - **`kit.html` keeps its own copy of two of them.** It is the frozen stand of v1.1.
 - **Released as `v2.0`,** a new major number because every screen looks different. `v1.0` and `v1.1` stay where they are.
+
+## Threads that move (2026-12-22)
+
+Asked for by the owner after `v2.0`. Not a new stage: the look stays, and what stood still now answers.
+
+- **The panel of the prototype folds to a strip** (the button at its top, or the backslash key), and the choice is kept from
+  screen to screen. The strip holds the way back to all screens, the theme and the name of the screen.
+- **Threads can be pulled, and the hero gathers itself.** Loose lines run into their themes when the page opens. It is the
+  one animation that says what the product does. Rejected: text and cards fading in on scroll, which says nothing.
+- **`threads.js` moves as well as draws.** Rejected: a second script, which every page would have to load.
+- **The product on 0.0 stands in a browser** with a shadow, an address that follows the reader and a way to start over.
+- **The scrollbar is the system's own,** in both themes, for a mouse only. The browser's was a white column on the dark ground.
+- **The brand is a link.** `ia/docs/pages/navigation.md` asked for it from the start and no colour page did it: a defect of the
+  screens, not a new idea.
+- **1.x:** the lines come out from under the card, a password can be shown, and the email line written at Stage 12 is live.
+- **The logo.** Of the five first drafts the owner took the second, the ball that unwinds, as the one to work on. Round 2 is on
+  `design/concept/logo.html`; the choice is under "The logo" below.
+
+### The five ideas (2026-12-22)
+
+The owner took all five that were proposed.
+
+- **A ticked theme sends its lines into the brief,** and takes them back when cleared (T7).
+- **A theme opens into its page** (T8). Stage 11 rejected a view transition as a fade on every click; the script now calls off
+  all but this one, so the reason still holds.
+- **1.x on a phone has the drawing,** a band above the card. Rejected: the wide drawing under the form, where nobody would see it.
+- **2.2 is a ball of yarn that unwinds** by the share of the work done. Rejected: a loop with no end, which says nothing about how
+  far the work has got.
+- **0.0 has a field for the reader's own feedback.** It sorts by words in the page and says so. Rejected: calling it the
+  synthesis, and forcing an item that fits nothing into a theme.
+
+### The landing page comes in, the board, the questions (2026-12-22)
+
+- **GSAP on 0.0** (the owner). Kept to that page and to its own file; the library stands in the repository, so the page still asks nothing
+  of another site. Rejected: smooth scrolling that takes the wheel over, because it fights the reader.
+- **The reader's own feedback was made again.** The owner liked the idea and not the form: a large field with eight lines, a button, and
+  the answer below the fold. Now it is one board where every line answers at once.
+- **The questions stand beside their heading.** One column of 60rem left the arrow far from its question. Now they are on the grid of
+  "Built to be trusted", and the heading stays while the answers open.
+- **A theme row is its own stack.** Its checkbox had the same layer as the sticky header and was painted over it.
+
+### The logo (2026-12-22)
+
+- **A, yarn and four themes** (the owner, on recommendation). The ball in one ink is feedback nobody has sorted, and colour appears only
+  where a thread leaves it. Rejected: B with three threads, C all in colour, which loses the difference between before and after, and
+  D the ball alone, which has no after.
+- **Where it stands:** before the name in the app header, the public bar and the full footer; a simpler form with three threads is the
+  icon of the browser tab and of a phone's home screen. The compact footer of 1.x keeps the word alone.
+- **How:** `node scripts/brand.js` writes `design/system/brand/` from the geometry of `design/concept/logo.js` and the inks of `tokens.css`.
+  After a change of a thread ink, run it again. It is css on `.brand`, so no screen carries a drawing of its own.

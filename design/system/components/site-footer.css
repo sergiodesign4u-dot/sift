@@ -52,7 +52,7 @@
 
 /* ---------- full form ---------- */
 .site-footer { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; padding: 1.75rem var(--gutter-page) var(--space-12); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); color: var(--text-secondary); font-family: var(--font-ui); font-size: var(--type-xs); }
-.site-footer-brand { display: flex; flex-direction: column; gap: var(--space-4); min-width: min(12.5rem, 100%); flex: 1; }
+.site-footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); min-width: min(12.5rem, 100%); flex: 1; }
 .site-footer-tag { font-size: var(--type-xs); color: var(--text-secondary); max-width: 30ch; line-height: 1.55; }
 .site-footer-cols { display: flex; gap: 3rem; flex-wrap: wrap; }
 .site-footer-col { display: flex; flex-direction: column; }

@@ -24,6 +24,16 @@
 .public-main--bands > .mk-hero { position: relative; padding-top: var(--space-9); padding-bottom: 0; overflow: hidden; }
 .weave { position: relative; height: 32rem; margin: var(--space-9) calc(var(--band) * -1) 0; font-size: var(--type-sm); }
 .weave:not(.is-drawn) { height: auto; }   /* no script: a plain list under the text */
+/* The lines gather once, on first sight, and a line under the pointer can be pulled: threads.js, motion.md section 9. */
+.weave { touch-action: pan-y; }
+.weave .thread { transition: opacity var(--dur-fast) var(--ease-standard); }
+.weave li { transition: opacity var(--dur-base) var(--ease-enter); }
+.weave li.is-loose { opacity: 0; }
+.weave.is-tracing .thread { opacity: 0.12; }
+.weave.is-tracing .thread.is-traced { opacity: 1; }
+/* A drawing that is uncovered along its length. The script adds the class, so without it nothing is hidden. */
+[data-draw] { transition: clip-path var(--dur-gather) var(--ease-standard); clip-path: inset(-10% 0 -10% 0); }
+[data-draw].is-undrawn { clip-path: inset(-10% 100% -10% 0); }
 .weave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .weave ul { list-style: none; }
 .weave li { padding-left: var(--band); }

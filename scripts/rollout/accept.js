@@ -14,6 +14,7 @@ function lum(c){const a=c.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0
   const b = await chromium.launch(); const out = [];
   for (const f of pages) for (const w of [360, 1280]) for (const th of ['dark', 'light']) {
     const p = await newPage(b, w); const errs = [];
+    await p.emulateMedia({ reducedMotion: 'reduce' });   /* a page is measured at rest: a name that is still arriving has no ink yet */
     p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(String(e)));
     await p.goto(ORIGIN + '/design/' + f, { waitUntil: 'networkidle' });
     if (th === 'dark') await p.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));

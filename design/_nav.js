@@ -152,10 +152,16 @@ window.DESIGN_FLOWS = [
     var stateLabel = '', st0 = null;
     if (sc) for (var i = 0; i < sc.states.length; i++) if (sc.states[i].key === cur) { st0 = sc.states[i]; stateLabel = st0.label; }
 
-    var h = '<aside class="ds-panel" aria-label="Design stage navigation">';
+    var h = '<aside class="ds-panel" id="ds-panel-box" aria-label="Design stage navigation">';
+    /* The strip: what is left of the panel when it is folded. The way back, the theme and the screen's name. */
+    h += '<div class="ds-strip"><button class="ds-fold" type="button" data-fold="open" aria-label="Show the panel" title="Show the panel ( \\ )"><span aria-hidden="true">&raquo;</span></button>' +
+         '<a class="ds-fold" href="overview.html" aria-label="All screens" title="All screens"><span aria-hidden="true">&larr;</span></a>' +
+         '<button class="ds-theme ds-theme--dot" type="button">Light</button>' +
+         (sc ? '<span class="ds-strip-name">' + esc(sc.key) + ' &middot; ' + esc(sc.label) + (stateLabel ? ' &middot; ' + esc(stateLabel) : '') + '</span>' : '') + '</div>';
     h += '<div class="ds-panel-head">';
     h += '<a class="ds-panel-hub" href="overview.html"><span aria-hidden="true">&larr;</span> All screens</a>';
     h += '<button class="ds-theme" type="button">Light</button>';
+    h += '<button class="ds-fold ds-fold--in" type="button" data-fold="closed" aria-label="Fold the panel to a strip" title="Fold the panel ( \\ )"><span aria-hidden="true">&laquo;</span></button>';
     h += '<span class="ds-panel-badge">Design</span>';
     if (sc) {
       h += '<p class="ds-panel-sub"><span class="ds-panel-node">' + esc(sc.key) + '</span>' + esc(sc.label) +
@@ -199,6 +205,25 @@ window.DESIGN_FLOWS = [
 
     h += '</aside>';
     m.outerHTML = h;
+  }
+
+  /* The panel folds to a strip, so a screen can be seen at its full width. The choice is kept for the next screen
+     (design/_theme.js reads it before the first paint). The key is a backslash, outside a field. Under 900px the
+     panel is already a header with a closed tree, so there is nothing to fold. */
+  function folding() {
+    if (!document.querySelector('.ds-strip')) return;
+    var root = document.documentElement;
+    function fold(closed, focus) {
+      if (closed) root.setAttribute('data-panel', 'closed'); else root.removeAttribute('data-panel');
+      try { localStorage.setItem('sift-panel', closed ? 'closed' : 'open'); } catch (e) {}
+      if (focus) document.querySelector(closed ? '[data-fold=open]' : '[data-fold=closed]').focus({ preventScroll: true });
+      window.dispatchEvent(new Event('resize'));   /* the drawings are measured again */
+    }
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-fold]'); if (b) fold(b.getAttribute('data-fold') === 'closed', true); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '\\' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
+      e.preventDefault(); fold(root.getAttribute('data-panel') !== 'closed', false);
+    });
   }
 
   /* The tree is an accordion only where there is no room for it. Above the breakpoint the
@@ -319,5 +344,6 @@ window.DESIGN_FLOWS = [
   panel();
   disclosure();
   themeSwitch();
+  folding();
   index();
 })();

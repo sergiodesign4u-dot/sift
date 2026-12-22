@@ -70,6 +70,23 @@ a { color: inherit; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
+/* The scrollbar: a pill on the ground of the page, with no track. The browser's own is a white column in the dark
+   theme. Only for a mouse: a phone draws its bar over the page and takes no width for it. */
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar { width: 14px; height: 14px; }
+    html::-webkit-scrollbar { background: var(--bg-page); }   /* the page's own bar has nothing behind it to show through */
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    html::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-track { margin-block: 6px; }
+    ::-webkit-scrollbar-thumb { min-height: 48px; border: 4px solid transparent; border-radius: 7px; background: var(--line-strong) content-box; }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--text-accent) content-box; }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  }
+}
+
 /* The icon sprite carrier. It has no size and no ink of its own: it is a definitions block. */
 .sprite { position: absolute; width: 0; height: 0; }
 
@@ -82,3 +99,11 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* A step from one page to another. Only a theme that opens into its page moves (threads.js, "A THEME OPENS"): the
+   script names the three things that travel and calls off every other transition. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-group(*) { animation-duration: var(--dur-flow); animation-timing-function: var(--ease-standard); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--dur-base); }

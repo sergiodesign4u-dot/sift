@@ -40,9 +40,12 @@
 
 /* Feedback with no theme yet, or whose theme cannot be opened: neutral lines, or the colour of the theme it stands
    for. A picture of the state and not a count: aria-hidden, and the words beside it say everything.
-   data-art="loose" nothing has come in, "gather" work in progress, "cut" the trail is broken. */
+   data-art="loose" nothing has come in, "gather" work in progress, "cut" the trail is broken,
+   "ball" yarn unwinding while the work goes on: data-done is the share of it that is done. */
 .thread-art { display: block; width: 100%; height: 7rem; min-width: 0; }
 .thread-art svg { display: block; width: 100%; height: 100%; }
+.thread-art[data-art="ball"] { height: 14rem; }
+.thread-ball .thread { stroke: var(--text-primary); }
 .thread-art[data-art="loose"] { mask-image: linear-gradient(90deg, black 20%, transparent 95%); -webkit-mask-image: linear-gradient(90deg, black 20%, transparent 95%); }
 /* The themes of one brief as a small stack: a row of the list, the dialog of the link. */
 .brief-threads { display: grid; gap: 3px; min-width: 0; }

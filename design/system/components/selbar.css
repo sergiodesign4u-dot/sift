@@ -6,7 +6,7 @@
    the lines of every selected theme arrive; on a narrow one a bar above the bottom tabs, and only while something
    is selected. The names, the counts and the sum are text; the script only shows and hides the picked rows.
    .selbar--static, the foot of the composer (6.1): it never leaves.
-   MOTION: the bar rises from its edge over --dur-base (C1, motion.md). The panel does not move.
+   MOTION: the bar rises from its edge over --dur-base (C1, motion.md). The panel does not move; the lines in it do (T7).
    The pink ground is .on-decision (tokens.css): the brief is paper in both themes.
    The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
@@ -19,7 +19,8 @@
 .brieftray-picks { list-style: none; display: grid; gap: var(--space-6); }
 .brieftray-picks > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-5); font-size: var(--type-sm); font-weight: var(--weight-strong); line-height: 1.3; }
 .brieftray-picks > li[hidden] { display: none; }
-.brieftray-picks .bundle { grid-column: 1 / -1; }
+.brieftray-picks .bundle { grid-column: 1 / -1; clip-path: inset(0); transition: clip-path var(--dur-flow) var(--ease-standard) calc(var(--dur-flow) * 0.45); }   /* the lines run on inside once they have crossed */
+@starting-style { .brieftray-picks .bundle { clip-path: inset(0 100% 0 0); } }
 .brieftray-sum { font-size: var(--type-sm); font-weight: var(--weight-strong); }
 .brieftray-page + .brieftray-sum { margin-top: var(--space-6); }
 @container threads (width >= 56rem) {

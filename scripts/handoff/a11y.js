@@ -44,6 +44,7 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
   for (const f of pages) {
     for (const th of ['dark', 'light']) for (const w of [360, 1280]) {
       const p = await newPage(b, w);
+      await p.emulateMedia({ reducedMotion: 'reduce' });   /* ink is measured at rest, not while a name is still arriving */
       await p.goto(ORIGIN + '/design/' + f, { waitUntil: 'networkidle' });
       if (th === 'dark') await p.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
       await p.waitForTimeout(100);
@@ -127,23 +128,26 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
         if (st.transitionProperty !== 'none' && sec(st.transitionDuration) > 0.001) bad.push(tag + ' transition ' + st.transitionProperty + ' ' + st.transitionDuration);
         if (st.animationName !== 'none' && sec(st.animationDuration) > 0.001 && st.display !== 'none') bad.push(tag + ' animation ' + st.animationName + ' ' + st.animationDuration);
       }
-      const shown = [...document.querySelectorAll('.app *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0).length;
+      const shown = [...document.querySelectorAll('.app *:not([data-art="ball"] *)')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0).length;
       return { n, bad: [...new Set(bad)], shown };
     });
     add('motion-reduce', m.n, m.bad.map(x => f + ': ' + x));
 
     /* static: names, images, icons, landmarks, targets */
     await p.emulateMedia({ reducedMotion: 'no-preference' }); await p.reload({ waitUntil: 'networkidle' });
-    const shownAll = await p.evaluate(() => [...document.querySelectorAll('.app *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0).length);
+    if (await p.locator('.weave').count()) await p.waitForTimeout(2000);   /* the names of a .weave come with their lines, --dur-gather */
+    const shownAll = await p.evaluate(() => [...document.querySelectorAll('.app *:not([data-art="ball"] *)')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0).length);
     add('motion-reduce-keeps-appearance', 1, shownAll === m.shown ? [] : [f + ': ' + shownAll + ' visible without reduce, ' + m.shown + ' under reduce']);
     /* the ring is the keyboard's only: a pointer click on a button draws none */
     const click = await p.evaluate(() => { const e = [...document.querySelectorAll('.app button')].find(x => x.getClientRects().length && !x.disabled && x.type !== 'submit'); return e ? true : false; });
     if (click) {
       await p.locator('.app button:visible').first().click({ trial: false }).catch(() => {});
-      const fv = await p.evaluate(() => { const e = document.activeElement; return e && e !== document.body ? e.matches(':focus-visible') : null; });
+      const fv = await p.evaluate(() => { const e = document.activeElement; return e && e !== document.body && !e.matches('input, textarea') ? e.matches(':focus-visible') : null; });
       add('ring-keyboard-only', 1, fv ? [f + ': a mouse click drew the ring'] : []);
       await p.reload({ waitUntil: 'networkidle' });
     }
+    /* the rest is measured at rest: a frame that rises with the scroll is scaled, and its targets with it */
+    await p.emulateMedia({ reducedMotion: 'reduce' }); await p.waitForTimeout(60);
     /* the current item of every navigation is marked */
     /* a navigation that links to this very page marks that link; a step strip marks its current step */
     const cur = await p.evaluate(here => [...new Set([...document.querySelectorAll('.app nav, .app .navtabs, .app .bottomtabs')])].map(n => {

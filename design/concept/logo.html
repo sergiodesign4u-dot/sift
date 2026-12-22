@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sift - Logo, round 2</title>
+<link rel="icon" href="../system/brand/icon-48.png" sizes="48x48">
+<link rel="icon" href="../system/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../system/brand/icon-180.png">
+<link rel="stylesheet" href="../system/index.css">
+<script src="../_theme.js"></script>
+<style>
+  body { padding: clamp(1.25rem, 4vw, 3.5rem); }
+  main { max-width: 85rem; margin: auto; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 2.5rem; }
+  h1 { font-size: var(--type-3xl); line-height: 1.02; letter-spacing: -0.035em; }
+  .lead { max-width: 40em; margin: 1.25rem 0 0; font-size: var(--type-md); color: var(--text-secondary); }
+  .opt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; padding: 4rem 0; border-top: 1px solid var(--line-hairline); }
+  #list { margin-top: 3rem; }
+  .opt h2 { font-size: var(--type-2xl); line-height: 1.05; letter-spacing: -0.035em; }
+  .opt p { margin-top: 0.75rem; max-width: 34em; color: var(--text-secondary); }
+  .big { display: grid; place-items: center; min-height: 17rem; background: none; border: 0; color: inherit; cursor: pointer; }
+  .big svg { width: min(100%, 27rem); height: auto; }
+  .big.is-round svg { width: min(70%, 16rem); }
+  .uses { display: grid; gap: 1rem; margin-top: 2rem; }
+  .use { display: flex; align-items: center; gap: 1.25rem 2rem; flex-wrap: wrap; min-height: 6rem; padding: 1rem 1.5rem; border: 1px solid var(--line-hairline); border-radius: 22px; background: var(--bg-page); color: var(--text-primary); }
+  .use svg { display: block; flex: none; }
+  .lock { display: inline-flex; align-items: center; gap: 0.7rem; font: 700 2.3rem/1 var(--font-display); letter-spacing: -0.035em; }
+  .lock--s { font-size: 1.625rem; gap: 0.5rem; }
+  .sizes { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
+  .tab { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; border-radius: 10px 10px 0 0; border: 1px solid var(--line-hairline); border-bottom: 0; background: var(--bg-surface); font-size: 0.8rem; }
+  @media (min-width: 60rem) { .opt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .big path { stroke-dasharray: 1 1; animation: wind 700ms var(--ease-standard) both; animation-delay: calc(var(--i) * 45ms); }
+    .big .line { animation-duration: 1100ms; animation-delay: calc(450ms + var(--i) * 90ms); }
+    @keyframes wind { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="link" href="../index.html">Back to the landing page</a><button class="btn--ghost" id="th" type="button">Switch theme</button></div>
+  <h1>Logo, round 2</h1>
+  <p class="lead">The ball that unwinds, drawn again from the start. The gap between two threads is the same everywhere, every end is round, and there are no cut scraps at the edge. Press a large mark to wind it again. The owner chose A on 2026-12-22, and it is in the product.</p>
+  <div id="list"></div>
+</main>
+<script src="logo.js"></script>
+<script>
+(function () {
+  var L = [
+    ['four', 'A. Yarn and four themes', 'Chosen. The ball is one plain ink: feedback nobody has sorted. Colour appears only where a thread leaves it, so the mark says what Sift does. In one ink it still works.'],
+    ['three', 'B. Yarn and three themes', 'The same mark with thicker lines. Calmer and clearer from far away, with a little less yarn in it.'],
+    ['themes', 'C. Everything in colour', 'The yarn is coloured too. The liveliest of the four, and the closest to the first draft. It loses the step from tangled to sorted.'],
+    ['round', 'D. The ball alone', 'No tail: the threads stop at the edge. The most compact, so it suits an avatar, and it says less about the way out.']
+  ];
+  var S = window.SiftLogo;
+  document.getElementById('list').innerHTML = L.map(function (l) {
+    var k = l[0], row = function (dark) {
+      return '<div class="use' + (dark ? '' : ' on-decision') + '" data-theme="' + (dark ? 'dark' : 'light') + '"' + (dark ? '' : ' style="background:#f3f0f7"') + '><span class="lock">' + S.mark(k, 46) + 'Sift</span><span class="lock lock--s">' + S.mark(k, 34, { mono: 1 }) + 'Sift</span><span class="sizes"><span class="tab">' + S.mark('small', 16) + 'Synthesis</span>' + S.mark('small', 32) + '</span></div>';
+    };
+    return '<section class="opt"><button class="big' + (k === 'round' ? ' is-round' : '') + '" type="button" data-k="' + k + '" aria-label="Wind the mark again">' + S.mark(k, 230) + '</button><div><h2>' + l[1] + '</h2><p>' + l[2] + '</p><div class="uses">' + row(0) + row(1) + '</div></div></section>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.big'), function (b) { b.addEventListener('click', function () { b.innerHTML = S.mark(b.getAttribute('data-k'), 230); }); });
+  document.getElementById('th').addEventListener('click', function () {
+    var d = document.documentElement, dark = d.getAttribute('data-theme') !== 'dark'; if (dark) d.setAttribute('data-theme', 'dark'); else d.removeAttribute('data-theme');
+    try { localStorage.setItem('sift-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

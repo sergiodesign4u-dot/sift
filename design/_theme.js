@@ -16,7 +16,16 @@
   try {
     if (localStorage.getItem('sift-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) {}
+  /* the prototype panel folded to a strip (design/_nav.js): put on <html> here too, so the screen does not jump */
+  try {
+    if (localStorage.getItem('sift-panel') === 'closed') document.documentElement.setAttribute('data-panel', 'closed');
+  } catch (e) {}
 })();
+/* the hero of 0.0 waits for its entrance (design/_motion.js), and no longer than two seconds */
+if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  document.documentElement.setAttribute('data-enter', 'wait');
+  setTimeout(function () { document.documentElement.removeAttribute('data-enter'); }, 2000);
+}
 /* a page open in a frame follows the choice made around it */
 window.addEventListener('storage', function (e) {
   if (e.key !== 'sift-theme') return;

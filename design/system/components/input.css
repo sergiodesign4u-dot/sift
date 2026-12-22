@@ -65,3 +65,10 @@ textarea.input--title { min-height: var(--size-target); resize: none; field-sizi
   font-family: var(--font-display); font-size: var(--type-xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-head);
 }
 .input--title:focus-visible { outline-offset: var(--ring-offset-wide); }
+
+/* A password that can be read. The button stands inside the field; the script of the screen (design/_auth.js) puts it
+   there, so without a script there is no button that does nothing. */
+.input-peek { position: relative; display: block; }
+.input-peek .input { padding-right: 4.75rem; text-overflow: ellipsis; }
+.input-peek button { position: absolute; top: 0; right: 0; bottom: 0; min-width: var(--size-target); padding: 0 var(--space-7); border: 0; border-radius: var(--radius-md); background: none; font-size: var(--type-xs); font-weight: var(--weight-strong); color: var(--text-secondary); cursor: pointer; transition: color var(--dur-fast) var(--ease-standard); }
+.input-peek button:hover { color: var(--text-primary); }

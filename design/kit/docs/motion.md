@@ -21,6 +21,7 @@ Sections, in the order the stage fills them:
 6. Tone, cross-document moves, the viewport point (Step 4)
 7. Frame cost, and what the token override does not reach (Step 5)
 8. Screen to moments, the slice for Stage 12 (Step 6)
+9. Threads that move, and the browser of 0.0 (the owner, 2026-12-22)
 
 Screens are named by their IA node, as in `wireframes/_nav.js`.
 
@@ -668,3 +669,60 @@ lives on 1 (2.0); the skeleton loop on 3 (2.2, 4.2 theme loading, 6.3 generating
 scroll on 2 (4.0, 4.1); 13 moments wait for a state, named on 11 pages, every one a backlog row
 (A11-1 to A11-12); S2 and S4 arrive with their documents (a live S2 is A11-13).
 
+
+---
+
+## 9. Threads that move, and the browser of 0.0
+
+The owner asked for it on 2026-12-22: motion on the landing page, and threads a pointer can pull. It overrides two lines
+above: "scroll reveal or hero motion on 0.0 (no job)" in section 2, and "Durations: two" in section 4. The line it does not
+override: text and cards still do not fade in on scroll. Only a thread moves, and the one frame that holds the product.
+
+| # | Where | Event | Job | How | Less motion |
+|---|---|---|---|---|---|
+| T1 | 0.0 and 1.x, `.weave` | first seen: loose lines run into their themes, and each name comes with its last line (on a phone 1.x has a band above the card, with no names) | CONNECTION: it is what Sift does | the path of each line, by `threads.js`, over `--dur-gather`; names by `opacity`, `--dur-base` | the lines stand gathered from the start |
+| T2 | 0.0, `[data-draw]`: the three problems, the steps, the brief, the plans | first seen: the drawing is uncovered from left to right | CONNECTION: where a line comes from | `clip-path` over `--dur-gather`, `--ease-standard`. The class that covers it is added by the script, so without it nothing is hidden | never covered |
+| T3 | every drawing of threads except a bundle | the pointer crosses a line: it follows, slips off at 20 to 44 px and swings to rest within 0.95 s | RESPONSE | the path of the lines that move and no other; no frame is asked for at rest | off |
+| T4 | 1.x | a character is typed: three lines beside the field swing | RESPONSE | as T3 | off |
+| T5 | 0.0 and 1.x, a theme name under the pointer or focus | its lines stay, the rest dim | CONNECTION, as in the thread map | `opacity`, `--dur-fast` | 1ms |
+| T6 | 0.0, `.mk-frame` | the browser rises to the page while it scrolls into view | CONNECTION | `transform` on a scroll timeline (`animation-timeline: view()`); a browser without it shows the frame flat | flat |
+| T7 | 2.0, a theme is ticked or cleared | its lines run from the row into the brief and on inside it; cleared, they withdraw to the row, and the others close up | CONNECTION: the choice and where it went | the path of each line, by `threads.js`, over `--dur-flow`; the bundle in the panel by `clip-path` | at once |
+| T8 | 2.0 to 4.0 and back, a theme opens | the name, the number and the lines of the row travel to the head of its page, and back to the row | CONNECTION | a view transition between pages: groups over `--dur-flow`, fades over `--dur-base` | a plain step |
+| T9 | 2.2, `data-art="ball"` | the ball of yarn turns and shrinks by the share of the work done, and its lines run to their themes | STATUS | paths, by `threads.js`, on every frame while the work goes on and the ball is in view | a still ball at its share |
+| T10 | 0.0, the reader's own feedback | a line is added: its thread runs to its theme, and the number of the theme answers | CONNECTION | as T7 | at once |
+
+**T8 and the fork of Part B1.** Stage 11 did not take `@view-transition` because a cross-fade of the whole page says nothing
+about where a thing came from, on every click. That holds: `threads.js` calls off every transition but this one. It runs only
+when the name in the row is the name at the head of the page, so in the prototype, which has one theme page, for the first
+theme and for the low signal one.
+
+**The swing is physics and not a token:** its reach, rate and decay are numbers in `threads.js`, because no other element
+could read them. **The spelling of T3:** a line is taken where the pointer crosses it, not where it is near, so a pointer at
+rest moves nothing; a line in hand stays bent until the pointer goes on, as a string does. On a touch screen a sideways drag pulls the lines and a vertical one scrolls (`touch-action: pan-y`).
+
+| Token | Value | Job | Read by |
+|---|---|---|---|
+| `--dur-flow` | 700ms, 1ms under reduce | lines running to where they were sent, a theme opening | T7, T8, T10 |
+| `--dur-gather` | 1400ms, 1ms under reduce | lines finding their themes, a drawing uncovered along its length | T1, T2 |
+
+## 10. The entrance of the landing page (the owner, 2026-12-22)
+
+The owner asked for GSAP on 0.0: text and blocks that come in. It is the one page that sells and is not worked in, so it is the one
+page where a movement may exist for the first impression alone. This is an exception to "a movement exists only for a job", it holds
+for `design/_motion.js` only, and no screen of the application may use it or load GSAP.
+
+| # | Where | What moves | Values | Under less motion |
+|---|---|---|---|---|
+| E1 | the H1 and every H2 | each line rises out of its own edge | 115% of the line, 1.15s and 1s, 0.09s between lines, `power4.out` | in place |
+| E2 | the text and buttons under a heading | rise and fade in | 20 to 24px, 0.8s, `power3.out` | in place |
+| E3 | rows, tiers, promises, questions, links, the board | the same, one after another | 36px, 0.8s, 0.08s between | in place |
+| E4 | the three steps | fade in one by one, with no travel: their threads are measured from where the cards stand | 1s, 0.35s between | in place |
+| E5 | the pink band and the brief in it | the band opens to the edges, the brief straightens, both by the scroll | 5% and 48px to 0; 90px and 3 degrees to 0 | in place |
+| E6 | a question of the FAQ | the answer opens by its height | `--dur-base`, css, where the browser has `::details-content` | at once |
+
+- Each runs once and never on the way back. A heading is put back whole when it has risen, so a new width breaks it anew.
+- The hero waits for its entrance (`data-enter="wait"`, set by `_theme.js`), and at most two seconds: a file that did not load
+  never leaves an empty page.
+- These values are not tokens: nothing else may read them.
+- The library is 126 KB before compression, three files in `design/vendor/gsap/`. Its licence, https://gsap.com/standard-license, permits
+  use on any website and forbids it in tools that build animations visually in competition with Webflow. Sift is not one.

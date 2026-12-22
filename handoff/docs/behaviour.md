@@ -18,7 +18,7 @@ Its visible place: `handoff/handoff.html`, section "Behaviour" (Step 5).*
   two cells are "CSV (3.2)" and "Notice" in section 3). A look is a component and its variant, with
   its page in `design/kit/`. A number is the name of a token.
 - **The package boundary.** This is a clickable prototype: no data, no API, no router, no script
-  beyond the theme switch and the panel. A state is a file of its own, and a transition is a link
+  beyond the theme switch, the panel, the threads (`design/system/threads.js`) and six small ones named below for 0.0, 1.x and 2.2. A state is a file of its own, and a transition is a link
   between two files. Where the product would decide at run time (a request returns, a timer ends),
   the spec names the decision and the file of each outcome; the prototype shows each outcome as a
   page and links them the way the person would travel.
@@ -67,7 +67,7 @@ branches, CSV and Intercom, meet at the same loading and the same success.
 | 3.3 | authorize | what Sift will be allowed to do, as a list (`mc §3 Intercom (3.3) · Scopes`), before Intercom's window opens | screen `connect-intercom.html` |
 | 3.3 | auth failed | an error (component `notice`, error; announced, `role="alert"`) says nothing was connected and what to check (`mc §3 Intercom (3.3) · Notice`); "Try again" (button, primary) and "Back to sources" | screen `connect-intercom.html` (the page draws this state); flow (AuthErr, OAuth) |
 | 3.3 | sync loading | the first sync after authorization | node `sources.md` 3.3. **No page:** the prototype goes from 3.3 to 2.2; backlog R12-26 |
-| 2.2 | loading | the scope line names what is being read and says the person may leave (`mc §2 Loading (2.2) · Scope`, announced, `role="status"`); the strip marks the finished step and the two to come (`mc §2 Loading (2.2) · Steps`). No skeleton of themes stands under it | screen `synthesis-loading.html` |
+| 2.2 | loading | the scope line names what is being read and says the person may leave (`mc §2 Loading (2.2) · Scope`, announced, `role="status"`); the strip marks the finished step and the two to come (`mc §2 Loading (2.2) · Steps`). The ball of yarn unwinds by the share of the work done (`data-done`, 0 to 1), which the build takes from the server; at the end 2.0 opens by itself. In the prototype that runs after an import, a connection or "Try again"; opened from the panel the screen stops at 0.6 | screen `synthesis-loading.html`; `design/_loading.js`; node `synthesis.md` States |
 | after 2.2 | nothing usable found (0 items left after scrubbing, D-4) | empty: loosen the filters or add a source, back to Sources | flow (Enough no, Empty, Sources). **No page in colour or grey:** backlog R12-26 |
 | after 2.2 | no usable feedback anywhere | the one true dead end of the flow: nothing to synthesize yet | flow (NoData); node `sources.md` States ("lives in Flow 1, not on a screen") |
 | after 2.2 | the run fails | 2.3: the last complete synthesis stays readable and is linked; the failure is stated with what was not lost (`mc §2 Error (2.3) · Scope`, `· State`); "Try again" (button, primary) back to 2.2, "Go to Sources" (button, ghost) | screen `synthesis-error.html` |
@@ -229,6 +229,21 @@ their screen files; Step 2 covers the flows, as the pack asks.
 0.0 has one behaviour of its own since 2026-12-22: the plan calculator (`design/_plans.js`). Up to 4 seats is Starter, 5 to 20
 is Growth, above 20 is Enterprise; one person with up to 250 items a month is Free. The plan that fits is marked and takes
 the filled button. Without the script the page opens on 5 people and the calculator is hidden.
+The product on 0.0 stands in a browser (`design/_frame.js`): the address names the screen open inside, "Open full size" opens
+that screen, and "Start over" appears once the reader has left the first one. The brand leads to 0.0 for a guest and to 2.0
+in the app (`ia/docs/pages/navigation.md`).
+1.x does two things in place (`design/_auth.js`): "Show" and "Hide" on every password, set back to hidden on submit; and the
+line under an email that is not a full address, on submit, gone as soon as it is one. **For the build:** an empty field also
+stops the form; the prototype lets it through so the pages can be clicked.
+The reader's own feedback on 0.0 (`design/_try.js`): "Add", Enter, a pasted text of several lines or a press on an example makes a
+note, and a thread runs from it to the theme whose words it holds. Nothing is sent or kept. The board holds 9 notes and the oldest
+leaves; the cross removes one, and the focus goes to the next. An empty field gets its error line, an item no theme fits goes to
+"No theme yet", and an email address or a phone number is replaced by "[email]" or "[phone]".
+The entrance of 0.0 (`design/_motion.js`, GSAP 3.15.1 from `design/vendor/gsap/`): headings rise by line, blocks follow once as they come
+into view, the pink band opens to the edges. Under less motion, or without the files, everything stands in its place.
+A theme pressed in 2.0 opens into the head of 4.0, and back (`motion.md` section 9, T8); a browser without view transitions opens
+the page as before.
+Threads can be pulled with the pointer on every drawing; it changes no data (`design/kit/docs/motion.md` section 9).
 
 ## Decided by the owner (2026-12-15), formerly "not decided"
 

@@ -113,6 +113,26 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Hero | Example themes and the feedback behind them | list label |
 | Live product | (H2 and the sentence under it: `home.md` block B and block C, live product) | seo, IA-owned |
 | Live product | Sift on example data | title of the frame |
+| Live product | sift.app/synthesis | address (new, 2026-12-22): the last part names the screen open inside; hidden from a screen reader |
+| Live product | Start over | button (new, 2026-12-22): shown once the reader has left the first screen |
+| Live product | Open full size | link (new, 2026-12-22) |
+| Your own feedback | (H2 and the sentence under it: `home.md` block B and block C, your own feedback) | seo, IA-owned |
+| Your own feedback | One piece of feedback, or paste several lines | field-label |
+| Your own feedback | The search never finds what I need | placeholder |
+| Your own feedback | Add | primary-button |
+| Your own feedback | Write one piece of feedback first. | field-error, on submit with an empty field |
+| Your own feedback | Please add a dark mode / The export takes forever / Can it post to Slack? / My invoice is wrong again / It froze during the demo / I love it | chip, an example to add; three stand at a time `[UGC]` |
+| Your own feedback | Signed up and had no idea what to do first / I was charged twice this month / Reports are slow on Mondays / The app crashes when I attach a photo / Setup is confusing for new users | the notes on the board at the start `[UGC]` |
+| Your own feedback | Getting started / Speed / Billing and price / Crashes and errors / Integrations / Look and display | themes of the demo |
+| Your own feedback | No theme yet | an item no theme fits |
+| Your own feedback | 1 item / 2 items | count |
+| Your own feedback | Added to Speed. 6 items, 4 themes. | status after one item; after several: 3 lines added. |
+| Your own feedback | No theme fits this one yet. 6 items, 4 themes. | status, an item no theme fits |
+| Your own feedback | The board holds 9, so the oldest left. | status, added when a note had to leave |
+| Your own feedback | Removed. 5 items, 4 themes. | status after a note is removed |
+| Your own feedback | Remove: Signed up and had no idea what to do first / Remove: I was charged twice this month / Remove: Reports are slow on Mondays / Remove: The app crashes when I attach a photo / Remove: Setup is confusing for new users | aria-label of the button on a note: Remove, and the note |
+| Your own feedback | [email] / [phone] | what stands in place of a scrubbed detail |
+| Your own feedback | Examples to add / Feedback / Themes | aria-label of the examples and the two lists |
 | Problem | (H2 and the paragraph under it: `home.md` block B and block C, problem) | seo, IA-owned |
 | Problem | Scattered | h3 |
 | Problem | Tickets, calls, reviews and interviews live in separate tools, and none of them counts the same thing twice. | body |
@@ -230,7 +250,10 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Reset | Button | Set new password | button |
 | Reset | Form notice (in the step 3 card) | This reset link has expired, since a link lasts 30 minutes. Send yourself a new one with the form above. | notice (new, Stage 12 Step 1); screen: 1.2 expired state (auth-reset-expired.html) |
 | Reset | Switch | Back to log in | link |
-| All auth forms | Field error (email field) | Enter a full email address, like name@company.com. | field-error (new, Stage 12 Step 1); screens: 1.0, 1.1, 1.2 on submit, drawn on no page (named for the field component) |
+| All auth forms | Field error (email field) | Enter a full email address, like name@company.com. | field-error (new, Stage 12 Step 1); screens: 1.0, 1.1, 1.2 on submit, live since 2026-12-22 (`design/_auth.js`) |
+| All auth forms | Field (every password) | Show / Hide | button inside the field (new, 2026-12-22); its full name adds the label of the field, next row |
+| All auth forms | Field (every password), full name | Show password / Hide password / Show new password / Hide new password / Show confirm new password / Hide confirm new password | aria-label of the button |
+| All auth forms | Drawing | Example themes and the feedback behind them | caption (0.0, Hero); wide screens only |
 
 ---
 
