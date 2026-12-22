@@ -2254,3 +2254,4 @@ Two instruments, eight findings, six fixed; the table is in `design/kit/docs/cri
 - **The brief title is a textarea that wraps.** Rejected: a smaller heading on a phone, which still cuts a longer title.
 - **Four forms left the system** (`.mk-trust`, `.mk-grid`, `.state-ic`, `.head-meta`): no screen stands on them.
 - **`kit.html` keeps its own copy of two of them.** It is the frozen stand of v1.1.
+- **Released as `v2.0`,** a new major number because every screen looks different. `v1.0` and `v1.1` stay where they are.

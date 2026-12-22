@@ -6,9 +6,13 @@ Sift is a design for a tool that helps with that moment. It groups scattered fee
 
 **[Open the clickable product](https://sergiodesign4u-dot.github.io/sift/design/index.html)** · [Design system](https://sergiodesign4u-dot.github.io/sift/design/kit/overview.html) · [How it was made, stage by stage](https://sergiodesign4u-dot.github.io/sift/)
 
+![The Synthesis screen: lines run from Intercom and CSV to four ranked themes, and from the chosen theme to the brief](docs/product.png)
+
+Each line on this screen is one piece of feedback. Forty-two lines make a thick bundle and four make a thin one, so you see how strong a theme is before you read the number.
+
 ## What this is, and what it is not
 
-Sift is a product design project by Serhii Shevchenko, taken from research to a design system and a handoff for developers. You can click through all 22 screens, with their empty, loading and error states, on a phone or a desktop, in a dark or a light theme.
+Sift is a product design project by Serhii Shevchenko, taken from research to a design system and a handoff for developers. You can click through all 22 screens, with their empty, loading and error states, on a phone or a desktop, in a light or a dark theme.
 
 There is no working app behind it. The screens are static pages, and the companies, quotes and numbers on them are examples. The research rests on public sources, such as competitor sites, reviews and Reddit threads. Interviews with product managers have not happened yet.
 
@@ -73,7 +77,8 @@ A few rules for working in this repository are in [`CLAUDE.md`](CLAUDE.md) and [
 | Animation | Done | Motion rules, with a reduced-motion version |
 | Rollout | Done | The rest of the product in colour |
 | Handoff | Done | The developer package, released as `v1.0` |
+| Visual redesign | Done | A new look for every screen, released as `v2.0` |
 
-The latest release is `v1.1`: 22 screens on 46 pages, 56 components. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
+The latest release is `v2.0`: 22 screens on 46 pages, 59 components, all in the new look. The look before the redesign is kept under the tag `v1.1`. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
 
-A full visual redesign is in progress on the branch `redesign`: the [plan](design/concept/redesign-plan.html) says what is built and what comes next.
+How the redesign went, from three directions to the release, is on its [plan page](https://sergiodesign4u-dot.github.io/sift/design/concept/redesign-plan.html).

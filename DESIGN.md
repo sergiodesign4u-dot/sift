@@ -73,8 +73,7 @@ components:
 redesign"). The values live in `design/system/tokens.css` and the tables below are generated from it. The
 language of v1.1 (dark, one cyan accent, Inter and IBM Plex Mono) stands in git under that tag.*
 
-*In progress: the foundation is new; the form of the components is still that of v1.1 and is redrawn at
-the next step of `design/concept/redesign-plan.html`. Internal document, English. No em dash anywhere.*
+*Released as v2.0: the foundation, the components and all 46 pages. Internal document, English. No em dash anywhere.*
 
 ## Overview
 
