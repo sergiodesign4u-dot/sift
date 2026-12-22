@@ -2051,3 +2051,9 @@ owner took the recommendation to part them:
   the row is a look the system does not have (H13-26).
 - **Exam run 3 passed:** 14 gaps against fewer than 16 (`handoff/docs/onboarding-gaps.md`, section 6).
   Step 7 is closed; next is Step 8.
+
+**3.2 ready to import (2026-12-22, the owner's "yes", H13-29).** `design/connect-csv-ready.html`, named
+in IA first (`ia/docs/pages/sources.md`, States). It gives back the click from 3.2 to 2.2. "Import a
+file" on 3.0, 3.4 and 3.5 leads to it, because the prototype has no script to turn the warning page
+into the ready one. Rejected: a link hidden on the warning page's disabled button; mapping "priority"
+to "Rating", which it is not.

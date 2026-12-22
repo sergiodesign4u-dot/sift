@@ -335,6 +335,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | CSV (3.2) | Action bar | 1 column still needs a field / Back to sources / Import 840 items | helper / ghost-button / button `[UGC]` (the count) `[DIV-1]` |
 | CSV (3.2) | Review (unmapped-column error) | Feedback items / 0; Columns imported / 3 of 5 | table-label / value `[UGC]` (the counts) (new, 2026-12-22). "Columns imported" counts the columns with Import on |
 | CSV (3.2) | Action bar (unmapped-column error) | Feedback text needs a column / Back to sources / Import 0 items | helper / ghost-button / button `[UGC]` (the count) (new, 2026-12-22) |
+| CSV (3.2) | Review (ready to import) | Columns imported / 3 of 5 | table-label / value `[UGC]` (the count) (new, 2026-12-22); screen: `connect-csv-ready.html`. No notice and no action bar note: nothing is missing. The rest is the rows above |
 | Intercom (3.3), Manage (3.6) | Breadcrumb | Sources › Intercom | breadcrumb |
 | Intercom (3.3), Manage (3.6) | Breadcrumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
 | Intercom (3.3) | Head | Connect Intercom | h1 |

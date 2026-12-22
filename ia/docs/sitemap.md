@@ -191,7 +191,7 @@ the source-type enum. Recorded in `docs/decisions.md` and in `blocks.md` Type 3.
 
 #### 3.2 - CSV upload + column mapping
 - Type: flow · Group: pages
-- INCLUDES: file drop, column-mapping step, unmapped-column error, normalize + PII-scrub loading.
+- INCLUDES: file drop, column-mapping step, unmapped-column error, ready to import, normalize + PII-scrub loading.
 - TRANSITIONS: error -> re-map; success -> 2.2 synthesizing (Flow 1).
 - Serves: J2, the zero-friction day-one path.
 
