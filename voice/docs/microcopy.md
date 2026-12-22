@@ -235,22 +235,27 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Sign up | Divider | or | helper |
 | Sign up | Button | Continue with SSO | ghost-button |
 | Sign up | Switch | Already have an account? Log in | link `[DIV-7]` |
-| Reset | Card | Reset password | h1 |
-| Reset | Card | Enter the email on your account and we will send a link to set a new password. | value |
-| Reset | Step | Step 1 · Request a reset | eyebrow |
-| Reset | Field | Work email / alex@northwind.io | field-label / placeholder `[UGC]` |
-| Reset | Button | Send reset link | button |
-| Reset | Step | Step 2 · Reset link sent | eyebrow |
-| Reset | Card | Check your inbox | h2 |
-| Reset | Body | If an account exists for that email, we have sent a link to reset your password. Open it to continue. The link expires in 30 minutes. | body |
-| Reset | Step | Step 3 · Set a new password | eyebrow |
-| Reset | Card | Choose a new password | h2 |
-| Reset | Field | New password / At least 8 characters | field-label / placeholder |
-| Reset | Field | Confirm new password / Re-enter your new password | field-label / placeholder |
-| Reset | Button | Set new password | button |
-| Reset | Form notice (in the step 3 card) | This reset link has expired, since a link lasts 30 minutes. Send yourself a new one with the form above. | notice (new, Stage 12 Step 1); screen: 1.2 expired state (auth-reset-expired.html) |
-| Reset | Switch | Back to log in | link |
-| All auth forms | Field error (email field) | Enter a full email address, like name@company.com. | field-error (new, Stage 12 Step 1); screens: 1.0, 1.1, 1.2 on submit, live since 2026-12-22 (`design/_auth.js`) |
+| Reset 1 | Step | Step 1 of 3 | eyebrow |
+| Reset 1 | Card | Reset password | h1 |
+| Reset 1 | Card | Enter the email on your account and we will send a link to set a new password. | value |
+| Reset 1 | Field | Work email / alex@northwind.io | field-label / placeholder `[UGC]` |
+| Reset 1 | Button | Send reset link | button |
+| Reset 1 | Form notice | This reset link has expired, since a link lasts 30 minutes. Enter your email and we will send a new one. | notice; screen: 1.2 expired state (auth-reset-expired.html) |
+| Reset 2 | Step | Step 2 of 3 | eyebrow |
+| Reset 2 | Card | Check your inbox | h1 |
+| Reset 2 | Body | If an account exists for that email, we have sent a link to reset your password. Open it to continue. The link expires in 30 minutes. | body; "that email" gives way to the address from step 1 |
+| Reset 2 | Button | Send it again | ghost-button (new, 2026-12-22) |
+| Reset 2 | Status | Sent again. Use the newest email. | status, after the button (new, 2026-12-22) |
+| Reset 2 | Switch | Use a different email / Back to log in | link / link |
+| Reset 3 | Step | Step 3 of 3 | eyebrow |
+| Reset 3 | Card | Choose a new password | h1 |
+| Reset 3 | Field | New password / At least 8 characters | field-label / placeholder |
+| Reset 3 | Field | Confirm new password / Re-enter your new password | field-label / placeholder |
+| Reset 3 | Field error | Use at least 8 characters. / The two passwords do not match. | field-error, on submit (new, 2026-12-22) |
+| Reset 3 | Button | Set new password | button |
+| Reset 1, 3 | Switch | Back to log in | link |
+| Log in | Form notice | Your password is changed. Log in with the new one. | notice (new, 2026-12-22); screen: 1.1 after 1.2 (auth-reset-done.html) |
+| All auth forms | Field error (email field) | Enter a full email address, like name@company.com. | field-error (new, Stage 12 Step 1); screens: 1.0, 1.1, 1.2 step 1 on submit, where an empty field counts too, live since 2026-12-22 (`design/_auth.js`) |
 | All auth forms | Field (every password) | Show / Hide | button inside the field (new, 2026-12-22); its full name adds the label of the field, next row |
 | All auth forms | Field (every password), full name | Show password / Hide password / Show new password / Hide new password / Show confirm new password / Hide confirm new password | aria-label of the button |
 | All auth forms | Drawing | Example themes and the feedback behind them | caption (0.0, Hero); wide screens only |

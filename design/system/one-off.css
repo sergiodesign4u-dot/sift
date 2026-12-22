@@ -195,7 +195,8 @@
 .mk-frame-act[hidden] { display: none; }
 .mk-frame-act:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mk-frame iframe { display: block; width: 100%; height: 48rem; border: 0; }
-.mk-frame iframe:focus-visible { outline: 2px solid var(--line-focus); outline-offset: -2px; }
+.mk-frame iframe { outline: none; }
+.mk-frame:has(> iframe:is(:focus-visible, .is-entered)) { outline: var(--ring-width) solid var(--line-focus); outline-offset: var(--ring-offset-wide); }
 @container (width < 40rem) { .mk-frame-dots { display: none; } .mk-frame-bar { padding-left: var(--space-5); } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -280,8 +281,8 @@
 .mk-dial { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--space-1) var(--space-7); font-weight: var(--weight-strong); }
 .mk-dial output { font-family: var(--font-display); font-size: var(--type-lg); color: var(--text-evidence); font-variant-numeric: tabular-nums; }
 .mk-dial input { --p: 0.5; --at: calc(var(--p) * (100% - 30px) + 15px); grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: var(--size-target); background: none; cursor: pointer; }
-.mk-dial input::-webkit-slider-runnable-track { height: 10px; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--text-evidence) var(--at), var(--line-strong) var(--at)); }
-.mk-dial input::-moz-range-track { height: 10px; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--text-evidence) var(--at), var(--line-strong) var(--at)); }
+.mk-dial input::-webkit-slider-runnable-track { box-sizing: border-box; height: 12px; border: 1px solid var(--line-control); border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--text-evidence) var(--at), var(--line-strong) var(--at)); }
+.mk-dial input::-moz-range-track { box-sizing: border-box; height: 12px; border: 1px solid var(--line-control); border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--text-evidence) var(--at), var(--line-strong) var(--at)); }
 .mk-dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 4px solid var(--text-evidence); }
 .mk-dial input::-moz-range-thumb { width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 4px solid var(--text-evidence); }
 .mk-answer { display: grid; gap: var(--space-9); justify-items: start; }

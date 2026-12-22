@@ -241,6 +241,12 @@ leaves; the cross removes one, and the focus goes to the next. An empty field ge
 "No theme yet", and an email address or a phone number is replaced by "[email]" or "[phone]".
 The entrance of 0.0 (`design/_motion.js`, GSAP 3.15.1 from `design/vendor/gsap/`): headings rise by line, blocks follow once as they come
 into view, the pink band opens to the edges. Under less motion, or without the files, everything stands in its place.
+1.2 goes step by step (node `auth.md`): step 1 asks for the email and takes no empty field; step 2 names that address, sends the link
+again on request and has no way on, because the way on is in the inbox; the link opens step 3, which wants 8 characters and the same
+password twice; then 1.1 opens with "Your password is changed." and the email in its field. A link older than 30 minutes opens step 1
+with the reason. Step 2 says the same whether the account exists or not. The dark strip under step 2 is the prototype's inbox, not the product.
+The two thread maps of 4.0 (`data-grow`) draw themselves the first time they are seen: the sources run into the total, which counts
+up to its number, then the claims run to their evidence (`motion.md` section 9, T11).
 A theme pressed in 2.0 opens into the head of 4.0, and back (`motion.md` section 9, T8); a browser without view transitions opens
 the page as before.
 Threads can be pulled with the pointer on every drawing; it changes no data (`design/kit/docs/motion.md` section 9).

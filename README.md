@@ -77,18 +77,18 @@ A few rules for working in this repository are in [`CLAUDE.md`](CLAUDE.md) and [
 | Animation | Done | Motion rules, with a reduced-motion version |
 | Rollout | Done | The rest of the product in colour |
 | Handoff | Done | The developer package, released as `v1.0` |
-| Visual redesign | Done | A new look for every screen, released as `v2.0` |
+| Visual redesign | Done | A new look for every screen, released as `v2.0`, with motion and a logo in `v2.1` |
 
-The latest release is `v2.0`: 22 screens on 46 pages, 59 components, all in the new look. The look before the redesign is kept under the tag `v1.1`. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
+The latest release is `v2.1`: 22 screens on 49 pages. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
 
-Since `v2.0`, not tagged yet: a logo, threads that can be pulled, a landing page that moves and has a board to try with your own feedback, lines that run from a chosen theme into the brief, and a loading screen where a ball of yarn unwinds.
+- **`v2.1`** adds a logo, threads that can be pulled, a landing page that moves and has a board to try with your own feedback, lines that run from a chosen theme into the brief, a theme page that draws itself, a loading screen where a ball of yarn unwinds, and a password reset that goes step by step.
+- **`v2.0`** gave every screen a new look. The look before it is kept under the tag `v1.1`.
 
 Still open, as of 22 December 2026:
 
 - The prices on the landing page are a guess until someone tests them with customers.
 - "Contact sales" leads to sign-up, because there is no contact page yet.
 - Nobody has tried the new screens with a screen reader or by hand on a real iPhone.
-- The sliders in the pricing calculator have no border, and the product window on the landing page shows no keyboard focus.
 - Next in line is a portfolio case about the project.
 
 How the redesign went, from three directions to the release, is on its [plan page](https://sergiodesign4u-dot.github.io/sift/design/concept/redesign-plan.html).

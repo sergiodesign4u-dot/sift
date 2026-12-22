@@ -12,4 +12,14 @@
     at.textContent = file.replace(/\.html$/, ''); full.setAttribute('href', file); again.hidden = file === first;
   });
   again.addEventListener('click', function () { frame.setAttribute('src', first); frame.focus(); });
+
+  /* A browser does not mark a frame the keyboard has entered (:focus-visible stays off), so it is said here. */
+  var byKey = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') byKey = true; }, true);
+  document.addEventListener('pointerdown', function () { byKey = false; }, true);
+  frame.addEventListener('pointerenter', function () { byKey = false; });
+  function said() { frame.classList.toggle('is-entered', byKey && document.activeElement === frame); }
+  window.addEventListener('blur', function () { said(); setTimeout(said, 0); });
+  window.addEventListener('focus', function () { frame.classList.remove('is-entered'); });
+  document.addEventListener('focusin', function (e) { if (e.target !== frame) frame.classList.remove('is-entered'); });
 })();

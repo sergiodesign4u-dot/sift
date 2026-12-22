@@ -2305,3 +2305,21 @@ The owner took all five that were proposed.
   icon of the browser tab and of a phone's home screen. The compact footer of 1.x keeps the word alone.
 - **How:** `node scripts/brand.js` writes `design/system/brand/` from the geometry of `design/concept/logo.js` and the inks of `tokens.css`.
   After a change of a thread ink, run it again. It is css on `.brand`, so no screen carries a drawing of its own.
+
+### The theme page draws itself (2026-12-22)
+
+- **4.0 opened with no lines and a substitute typeface, then everything came at once** (the owner). Now its lines run out one after
+  another and the total counts them (T11), and every screen asks for its two typefaces first (`rel="preload"`).
+- Rejected: counting the number by a clock of its own. It counts the lines that have reached it, so the two never disagree.
+
+### The reset goes step by step (2026-12-22)
+
+- **1.2 is three pages in the order of life** (the owner): the email, the sent link, the new password. The grey drew the three on one page,
+  and the colour copied it, so a reader could set a password with no email. Rejected: showing the steps one after another on one page,
+  because the third is opened by a link and needs an address of its own.
+- **After it 1.1 says that the password is changed.** Without it the reader lands on a log in form with no sign that it worked.
+- **The inbox is a strip of the prototype** under step 2, in its own dark chrome, so nobody takes it for a part of the product.
+
+### Release v2.1 (2026-12-22)
+
+Everything under the headings of 2026-12-22 above, 49 pages, tag `v2.1`. Not checked: a real iPhone, touch, a screen reader.

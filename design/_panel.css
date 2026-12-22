@@ -236,3 +236,10 @@ table.inv tbody tr:last-child td { border-bottom: none; }
 .ov-md p code, .ov-md li code { font-family: var(--font-mono); font-size: 11.5px; color: var(--grey-050); }
 .ov-md pre { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--pf-border-light); border-radius: 10px; background: var(--pf-bg-3); overflow-x: auto; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; color: var(--grey-050); white-space: pre; }
 .ov-md .tbl-wrap { margin-top: 14px; }
+
+/* 1.2, step 2: the email the reader would open in an inbox. Chrome of the prototype, never a part of the screen. */
+.ds-mail { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 22px; font-family: var(--font-ui); font-size: 13px; color: var(--pf-text); background: var(--pf-bg); border-top: 1px solid var(--pf-border-light); }
+.ds-mail span { flex: 1 1 260px; } .ds-mail b { margin-right: 6px; color: var(--pf-accent-ink); }
+.ds-mail a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--pf-text); text-decoration: none; background: var(--pf-bg-3); border: 1px solid var(--pf-text-4); border-radius: 8px; }
+.ds-mail a:hover { border-color: var(--pf-text); }
+.ds-mail a:focus-visible { outline: 2px solid var(--pf-accent-ink); outline-offset: 2px; }

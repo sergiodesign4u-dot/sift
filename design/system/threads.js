@@ -31,6 +31,7 @@
    THE MOTION (the owner, 2026-12-22; design/kit/docs/motion.md section 9). All of it is off under
    prefers-reduced-motion, where every line stands where it belongs from the start.
      gather  the loose lines of a .weave run into their themes once, the first time it is seen
+     grow    [data-grow] on a map: its lines run out one after another the first time it is seen, and the total counts them
      draw    [data-draw] is uncovered from left to right once, the first time it is seen
      pull    a line the pointer crosses follows it, slips off and swings back to rest
      strum   typing in a field beside a .weave (.auth-scene) pulls a few of its lines
@@ -109,15 +110,15 @@
     ends.forEach(function (v, el) { el.setAttribute('data-lines', ''); el.style.setProperty('--lines', Math.max(v.in, v.out)); });
     if (getComputedStyle(svg).display === 'none') { map.flow = 0; return; }
     var box = map.getBoundingClientRect(), all_ = document.createDocumentFragment();
-    jobs.forEach(function (j) {
+    jobs.forEach(function (j, nth) {
       var A = j.from.getBoundingClientRect(), Z = j.to.getBoundingClientRect(); if (!A.height || !Z.height) return;
       var low = j.own.hasAttribute('data-low'), colour = getComputedStyle(j.own).getPropertyValue('--thread');
       var y0 = A.top - box.top + A.height / 2 - ends.get(j.from).out * pitch / 2;
       var y1 = Z.top - box.top + Z.height / 2 - ends.get(j.to).in * pitch / 2;
       for (var i = 0; i < j.n; i++) {
         var p = path('', low), was; p.x = [A.right - box.left, Z.left - box.left]; p.to = [y0 + (j.a + i + 0.5) * pitch, y1 + (j.b + i + 0.5) * pitch];
-        p.key = keyOf(j.from) + '>' + keyOf(j.to) + '/' + i; p.lag = i / j.n; p.goal = 1; was = map.flow && old.get(p.key); old.delete(p.key);
-        p.now = was ? was.now : [p.to[0], p.to[1], map.flow ? 0 : 1]; place(p);
+        p.key = keyOf(j.from) + '>' + keyOf(j.to) + '/' + i; p.lag = map.grow ? (nth + i / j.n) / jobs.length : i / j.n; p.wave = map.grow ? 1 : 0.4; p.goal = 1; was = map.flow && old.get(p.key); old.delete(p.key);
+        p.now = was ? was.now : [p.to[0], p.to[1], map.flow || map.grow === 'wait' ? 0 : 1]; place(p);
         if (colour) p.style.stroke = threadVar(j.own);
         p.own = j.own; p.ends = [j.from, j.to]; all_.appendChild(p);
       }
@@ -131,7 +132,7 @@
   function keyOf(el) { return el.threadKey || (el.threadKey = ++keys); }
   /* A line of a map as far as it has got: p.now is its two ends and the share of it that is out. */
   function place(p) {
-    var u = Math.max(0, Math.min(1, p.now[2] * 1.4 - p.lag * 0.4)), t = 1 - Math.pow(1 - u, 3);
+    var u = Math.max(0, Math.min(1, p.now[2] * (1 + p.wave) - p.lag * p.wave)), t = 1 - Math.pow(1 - u, 3);
     p.setAttribute('d', t <= 0 ? '' : t >= 1 ? curve(p.x[0], p.now[0], p.x[1], p.now[1]) : part(p.x[0], p.now[0], (p.x[0] + p.x[1]) / 2, p.x[1], p.now[1], t));
   }
   function part(x0, y0, m, x1, y1, t) {   /* the first t of curve(x0, y0, x1, y1) */
@@ -140,7 +141,7 @@
     return 'M' + f(x0) + ' ' + f(y0) + 'C' + f(ax) + ' ' + f(ay) + ' ' + f(dx) + ' ' + f(dy) + ' ' + f(mix(dx, ex)) + ' ' + f(mix(dy, ey));
   }
   function flow(map, svg) {
-    var last = performance.now(), dur = token('--dur-flow') || 700; map.flowing = true;
+    var last = performance.now(), dur = token(map.grow ? '--dur-gather' : '--dur-flow') || 700, sum = map.grow && map.sum; map.flowing = true;
     requestAnimationFrame(function tick(t) {
       var dt = Math.min(50, Math.max(0, t - last)), go = false, k = 1 - Math.exp(-dt / 90); last = t;
       all('.thread', svg).forEach(function (p) {
@@ -150,10 +151,26 @@
         else if (p.goal) { n[0] = p.to[0]; n[1] = p.to[1]; } else { p.remove(); return; }
         place(p);
       });
+      if (sum) { var P = all('.thread', svg); sum.textContent = Math.round(sum.whole * P.filter(function (p) { return p.now[2] * (1 + p.wave) - p.lag * p.wave > 0.7; }).length / (P.length || 1)); }   /* the number counts the lines as they reach it */
       if (go && map.flow && svg.isConnected) return requestAnimationFrame(tick);
+      if (map.grow === 'run') grown(map);
       map.flow = map.flowing = 0; svg.strings = null;
     });
   }
+  /* [data-grow] on a map (4.0): the first time it is seen its lines run out of their start one after another, and the total
+     counts them. Until then there are no lines. A second map starts half a second after the
+     first. It waits for the typeface, or the ends would move under them. */
+  function grow(map) {
+    if (map.grow !== undefined || !map.hasAttribute('data-grow')) return;
+    if (still.matches || !window.IntersectionObserver) { map.grow = ''; return; }
+    map.grow = 'wait'; var n = map.querySelector('.threadmap-total .thread-num');
+    if (n && /^\d+$/.test(n.textContent)) { map.sum = n; n.whole = +n.textContent; n.style.minWidth = n.offsetWidth + 'px'; n.textContent = '0'; }
+    var go = function () { if (map.grow === 'wait') { map.grow = 'run'; draw(map); } };
+    Promise.race([document.fonts && document.fonts.ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
+      var o = new IntersectionObserver(function (E) { if (E.some(function (e) { return e.isIntersecting; })) { o.disconnect(); setTimeout(go, all('[data-grow]').indexOf(map) * 500); } }, { rootMargin: '0px 0px -25% 0px' }); o.observe(map);
+    });
+  }
+  function grown(map) { map.grow = ''; if (map.sum) { map.sum.textContent = map.sum.whole; map.sum.style.minWidth = ''; map.sum = null; } }
   /* The role and not its value, so a change of theme recolours the lines with no redraw. */
   function threadVar(el) {
     var t = el.closest('.thread-1,.thread-2,.thread-3,.thread-4,.thread-5,.thread-6');
@@ -231,14 +248,17 @@
       });
       svg.appendChild(out);
     }
+    /* beside a card (1.x) a line leaves it only along the straight part of its side, never at a corner or under it */
+    var card = !wide && !down && box.parentNode.querySelector('.auth-card'), low = H * 0.04, high = H * 0.96;
+    if (card) { var cr = card.getBoundingClientRect(), br = box.getBoundingClientRect(), round = parseFloat(getComputedStyle(card).borderBottomRightRadius) || 0; low = Math.max(low, cr.top - br.top + round); high = Math.min(high, cr.bottom - br.top - round - 2); }
     var gap = (H * (wide ? 0.84 : 0.94) - total) / L.length, y = H * (wide ? 0.08 : 0.03) + gap / 2;
     if (!down) svg.textContent = '';
     if (!down) L.forEach(function (l, k) {
       var h = N[k] * g;
       for (var j = 0; j < N[k]; j++) {
-        var y0 = wide ? H * 0.85 + R() * H * 0.19 : H * (0.04 + 0.92 * R()), y1 = f(y + j * g);
+        var y0 = wide ? H * 0.85 + R() * H * 0.19 : low + (high - low) * R(), y1 = f(y + j * g);
         var p = path('', l.hasAttribute('data-low'));
-        p.weave = { y0: y0, y1: +y1, loose: H * (0.04 + 0.92 * loose()), wait: loose() * 0.3 + k * 0.05, k: k,
+        p.weave = { y0: y0, y1: +y1, loose: low + (high - low) * loose(), wait: loose() * 0.3 + k * 0.05, k: k,
           a: wide ? W * 0.63 : xm / 2, b: wide ? W * 0.56 : xm / 2, xm: xm, x1: x1 };
         p.style.stroke = threadVar(l); out.appendChild(p);
       }
@@ -513,7 +533,7 @@
   window.addEventListener('pagereveal', function (e) {
     unname(); if (!e.viewTransition) return;
     var was = stored(), head = headOf(), here = location.pathname, card;
-    if (head && was.to === here && was.name === words(head[0])) name(head);
+    if (head && was.to === here && was.name === words(head[0])) { var m = head[2].closest('.threadmap'); m.flow = 0; grown(m); draw(); name(head); }   /* its lines have come from the row: they do not grow a second time */
     else if (was.from === here) { draw(); card = all('.theme').filter(function (c) { return words(c.querySelector('.theme-label a')) === was.name; })[0]; if (card) name(rowOf(card)); }
     if (!named.length) return callOff(e.viewTransition);
     e.viewTransition.finished.then(function () { unname(); later(); }, unname);
@@ -531,7 +551,7 @@
     });
     max.forEach(function (v, s) { steps.set(s, stepFor(v, ceiling)); });
     bundles.forEach(function (el) { drawBundle(el, steps.get(scopeOf(el)), pitch); });
-    maps.forEach(function (m) { listen(m); if (steps.has(scopeOf(m))) drawMap(m, steps, pitch); });
+    maps.forEach(function (m) { listen(m); grow(m); if (steps.has(scopeOf(m))) drawMap(m, steps, pitch); });
     all('.threadspine').forEach(function (s) { drawSpine(s, steps.get(scopeOf(s)) || 1); });
     all('.weave').forEach(function (w) { drawWeave(w, steps.get(scopeOf(w)) || 1); });
     all('.thread-art').forEach(drawArt);

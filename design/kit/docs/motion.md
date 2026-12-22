@@ -690,6 +690,7 @@ override: text and cards still do not fade in on scroll. Only a thread moves, an
 | T8 | 2.0 to 4.0 and back, a theme opens | the name, the number and the lines of the row travel to the head of its page, and back to the row | CONNECTION | a view transition between pages: groups over `--dur-flow`, fades over `--dur-base` | a plain step |
 | T9 | 2.2, `data-art="ball"` | the ball of yarn turns and shrinks by the share of the work done, and its lines run to their themes | STATUS | paths, by `threads.js`, on every frame while the work goes on and the ball is in view | a still ball at its share |
 | T10 | 0.0, the reader's own feedback | a line is added: its thread runs to its theme, and the number of the theme answers | CONNECTION | as T7 | at once |
+| T11 | 4.0, `data-grow` on a map | first seen: the lines run from the sources to the total one after another, and the number counts them as they arrive; half a second later the lines run from each claim to its evidence | CONNECTION | the path of each line over `--dur-gather`; the total keeps its width. Come from 2.0, the head has its lines already (T8) and only the second map runs | every line and the whole number at once |
 
 **T8 and the fork of Part B1.** Stage 11 did not take `@view-transition` because a cross-fade of the whole page says nothing
 about where a thing came from, on every click. That holds: `threads.js` calls off every transition but this one. It runs only

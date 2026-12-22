@@ -36,7 +36,7 @@
 @container (width >= 56rem) {   /* the card, and beside it what the account is for */
   .auth-scene { grid-template-columns: minmax(0, 27.5rem) minmax(0, 1fr); gap: 4rem; }
   .auth-scene > .auth-wrap { margin-inline: 0; }
-  .auth-scene > .weave.is-drawn { display: block; position: sticky; inset: auto; top: var(--space-9); height: 34rem; margin: 2.125rem 0 0 -4.5rem; }   /* its left end lies under the card, so the lines come out of the form */
+  .auth-scene > .weave.is-drawn { display: block; position: relative; inset: auto; height: 34rem; margin: 2.125rem 0 0 -4.5rem; }   /* its left end lies under the card, so the lines come out of the form. It does not stick: on a low window it slid past the corner of the card */
   .auth-scene > .auth-wrap { position: relative; z-index: 1; }
 }
 .auth-card { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem); }
@@ -49,4 +49,7 @@
 .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line-hairline); }
 .weave-note { position: absolute; top: 100%; right: 0; left: 0; margin-top: var(--space-6); text-align: right; font-size: var(--type-xs); color: var(--text-secondary); }
 .auth-switch { font-size: var(--type-xs); color: var(--text-secondary); text-align: center; margin-top: 1.25rem; }
-.auth-sent { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); background: var(--bg-page); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); padding: var(--space-6); }
+.auth-title + :is(.form, .auth-sent, .notice), .auth-sent + .btn--ghost, .auth-card > .notice + .form { margin-top: var(--space-7); }
+.auth-switch:empty { margin: 0; }
+.auth-switch .link + .link { margin-left: var(--space-6); }
+.auth-sent { overflow-wrap: anywhere; font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); background: var(--bg-page); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); padding: var(--space-6); }

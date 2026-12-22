@@ -8,6 +8,8 @@
 <link rel="icon" href="system/brand/icon-48.png" sizes="48x48">
 <link rel="icon" href="system/brand/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="system/brand/icon-180.png">
+<link rel="preload" href="system/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="system/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_panel.css">
 <script src="_theme.js"></script>
@@ -80,7 +82,7 @@
             </p>
               <a class="btn btn--lg" href="build-brief.html">Add to brief</a>
             </div>
-            <div class="threadmap threadmap--flow" aria-hidden="true">
+            <div class="threadmap threadmap--flow" data-grow aria-hidden="true">
               <svg class="threadmap-lines"></svg>
               <div class="threadmap-grid">
                 <div class="threadmap-col">
@@ -94,7 +96,7 @@
 
         <p class="notice notice--warn">Thin evidence. Six mentions is a weak signal, not a confirmed pattern, so treat this as a lead to watch rather than a decision. All six arrived through Intercom, which means this is one channel's view of the problem. What would change it is more of the same over time, and the count above is the thing to watch. Every item is open below, exactly as on a strong theme.</p>
 
-        <div class="threadmap thread-5">
+        <div class="threadmap thread-5" data-grow>
           <svg class="threadmap-lines" aria-hidden="true"></svg>
           <div class="threadmap-grid threadmap-grid--2">
             <section class="threadmap-col threadmap-col--hold" aria-labelledby="claims-t">

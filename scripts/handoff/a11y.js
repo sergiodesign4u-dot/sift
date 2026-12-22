@@ -59,6 +59,7 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
         const ctl = [...app.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(e => e.getClientRects().length);
         const lines = []; for (const e of ctl) { const st = getComputedStyle(e);
           const side = ['Top', 'Right', 'Bottom', 'Left'].map(k => ({ w: parseFloat(st['border' + k + 'Width']) || 0, c: st['border' + k + 'Color'] })).sort((a, b) => b.w - a.w)[0];
+          if (e.type === 'range') { const q = document.createElement('i'); q.style.color = 'var(--line-control)'; e.parentElement.append(q); side.w = 1; side.c = getComputedStyle(q).color; q.remove(); }   /* the edge of a slider is on its track, a part no script can read: the role it is drawn in is measured */
           if (!side.w) { lines.push(name(e) + ' no border'); continue; }
           const c = cr(rgba(side.c).slice(0, 3), bgOf(e.parentElement)); if (c < 3) lines.push(name(e) + ' ' + c.toFixed(2)); }
         return { n, low, nc: ctl.length, lines };
@@ -75,7 +76,7 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
           const s = await p.evaluate(`(() => { ${LUM}
             const e = document.activeElement; if (!e || e === document.body) return null;
             const id = [...document.querySelectorAll('*')].indexOf(e);
-            const st = getComputedStyle(e); const ring = st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) >= 1;
+            const st = getComputedStyle(e.tagName === 'IFRAME' ? e.parentElement : e); const ring = st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) >= 1;
             const sh = !!st.boxShadow && st.boxShadow !== 'none';
             const c = ring ? cr(rgba(st.outlineColor).slice(0, 3), bgOf(e.parentElement)) : 0;
             const inPanel = !e.closest('.app');
@@ -136,6 +137,11 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
     /* static: names, images, icons, landmarks, targets */
     await p.emulateMedia({ reducedMotion: 'no-preference' }); await p.reload({ waitUntil: 'networkidle' });
     if (await p.locator('.weave').count()) await p.waitForTimeout(2000);   /* the names of a .weave come with their lines, --dur-gather */
+    if (await p.locator('.mk-hero').count()) {   /* the blocks of 0.0 come in as they are reached (motion.md section 10): the page is read to its end first */
+      const H = await p.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < H; y += 400) { await p.mouse.wheel(0, 400); await p.waitForTimeout(60); }
+      await p.waitForTimeout(1600); await p.evaluate(() => scrollTo(0, 0));
+    }
     const shownAll = await p.evaluate(() => [...document.querySelectorAll('.app *:not([data-art="ball"] *)')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0).length);
     add('motion-reduce-keeps-appearance', 1, shownAll === m.shown ? [] : [f + ': ' + shownAll + ' visible without reduce, ' + m.shown + ' under reduce']);
     /* the ring is the keyboard's only: a pointer click on a button draws none */

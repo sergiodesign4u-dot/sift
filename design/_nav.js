@@ -40,7 +40,10 @@ window.DESIGN_NAV = [
       { key: 'error', label: 'log in, no match', file: 'auth-error.html', grey: false },
       { key: 'sso-error', label: 'log in, SSO failed', file: 'auth-sso-error.html', grey: false },
       { key: 'signup', label: 'sign up (1.0)', file: 'auth-signup.html' },
-      { key: 'reset', label: 'forgot / reset (1.2)', file: 'auth-reset.html' },
+      { key: 'reset', label: 'reset 1, the email (1.2)', file: 'auth-reset.html' },
+      { key: 'reset-sent', label: 'reset 2, link sent', file: 'auth-reset-sent.html', grey: false },
+      { key: 'reset-new', label: 'reset 3, new password', file: 'auth-reset-new.html', grey: false },
+      { key: 'reset-done', label: 'log in, password changed', file: 'auth-reset-done.html', grey: false },
       { key: 'reset-expired', label: 'reset, link expired', file: 'auth-reset-expired.html', grey: false } ] },
   ]},
   { id: '2', title: 'Synthesis', screens: [

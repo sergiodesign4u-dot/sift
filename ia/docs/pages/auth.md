@@ -14,7 +14,7 @@
 
 - **1.0 Sign up:** email or SSO, a short value reminder, and a link to log in. On success it creates a new, empty workspace and lands on 2.1 (Synthesis first-run empty).
 - **1.1 Log in:** email or SSO, and a forgot-password link. On success it lands on 2.0 Synthesis.
-- **1.2 Forgot / reset password:** three sub-states, request a reset, a sent confirmation, and set a new password. Returns to 1.1.
+- **1.2 Forgot / reset password:** three steps, one on a page, in the order they happen: the email (1.2a), the link is sent (1.2b), and a new password (1.2c), which only the link in the email opens. It ends on 1.1 with a line that the password is changed. An expired link leads back to 1.2a with the reason. (Separate pages since 2026-12-22; until then the three stood on one page.)
 
 ## Content blocks (priority, mobile-first)
 
@@ -29,7 +29,7 @@
 
 ## States
 
-- 1.0 default, 1.1 default, 1.2 (request, sent, set-new). Errors are inline and recoverable (invalid email, wrong password, expired reset link). SSO failure returns to the form with a message. After a sign-in error the email stays in its field and the password is cleared. No dead-ends.
+- 1.0 default, 1.1 default, 1.2 (request, sent, set-new, each its own page), 1.1 after a reset (password changed). Errors are inline and recoverable (invalid email, wrong password, expired reset link, a new password that is short or does not match). SSO failure returns to the form with a message. After a sign-in error the email stays in its field and the password is cleared. No dead-ends.
 
 ## Primary CTA
 

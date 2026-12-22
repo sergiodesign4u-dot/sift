@@ -37,6 +37,9 @@ The whole product, so that this file is the one place the link "page to IA node"
 | `auth-error.html` | 1.1, state: email and password do not match | `auth.md` (States) | none, new | 2 |
 | `auth-sso-error.html` | 1.1, state: single sign-on failed | `auth.md` (States) | none, new | 2 |
 | `auth-reset-expired.html` | 1.2, state: the reset link expired | `auth.md` (States) | none, new | 2 |
+| `auth-reset-sent.html` | 1.2, step 2: the link is sent | `auth.md` (Nodes) | part of 1.2, own page 2026-12-22 | - |
+| `auth-reset-new.html` | 1.2, step 3: a new password | `auth.md` (Nodes) | part of 1.2, own page 2026-12-22 | - |
+| `auth-reset-done.html` | 1.1, state: the password is changed | `auth.md` (States) | none, new 2026-12-22 | - |
 | `synthesis.html` | 2.0 Synthesis | `synthesis.md` | colour (07) | - |
 | `synthesis-empty.html` | 2.1 | `synthesis.md` | colour (07) | - |
 | `synthesis-loading.html` | 2.2 | `synthesis.md` | colour (07) | - |
@@ -93,6 +96,9 @@ in `motion.md` section 8; a new state page takes its base page's row.
 | `auth-error.html` | `auth.html` (state not drawn) | 1.0 / error | as 1.1 | 1.0 Log in | noindex, nofollow | as `auth.html` |
 | `auth-sso-error.html` | `auth.html` (state not drawn) | 1.0 / sso-error | as 1.1 | 1.0 Log in | noindex, nofollow | as `auth.html` |
 | `auth-reset-expired.html` | `auth-reset.html` (state not drawn) | 1.0 / reset-expired | as 1.1 | 1.0 Reset | noindex, nofollow | as `auth-reset.html` |
+| `auth-reset-sent.html` | `auth-reset.html` | 1.0 / reset-sent | as 1.1 | 1.0 Reset | noindex, nofollow | Sift - 1.2 Reset password, link sent (in colour) |
+| `auth-reset-new.html` | `auth-reset.html` | 1.0 / reset-new | as 1.1 | 1.0 Reset | noindex, nofollow | Sift - 1.2 Reset password, new password (in colour) |
+| `auth-reset-done.html` | `auth.html` (state not drawn) | 1.0 / reset-done | as 1.1 | 1.0 Log in | noindex, nofollow | as `auth.html` |
 | `404.html` | `404.html` | 8.0 / base | app, no tab current | 8.0 Not found | noindex | Sift - 8.0 Page not found (in colour) |
 | `500.html` | `500.html` | 8.1 / base | public bar; app footer | 8.1 Server error | noindex | Sift - 8.1 Server error (in colour) |
 | `maintenance.html` | `maintenance.html` | 8.2 / base | public bar; app footer | 8.2 Maintenance | noindex | Sift - 8.2 Maintenance (in colour) |

@@ -8,19 +8,16 @@
 <link rel="icon" href="system/brand/icon-48.png" sizes="48x48">
 <link rel="icon" href="system/brand/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="system/brand/icon-180.png">
+<link rel="preload" href="system/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="system/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="system/index.css">
 <link rel="stylesheet" href="_panel.css">
 <script src="_theme.js"></script>
 </head>
 <!--
-  1.2 Reset password, expired link state. COLOUR COPY of wireframes/auth-reset.html. Stage 12 Rollout, batch 2 (auth).
-  State the grey never drew: one form-level notice, tone error, in the step 3 card (B-19, R4 holds). Title of the base page.
-  Shell: public bar, the auth card on its 25rem column, the compact site footer (shell.html,
-  site-footer.html). No app header and no bottom tabs. The page h1 is .auth-title inside the card.
-  The SSO button sits after the divider, outside the form, as auth-card.html draws it, and is
-  tied to the form by its form attribute so it still submits. Text from voice/docs/microcopy.md
-  section 1 and section B. No style of its own, no em dash.
-  Stage 12 Step 7, critique D4: the switch line holds a link alone, so it is a.link--action (a 44-pixel target).
+  1.2 Reset password, state: the link from the email has expired. Step 1 again, with the reason.
+  Shell and text: the public bar, the auth card, the compact footer; voice/docs/microcopy.md section 1. The steps of 1.2 are
+  separate pages since 2026-12-22 (docs/decisions.md, "The reset goes step by step"). No style of its own, no em dash.
 -->
 <body>
 
@@ -61,38 +58,15 @@
             <div class="auth-wrap">
 
             <section class="auth-card">
+              <span class="auth-step">Step 1 of 3</span>
               <h1 class="auth-title">Reset password</h1>
-              <p class="auth-value">Enter the email on your account and we will send a link to set a new password.</p>
-              <span class="auth-step">Step 1 &middot; Request a reset</span>
-              <form class="form" action="auth-reset.html" method="get">
+              <div class="notice notice--error" role="alert">This reset link has expired, since a link lasts 30 minutes. Enter your email and we will send a new one.</div>
+              <form class="form" action="auth-reset-sent.html" method="get">
                 <div class="field">
                   <label class="field-label" for="reset-email">Work email</label>
-                  <input class="input" id="reset-email" name="email" type="email" autocomplete="email" placeholder="alex@northwind.io">
+                  <input class="input" id="reset-email" name="email" type="email" autocomplete="email" placeholder="alex@northwind.io" required>
                 </div>
                 <button class="btn u-full" type="submit">Send reset link</button>
-              </form>
-            </section>
-
-            <section class="auth-card">
-              <span class="auth-step">Step 2 &middot; Reset link sent</span>
-              <h2 class="auth-title">Check your inbox</h2>
-              <p class="auth-sent">If an account exists for that email, we have sent a link to reset your password. Open it to continue. The link expires in 30 minutes.</p>
-            </section>
-
-            <section class="auth-card">
-              <span class="auth-step">Step 3 &middot; Set a new password</span>
-              <h2 class="auth-title">Choose a new password</h2>
-              <div class="notice notice--error" role="alert">This reset link has expired, since a link lasts 30 minutes. Send yourself a new one with the form above.</div>
-              <form class="form" action="auth.html" method="get">
-                <div class="field">
-                  <label class="field-label" for="new-password">New password</label>
-                  <input class="input" id="new-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters">
-                </div>
-                <div class="field">
-                  <label class="field-label" for="confirm-password">Confirm new password</label>
-                  <input class="input" id="confirm-password" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter your new password">
-                </div>
-                <button class="btn u-full" type="submit">Set new password</button>
               </form>
             </section>
 

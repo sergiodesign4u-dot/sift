@@ -652,3 +652,6 @@ Collected apart: Claude in a browser, by script and in the iPhone simulator; Cod
 | T-16 | The board, shown by its script, shifts the page | Codex | Withdrawn on verification: the shifts measured on load come from the prototype panel, none from the board |
 | T-17 | The board had no threads on a tablet or beside the open panel | Claude, screenshot | Fixed: its own threshold, 38rem |
 | T-18 | The tilted brief widened a phone at 200% text | Claude, script | Fixed: the band clips |
+| T-19 | On 1.x the lowest lines run past the rounded corner of the card and end in the air | the owner, screenshot | Fixed: the drawing no longer sticks on scroll, and a line starts only along the straight side of the first card |
+| T-20 | The track of the sliders on 0.0 has no edge of its own | Claude, `a11y.js` | Fixed: a line in `--line-control`, as every field |
+| T-21 | The product window on 0.0 shows no ring when the keyboard enters it | Claude, `a11y.js` | Fixed: `_frame.js` says it, because a browser does not match `:focus-visible` on a frame |
