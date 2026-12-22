@@ -2129,3 +2129,8 @@ third `@media` on the shell's one point, because the toast follows the tabs. Mot
 C1. 8.4 has two pages, over 2.2 and over 6.3; the pages behind are not counted a second time. The link row
 of 6.3 keeps "Link copied" on one line and wraps at 200% text. Accepted: at 360 on 6.3 the toast touches a
 corner of "See what they see" for its 6 seconds. All 22 screens of the product are now in colour.
+
+**Four technical tails are closed (2026-12-22, the owner's "yes", H13-2, H13-21, H13-24, H13-30).** Stale
+ownership comments, the dead "Grey original" link, the map's keys on a page that stands on another screen,
+and the main region of the hub. The registry gained two optional fields, `grey: false` and `over`, because
+both facts were known only to the person who built the page.

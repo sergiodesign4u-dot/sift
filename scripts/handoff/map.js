@@ -92,7 +92,7 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
   const pages = []; const screens = [];
   for (const cl of nav) for (const s of cl.screens) {
     screens.push({ key: s.key, label: s.label, state: s.state, why: s.why });
-    if (s.state === 'colour') for (const st of s.states) pages.push({ file: st.file, cluster: cl.id, node: s.key, screen: s.label, state: st.key, stateLabel: st.label });
+    if (s.state === 'colour') for (const st of s.states) pages.push({ file: st.file, cluster: cl.id, node: s.key, screen: s.label, state: st.key, stateLabel: st.label, over: st.over });
   }
   const owned = Object.keys(owner);
   for (const pg of pages) {
@@ -119,7 +119,13 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
   await b.close();
 
   /* ---- 3. the join: run -> microcopy row, run -> innermost component ---- */
-  for (const pg of pages) {
+  /* A page that stands on another screen (`over` in design/_nav.js: 8.3, 8.4): a run outside the
+     components it adds is the text of the screen behind and is keyed as on that screen (H13-24). */
+  const unitsOf = f => new Set((pages.find(x => x.file === f) || { comps: [] }).comps.map(c => owner[c][0]));
+  for (const pg of pages.slice().sort((a, b) => !!a.over - !!b.over)) {
+    const base = pg.over && pages.find(x => x.file === pg.over);
+    if (pg.over && !base) throw new Error(pg.file + ' stands over ' + pg.over + ', which is not registered');
+    const behind = base && unitsOf(pg.over);
     const sec = pg.cluster; const cnt = {};
     const rs = pg.runs.map(r => ({ t: norm(r.t), comp: [...new Set(r.cls.map(c => owner[c][0]))].sort(), up: r.up.map(c => owner[c][0]) }));
     for (const r of rs) for (const rw of rows) if (rw.sec === sec && (rw.segs.includes(r.t) || rw.text.includes(r.t))) for (const l of new Set(labels(rw.screen))) cnt[l] = (cnt[l] || 0) + 1;
@@ -128,10 +134,12 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
     pg.items = [];
     for (const r of rs) {
       const shellUnit = r.up.find(c => SHELL.has(c)) || null; const shell = !!shellUnit;
+      const back = base && r.up.every(u => behind.has(u)) ? base : null;
+      const rsec = back ? back.cluster : sec, rown = back ? back.own : pg.own;
       const isData = /^[\d,.\s=n+%-]+$/.test(r.t) || r.t.length < 3;
       const ex = rows.filter(rw => rw.segs.includes(r.t) || rw.text === r.t), sub = isData ? [] : rows.filter(rw => !ex.includes(rw) && rw.text.includes(r.t));
       if (isData) { pg.items.push({ key: 'data', comp: r.comp.length ? r.comp : ['(frame)'], shell, shellUnit }); continue; }
-      const AB = rw => rw.sec === 'A' || rw.sec === 'B', OWN = rw => rw.sec === sec && labels(rw.screen).includes(pg.own), SEC = rw => rw.sec === sec, UGC = rw => rw.sec === 'UGC';
+      const AB = rw => rw.sec === 'A' || rw.sec === 'B', OWN = rw => rw.sec === rsec && labels(rw.screen).includes(rown), SEC = rw => rw.sec === rsec, UGC = rw => rw.sec === 'UGC';
       const pub = shellUnit === 'site-footer' || shellUnit === 'public-bar';
       const tiers = shell
         ? [[ex, rw => rw.sec === (pub ? 'B' : 'A')], [ex, AB], [sub, AB], [ex, OWN], [sub, OWN], [ex, SEC], [sub, SEC]]
@@ -143,7 +151,7 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
         pick = (hint && x.find(rw => rw.zone.toLowerCase().includes(hint))) || x[0]; cands = [...ex, ...sub].filter(f); break;
       }
       if (!pick && (ex[0] || sub[0])) pick = ex[0] || sub[0];
-      const key = pick ? keyOf(pick) : (pg.file === 'index.html' && home.includes(r.t) ? 'ia/docs/pages/home.md (SEO copy)' : null);
+      const key = pick ? keyOf(pick) : ((back || pg).file === 'index.html' && home.includes(r.t) ? 'ia/docs/pages/home.md (SEO copy)' : null);
       pg.items.push({ key, comp: r.comp.length ? r.comp : ['(frame)'], shell, shellUnit, cands: cands.map(keyOf) });
     }
     /* A component's runs on one page belong to one zone more often than not: where a run could be

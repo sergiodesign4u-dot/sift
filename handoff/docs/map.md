@@ -733,10 +733,9 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §8 Cookie consent (8.3) · Banner` | `button` |
 | `mc §0 Home (0.0) · Hero` | `public-doc` |
 | `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
-| **not found in microcopy.md** | `marketing-shell` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `button` |
+| `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
+| `mc §0 Home (0.0) · Hero` | `button` |
 | `mc §0 Home (0.0) · Hero` | `marketing-shell` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `one-off` |
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `step-card` |
@@ -744,18 +743,13 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Example brief` | `marketing-shell` |
 | `mc §0 Home (0.0) · Trust strip` | `marketing-shell` |
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
-| `mc §A · App footer` | `one-off` |
 | `mc §0 Home (0.0) · Pricing` | `marketing-shell` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `tier-card` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
-| `mc §B Auth (log in / sign up / reset and their states) · Public bar` | `tier-card` |
 | `mc §0 Home (0.0) · Pricing` | `button` |
 | `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `marketing-shell` |
-| `mc §8 Cookie consent (8.3) · Banner, settings` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `one-off` |
 | no text | `base`, `screen-shell`, `fonts` |
 
 ### 8.3 Cookie consent, cookie settings (`design/cookie-consent-manage.html`)
@@ -769,10 +763,9 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §8 Cookie consent (8.3) · Settings` | `button` |
 | `mc §0 Home (0.0) · Hero` | `public-doc` |
 | `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
-| **not found in microcopy.md** | `marketing-shell` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `button` |
+| `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
+| `mc §0 Home (0.0) · Hero` | `button` |
 | `mc §0 Home (0.0) · Hero` | `marketing-shell` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `one-off` |
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `step-card` |
@@ -780,27 +773,20 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Example brief` | `marketing-shell` |
 | `mc §0 Home (0.0) · Trust strip` | `marketing-shell` |
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
-| `mc §A · App footer` | `one-off` |
 | `mc §0 Home (0.0) · Pricing` | `marketing-shell` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `tier-card` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
-| `mc §B Auth (log in / sign up / reset and their states) · Public bar` | `tier-card` |
 | `mc §0 Home (0.0) · Pricing` | `button` |
 | `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `marketing-shell` |
-| `mc §8 Cookie consent (8.3) · Banner, settings` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `one-off` |
 | no text | `base`, `checkbox`, `screen-shell`, `fonts` |
 
 ### 8.4 Toast / notification, source connected (`design/toast.html`)
 
 | Zone (key) | Component |
 |---|---|
-| `mc §8 404 (8.0) · State` | `screen-head` |
-| `mc §2 Synthesis · Head` | `screen-head` |
-| `mc §2 Synthesis · Theme card` | `scope` |
+| `mc §2 Loading (2.2) · Head` | `screen-head` |
 | `mc §2 Loading (2.2) · Scope` | `scope` |
 | `mc §2 Loading (2.2) · Steps` | `phase-strip` |
 | `mc §8 Toast (8.4) · Source connected` | `toast` |
@@ -811,11 +797,9 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §2 Synthesis · Head` | `phase-strip` |
-| `mc §B Shared brief · Public bar` | `phase-strip` |
 | `mc §6 Build (6.1), Thin-warning (6.2), Share-link (6.3), Share-link loading · Phase strip` | `phase-strip` |
 | `mc §6 Share-link (6.3) · Dialog` | `dialog` |
-| `mc §8 Toast (8.4) · Link copied` | `button` |
+| `mc §6 Share-link (6.3) · Dialog, done` | `button` |
 | `mc §6 Share-link (6.3) · Dialog` | `screen-head` |
 | `mc §6 Share-link (6.3) · Action` | `base`, `button` |
 | `mc §6 Share-link (6.3) · Action` | `button` |
@@ -1009,6 +993,6 @@ tokens a component reads to reach it.
 | Screen of `design/_nav.js` missing from the coverage map (`design/overview.html#coverage`) | 0 | none |
 | Token read by no `var()`, only as the literal of an `@media` | 1 | `--bp-shell-wide`: counted as reached, by the rule in `tokens.css` |
 | Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 515) |
-| Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 14 | |
+| Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 0 | |
 | Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 66 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
 | `var()` read in the system and declared nowhere | 0 | none |

@@ -16,6 +16,10 @@
   node deliberately left outside the rollout: it has no grey page, so it has no file here and no
   states, only the reason in `why`. It is counted on the map and links nowhere.
 
+  Two optional fields of a state. `grey: false`: it was built straight in colour, so the panel shows
+  no "Grey original". `over: 'x.html'`: it stands on that screen, so scripts/handoff/map.js reads the
+  text behind it as that screen's.
+
   Node numbers X.Y come from ia/docs/sitemap.md, states from wireframes/docs/screens.md, flows
   from ia/docs/flows.md. Nothing here is invented.
 
@@ -33,11 +37,11 @@ window.DESIGN_NAV = [
   { id: '1', title: 'Auth', screens: [
     { key: '1.0', label: 'Auth', file: 'auth.html', state: 'colour', states: [
       { key: 'base', label: 'log in (1.1)', file: 'auth.html' },
-      { key: 'error', label: 'log in, no match', file: 'auth-error.html' },
-      { key: 'sso-error', label: 'log in, SSO failed', file: 'auth-sso-error.html' },
+      { key: 'error', label: 'log in, no match', file: 'auth-error.html', grey: false },
+      { key: 'sso-error', label: 'log in, SSO failed', file: 'auth-sso-error.html', grey: false },
       { key: 'signup', label: 'sign up (1.0)', file: 'auth-signup.html' },
       { key: 'reset', label: 'forgot / reset (1.2)', file: 'auth-reset.html' },
-      { key: 'reset-expired', label: 'reset, link expired', file: 'auth-reset-expired.html' } ] },
+      { key: 'reset-expired', label: 'reset, link expired', file: 'auth-reset-expired.html', grey: false } ] },
   ]},
   { id: '2', title: 'Synthesis', screens: [
     { key: '2.0', label: 'Synthesis view', file: 'synthesis.html', state: 'colour', seed: true, states: [
@@ -53,8 +57,8 @@ window.DESIGN_NAV = [
       { key: 'sync-error', label: 'sync error (3.5)', file: 'sources-sync-error.html' } ] },
     { key: '3.2', label: 'Connect CSV', file: 'connect-csv.html', state: 'colour', states: [
       { key: 'base', label: 'upload and mapping', file: 'connect-csv.html' },
-      { key: 'unmapped-error', label: 'unmapped column', file: 'connect-csv-unmapped-error.html' },
-      { key: 'ready', label: 'ready to import', file: 'connect-csv-ready.html' } ] },
+      { key: 'unmapped-error', label: 'unmapped column', file: 'connect-csv-unmapped-error.html', grey: false },
+      { key: 'ready', label: 'ready to import', file: 'connect-csv-ready.html', grey: false } ] },
     { key: '3.3', label: 'Connect Intercom', file: 'connect-intercom.html', state: 'colour', states: [
       { key: 'base', label: 'authorize', file: 'connect-intercom.html' } ] },
     { key: '3.6', label: 'Source manage', file: 'sources-manage.html', state: 'colour', states: [
@@ -97,11 +101,11 @@ window.DESIGN_NAV = [
     { key: '8.1', label: '500 server error', file: '500.html', state: 'colour', states: [ { key: 'base', label: '500', file: '500.html' } ] },
     { key: '8.2', label: 'Maintenance (503)', file: 'maintenance.html', state: 'colour', states: [ { key: 'base', label: '503', file: 'maintenance.html' } ] },
     { key: '8.3', label: 'Cookie consent', file: 'cookie-consent.html', state: 'colour', states: [
-      { key: 'base', label: 'banner, first visit', file: 'cookie-consent.html' },
-      { key: 'manage', label: 'cookie settings', file: 'cookie-consent-manage.html' } ] },
+      { key: 'base', label: 'banner, first visit', file: 'cookie-consent.html', grey: false, over: 'index.html' },
+      { key: 'manage', label: 'cookie settings', file: 'cookie-consent-manage.html', grey: false, over: 'index.html' } ] },
     { key: '8.4', label: 'Toast / notification', file: 'toast.html', state: 'colour', states: [
-      { key: 'base', label: 'source connected', file: 'toast.html' },
-      { key: 'copied', label: 'link copied', file: 'toast-link-copied.html' } ] },
+      { key: 'base', label: 'source connected', file: 'toast.html', grey: false, over: 'synthesis-loading.html' },
+      { key: 'copied', label: 'link copied', file: 'toast-link-copied.html', grey: false, over: 'share-link.html' } ] },
   ]},
   { id: '9', title: 'Content / legal', screens: [
     { key: '9.0', label: 'Privacy policy', file: 'privacy.html', state: 'colour', states: [ { key: 'base', label: 'policy', file: 'privacy.html' } ] },
@@ -143,8 +147,8 @@ window.DESIGN_FLOWS = [
     var sc = screen(node);
     var cl = cluster(node);
 
-    var stateLabel = '';
-    if (sc) for (var i = 0; i < sc.states.length; i++) if (sc.states[i].key === cur) stateLabel = sc.states[i].label;
+    var stateLabel = '', st0 = null;
+    if (sc) for (var i = 0; i < sc.states.length; i++) if (sc.states[i].key === cur) { st0 = sc.states[i]; stateLabel = st0.label; }
 
     var h = '<aside class="ds-panel" aria-label="Design stage navigation">';
     h += '<div class="ds-panel-head">';
@@ -188,7 +192,7 @@ window.DESIGN_FLOWS = [
     h += '<div class="ds-panel-links"><div class="ds-panel-links-t">Out of the artifact</div>';
     h += '<a href="concept/concept.html">&larr; Product language (Concept)</a>';
     h += '<a href="kit/overview.html">Design system</a>';
-    if (sc) h += '<a href="../wireframes/' + esc(sc.file) + '">Grey original &nearr;</a>';
+    if (st0 && st0.grey !== false) h += '<a href="../wireframes/' + esc(st0.file) + '">Grey original &nearr;</a>';
     h += '</div>';
 
     h += '</aside>';

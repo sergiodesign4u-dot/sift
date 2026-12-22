@@ -18,8 +18,7 @@
   panel from design/_nav.js and no roadmap at all: a screen is the product, and the product does
   not know it is part of a portfolio.
 
-  index.html is the product home page and lives in wireframes/ until it is assembled here;
-  overview.html is the hub. One word means one thing in every folder of this project.
+  index.html is the product home page, overview.html is the hub. One word means one thing in every folder of this project.
 
   Three sections, all rendered from design/_nav.js except the last: screens by flow, the
   coverage map, and the link into the system the screens are assembled from (design/system/,
@@ -35,14 +34,14 @@
 
 <aside id="sidebar"></aside>
 
-<div class="ov-page">
+<main class="ov-page">
 
   <div class="ov-intro">
     <div class="ov-eyebrow">Stages 07 to 12 &middot; UI + Visual and rollout</div>
     <h1>All screens, in colour</h1>
-    <p>The product language applied to real screens. Each one is a copy of its grey wireframe
-      that owns the visual layer and nothing else: the structure, the text and the set of states
-      stay the property of <code>wireframes/</code>, which is frozen. Every screen here is
+    <p>The product language applied to real screens. The structure and the set of states
+      belong to <code>ia/docs/pages/</code>, the text to <code>voice/docs/microcopy.md</code>; the grey
+      pages in <code>wireframes/</code> are history. Every screen here is
       assembled from <a href="kit/overview.html">the design system</a>, links
       <code>design/system/index.css</code> and nothing else, and carries no style of its own.
       Until Stage 08 Step 8 that one file was the Stage 07 kit, <code>kit.css</code>; the move was
@@ -53,7 +52,7 @@
     <p>The whole product, and the map below says so. Stage 07 painted a sample chosen for how
       much of the component inventory it covered, and the rest was assembled once, at Stage 12
       (closed 2026-12-15), on a system that by then had patterns, breakpoints and motion: all 40
-      pages are in colour and none is left grey. Building a screen three times is how a design
+      pages were in colour and none was left grey. What came after the handoff was built straight in colour. Building a screen three times is how a design
       system becomes a set of three disagreeing screens.</p>
   </div>
 
@@ -274,7 +273,7 @@ sed -E 's/&lt;svg[^&gt;]*&gt;//g; s/&lt;symbol[^&gt;]*&gt;.*&lt;\/symbol&gt;//g;
     <a href="../index.html">Project roadmap</a>
   </footer>
 
-</div>
+</main>
 
 <script>
   window.NAV_BASE = '../';

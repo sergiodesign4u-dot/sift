@@ -103,7 +103,8 @@ THE FILE AND ITS REGISTRATION (without this the screen exists only on disk)
   the words the self-check below greps for.
 - Register the screen in design/_nav.js, window.DESIGN_NAV, in its cluster:
   { key: 'X.Y', label: '...', file: '<screen>.html', state: 'colour', states: [ { key: 'base',
-  label: '...', file: '<screen>.html' }, ... ] }. If the node already stands there as
+  label: '...', file: '<screen>.html', grey: false }, ... ] }. `grey: false` says there is no grey page;
+  a page that stands on another screen also gets over: '<that screen>.html'. If the node already stands there as
   state: 'out', that entry is the one you replace. The hub design/overview.html draws its flows and
   its coverage map from this registry, so the screen appears there by itself.
 - Names nobody gives you: the file is <screen>-<state>.html with the state in the IA's own word, the
