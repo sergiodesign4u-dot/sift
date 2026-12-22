@@ -68,7 +68,6 @@
           </section></td><td class="kit-cell-none">First line, lead, two calls to action, one note.</td></tr>
               <tr><th>Steps<code>.mk-section</code> + <code>.mk-steps</code></th><td><section class="mk-section"><h2 class="mk-h2">How Sift works</h2><p class="mk-section-sub">Three steps from scattered signal to a call you can stand behind.</p></section></td><td class="kit-cell-none">The <a href="step-card.html">step card</a> molecule in the grid.</td></tr>
               <tr><th>Pricing<code>.mk-section</code> + <code>.tiers</code></th><td><section class="mk-section"><h2 class="mk-h2">Start with one thread. Add your team later.</h2><p class="mk-section-sub">Every line is a seat.</p></section></td><td class="kit-cell-none">The <a href="tier-card.html">tier card</a> molecule, four of them in <code>.tiers</code>.</td></tr>
-              <tr><th>Trust<code>.mk-trust</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">A declared one-off, left to Step 6.</td></tr>
               <tr><th>Footer<code>.site-footer</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">The <a href="site-footer.html">site footer</a> organism, full form. A one-off until Stage 12 Step 1 (B-22).</td></tr>
             </tbody>
           </table>
@@ -82,7 +81,6 @@
           <tr><td>Section</td><td>zone</td><td><code>.mk-section</code> holding <code>.mk-h2</code> and <code>.mk-section-sub</code></td><td>repeats</td></tr>
           <tr><td>Bands</td><td>modifier</td><td><code>.public-main--bands</code>: every section as wide as the window, its content held to <code>--container-page</code></td><td>0.0</td></tr>
           <tr><td>Drawing</td><td>slot</td><td><code>.weave</code>: a list of themes with <code>data-n</code>; the script draws one line for each item</td><td>none</td></tr>
-          <tr><td>Grid, the v1.1 form</td><td>layout</td><td><code>.mk-grid</code> on a list, cards at 13.75rem (220px) or wider, auto-fit, one full column in a place under it</td><td>one column at 360</td></tr>
           <tr><td>Column</td><td>modifier</td><td><code>.public-main--wide</code>, max <code>--container-page</code> (85rem, 1360px)</td><td>720px without it</td></tr>
           <tr><td>Calls to action</td><td>slot</td><td><code>.mk-cta</code> with large buttons: the one place the large size exists</td><td>none</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
@@ -126,16 +124,8 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>hero</td><td><code>.mk-hero</code></td><td>The first line (<code>.mk-h1</code>, <code>--type-3xl</code>, fluid), the lead, the calls to action, the note. A hairline edge below</td></tr>
           <tr><td>section</td><td><code>.mk-section</code></td><td>A headline, one line of context, then a grid or a list. A hairline edge below</td></tr>
-          <tr><td>grid</td><td><code>.mk-grid</code></td><td>Holds the <a href="step-card.html">step card</a> and the <a href="tier-card.html">tier card</a></td></tr>
-          <tr><td>trust</td><td><code>.mk-trust</code></td><td>A one-off. Not in this file</td></tr>
           <tr><td>footer</td><td><code>.site-footer</code></td><td>The <a href="site-footer.html">site footer</a>, a component of its own. Not in this file</td></tr>
         </tbody></table></div>
-        <h3 class="kit-h3">Behaviour at width</h3>
-        <p class="kit-note"><b>The wide column and an auto-fit grid</b> (Stage 10 Step 4, round 3). <code class="kit-mono">.public-main--wide</code> is <code class="kit-mono">--container-page</code> (65rem, the same 1040px). <code class="kit-mono">.mk-grid</code> is auto-fit from a 13.75rem (220px) minimum, guarded by <code class="kit-mono">min(13.75rem, 100%)</code> so a place under the minimum still holds one full column; it reads its place, not the viewport. The census asked for <code class="kit-mono">--grid-col-min</code> (15rem) here and it was withdrawn on verification: at 15rem the fourth tier drops to a row of its own at a 1440 window (4 x 240 + 3 gaps is 996px against a 992px column), so the tier grid keeps the minimum its four cards were drawn at. Three step cards, live, in two places:</p>
-        <div class="kit-widths">
-          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: one column</div><ol class="mk-grid"><li class="mk-step"><span class="mk-step-n">1</span><h3 class="mk-step-t">Connect a source</h3><p class="mk-step-d">Import a CSV export or connect Intercom.</p></li><li class="mk-step"><span class="mk-step-n">2</span><h3 class="mk-step-t">Read the themes</h3><p class="mk-step-d">Themes are clustered from the feedback.</p></li><li class="mk-step"><span class="mk-step-n">3</span><h3 class="mk-step-t">Check the evidence</h3><p class="mk-step-d">Each theme links to the words behind it.</p></li></ol></div>
-          <div class="kit-width kit-width--full"><div class="kit-width-cap">a full row: as many columns as fit</div><ol class="mk-grid"><li class="mk-step"><span class="mk-step-n">1</span><h3 class="mk-step-t">Connect a source</h3><p class="mk-step-d">Import a CSV export or connect Intercom.</p></li><li class="mk-step"><span class="mk-step-n">2</span><h3 class="mk-step-t">Read the themes</h3><p class="mk-step-d">Themes are clustered from the feedback.</p></li><li class="mk-step"><span class="mk-step-n">3</span><h3 class="mk-step-t">Check the evidence</h3><p class="mk-step-d">Each theme links to the words behind it.</p></li></ol></div>
-        </div>
       </section>
 
       <section class="kit-sec" id="axes">
@@ -149,8 +139,8 @@
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--grey-050</code>, <code>--grey-400</code></td><td>the headlines; the lead, the notes and the section line</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--grey-800</code></td><td>the edge under the hero and under each section</td></tr>
+          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark; <code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the headlines; the lead, the notes and the section line</td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the edge under the hero and under each section</td></tr>
           <tr><td><code>--type-3xl</code>, <code>--type-xl</code>, <code>--type-sm</code>, <code>--type-2xs</code></td><td>tokens.css</td><td>the first line (36), the section headline (22), the section line (13.5), the note (11)</td></tr>
           <tr><td><code>--weight-strong</code>, <code>--tracking-head</code>, <code>--leading-body</code></td><td>tokens.css</td><td>both headlines; the section headline's tracking; the section line</td></tr>
           <tr><td><code>--font-mono</code></td><td>tokens.css</td><td>the note</td></tr>
@@ -177,7 +167,7 @@
   &lt;section class="mk-section"&gt;
     &lt;h2 class="mk-h2"&gt;How Sift works&lt;/h2&gt;
     &lt;p class="mk-section-sub"&gt;...&lt;/p&gt;
-    &lt;ol class="mk-grid"&gt;&lt;li class="mk-step"&gt;...&lt;/li&gt;&lt;/ol&gt;
+    &lt;ol class="mk-steps"&gt;&lt;li class="mk-step"&gt;...&lt;/li&gt;&lt;/ol&gt;
   &lt;/section&gt;
 &lt;/main&gt;</pre>
         </div>
@@ -192,6 +182,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td><code>.mk-grid</code> and the one-off <code>.mk-trust</code> dropped: the landing lays its steps in <code>.mk-steps</code> and its plans in <code>.tiers</code></td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 1 pages, measured in a browser. Corrected: the grey/colour status sentence.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. The wide column is <code>--container-page</code> (65rem); <code>.mk-grid</code> is auto-fit from min(13.75rem, 100%). The <code>--grid-col-min</code> proposal was withdrawn on verification (the fourth tier would wrap at 1440)</td><td><code>design/kit/docs/responsive.md</code></td></tr>

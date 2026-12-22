@@ -46,6 +46,10 @@
     --pf-text:#e8e8ec; --pf-text-3:#66667a; --pf-accent:#7c6af7; --pf-accent-glow:rgba(124,106,247,0.12);
   }
   .appframe { border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sheet); background: var(--bg-page); display: flex; flex-direction: column; min-height: 560px; }
+  /* two forms of v1.1 the system dropped on 2026-12-22; the frozen stand keeps its own copy */
+  .state-ic { width: 56px; height: 56px; border-radius: var(--radius-lg); background: var(--bg-selected); display: flex; align-items: center; justify-content: center; color: var(--text-evidence); }
+  .state-ic .ic { width: 26px; height: 26px; }
+  .mk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr)); gap: var(--space-5); margin-top: 1.25rem; }
   .appframe:has(.check:checked) .selbar { display: flex; }
   .appframe:has(.check:checked) .head-action { display: none; }
   /* The stand's own page frame. It used to come from a .page rule inside kit.css, which was
@@ -695,7 +699,7 @@
           </div>
         </div>
         <ul class="mk-grid" style="margin-top:26px">
-          <li class="mk-step"><span class="mk-step-n">1</span><div class="mk-step-t">Bring your feedback in</div><p class="mk-step-d">CSV or Intercom on day one. Map the columns once.</p><span class="conf" style="margin-top:12px"><span class="conf-n">2 items,904</span></span></li>
+          <li class="mk-step"><span class="mk-step-n">1</span><div class="mk-step-t">Bring your feedback in</div><p class="mk-step-d">CSV or Intercom on day one. Map the columns once.</p><span class="conf" style="margin-top:12px"><span class="conf-n">2,904 items</span></span></li>
           <li class="tier"><span class="tier-name">Team</span><div class="tier-price">$49</div><span class="tier-unit">per editor / month</span><ul class="tier-feat"><li>Unlimited feedback items</li><li>CSV and Intercom sources</li><li>Shareable evidence briefs</li></ul></li>
         </ul>
       </div>

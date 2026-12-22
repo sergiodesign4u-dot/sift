@@ -609,3 +609,18 @@ promises a step the pages do not have; Codex reported 0 for canonical drift on b
 held the source honest, the dead classes above all. The subagents' questions are the largest set and
 the least visible in a table: 26 gaps in the documentation, each found by an agent that had nothing
 else to go on.
+
+## The redesign, step 7: Threads 2 on all 46 pages (2026-12-22)
+
+Collected apart: Claude in a browser, by script and in the iPhone simulator; Codex on the source, read-only.
+
+| # | Finding | Who found it | Result |
+|---|---|---|---|
+| R-1 | 6.4: two sentences about new accounts cite nothing | Codex | Fixed: both cite quote 2 |
+| R-2 | 6.1 at 360: a long brief title is cut | Claude, iPhone simulator | Fixed: the title is a textarea and wraps |
+| R-3 | 6.1 at 360: the names of the themes start on three different lines | Claude, iPhone simulator | Fixed: one slot for the bundle at every width |
+| R-4 | 8.4 on a phone: the toast can cover the link and Copy | Claude, iPhone simulator | Fixed: the drawing of 6.3 is a band in a narrow place |
+| R-5 | The stand names old tokens, faces and "n=42"; two css files say "no screen yet"; one threshold reads 60rem and is 56rem | Codex | Fixed: 122 token rows written again from tokens.css, the rest by hand. kit.html stays the frozen stand of v1.1 and says so |
+| R-6 | Four forms no screen uses: `.mk-trust`, `.mk-grid`, `.state-ic`, `.head-meta` | Claude, script | Dropped from the css and the pages |
+| R-7 | 4.0: the paragraph on why the items are one theme has no citation | Codex | Withdrawn on verification: it speaks of all 42 items and the list stands beside it |
+| R-8 | Inline styles in the specimen of the thread map | Codex | Withdrawn on verification: the ban is on product screens, not on the stand |

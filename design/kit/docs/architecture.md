@@ -16,12 +16,12 @@ Both use the word "level", which is exactly why they get separated here.
 ### The ladder of TOKENS: where a value comes from
 
 ```
-PRIMITIVE          a raw value with no role.  --grey-900: #151A1F
-    |              81 of them, 36 colour. Named by what they ARE.
+PRIMITIVE          a raw value with no role.  --plum-950: #24101E
+    |              118 of them, 48 colour. Named by what they ARE.
     v
 SEMANTIC           a role, pointing at a primitive through var().
-                   --bg-surface: var(--grey-900)
-                   29 of them: 22 colour roles, 4 state tokens, 1 depth
+                   --text-primary: var(--plum-950)
+                   47 of them: colour roles, state tokens, one depth
                    role, 2 component tokens. Named by what they DO, and by
                    which of the three surfaces they paint.
 ```

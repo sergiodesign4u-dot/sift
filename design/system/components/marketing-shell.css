@@ -4,7 +4,7 @@
    Threads 2 (2026-12-22). The landing page. Each part is a band as wide as the window, its content held to
    --container-page. The hero is the product in one drawing: every line is a feedback item, and it lands in its theme
    (.weave, drawn by threads.js from the counts in the list; without the script the list stands under the text).
-   .public-main--wide with .mk-grid is the v1.1 form; the cookie screens still stand on it.
+   .public-main--wide is the column of the legal pages.
    The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
@@ -20,7 +20,6 @@
 .mk-section { padding: var(--space-12) 0; }
 .mk-h2 { font-size: var(--type-2xl); font-weight: var(--weight-strong); line-height: 1.04; letter-spacing: -0.035em; color: var(--text-primary); max-width: 18em; }
 .mk-section-sub { font-size: var(--type-md); color: var(--text-secondary); margin-top: var(--space-7); max-width: 40em; line-height: 1.5; text-wrap: pretty; }
-.mk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr)); gap: var(--space-5); margin-top: 1.25rem; }
 .public-main--wide { max-width: var(--container-page); }
 .public-main--bands > .mk-hero { position: relative; padding-top: var(--space-9); padding-bottom: 0; overflow: hidden; }
 .weave { position: relative; height: 32rem; margin: var(--space-9) calc(var(--band) * -1) 0; font-size: var(--type-sm); }

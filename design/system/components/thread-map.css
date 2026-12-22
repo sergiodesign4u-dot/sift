@@ -2,7 +2,8 @@
    Reads: --bg-selected, --thread-pitch, --dur-fast, --ease-standard
    Contains: columns of any components; the lines take .thread from bundle.css
    Page:  design/kit/thread-map.html
-   Stands on: no screen yet. The first are 2.0 (sources, themes, brief) and 4.0 (claims, quotes).
+   Stands on: 13 pages: 0.0, 2.0, 3.0, 3.5, 3.6, 4.0 with 4.1, loading and error, 5.0, 5.1, and
+          the two pages of 8.3 over the landing.
 
    Lines between columns: where each item came from and where it went. The map holds no data of
    its own. A theme or a claim says its ties in the markup, data-from="id:30 id:12" and

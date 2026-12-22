@@ -55,7 +55,9 @@ select.input { appearance: none; -webkit-appearance: none; cursor: pointer; padd
 .input--dense { font-size: var(--type-xs); padding: 0.5625rem var(--space-4); }
 
 /* the title of an artifact, typed where it will be read. The dashed rule is the only thing
-   saying the heading can be edited. */
+   saying the heading can be edited. It is a textarea, so a long title wraps and is read whole;
+   where field-sizing is not supported it keeps the two rows of its markup. */
+textarea.input--title { min-height: var(--size-target); resize: none; field-sizing: content; line-height: 1.15; }
 .input--title {
   min-width: 180px; background: none; border: 0;
   border-bottom: 1px dashed var(--line-control); border-radius: 0;

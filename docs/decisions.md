@@ -2246,3 +2246,11 @@ Step 6 of the plan, on the branch `redesign`. The owner approved the look of the
 - **The skeleton bars were almost invisible** on the white cards of the light theme. They take the hairline colour.
 - **8.3 stands over the new 0.0.**
 - **`--line-control` is one step darker on the decision surface** (`--plum-600`): the field of 6.1 read 2.97:1 there.
+
+### The critique of the redesign
+
+Two instruments, eight findings, six fixed; the table is in `design/kit/docs/critique.md`, last section.
+
+- **The brief title is a textarea that wraps.** Rejected: a smaller heading on a phone, which still cuts a longer title.
+- **Four forms left the system** (`.mk-trust`, `.mk-grid`, `.state-ic`, `.head-meta`): no screen stands on them.
+- **`kit.html` keeps its own copy of two of them.** It is the frozen stand of v1.1.

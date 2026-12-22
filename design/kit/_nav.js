@@ -65,7 +65,7 @@ window.KIT_NAV = {
   ],
   foundations: [
     { file: 'architecture.html', label: 'Architecture', blurb: 'Two ladders, three surfaces, how the system grows, where a fix goes, and the usage rules' },
-    { file: 'color.html',        label: 'Colour',       blurb: '81 primitives, 22 colour roles, both themes side by side, every ratio measured, the theme stress test' },
+    { file: 'color.html',        label: 'Colour',       blurb: '118 primitives, 47 roles, both themes side by side, every ratio measured, the theme stress test' },
     { file: 'typography.html',   label: 'Typography',   blurb: 'Two faces, ten steps, every one on real product text' },
     { file: 'geometry.html',     label: 'Geometry',     blurb: 'Space, radius and target, shown as space, radius and target' },
     /* Stage 10 Step 2: width is geometry, so it reads beside it. Also the door the roadmap
@@ -146,7 +146,7 @@ window.KIT_NAV = {
       uses: '29 pages', screens: '29 pages', states: 'focus-visible' },
     { file: 'iconslot.html', css: 'iconslot.css', title: 'Icon slot', category: 'content', level: 1, card: true,
       purpose: 'One shape at several sizes, and every size sizes its own glyph.',
-      uses: '13 pages', screens: '13 pages', states: 'none, not interactive' },
+      uses: '6 pages', screens: '13 pages', states: 'none, not interactive' },
     { file: 'group-heading.html', css: 'group-heading.css', title: 'Group heading', category: 'content', level: 1, card: true,
       purpose: 'Three forms, and the axis is the neighbour rather than the look.',
       uses: '16 pages', screens: '16 pages', states: 'none, not interactive' },

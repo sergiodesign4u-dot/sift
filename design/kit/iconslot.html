@@ -39,12 +39,11 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <span class="state-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg></span>
         <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
         <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span>
         <p class="kit-hero-note">Live</p>
       </div>
-      <p class="kit-note">One shape at three sizes, and each size sizes its own glyph: 44px with 22, 34px with 17, 28px with 15.</p>
+      <p class="kit-note">One shape at two sizes, and each size sizes its own glyph: 44px with 20, 36px with 18.</p>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
@@ -53,11 +52,9 @@
           <table class="kit-matrix" inert>
             <thead><tr><th>Form</th><th>Shape</th><th>Slot</th><th>Its glyph</th><th>Specimen</th></tr></thead>
             <tbody>
-              <tr><th>State block<code>.state-ic</code></th><td class="kit-st">circle, pill radius</td><td class="kit-st">44px, 8</td><td class="kit-st">22px</td>
-                <td><span class="state-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg></span></td></tr>
-              <tr><th>Source row<code>.iconslot--row</code></th><td class="kit-st">square, radius md</td><td class="kit-st">34px, 2</td><td class="kit-st">17px</td>
+              <tr><th>Source row<code>.iconslot--row</code></th><td class="kit-st">square, radius md</td><td class="kit-st">44px</td><td class="kit-st">20px</td>
                 <td><span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span></td></tr>
-              <tr><th>Source card<code>.iconslot--card</code></th><td class="kit-st">square, radius sm</td><td class="kit-st">28px, 3</td><td class="kit-st">15px</td>
+              <tr><th>Source card<code>.iconslot--card</code></th><td class="kit-st">square, radius sm</td><td class="kit-st">36px</td><td class="kit-st">18px</td>
                 <td><span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span></td></tr>
             </tbody>
           </table>
@@ -67,10 +64,10 @@
       <section class="kit-sec" id="props">
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
-          <tr><td>Size</td><td>variant</td><td>44px <code>.state-ic</code>, 8 &middot; 34px <code>.iconslot--row</code>, 2 &middot; 28px <code>.iconslot--card</code>, 3</td><td>none: one is required</td></tr>
-          <tr><td>Shape</td><td>follows the form</td><td>rounded square &middot; circle (<code>.state-ic</code>)</td><td>rounded square</td></tr>
-          <tr><td>Glyph</td><td>slot</td><td><code>svg.ic</code>, sized by the slot: 22, 17 or 15px</td><td>required</td></tr>
-          <tr><td>Ink</td><td>inherited</td><td><code>currentColor</code>, from <code>--text-secondary</code></td><td>secondary</td></tr>
+          <tr><td>Size</td><td>variant</td><td>44px <code>.iconslot--row</code> &middot; 36px <code>.iconslot--card</code></td><td>none: one is required</td></tr>
+          <tr><td>Shape</td><td>follows the form</td><td>rounded square</td><td>rounded square</td></tr>
+          <tr><td>Glyph</td><td>slot</td><td><code>svg.ic</code>, sized by the slot: 20 or 18px</td><td>required</td></tr>
+          <tr><td>Ink</td><td>inherited</td><td><code>currentColor</code>, from <code>--text-evidence</code></td><td>evidence</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
         </tbody></table></div>
       </section>
@@ -114,19 +111,12 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">13 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 2.1, 2.3, 3.0, 3.2 with its unmapped-column and ready states, 3.4, 3.5, 4.0 (error state only), 6.5, 8.0, 8.1, 8.2. 15 <code class="kit-mono">.iconslot</code>: 7 <code class="kit-mono">.iconslot--row</code> (the 34px source row) and 8 <code class="kit-mono">.iconslot--card</code> (the 28px source card); 8 <code class="kit-mono">.state-ic</code> (the 44px state block). The screens:</p>
+        <p class="kit-note">6 pages, counted on 2026-12-22 after the redesign: 3.0, 3.2 with its unmapped-column and ready states, 3.4, 3.5. 19 <code class="kit-mono">.iconslot</code>: 9 <code class="kit-mono">.iconslot--row</code> and 10 <code class="kit-mono">.iconslot--card</code>. The screens:</p>
         <div class="kit-where">
-          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
-          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
           <a href="../sources.html">3.0 Sources</a>
           <a href="../connect-csv.html">3.2 Import a CSV</a>
           <a href="../sources-empty.html">3.4 Sources, empty</a>
           <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../theme-error.html">4.0 Theme, error</a>
-          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
-          <a href="../404.html">8.0 Not found</a>
-          <a href="../500.html">8.1 Server error</a>
-          <a href="../maintenance.html">8.2 Maintenance</a>
         </div>
       </section>
 
@@ -139,23 +129,18 @@
         <h2 class="kit-h2">Anatomy</h2>
         <div class="kit-forms">
           <div>
-            <div class="kit-form-c" inert><span class="state-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg></span></div>
-            <div class="kit-form-t">44px, a state block</div>
-            <div class="kit-form-d"><code>.state-ic</code>, glyph 22px.</div>
-          </div>
-          <div>
             <div class="kit-form-c" inert><span class="iconslot iconslot--row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span></div>
-            <div class="kit-form-t">34px, a source row</div>
-            <div class="kit-form-d"><code>.iconslot--row</code>, glyph 17px.</div>
+            <div class="kit-form-t">44px, a source row</div>
+            <div class="kit-form-d"><code>.iconslot--row</code>, glyph 20px.</div>
           </div>
           <div>
             <div class="kit-form-c" inert><span class="iconslot iconslot--card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span></div>
-            <div class="kit-form-t">28px, a source card</div>
-            <div class="kit-form-d"><code>.iconslot--card</code>, glyph 15px.</div>
+            <div class="kit-form-t">36px, a source card</div>
+            <div class="kit-form-d"><code>.iconslot--card</code>, glyph 18px.</div>
           </div>
         </div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the slot</td><td><code>.iconslot</code>, <code>.state-ic</code></td><td>A recessed square or circle on the surface, with a hairline edge</td></tr>
+          <tr><td>the slot</td><td><code>.iconslot</code></td><td>A tinted rounded square</td></tr>
           <tr><td>the glyph</td><td><code>svg.ic</code></td><td>SIZED BY THE SLOT, always. An svg with no width is 300x150 by specification</td></tr>
           <tr><td>the ink</td><td><code>currentColor</code></td><td>The glyph takes the ink of the slot, so an icon is never a colour decision of its own. That is why there is no --icon-* role in this system</td></tr>
         </tbody></table></div>
@@ -173,10 +158,9 @@
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code></td><td><code>--grey-900</code></td><td>the recessed ground</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--grey-800</code></td><td>the edge</td></tr>
-          <tr><td><code>--text-secondary</code></td><td><code>--grey-400</code></td><td>the glyph, through currentColor</td></tr>
-          <tr><td><code>--radius-md</code>, <code>--radius-sm</code>, <code>--radius-pill</code></td><td>tokens.css</td><td>the shape of the row slot, the card slot and the state block</td></tr>
+          <tr><td><code>--bg-selected</code></td><td><code>--pink-100</code> light, <code>--plum-800</code> dark</td><td>the ground</td></tr>
+          <tr><td><code>--text-evidence</code></td><td><code>--coral-700</code> light, <code>--coral-300</code> dark</td><td>the glyph, through currentColor</td></tr>
+          <tr><td><code>--radius-md</code>, <code>--radius-sm</code></td><td>tokens.css</td><td>the shape of the row slot and of the card slot</td></tr>
         </tbody></table></div>
         <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> A slot is a frame around a glyph. Where it sits inside something interactive, that thing carries the states.</p>
         <p class="kit-note">Four states are given to a component because it is interactive, not because a template has four cells. Faking one with a class the product does not carry (<code class="kit-mono">.is-hover</code>) would be the same defect as an invented role.</p>
@@ -190,10 +174,9 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;span class="iconslot iconslot--row"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-source"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;
-&lt;span class="state-ic"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-signal"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;</pre>
+          <pre class="kit-pre">&lt;span class="iconslot iconslot--row"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-source"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;</pre>
         </div>
-        <p class="kit-note">File: <code class="kit-mono">design/system/components/iconslot.css</code>, imported in the atoms group of <code class="kit-mono">design/system/index.css</code>. Stands on: <a href="../sources.html">3.0 Sources</a>, <a href="../synthesis-empty.html">2.1 First run</a>, <a href="../briefs-empty.html">6.5 No briefs</a></p>
+        <p class="kit-note">File: <code class="kit-mono">design/system/components/iconslot.css</code>, imported in the atoms group of <code class="kit-mono">design/system/index.css</code>. Stands on: <a href="../sources.html">3.0 Sources</a>, <a href="../connect-csv.html">3.2 Import a CSV</a></p>
       </section>
 
     </div>
@@ -203,6 +186,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td><code>.state-ic</code> left the file and this page: no screen carried it. Sizes and tokens on the page follow the css</td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>
           <tr><td>2026-12-22</td><td>No screen uses <code>.state-ic</code> any more: the state block carries a drawing</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 11 pages, measured in a browser. Corrected: the screen count (34 in grey, now 11 pages) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>

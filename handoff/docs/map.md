@@ -75,18 +75,18 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `composer-row` | `design/system/components/composer-row.css` | 2 | 2 | `--bg-surface` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-3` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-2xs` `--type-md` `--weight-strong` |
 | `confidence` | `design/system/components/confidence.css` | 1 | 10 | `--font-ui` `--radius-sm` `--space-1` `--space-3` `--text-primary` `--text-secondary` `--text-warning` `--type-3xs` `--type-xs` `--weight-strong` |
 | `consent` | `design/system/components/consent.css` | 3 | 2 | `--bg-raised` `--container-text` `--gutter-page` `--layer-shell` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-3` `--space-4` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--tracking-title` `--type-lg` `--type-xs` `--weight-strong` |
-| `dialog` | `design/system/components/dialog.css` | 3 | 3 | `--bg-decision` `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-10` `--space-12` `--space-4` `--space-7` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-title` `--type-sm` `--type-xl` `--weight-strong` |
+| `dialog` | `design/system/components/dialog.css` | 3 | 3 | `--bg-decision` `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-10` `--space-12` `--space-4` `--space-6` `--space-7` `--space-8` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-title` `--type-sm` `--type-xl` `--weight-strong` |
 | `drag` | `design/system/components/drag.css` | 1 | 2 | `--size-check` `--size-target` `--text-secondary` `--type-xs` |
 | `field-label` | `design/system/components/field-label.css` | 1 | 9 | `--dur-fast` `--ease-standard` `--size-target` `--space-2` `--space-5` `--text-primary` `--text-secondary` `--type-3xs` |
 | `field` | `design/system/components/field.css` | 2 | 8 | `--space-2` `--space-6` `--text-danger` `--type-3xs` |
 | `form` | `design/system/components/form.css` | 3 | 7 | `--container-text` `--space-8` |
 | `group-heading` | `design/system/components/group-heading.css` | 1 | 16 | `--font-ui` `--space-4` `--text-primary` `--type-base` `--weight-strong` |
-| `iconslot` | `design/system/components/iconslot.css` | 1 | 6 | `--bg-selected` `--radius-lg` `--radius-md` `--radius-sm` `--text-evidence` |
+| `iconslot` | `design/system/components/iconslot.css` | 1 | 6 | `--bg-selected` `--radius-md` `--radius-sm` `--text-evidence` |
 | `input` | `design/system/components/input.css` | 1 | 14 | `--bg-surface` `--dur-fast` `--ease-standard` `--font-display` `--line-control` `--line-hover` `--opacity-disabled` `--radius-md` `--ring-offset-wide` `--size-target` `--space-2` `--space-4` `--space-5` `--text-primary` `--text-secondary` `--tracking-head` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
 | `legal-doc` | `design/system/components/legal-doc.css` | 3 | 3 | `--container-text` `--leading-loose` `--leading-tight` `--line-hairline` `--size-target` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-title` `--type-2xl` `--type-2xs` `--type-legal` `--type-lg` `--type-xs` `--weight-strong` |
 | `legal-toc` | `design/system/components/legal-toc.css` | 2 | 3 | `--bg-surface` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--size-target` `--space-2` `--space-4` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--type-3xs` `--type-xs` `--weight-medium` |
 | `link` | `design/system/components/link.css` | 1 | 10 | `--dur-fast` `--ease-standard` `--size-target` `--text-primary` `--text-secondary` `--type-3xs` |
-| `marketing-shell` | `design/system/components/marketing-shell.css` | 3 | 12 | `--container-page` `--container-text` `--size-target` `--space-10` `--space-12` `--space-4` `--space-5` `--space-6` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--type-2xl` `--type-3xl` `--type-3xs` `--type-base` `--type-lead` `--type-md` `--type-sm` `--type-xs` `--weight-regular` `--weight-strong` |
+| `marketing-shell` | `design/system/components/marketing-shell.css` | 3 | 12 | `--container-page` `--container-text` `--size-target` `--space-10` `--space-12` `--space-4` `--space-6` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--type-2xl` `--type-3xl` `--type-3xs` `--type-base` `--type-lead` `--type-md` `--type-sm` `--type-xs` `--weight-regular` `--weight-strong` |
 | `notice` | `design/system/components/notice.css` | 2 | 10 | `--bg-danger` `--bg-surface` `--bg-warning` `--container-text` `--leading-body` `--line-control` `--line-danger` `--line-warning-strong` `--radius-md` `--space-12` `--space-6` `--space-8` `--text-primary` `--type-xs` `--weight-medium` |
 | `panel` | `design/system/components/panel.css` | 3 | 4 | `--bg-surface` `--container-text` `--font-display` `--line-hairline` `--radius-lg` `--space-1` `--space-10` `--text-primary` `--tracking-head` `--type-lg` `--type-xs` `--weight-strong` |
 | `phase-strip` | `design/system/components/phase-strip.css` | 2 | 46 | `--gutter-page` `--line-control` `--line-hairline` `--radius-pill` `--space-3` `--space-6` `--step-current-line` `--text-on-action` `--text-primary` `--text-secondary` `--type-3xs` `--type-xs` `--weight-strong` |
@@ -96,7 +96,7 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `rank` | `design/system/components/rank.css` | 1 | 4 | `--font-display` `--text-secondary` `--type-md` `--weight-strong` |
 | `rawitem` | `design/system/components/rawitem.css` | 2 | 2 | `--bg-surface` `--container-text` `--line-hairline` `--radius-lg` `--space-4` `--space-5` `--text-primary` `--text-secondary` `--type-2xs` `--type-lg` |
 | `scope` | `design/system/components/scope.css` | 1 | 14 | `--container-text` `--leading-body` `--space-4` `--text-primary` `--text-secondary` `--type-xs` `--weight-medium` |
-| `screen-head` | `design/system/components/screen-head.css` | 2 | 29 | `--space-12` `--space-2` `--space-4` `--space-7` `--space-9` `--text-secondary` `--type-2xl` `--type-base` `--type-xs` `--weight-strong` |
+| `screen-head` | `design/system/components/screen-head.css` | 2 | 29 | `--space-12` `--space-4` `--space-7` `--space-9` `--text-secondary` `--type-2xl` `--type-base` `--weight-strong` |
 | `screen-shell` | `design/system/components/screen-shell.css` | 3 | 31 | `--bg-page` `--container-page` `--dur-base` `--dur-fast` `--ease-standard` `--gutter-page` `--size-tabs` `--space-6` `--space-9` `--text-primary` |
 | `section-note` | `design/system/components/section-note.css` | 1 | 3 | `--container-text` `--space-4` `--text-secondary` `--type-xs` |
 | `selbar` | `design/system/components/selbar.css` | 2 | 15 | `--bg-decision` `--bg-surface` `--dur-base` `--ease-enter` `--ease-exit` `--gutter-page` `--line-hairline` `--move-md` `--radius-lg` `--radius-md` `--shadow-sheet` `--size-bar` `--space-10` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--text-on-decision` `--text-secondary` `--tracking-display` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
@@ -636,6 +636,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Build (6.1), Thin-warning (6.2), Share-link (6.3), Share-link loading · Phase strip` | `phase-strip` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `base` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `base`, `field-label` |
+| `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `input` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `tag` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `screen-head` |
 | `mc §6 Build (6.1) · Toolbar` | `group-heading` |
@@ -658,6 +659,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Build (6.1), Thin-warning (6.2), Share-link (6.3), Share-link loading · Phase strip` | `phase-strip` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `base` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `base`, `field-label` |
+| `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `input` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `tag` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Head` | `screen-head` |
 | `mc §6 Thin-warning (6.2) · Notice` | `notice` |
@@ -1099,7 +1101,7 @@ tokens a component reads to reach it.
 | File of the system worn on no page | 0 | none; the Stage 12 census (`design/kit/docs/census.md`, list 3) found none either |
 | Screen of `design/_nav.js` missing from the coverage map (`design/overview.html#coverage`) | 0 | none |
 | Token read by no `var()`, only as the literal of an `@media` | 1 | `--bp-shell-wide`: counted as reached, by the rule in `tokens.css` |
-| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 572) |
+| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 574) |
 | Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 0 | |
 | Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 95 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
 | `var()` read in the system and declared nowhere | 1 | `--lines` |

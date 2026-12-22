@@ -84,9 +84,9 @@
             <div class="kit-form-d"><code>.input--mono</code>. A value read character by character takes the mono face. A URL is read character by character; a sentence is not. 1 in the product.</div>
           </div>
           <div>
-            <div class="kit-form-c" inert><input class="input input--title" value="Q3 roadmap: what customers need most"></div>
+            <div class="kit-form-c" inert><textarea class="input input--title" rows="2">Q3 roadmap: what customers need most</textarea></div>
             <div class="kit-form-t">Content: title-inline</div>
-            <div class="kit-form-d"><code>.input--title</code>. A brief is named where it will be read, at heading size, with a dashed rule as the only sign the heading can be edited. 2 in the product.</div>
+            <div class="kit-form-d"><code>.input--title</code>. A brief is named where it will be read, at heading size, with a dashed rule as the only sign the heading can be edited. A textarea: a long title wraps. 2 in the product.</div>
           </div>
           <div>
             <div class="kit-form-c" inert><div class="kit-cell-fixed"><span class="select"><select class="input input--dense"><option>Feedback text</option></select></span></div></div>
@@ -192,10 +192,10 @@
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code></td><td><code>--grey-900</code>, plate B pixel</td><td>the ground of the field</td></tr>
-          <tr><td><code>--line-control</code></td><td><code>--grey-600</code></td><td>its boundary. Raised at the Step 4 review to clear 3:1</td></tr>
-          <tr><td><code>--line-hover</code></td><td><code>--grey-400</code></td><td>hover</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--grey-050</code>, <code>--grey-400</code></td><td>the value, and the placeholder</td></tr>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td>the ground of the field</td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td>its boundary. Raised at the Step 4 review to clear 3:1</td></tr>
+          <tr><td><code>--line-hover</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>hover</td></tr>
+          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark; <code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the value, and the placeholder</td></tr>
           <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the border fade on hover; 1ms under less motion</td></tr>
         </tbody></table></div>
         <p class="kit-note">The CSS also reads, beyond the four above: <code class="kit-mono">--size-target</code>, <code class="kit-mono">--radius-md</code>, <code class="kit-mono">--space-2</code>, <code class="kit-mono">--space-4</code>, <code class="kit-mono">--space-5</code>, <code class="kit-mono">--type-sm</code>, <code class="kit-mono">--type-xs</code>, <code class="kit-mono">--type-xl</code>, <code class="kit-mono">--weight-strong</code>, <code class="kit-mono">--tracking-head</code>, <code class="kit-mono">--font-mono</code>, <code class="kit-mono">--opacity-disabled</code>. The textarea line height is the literal 1.55 of <code class="kit-mono">kit.css</code>, kept off the leading ramp.</p>
@@ -229,6 +229,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The title-inline form is a <code>textarea</code>: at 360 a long brief title was cut, now it wraps</td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 11 pages, measured in a browser. Corrected: the screen count, the field-type split and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>

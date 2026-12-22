@@ -95,18 +95,13 @@
   <div class="screenhead-row">
     <div class="head-text">
       <h1 class="h1">Onboarding is confusing</h1>
-      <div class="head-meta">
-        <span class="conf"><span class="conf-n">42 items</span></span>
-        <span>latest feedback 2 days ago</span>
-        <span>rank 1 of 12 by signal</span>
-      </div>
     </div>
     <div class="head-action"><a class="btn" href="#">Add to brief</a></div>
   </div>
   <p class="scope"><b>42</b> items from 2 sources: <b>Intercom 30</b>, <b>CSV 12</b>. First seen 5 weeks ago, latest 2 days ago.</p>
 </header></div>
             <div class="kit-form-t">The detail head</div>
-            <div class="kit-form-d">A <code>.head-meta</code> row under the H1: confidence, recency, rank. It restates what the ranked row already said, where the decision is made. 4.0 Theme detail. Inventory lists three content forms; this meta row is not among them [?].</div></div>
+            <div class="kit-form-d">The title, the one action, and the scope line under them: count, sources, recency, rank. 4.0 Theme detail.</div></div>
         </div>
       </section>
 
@@ -115,9 +110,8 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Head</td><td>own class</td><td><code>.screenhead</code> (bordered, with a row) or <code>.main-head</code> (plain)</td><td>none: the class is required</td></tr>
           <tr><td>Row</td><td>zone</td><td><code>.screenhead-row</code>, a wrapping flex row holding the text and the action</td><td>required inside <code>.screenhead</code></td></tr>
-          <tr><td>Text</td><td>zone</td><td><code>.head-text</code>, takes the free width. Holds <code>.h1</code>, then <code>.sub</code> or <code>.head-meta</code></td><td>required</td></tr>
+          <tr><td>Text</td><td>zone</td><td><code>.head-text</code>, takes the free width. Holds <code>.h1</code>, then <code>.sub</code></td><td>required</td></tr>
           <tr><td>Action</td><td>zone</td><td><code>.head-action</code>, on the button itself or on a wrapper. One only, and it is the next move</td><td>absent</td></tr>
-          <tr><td>Meta</td><td>zone</td><td><code>.head-meta</code>, inside <code>.head-text</code> under the H1</td><td>absent</td></tr>
           <tr><td>Scope line</td><td>atom</td><td><code>.scope</code> after the row, inside <code>.screenhead</code></td><td>absent</td></tr>
           <tr><td>Content</td><td>axis</td><td>H1 plus sub 15 &middot; plus the one primary action 5 &middot; plus the scope line 13</td><td>H1 plus sub</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; action hidden while the selection bar is up (the shell rule, see the note above)</td><td>rest</td></tr>
@@ -177,7 +171,7 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">27 of the 46 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 23 screens linked below, plus the unmapped-column and ready states of 3.2 and the loading and error states of 4.0. 15 <code class="kit-mono">.screenhead</code> (13 <code class="kit-mono">.screenhead-row</code>, 13 <code class="kit-mono">.head-text</code>, 5 <code class="kit-mono">.head-action</code>, 4 <code class="kit-mono">.head-meta</code>) and 10 plain <code class="kit-mono">.main-head</code>; <code class="kit-mono">.h1</code> on 24 and <code class="kit-mono">.sub</code> on 22 elements.</p>
+        <p class="kit-note">27 of the 46 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 23 screens linked below, plus the unmapped-column and ready states of 3.2 and the loading and error states of 4.0. 15 <code class="kit-mono">.screenhead</code> (13 <code class="kit-mono">.screenhead-row</code>, 13 <code class="kit-mono">.head-text</code>, 5 <code class="kit-mono">.head-action</code>) and 10 plain <code class="kit-mono">.main-head</code>; <code class="kit-mono">.h1</code> on 24 and <code class="kit-mono">.sub</code> on 22 elements.</p>
         <div class="kit-where">
           <a href="../synthesis.html">2.0 Synthesis</a>
           <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
@@ -219,18 +213,16 @@
 <tr><td>the text</td><td><code>.head-text</code></td><td>Takes the free width and may shrink to nothing: <code>min-width:0</code></td></tr>
 <tr><td>the title</td><td><code>.h1</code></td><td>22px, the strong weight, the head tracking</td></tr>
 <tr><td>the line</td><td><code>.sub</code></td><td>Secondary ink, 13.5px, capped at 70ch</td></tr>
-<tr><td>the meta row</td><td><code>.head-meta</code></td><td>Detail heads only. Confidence, recency, rank</td></tr>
 <tr><td>the action</td><td><code>.head-action</code></td><td>Does not grow. In a place under 26rem it takes the full width and centres its label</td></tr>
 <tr><td>the denominator</td><td><code>.scope</code> (atom)</td><td>Under the row, inside the head</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
-        <p class="kit-note"><b>A container query, threshold 26rem</b> (416px). Below it the one head action takes the full width and the meta row tightens its gap. The measured reason: beside the action a detail title breaks in two under 395px of place. The place is declared by its placer, the page column <code class="kit-mono">.appmain</code> declares it, in <code class="kit-mono">screen-shell.css</code>. Until Stage 10 this was a viewport query at 820. The sub keeps its 70ch. The same head, live, in two places:</p>
+        <p class="kit-note"><b>A container query, threshold 26rem</b> (416px). Below it the one head action takes the full width. The measured reason: beside the action a detail title breaks in two under 395px of place. The place is declared by its placer, the page column <code class="kit-mono">.appmain</code> declares it, in <code class="kit-mono">screen-shell.css</code>. Until Stage 10 this was a viewport query at 820. The sub keeps its 70ch. The same head, live, in two places:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><header class="screenhead">
               <div class="screenhead-row">
                 <div class="head-text">
                   <h1 class="h1">Onboarding is confusing</h1>
-                  <div class="head-meta"><span class="conf"><span class="conf-n">42 items</span></span><span>latest feedback 2 days ago</span><span>rank 1 of 12 by signal</span></div>
                 </div>
                 <div class="head-action"><a class="btn" href="#">Add to brief</a></div>
               </div>
@@ -239,7 +231,6 @@
               <div class="screenhead-row">
                 <div class="head-text">
                   <h1 class="h1">Onboarding is confusing</h1>
-                  <div class="head-meta"><span class="conf"><span class="conf-n">42 items</span></span><span>latest feedback 2 days ago</span><span>rank 1 of 12 by signal</span></div>
                 </div>
                 <div class="head-action"><a class="btn" href="#">Add to brief</a></div>
               </div>
@@ -259,7 +250,7 @@
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-<tr><td><code>--line-hairline</code></td><td><code>--grey-800</code> dark</td><td>the rule under the head</td></tr>
+<tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the head</td></tr>
 <tr><td><code>--text-secondary</code></td><td>tokens.css</td><td>the sub and the meta row</td></tr>
 <tr><td><code>--type-xl</code>, <code>--weight-strong</code>, <code>--tracking-head</code></td><td>tokens.css</td><td>the H1: 22px</td></tr>
 <tr><td><code>--type-sm</code>, <code>--type-xs</code></td><td>tokens.css</td><td>the sub (13.5px) and the meta row (12.5px)</td></tr>
@@ -297,9 +288,10 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td><code>.head-meta</code> dropped: the scope line carries the count, the sources and the rank</td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 25 pages, measured in a browser.</td><td><code>design/kit/docs/census.md</code></td></tr>
-          <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the screen head measures its place. The 820 viewport query became a container query at 26rem (416px): below it the head action takes the full width and the meta row tightens its gap. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
+          <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the screen head measures its place. The 820 viewport query became a container query at 26rem (416px): below it the head action takes the full width. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>"Which form" written under When: the bordered head where it carries a scope line or an action or opens a working surface, the plain head where it only names the page. Counted on 19 colour screens; the reader at Step 6 found no rule</td><td><code>docs/decisions.md</code>, "Stage 09 Step 6"</td></tr>
           <tr><td>2026-11-26</td><td>Limits, R6: the exception now names 5.1, the redacted item, beside 8.0 to 8.2. The first screen built from the system met a page whose whole content is the state, and the rule was too narrow for it</td><td><code>docs/decisions.md</code>, "Stage 09 Step 5"</td></tr>
           <tr><td>2026-11-26</td><td>The rule block gained its third sub-point, <b>Limits</b>: R1, R6 from the usage rules. The rules live on <code>architecture.html</code>; this page carries the short copy</td><td><code>docs/decisions.md</code>, "Stage 09 Step 1"</td></tr>

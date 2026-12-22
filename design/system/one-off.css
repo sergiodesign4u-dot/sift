@@ -55,12 +55,6 @@
 /* ---------- 0.0 Home ---------- */
 
 /* The trust list: a list of claims, a rule above each one instead of a box around it. kit.css:655 */
-.mk-trust { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14.375rem, 100%), 1fr)); gap: var(--space-6) 1.5rem; margin-top: 1.25rem; }
-.mk-trust-item { padding-top: var(--space-6); border-top: 1px solid var(--line-hairline); }
-.mk-trust-t { font-size: var(--type-base); font-weight: var(--weight-strong); letter-spacing: -0.01em; color: var(--text-primary); margin-bottom: 0.4375rem; }
-.mk-trust-t a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-primary); text-decoration: none; }
-.mk-trust-t a:hover { text-decoration: underline; }
-.mk-trust-d { font-size: var(--type-xs); color: var(--text-secondary); line-height: 1.65; max-width: var(--container-text); }   /* Stage 10 Step 6, N2: one column of the trust grid at a 480 window ran 54ch */
 
 /* ---------- 6.3 Share link ---------- */
 

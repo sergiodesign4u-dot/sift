@@ -1,10 +1,8 @@
 /* design/system/components/iconslot.css - level 1, atom.
-   Reads: --bg-surface, --line-hairline, --text-secondary
+   Reads: --bg-selected, --text-evidence, --radius-md, --radius-sm
    Page:  design/kit/iconslot.html
-   Stands on: 11 pages (measured at Stage 12 Step 5): 2.1, 2.3, 3.0, 3.2, 3.4, 3.5, the error state
-          of 4.0, 6.5, 8.0, 8.1, 8.2. 13 slots (.iconslot--row 5, .iconslot--card 8), 8 state glyphs
-          (.state-ic). Sizes: 44px state block, 34px source row, 28px source card, plus the numbered
-          circles.
+   Stands on: 6 pages: 3.0, 3.2 (+ unmapped, ready), 3.4, 3.5. 19 slots (.iconslot--row 9,
+          .iconslot--card 10). Sizes: 44px source row, 36px source card, plus the numbered circles.
 
    One shape at several sizes, and EVERY SIZE SIZES ITS OWN GLYPH. That rule is not tidiness: an
    svg with no width is 300x150 by specification, and the one slot in this system that forgot it
@@ -21,5 +19,3 @@
 .iconslot--row .ic { width: 20px; height: 20px; }
 .iconslot--card { width: 36px; height: 36px; border-radius: var(--radius-sm); }
 .iconslot--card .ic { width: 18px; height: 18px; }
-.state-ic { width: 56px; height: 56px; border-radius: var(--radius-lg); background: var(--bg-selected); display: flex; align-items: center; justify-content: center; color: var(--text-evidence); }
-.state-ic .ic { width: 26px; height: 26px; }
