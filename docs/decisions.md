@@ -2107,3 +2107,10 @@ filled, in either state: a fill favours one answer, and refusing must be as easy
 exception written into usage rule R1. Titles: "Cookies on Sift" and "Cookie settings". "Manage" became
 "Choose cookies". The body lines follow the Cookies section of 9.0. Open: "anonymised" is not in 9.0
 (H13-32). Rejected: a filled Accept all, as the mockup drew it.
+
+**The consent strip is kept (2026-12-22, the owner's "yes", H13-19, H13-20, H13-32).** A new organism,
+`consent`, lies at the bottom of a public page that stays usable: sticky, first in the markup, no backdrop,
+no new token. 8.3 has two pages, the banner and the settings, both over 0.0. "Cookie settings" stands in
+the full site footer (0.0, 9.x). "Anonymised" left the Analytics line: 9.0 does not say it. 8.3 is 0.0 with the strip over it: the page behind is not counted a second time, only what the strip adds.
+Rejected: the dialog (it stops the page), a fixed strip (it covers the footer for good), a close button (it
+is not an answer). Open: the compact footer of 1.x has no such link.

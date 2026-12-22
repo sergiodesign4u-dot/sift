@@ -1,0 +1,53 @@
+/* design/system/components/consent.css - level 3, organism.
+   Reads: --bg-raised, --line-hairline, --text-primary, --text-secondary, --type-lg, --type-xs,
+          --weight-strong, --tracking-title, --leading-body, --space-3, --space-4,
+          --space-7, --space-9, --gutter-page, --container-text, --layer-shell
+   Page:  design/kit/consent.html
+   Stands on: 2 pages: 8.3 Cookie consent, the banner and the settings.
+   Contains: the button and link atoms, and in the settings the account row (molecule) with its
+   checkbox.
+
+   The consent strip. It lies at the bottom of a page and asks one question the page does not
+   depend on, so the page behind it stays readable and usable: no backdrop, no trapped focus, no
+   aria-modal. A decision that must stop the page is the dialog.
+
+   NO BUTTON IS FILLED (usage rule R1, the 8.3 exception): a fill would favour one answer. The
+   buttons are a grid of equal columns for the same reason: the longer word must not get the
+   larger target.
+
+   THE PLACE. Sticky, not fixed: it holds the bottom edge while the page scrolls and comes to rest
+   after the footer, so nothing on the page is covered for good. In the markup it is the FIRST
+   child of .app, so the keyboard and a screen reader meet it first; order puts it last on screen.
+   It never grows past 85vh: taller than the window, a sticky strip would hide its own top, so it
+   scrolls inside. While it is up the page keeps scroll-padding at the bottom, so a control that
+   takes focus is not left under the strip.
+
+   BEHAVIOUR AT WIDTH: @container (width >= 48rem) on the frame, where the
+   text still has 15rem beside three buttons on one line each. Under it one column, Accept and Reject side by side and the third button below them
+   across both; from it the text stands left and the choice right, in a 28.5rem column.
+   MOTION: none. It is there when the page opens.
+   The rules for its place inside .app name .consent first: the handoff map gives a file the first
+   class of each selector, and .app belongs to the screen shell.
+   No em dash anywhere in this file.
+*/
+
+.consent { background: var(--bg-raised); border-top: 1px solid var(--line-hairline); padding: var(--space-7) calc(var(--frame-inset, 0px) + var(--gutter-page)); }
+.consent:is(.app > *) { order: 1; position: sticky; bottom: 0; z-index: var(--layer-shell); max-height: 85vh; overflow-y: auto; }
+html:has(.consent:is(.app > *)) { scroll-padding-bottom: min(24rem, 50vh); }
+
+.consent-in { display: grid; gap: var(--space-7); }
+.consent-t { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: var(--space-3); }
+.consent-d { max-width: var(--container-text); font-size: var(--type-xs); line-height: var(--leading-body); color: var(--text-secondary); }
+.consent-on { flex: none; font-size: var(--type-xs); color: var(--text-secondary); }
+.consent-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.consent-actions > * { text-align: center; }
+.consent-actions > :nth-child(3) { grid-column: 1 / -1; }
+.consent-rows + .consent-actions { margin-top: var(--space-7); }
+
+/* threshold 48rem of the frame: the text left, the choice right */
+@container (width >= 48rem) {
+  .consent-in { grid-template-columns: minmax(0, 1fr) 28.5rem; gap: var(--space-9); align-items: center; }
+  .consent-in:has(.consent-rows) { align-items: start; }
+  .consent-actions { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+  .consent-actions > :nth-child(3) { grid-column: auto; }
+}

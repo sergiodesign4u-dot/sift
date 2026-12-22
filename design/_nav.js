@@ -96,7 +96,9 @@ window.DESIGN_NAV = [
     { key: '8.0', label: '404 not found', file: '404.html', state: 'colour', states: [ { key: 'base', label: '404', file: '404.html' } ] },
     { key: '8.1', label: '500 server error', file: '500.html', state: 'colour', states: [ { key: 'base', label: '500', file: '500.html' } ] },
     { key: '8.2', label: 'Maintenance (503)', file: 'maintenance.html', state: 'colour', states: [ { key: 'base', label: '503', file: 'maintenance.html' } ] },
-    { key: '8.3', label: 'Cookie consent', file: null, state: 'out', why: 'no grey page; after the handoff', states: [] },
+    { key: '8.3', label: 'Cookie consent', file: 'cookie-consent.html', state: 'colour', states: [
+      { key: 'base', label: 'banner, first visit', file: 'cookie-consent.html' },
+      { key: 'manage', label: 'cookie settings', file: 'cookie-consent-manage.html' } ] },
     { key: '8.4', label: 'Toast / notification', file: null, state: 'out', why: 'no grey page; after the handoff', states: [] },
   ]},
   { id: '9', title: 'Content / legal', screens: [

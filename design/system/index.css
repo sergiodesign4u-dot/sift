@@ -79,6 +79,7 @@
 @import url("components/form.css");
 @import url("components/panel.css");   /* Stage 12 Step 3, the 3.3 order: was the one-off .src-confirm */
 @import url("components/dialog.css");
+@import url("components/consent.css");   /* 2026-12-22, H13-19 */
 @import url("components/legal-doc.css");
 @import url("components/account-shell.css");
 @import url("components/public-doc.css");

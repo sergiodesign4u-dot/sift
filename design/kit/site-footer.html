@@ -53,6 +53,7 @@
                 <a href="#">Privacy policy</a>
                 <a href="#">Terms of service</a>
                 <a href="#">Security and GDPR</a>
+                <a href="#">Cookie settings</a>
               </div>
             </nav>
             <div class="site-footer-legal">Sift &middot; feedback from CSV and Intercom, PII scrubbed by default &middot; GDPR-ready, EU data residency</div>
@@ -197,6 +198,7 @@
       &lt;a href="privacy.html" aria-current="page"&gt;Privacy policy&lt;/a&gt;   &lt;!-- on 9.0; on 9.1 the Terms link, on 9.2 the Security link, on 0.0 none --&gt;
       &lt;a href="terms.html"&gt;Terms of service&lt;/a&gt;
       &lt;a href="security.html"&gt;Security and GDPR&lt;/a&gt;
+      &lt;a href="cookie-consent-manage.html"&gt;Cookie settings&lt;/a&gt;   &lt;!-- reopens 8.3; aria-current="page" on it there --&gt;
     &lt;/div&gt;
   &lt;/nav&gt;
   &lt;div class="site-footer-legal"&gt;Sift &amp;middot; feedback from CSV and Intercom, PII scrubbed by default &amp;middot; GDPR-ready, EU data residency&lt;/div&gt;
@@ -216,6 +218,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The full form carries "Cookie settings", the way back to 8.3 (IA 0.2 promised it). The compact form is unchanged.</td><td><code>docs/decisions.md</code>, "The consent strip is kept"</td></tr>
           <tr><td>2026-12-15</td><td>The brand column's minimum is <code>min(12.5rem, 100%)</code>: at 200 percent text the 12.5rem was 400px and the full footer ran 72px past a 360 screen (Stage 12 Step 7 critique, D2). At the default size nothing moves</td><td><code>components/site-footer.css</code></td></tr>
           <tr><td>2026-12-07</td><td>The owner's Step 5 decisions: the compact form's word stands at the start of its box ("Terms" moved left, nothing else); the footer link to the current legal page carries <code>aria-current</code>; the brand mark is hidden from assistive technology. Copy this writes the full form out, both columns and the three legal links, so no agent copies a sibling page (rollout Q-37)</td><td><code>design/kit/docs/backlog.md</code>, R12-5, R12-10, R12-15</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 10 pages, measured in a browser. Corrected: only 0.0 in colour, and the grey 9.x and 1.x lines.</td><td><code>design/kit/docs/census.md</code></td></tr>

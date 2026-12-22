@@ -190,6 +190,15 @@ flow: no loading state (flow, States).
 | 6.3 | disable the link | it stops working for everyone (`mc §6 Share-link (6.3) · Dialog`) | screen `share-link.html` |
 | 6.4 | the stakeholder never opens it | not a dead end: the PM defends live in the session, Flow 3 | flow (Fallback) |
 
+## Outside the flows: 8.3 Cookie consent
+
+| Screen | State or case | Behaviour | Source |
+|---|---|---|---|
+| 8.3 | first visit to a public page | the strip (component `consent`) lies at the bottom, the page behind stays usable; no analytics cookie is set before an answer; there is no close button | screen `cookie-consent.html`; node `system.md` 8.3 |
+| 8.3 | "Accept all" or "Reject all" | the answer is stored and the strip leaves; the app inherits it. **Not drawn:** no script, both links open 0.0 | node `system.md` 8.3; `design/kit/consent.html`, "For the build" |
+| 8.3 | "Choose cookies" | the settings: Strictly necessary "Always on", Analytics off; "Reject all" or "Save choices" (`mc §8 Cookie consent (8.3) · Settings`) | screen `cookie-consent-manage.html` |
+| 8.3 | reopened by "Cookie settings" in the full site footer | the settings with the stored choice; focus moves in and returns on closing. **Not drawn:** it needs stored data | node `system.md` 8.3, States |
+
 ## Roll call of the flows
 
 `ia/docs/flows.md` holds 5 flows.

@@ -93,10 +93,10 @@ window.KIT_NAV = {
   components: [
     { file: 'button.html', css: 'button.css', title: 'Button', category: 'actions', level: 1, card: true,
       purpose: 'The control that does something. One filled button per screen, and it is the next move.',
-      uses: '36 pages', screens: '36 pages', states: 'hover, pressed, focus-visible, disabled' },
+      uses: '38 pages', screens: '38 pages', states: 'hover, pressed, focus-visible, disabled' },
     { file: 'link.html', css: 'link.css', title: 'Inline text link', category: 'actions', level: 1, card: true,
       purpose: 'A link travels, a button acts. The family for the 88 anchors that had no declaration.',
-      uses: '8 pages', screens: '1.0, 1.1, 1.2, 2.0, 7.2', states: 'hover, focus-visible' },
+      uses: '10 pages', screens: '1.0, 1.1, 1.2, 2.0, 7.2, 8.3', states: 'hover, focus-visible' },
     { file: 'cardrow.html', css: 'cardrow.css', title: 'List row link', category: 'actions', level: 1, card: true,
       purpose: 'A row that IS the link. The whole strip is the target.',
       uses: '1 page', screens: '7.0', states: 'hover, focus-visible' },
@@ -109,7 +109,7 @@ window.KIT_NAV = {
       uses: '13 pages', screens: '1.0, 1.1, 1.2, 3.2, 6.1, 6.2, 6.3, 7.3', states: 'hover, focus-visible, disabled; the error is the Field message' },
     { file: 'checkbox.html', css: 'checkbox.css', title: 'Checkbox', category: 'forms', level: 1, card: true,
       purpose: '24px by a named exception, because a 44px box would double every ranked row.',
-      uses: '5 pages', screens: '2.0, 3.2, 7.2', states: 'hover, checked, focus-visible, disabled' },
+      uses: '6 pages', screens: '2.0, 3.2, 7.2, 8.3', states: 'hover, checked, focus-visible, disabled' },
     { file: 'field-label.html', css: 'field-label.css', title: 'Field label', category: 'forms', level: 1, card: true,
       purpose: 'Three content forms, one of which stands exactly once in the product.',
       uses: '9 pages', screens: '1.0, 1.1, 1.2, 6.1, 6.2, 7.3', states: 'none on the label; hover and focus on its trailing link' },
@@ -216,7 +216,7 @@ window.KIT_NAV = {
       uses: '2 pages', screens: '6.1, 6.2', states: 'none of its own; dragging [?]' },
     { file: 'account-row.html', css: 'account-row.css', title: 'Account row', category: 'content', level: 2, card: true,
       purpose: 'A setting named and explained in one sentence. In its checkbox form the whole row is the label.',
-      uses: '2 pages', screens: '7.1, 7.2', states: 'checked (the checkbox\'s)' },
+      uses: '3 pages', screens: '7.1, 7.2, 8.3', states: 'checked (the checkbox\'s)' },
     { file: 'tier-card.html', css: 'tier-card.css', title: 'Marketing tier card', category: 'content', level: 2, card: true,
       purpose: 'One card per plan on the home page. The price is the number, so it is set in mono.',
       uses: '1 page', screens: '0.0', states: 'none, not interactive' },
@@ -237,6 +237,9 @@ window.KIT_NAV = {
     { file: 'dialog.html', css: 'dialog.css', title: 'Dialog', category: 'overlays', level: 3, card: true,
       purpose: 'The floating sheet for one decision. A destructive action is held apart, never beside the primary.',
       uses: '2 pages', screens: '6.3', states: 'rest, generating' },
+    { file: 'consent.html', css: 'consent.css', title: 'Consent strip', category: 'overlays', level: 3, card: true,
+      purpose: 'Asks for consent at the bottom of a page that stays usable: equal answers, no filled button.',
+      uses: '2 pages', screens: '8.3', states: 'banner, settings' },
     { file: 'legal-doc.html', css: 'legal-doc.css', title: 'Legal document', category: 'content', level: 3, card: true,
       purpose: 'A reading column for policy and terms: title, meta, contents, prose, related. The way back is the breadcrumb.',
       uses: '3 pages', screens: '9.0, 9.1, 9.2', states: 'links: hover, focus-visible' },
@@ -245,7 +248,7 @@ window.KIT_NAV = {
       uses: '1 page', screens: '6.4', states: 'none, not interactive' },
     { file: 'screen-shell.html', css: 'screen-shell.css', title: 'Screen shell', category: 'shell', level: 3, card: true,
       purpose: 'The frame a screen stands in: header, main, footer, tabs. It owns the selection trigger.',
-      uses: '42 pages', screens: '42 pages', states: 'none of its own; it shows the selection bar on a tick' },
+      uses: '44 pages', screens: '44 pages', states: 'none of its own; it shows the selection bar on a tick' },
     { file: 'app-header.html', css: 'app-header.css', title: 'App header', category: 'shell', level: 3, card: true,
       purpose: 'Brand, three sections and the account. The text tabs show from 37.5rem (600px); below it the bottom tabs carry them.',
       uses: '29 pages', screens: '29 pages', states: 'per tab: rest, hover, current, focus-visible' },
@@ -269,7 +272,7 @@ window.KIT_NAV = {
       uses: '1 page', screens: '0.0', states: 'none, not interactive' },
   ],
 
-  /* the count is the length of the components array: 54 at Stage 12 Step 5 (18 atoms, 22 molecules, 14 organisms);
+  /* the count is the length of the components array: 55 since 2026-12-22 (18 atoms, 22 molecules, 15 organisms: the consent strip), 54 at Stage 12 Step 5;
      history of the number in docs/inventory.md, "Totals" */
   total: 0,
 };

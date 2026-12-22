@@ -83,7 +83,7 @@ full footer draw it in capitals by style. The shell of the app screens is sectio
 | Home (0.0), Privacy, Terms, Security (full footer) | Footer column head | Product | footer-head |
 | Home (0.0), Privacy, Terms, Security (full footer) | Footer column links | Start free / Log in | footer-links |
 | Home (0.0), Privacy, Terms, Security (full footer) | Footer column head | Legal | footer-head |
-| Home (0.0), Privacy, Terms, Security (full footer) | Footer column links | Privacy policy / Terms of service / Security and GDPR | footer-links |
+| Home (0.0), Privacy, Terms, Security (full footer) | Footer column links | Privacy policy / Terms of service / Security and GDPR / Cookie settings | footer-links |
 | Home (0.0), Privacy, Terms, Security (full footer) | Footer legal row | Sift · feedback from CSV and Intercom, PII scrubbed by default · GDPR-ready, EU data residency | footer-legal `[DIV-1]` |
 | Home (0.0), Privacy, Terms, Security (full footer) | Footer links | Footer (aria-label of the footer link navigation) | nav |
 
@@ -599,10 +599,10 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Cookie consent (8.3) | Settings | Cookie settings | h2 |
 | Cookie consent (8.3) | Settings | Strictly necessary cookies are always on. Analytics stays off until you turn it on. You can change this at any time from Cookie settings in the footer. | body |
 | Cookie consent (8.3) | Settings | Strictly necessary / Sign you in and keep your session. / Always on | row title / row body / row state |
-| Cookie consent (8.3) | Settings | Analytics / Anonymised usage data that shows us how Sift is used. | row title / row body, a checkbox, off |
+| Cookie consent (8.3) | Settings | Analytics / Usage data that shows us how Sift is used. | row title / row body, a checkbox, off |
 | Cookie consent (8.3) | Settings | Reject all / Save choices | ghost-button, both |
 
-The 8.3 rows were written on 2026-12-22 from the text of 9.0 (H13-17, H13-18), before the screen exists.
+The 8.3 rows were written on 2026-12-22 from the text of 9.0 (H13-17, H13-18). The full site footer carries "Cookie settings" too.
 
 ---
 

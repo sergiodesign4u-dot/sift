@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sift design system - Consent strip</title>
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_theme.js"></script>
+</head>
+<!--
+  design/kit/consent.html - a component page in the card format of 2026-11-20 (template: panel.html).
+  Kept by the owner on 2026-12-22 (backlog H13-19).
+  No em dash anywhere.
+-->
+<body>
+<div class="kit-shell">
+  <div id="kit-panel"></div>
+  <main class="kit-main">
+
+    <div id="kit-crumbs"></div>
+    <div id="kit-head"></div>
+
+    <div class="kit-tabs" role="tablist" aria-label="Consent strip page">
+      <button class="kit-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+      <button class="kit-tab" role="tab" id="tab-tech" aria-controls="tech" aria-selected="false" tabindex="-1">Technical</button>
+      <button class="kit-tab" role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+
+      <section class="kit-sec" id="variants">
+        <h2 class="kit-h2">Variants and states</h2>
+        <p class="kit-note">Two forms of one strip. It has no states of its own; its buttons, link and checkbox keep theirs.</p>
+        <h3 class="kit-h3">Banner, the first visit</h3>
+        <div class="kit-widths">
+          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a phone: one column</div><section class="consent" aria-labelledby="consent-t1">
+          <div class="consent-in">
+            <div>
+              <h2 class="consent-t" id="consent-t1">Cookies on Sift</h2>
+              <p class="consent-d">Strictly necessary cookies sign you in and keep your session. With your consent, analytics cookies also show us how Sift is used. <a class="link" href="#">Privacy policy</a></p>
+            </div>
+            <div class="consent-actions">
+              <a class="btn--ghost" href="#">Accept all</a>
+              <a class="btn--ghost" href="#">Reject all</a>
+              <a class="btn--ghost" href="#">Choose cookies</a>
+            </div>
+          </div>
+        </section></div>
+          <div class="kit-width kit-width--full"><div class="kit-width-cap">a frame from 48rem: text left, choice right</div><section class="consent" aria-labelledby="consent-t2">
+          <div class="consent-in">
+            <div>
+              <h2 class="consent-t" id="consent-t2">Cookies on Sift</h2>
+              <p class="consent-d">Strictly necessary cookies sign you in and keep your session. With your consent, analytics cookies also show us how Sift is used. <a class="link" href="#">Privacy policy</a></p>
+            </div>
+            <div class="consent-actions">
+              <a class="btn--ghost" href="#">Accept all</a>
+              <a class="btn--ghost" href="#">Reject all</a>
+              <a class="btn--ghost" href="#">Choose cookies</a>
+            </div>
+          </div>
+        </section></div>
+        </div>
+        <h3 class="kit-h3">Settings, from "Choose cookies" or from the footer</h3>
+        <div class="kit-widths">
+          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a phone: one column</div><section class="consent" aria-labelledby="consent-t3">
+          <div class="consent-in">
+            <div>
+              <h2 class="consent-t" id="consent-t3">Cookie settings</h2>
+              <p class="consent-d">Strictly necessary cookies are always on. Analytics stays off until you turn it on. You can change this at any time from Cookie settings in the footer. <a class="link" href="#">Privacy policy</a></p>
+            </div>
+            <div>
+              <div class="consent-rows">
+                <div class="acct-row"><span class="acct-row-main"><span class="acct-row-t">Strictly necessary</span><span class="acct-row-d">Sign you in and keep your session.</span></span><span class="consent-on">Always on</span></div>
+                <label class="acct-row"><span class="acct-row-main"><span class="acct-row-t">Analytics</span><span class="acct-row-d">Usage data that shows us how Sift is used.</span></span><input type="checkbox" class="check"></label>
+              </div>
+              <div class="consent-actions">
+                <a class="btn--ghost" href="#">Reject all</a>
+                <a class="btn--ghost" href="#">Save choices</a>
+              </div>
+            </div>
+          </div>
+        </section></div>
+          <div class="kit-width kit-width--full"><div class="kit-width-cap">a frame from 48rem: text left, choice right</div><section class="consent" aria-labelledby="consent-t4">
+          <div class="consent-in">
+            <div>
+              <h2 class="consent-t" id="consent-t4">Cookie settings</h2>
+              <p class="consent-d">Strictly necessary cookies are always on. Analytics stays off until you turn it on. You can change this at any time from Cookie settings in the footer. <a class="link" href="#">Privacy policy</a></p>
+            </div>
+            <div>
+              <div class="consent-rows">
+                <div class="acct-row"><span class="acct-row-main"><span class="acct-row-t">Strictly necessary</span><span class="acct-row-d">Sign you in and keep your session.</span></span><span class="consent-on">Always on</span></div>
+                <label class="acct-row"><span class="acct-row-main"><span class="acct-row-t">Analytics</span><span class="acct-row-d">Usage data that shows us how Sift is used.</span></span><input type="checkbox" class="check"></label>
+              </div>
+              <div class="consent-actions">
+                <a class="btn--ghost" href="#">Reject all</a>
+                <a class="btn--ghost" href="#">Save choices</a>
+              </div>
+            </div>
+          </div>
+        </section></div>
+        </div>
+      </section>
+
+      <section class="kit-sec" id="props">
+        <h2 class="kit-h2">Properties</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
+          <tr><td>Strip</td><td>class</td><td><code>.consent</code> on a <code>section</code> named by its title, the first child of <code>.app</code></td><td>required</td></tr>
+          <tr><td>Title</td><td>slot</td><td><code>.consent-t</code> on an <code>h2</code>: the page behind keeps its <code>h1</code></td><td>required</td></tr>
+          <tr><td>Text</td><td>slot</td><td><code>.consent-d</code>, with the link to the Cookies section of 9.0</td><td>required</td></tr>
+          <tr><td>Categories</td><td>slot, optional</td><td><code>.consent-rows</code> with <a href="account-row.html">account rows</a>; a category that cannot be switched says so in <code>.consent-on</code> and has no checkbox</td><td>absent on the banner</td></tr>
+          <tr><td>Actions</td><td>slot</td><td><code>.consent-actions</code>, two or three <code>.btn--ghost</code></td><td>required</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="kit-sec" id="when">
+        <h2 class="kit-h2">How to use it</h2>
+        <div class="kit-when">
+          <div><h3>When</h3><p>For 8.3: consent to optional cookies, asked on the first visit and reopened from "Cookie settings" in the footer.</p></div>
+          <div><h3>When not</h3><ul>
+            <li>For a decision that has to stop the page: take <a href="dialog.html">the dialog</a>.</li>
+            <li>For news, an offer or an error: take <a href="notice.html">the notice band</a>.</li>
+          </ul></div>
+          <div class="kit-limits"><h3>Limits</h3><ul>
+            <li><b>R1.</b> No filled button here: a fill would favour one answer.</li>
+            <li><b>R8.</b> It stands on the public pages, over the public bar's page. The app inherits the stored choice and never shows it, so it never meets the bottom tabs.</li>
+            <li>One strip on a page, and no close button: closing is not an answer.</li>
+          </ul></div>
+        </div>
+        <div class="kit-dodont">
+          <div class="kit-dd kit-dd--do"><div class="kit-dd-c" inert><div class="consent-actions u-full"><button class="btn--ghost" type="button">Accept all</button><button class="btn--ghost" type="button">Reject all</button></div></div>
+            <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Two equal answers</div><div class="kit-dd-d">Same look, same width: refusing is as easy as accepting.</div></div></div>
+          <div class="kit-dd kit-dd--dont"><div class="kit-dd-c" inert><div class="consent-actions u-full"><button class="btn" type="button">Accept all</button><button class="btn--ghost" type="button">Reject all</button></div></div>
+            <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">Fill Accept all</div><div class="kit-dd-d">The colour answers for the person.</div></div></div>
+        </div>
+      </section>
+
+      <section class="kit-sec" id="where">
+        <h2 class="kit-h2">Where it stands</h2>
+        <div class="kit-where"><a href="../cookie-consent.html">8.3 Cookie consent</a><a href="../cookie-consent-manage.html">8.3 Cookie settings</a></div>
+      </section>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="tech" aria-labelledby="tab-tech">
+      <section class="kit-sec" id="anatomy">
+        <h2 class="kit-h2">Anatomy</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class</th><th>Rule</th></tr></thead><tbody>
+          <tr><td>the strip</td><td><code>.consent</code></td><td>raised ground, a hairline above; inside <code>.app</code> it is sticky to the bottom edge, first in the markup and last on screen</td></tr>
+          <tr><td>the columns</td><td><code>.consent-in</code></td><td>one column; from 48rem of frame, text left and 28.5rem of choice right</td></tr>
+          <tr><td>the actions</td><td><code>.consent-actions</code></td><td>equal columns, so no answer has the larger target</td></tr>
+        </tbody></table></div>
+        <h3 class="kit-h3">Behaviour at width</h3>
+        <p class="kit-note"><code>@container (width &gt;= 48rem)</code> on the frame. Under it Accept and Reject share a line and the third button takes the next one. The strip never grows past 85vh: it scrolls inside.</p>
+      </section>
+      <section class="kit-sec" id="tokens">
+        <h2 class="kit-h2">Tokens it reads</h2>
+        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
+          <tr><td><code>--bg-raised</code>, <code>--line-hairline</code></td><td>the ground and the edge, the dialog's pair</td></tr>
+          <tr><td><code>--type-lg</code>, <code>--type-xs</code></td><td>the title and the text, as in the dialog</td></tr>
+          <tr><td><code>--layer-shell</code></td><td>above the page, level with the sticky header</td></tr>
+        </tbody></table></div>
+        <p class="kit-note">No new token.</p>
+      </section>
+      <section class="kit-sec" id="build">
+        <h2 class="kit-h2">For the build</h2>
+        <p class="kit-note">The prototype has no script, so the answers are links to 0.0. In the build they are buttons: the answer is stored, the strip leaves, and no analytics cookie is set before it. Reopened from the footer, the settings show the stored choice, take focus on opening and give it back on closing.</p>
+      </section>
+      <section class="kit-sec" id="markup">
+        <h2 class="kit-h2">Copy this</h2>
+        <div class="scene"><pre class="kit-pre">&lt;section class="consent" aria-labelledby="consent-t"&gt;
+  &lt;div class="consent-in"&gt;
+    &lt;div&gt;
+      &lt;h2 class="consent-t" id="consent-t"&gt;Cookies on Sift&lt;/h2&gt;
+      &lt;p class="consent-d"&gt;Strictly necessary cookies sign you in and keep your session. With your consent, analytics cookies also show us how Sift is used. &lt;a class="link" href="privacy.html#cookies"&gt;Privacy policy&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="consent-actions"&gt;
+      &lt;a class="btn--ghost" href="index.html"&gt;Accept all&lt;/a&gt;
+      &lt;a class="btn--ghost" href="index.html"&gt;Reject all&lt;/a&gt;
+      &lt;a class="btn--ghost" href="cookie-consent-manage.html"&gt;Choose cookies&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+        <h3 class="kit-h3">Settings</h3>
+        <div class="scene"><pre class="kit-pre">&lt;section class="consent" aria-labelledby="consent-t"&gt;
+  &lt;div class="consent-in"&gt;
+    &lt;div&gt;
+      &lt;h2 class="consent-t" id="consent-t"&gt;Cookie settings&lt;/h2&gt;
+      &lt;p class="consent-d"&gt;Strictly necessary cookies are always on. Analytics stays off until you turn it on. You can change this at any time from Cookie settings in the footer. &lt;a class="link" href="privacy.html#cookies"&gt;Privacy policy&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class="consent-rows"&gt;
+        &lt;div class="acct-row"&gt;&lt;span class="acct-row-main"&gt;&lt;span class="acct-row-t"&gt;Strictly necessary&lt;/span&gt;&lt;span class="acct-row-d"&gt;Sign you in and keep your session.&lt;/span&gt;&lt;/span&gt;&lt;span class="consent-on"&gt;Always on&lt;/span&gt;&lt;/div&gt;
+        &lt;label class="acct-row"&gt;&lt;span class="acct-row-main"&gt;&lt;span class="acct-row-t"&gt;Analytics&lt;/span&gt;&lt;span class="acct-row-d"&gt;Usage data that shows us how Sift is used.&lt;/span&gt;&lt;/span&gt;&lt;input type="checkbox" class="check"&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class="consent-actions"&gt;
+        &lt;a class="btn--ghost" href="index.html"&gt;Reject all&lt;/a&gt;
+        &lt;a class="btn--ghost" href="index.html"&gt;Save choices&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+      </section>
+    </div>
+
+    <div class="kit-tabpanel" role="tabpanel" id="history" aria-labelledby="tab-history">
+      <section class="kit-sec">
+        <h2 class="kit-h2">Changes, newest first</h2>
+        <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Kept by the owner. "Anonymised" left the Analytics line (H13-32)</td><td><code>docs/decisions.md</code>, "The consent strip is kept"</td></tr>
+          <tr><td>2026-12-22</td><td>Drafted for 8.3</td><td><code>design/kit/docs/backlog.md</code>, H13-19</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+
+    <div id="kit-pager"></div>
+
+  </main>
+</div>
+
+<script src="_nav.js"></script>
+<script src="_states.js"></script>
+</body>
+</html>
