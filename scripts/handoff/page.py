@@ -3,11 +3,13 @@
 #   <!-- md:NAME --> ... <!-- /md:NAME -->
 # and this script replaces what is between them. CLAUDE.md: change an md that has a deployed
 # page and the section is rebuilt in the same step.
+# It also renders case/docs/case.md into case/case.html.
 # Usage (repo root): python3 scripts/handoff/page.py
 import re, html, os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PAGE = os.path.join(ROOT, 'handoff', 'handoff.html')
+OUT = os.path.join(ROOT, 'handoff')   # the folder of the page being written
 REPO = 'https://github.com/sergiodesign4u-dot/sift/blob/main/'
 
 
@@ -19,7 +21,7 @@ def link(target, md_dir):
     full = os.path.normpath(os.path.join(md_dir, path))
     rel = os.path.relpath(full, ROOT)
     if rel.endswith('.html'):
-        out = os.path.relpath(full, os.path.join(ROOT, 'handoff'))
+        out = os.path.relpath(full, OUT)
     else:
         out = REPO + rel
     return out + ('#' + frag if frag else '')
@@ -140,3 +142,13 @@ for name, html_ in SECTIONS.items():
     page = pre + a + '\n' + html_ + '\n' + b + post
 open(PAGE, 'w', encoding='utf-8').write(page)
 print('rendered', ', '.join('%s %d chars' % (k, len(v)) for k, v in SECTIONS.items()))
+
+# the case material: one md, one page, the same markers
+OUT = os.path.join(ROOT, 'case')
+CASE = os.path.join(OUT, 'case.html')
+md = re.sub(r'^# .*\n', '', open(os.path.join(OUT, 'docs', 'case.md'), encoding='utf-8').read(), count=1)
+page = open(CASE, encoding='utf-8').read()
+pre, rest = page.split('<!-- md:case -->')
+_, post = rest.split('<!-- /md:case -->')
+open(CASE, 'w', encoding='utf-8').write(pre + '<!-- md:case -->\n' + render(md, os.path.join(OUT, 'docs')) + '\n<!-- /md:case -->' + post)
+print('rendered case')

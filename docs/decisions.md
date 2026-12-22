@@ -2406,3 +2406,11 @@ word: fix all six groups, keep the Stage 07 kit as history.
 ### Release v2.3 (2026-12-23)
 
 The design system in line with the product, 6.4 with the proof beside the claim, one slot for the strip on a phone, two unused components out: 22 screens on 51 pages, 58 components, tag `v2.3`. The iPhone simulator walk was done on v2.2; the changes of v2.3 were seen in Chromium only. Not checked: a real iPhone, pulling threads by finger, a screen reader.
+
+## The base of the case (2026-12-23)
+
+`case/` holds facts with sources, the story, three angles and ten pictures (`case/case.html`). The case itself is written in the portfolio project
+and the posts in the LinkedIn project, by their own rules, and both read this base. Rejected: writing the case here, because the text would live in
+two places, and leaving each project to search 25 folders for its own facts. The angle of the case is A, the proof is the interface (the owner, the same day).
+
+Found on the way: `handoff/handoff.html` and `design/overview.html` had pale text on a light ground since light became the default. The hub pages carry their own dark ground now (`design/_panel.css`).

@@ -197,3 +197,4 @@ names. Addresses and details: `design/kit/docs/architecture.md`, "Contributing t
 - After a change of the product: the row in `behaviour.md`, then `node scripts/handoff/map.js` and
   `python3 scripts/handoff/page.py`.
 - A gap found by a reader is closed by a line in the documents and logged in `onboarding-gaps.md`.
+- `case/docs/case.md` is the base for a case or a post written elsewhere; a release updates its facts.

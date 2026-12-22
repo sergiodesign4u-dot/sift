@@ -45,6 +45,7 @@ Then open `http://localhost:8000`.
 | [`voice/`](voice/) | How Sift talks, and [every line of interface text](voice/docs/microcopy.md) |
 | [`design/`](design/) | The product screens. The code of the design system is in [`system/`](design/system/), its showcase in [`kit/`](design/kit/) |
 | [`handoff/`](handoff/) | Everything a developer needs |
+| [`case/`](case/) | Facts, story and pictures for a case study or a post |
 | [`docs/decisions.md`](docs/decisions.md) | What was decided, why, and what was turned down |
 | [`scripts/`](scripts/) | The checks that keep the screens and the documents in step |
 
@@ -77,7 +78,7 @@ A few rules for working in this repository are in [`CLAUDE.md`](CLAUDE.md) and [
 | Animation | Done | Motion rules, with a reduced-motion version |
 | Rollout | Done | The rest of the product in colour |
 | Handoff | Done | The developer package, released as `v1.0` |
-| Visual redesign | Done | A new look for every screen, released as `v2.0`, with motion and a logo in `v2.1` an audit with its fixes in `v2.2`, and the design system brought in line in `v2.3` |
+| Visual redesign | Done | A new look for every screen, released as `v2.0`, with motion and a logo in `v2.1`, an audit with its fixes in `v2.2`, and the design system brought in line in `v2.3` |
 
 The latest release is `v2.3`: 22 screens on 51 pages. Small open items are in the [backlog](design/kit/docs/backlog.md), and the full report of each stage is in [`docs/decisions.md`](docs/decisions.md).
 

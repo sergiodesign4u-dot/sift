@@ -201,6 +201,9 @@ a.ds-link:hover { color: var(--pf-text); background: var(--pf-bg-3); }
 /* the hub's own page frame. It was a <style> block on overview.html until the rule that a
    page writes no style of its own was made absolute rather than nearly absolute. */
 body { padding-top: 0; }
+/* the hub pages are prototype chrome: dark in both themes, whatever ground the product has */
+body:has(> .ov-page) { background: var(--pf-bg); color: var(--pf-text); }
+.ov-page h1, .ov-page h2, .ov-page h3, .ov-page h4, .ov-page strong, .ov-page b { color: var(--pf-text); }
 .ov-page { max-width: 1080px; padding: 40px 32px 90px; }
 @media (min-width: 1100px) { .ov-page { margin-left: 220px; } }
 @media (max-width: 820px) { .ov-page { padding: 28px 16px 60px; } }
