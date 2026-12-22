@@ -46,7 +46,7 @@
       <div class="kit-hero">
         <div class="u-full">
           <header class="appbar">
-            <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
+            <span class="brand">Sift</span>
             <nav class="navtabs" aria-label="Sections">
               <a href="#" class="active" aria-current="page">Synthesis</a>
               <a href="#">Sources</a>
@@ -77,9 +77,9 @@
                 <td><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Sources</a></nav></td></tr>
 
               <tr><th rowspan="3">Bar<code>.appbar</code></th><td class="kit-st">Section screen, from 37.5rem</td>
-                <td><header class="appbar"><span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#" class="active" aria-current="page">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></td></tr>
+                <td><header class="appbar"><span class="brand">Sift</span><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#" class="active" aria-current="page">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></td></tr>
               <tr><td class="kit-st">Account screen, 7.x</td>
-                <td><header class="appbar"><span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></td></tr>
+                <td><header class="appbar"><span class="brand">Sift</span><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></td></tr>
               <tr><td class="kit-st">Below 37.5rem</td>
                 <td><p class="kit-cell-none">Not drawn here. It is a viewport rule, not a state: the page is wider than 600 and the rule cannot be forced in a cell without a class the product does not carry. Narrow the window and the specimen at the top keeps the brand and the avatar only.</p></td></tr>
             </tbody>
@@ -143,14 +143,14 @@
         <div class="kit-dodont kit-dodont--stack">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <div class="u-full"><header class="appbar"><span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></div>
+              <div class="u-full"><header class="appbar"><span class="brand">Sift</span><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Three sections, and the account in the corner</div>
               <div class="kit-dd-d">The avatar is the way to 7.0. On an account screen no tab is current, because the header has no tab for it.</div></div>
           </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
-              <div class="u-full"><header class="appbar"><span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a><a href="#">Account</a></nav><span class="spacer"></span></header></div>
+              <div class="u-full"><header class="appbar"><span class="brand">Sift</span><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a><a href="#">Account</a></nav><span class="spacer"></span></header></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A fourth tab for the account</div>
               <div class="kit-dd-d">Account is not a section of the work. It sits in a corner menu, and the bar keeps three entries.</div></div>
@@ -267,6 +267,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-07</td><td>The brand mark carries aria-hidden="true": it stands beside its word (R12-5, the owner at Stage 12 Step 5). Markup on this page updated; nothing seen moves</td><td><code>design/kit/docs/backlog.md</code>, R12-5</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 27 pages, measured in a browser. Corrected: the list of screens still in grey only (all are in colour). The current-tab counts in the matrix are the earlier 20-screen reading, not recounted here.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 3 round 3: the tab's ink reads <code>--dur-fast</code> and <code>--ease-standard</code> instead of 150 ms on the browser's curve; <code>background</code> left the list (the current tab arrives with its document); a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>

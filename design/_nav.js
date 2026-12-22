@@ -142,6 +142,8 @@ window.DESIGN_FLOWS = [
   function panel() {
     var m = document.getElementById('ds-panel');
     if (!m) return;
+    /* Inside the frame of the landing page this is the product and not the prototype. */
+    if (window.self !== window.top) { m.remove(); return; }
     var node = m.getAttribute('data-node');
     var cur = m.getAttribute('data-state') || 'base';
     var sc = screen(node);

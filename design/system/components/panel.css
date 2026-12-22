@@ -46,5 +46,5 @@
    No em dash anywhere in this file.
 */
 
-.panel { max-width: var(--container-text); font-size: var(--type-xs); border: 1px solid var(--line-control); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-7); }
-.panel-t { font-size: var(--type-base); font-weight: var(--weight-strong); color: var(--text-primary); margin-bottom: var(--space-1); }
+.panel { max-width: var(--container-text); font-size: var(--type-xs); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); background: var(--bg-surface); padding: var(--space-10); }
+.panel-t { font-family: var(--font-display); font-size: var(--type-lg); line-height: 1.2; letter-spacing: var(--tracking-head); font-weight: var(--weight-strong); color: var(--text-primary); margin-bottom: var(--space-1); }

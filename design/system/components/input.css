@@ -48,7 +48,7 @@ select.input { appearance: none; -webkit-appearance: none; cursor: pointer; padd
 
 /* content: a value read character by character takes the mono face, which is the face this
    product already gives every value. */
-.input--mono { font-family: var(--font-mono); font-size: var(--type-xs); }
+.input--mono { font-size: var(--type-xs); }
 
 /* density: a mapping grid puts five of these in a column, so the type and the padding come down.
    The 44px floor does NOT come down with them. */
@@ -60,6 +60,6 @@ select.input { appearance: none; -webkit-appearance: none; cursor: pointer; padd
   min-width: 180px; background: none; border: 0;
   border-bottom: 1px dashed var(--line-control); border-radius: 0;
   padding: 0.125rem 0 var(--space-2);
-  font-size: var(--type-xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-head);
+  font-family: var(--font-display); font-size: var(--type-xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-head);
 }
 .input--title:focus-visible { outline-offset: var(--ring-offset-wide); }

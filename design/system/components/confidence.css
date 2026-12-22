@@ -1,29 +1,20 @@
 /* design/system/components/confidence.css - level 1, atom.
-   Reads: --text-primary, --text-warning, --bg-warning, --line-warning, --font-mono
    Page:  design/kit/confidence.html
-   Stands on: 11 pages (measured at Stage 12 Step 5): 0.0, 2.0, 4.0 with its loading and error
-          states, 4.1, 5.0, 5.1, 6.1, 6.2, 6.4. 26 indicators (.conf 26, .conf-n 26), 4 low-signal
-          badges (.badge-low).
 
-   Canonical, owned by 2.0, and MANDATORY IN MVP by founder decision D2. Its day-one scope is
-   fixed: the item count per theme and a low-signal badge. Source diversity, time range and
-   thresholds are v2.
-
-   NEVER COLOUR ALONE. The count and the badge WORD carry the meaning, so the indicator survives a
-   monochrome print and a reader who cannot separate amber from ash. That is the transparency
-   condition the riskiest assumption of this product depends on, not a styling preference.
-
-   IT WRAPS under text at 200% on a 360 screen (H13-13); at the default size it holds one line.
-
-   Not interactive: no states. A hover on a confidence indicator would be an invented role.
+   Threads 2 (2026-12-22). How much feedback stands behind a claim, always as text. Two sizes of one fact: in a
+   line of text .conf-n ("42 items"), and on a card or a heading the large number in the ink of its theme
+   (.thread-num, bundle.css) over the word .conf-u. The badge says "low signal" in words; its dashed edge repeats
+   the dashed lines of a thin theme.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.conf { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; }
-.conf-n { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--text-primary); }
+.conf { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); justify-content: flex-end; }
+.conf:has(.thread-num) { display: inline-grid; justify-items: end; gap: 0.125rem; }
+.conf-n { font-size: var(--type-xs); font-weight: var(--weight-strong); color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.conf-u { font-size: var(--type-3xs); line-height: 1.2; color: var(--text-secondary); }
 .badge-low {
-  font-family: var(--font-mono); font-size: var(--type-2xs);
-  color: var(--text-warning); background: var(--bg-warning);
-  border: 1px solid var(--line-warning); border-radius: var(--radius-sm);
-  padding: 0.0625rem var(--space-2); white-space: nowrap;
+  display: inline-block; font-family: var(--font-ui); font-size: var(--type-3xs); font-weight: var(--weight-strong); line-height: 1.4; letter-spacing: 0;
+  color: var(--thread-ink, var(--text-warning)); border: 1.5px dashed currentColor; border-radius: var(--radius-sm);
+  padding: 0.0625rem var(--space-3); white-space: nowrap;
 }

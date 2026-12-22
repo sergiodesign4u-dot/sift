@@ -1,59 +1,20 @@
-/* design/system/components/app-header.css - level 3, organism (shell).
-   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --text-accent, --bg-raised,
-          --size-bar, --size-target, --type-sm, --weight-strong, --space-3, --space-5, --space-6,
-          --space-8, --radius-md, --dur-fast, --ease-standard
+/* design/system/components/app-header.css - level 3, organism.
    Page:  design/kit/app-header.html
-   Stands on: 27 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5,
-          3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its
-          generating state, 6.5, 7.0, 7.1, 7.2, 7.3, 8.0. 27 bars (.appbar 27), canonical global
-          0.1.
-   Contains: .avatar, an atom with its own file (avatar.css).
 
-   The top bar of every signed-in screen: the brand, the three sections, the account. Three
-   entries plus account, and three rather than five is the calm-under-density choice (CLAUDE.md,
-   navigation). The account sits in the corner as the avatar, so the account screens 7.x carry
-   no current tab here: the header has no tab for them.
-
-   The brand mark is the accent as ink, and it reads --text-accent: the accent where it marks "this
-   is the product". Born at round 3, accepted at Step 6. Not --text-evidence, which A2 keeps for the
-   citation alone.
-
-   The current tab is marked by TONE, not by hue: primary ink on a raised ground, and no accent.
-   kit.css states no reason beside this rule; the one it states for the active filter chip (the
-   one accent is never spent in two places at once) reads the same, and is borrowed here as [?].
-
-   Each tab is a 44px target. The colour tab used to be padding 6px 12px and was raised to the
-   floor in the target audit of Stage 06 (commit 1a808be).
-
-   BEHAVIOUR AT WIDTH (Stage 10 Step 3, shell form A). Mobile first: below --bp-shell-wide
-   (37.5rem) the bar keeps the brand and the avatar only, and the bottom tabs carry the sections.
-   From 37.5rem the text tabs appear and the bar becomes sticky: it is the navigation carrier there,
-   and the IA's state "Scrolled: navigation is sticky and persists" (navigation.md:35) belongs to
-   the carrier. The query is one of the two legal @media of a component (the other is in
-   bottom-tabs.css), and its number is the register's literal (tokens.css): a media query cannot
-   read var(). The hidden tabs are display:none, so they leave the accessibility tree too.
-   The bar's content sits in the page frame (--frame-inset, screen-shell.css): the ground runs the
-   full width, the brand and the avatar stand over the 85rem column.
-
-   .brand and .spacer are this file's, and the public bar uses both (public-bar.css only sets the
-   brand's ink on its own bar). Kept as literals, byte for byte, because no primitive equals them:
-   the brand at 13px with 0.06em tracking, and the 2px gap between tabs.
-   MOTION (Stage 11 Step 3, round 3): RESPONSE, R20 tab hover. The ink fades over --dur-fast on
-   --ease-standard; it was 150 ms on the browser's default curve, beside the token. The ground is
-   not in the list: it changes only on the current tab, which arrives with its document. Below
-   37.5rem the tabs are not drawn and the bottom tabs, which have no hover, carry the sections.
+   Threads 2 (2026-12-22). The name of the product, three sections, the account. It stands on the ground of the
+   page with no rule under it. "You are here" is a heavier weight, the accent and a line under the word, so it does
+   not rest on colour. From 37.5rem the sections stand here; below it they are the bottom tabs.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.appbar { display: flex; align-items: center; gap: var(--space-6); height: var(--size-bar); padding: 0 calc(var(--frame-inset, 0px) + var(--space-8)); border-bottom: 1px solid var(--line-hairline); background: var(--bg-surface); }
-.brand { display: flex; align-items: center; gap: var(--space-3); font-weight: var(--weight-strong); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8125rem; color: var(--text-primary); }
-.brand .mark { color: var(--text-accent); }
-.navtabs { display: none; gap: 0.125rem; }
-.navtabs a { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: var(--type-sm); color: var(--text-secondary); text-decoration: none; padding: 0 var(--space-5); border-radius: var(--radius-md); transition: color var(--dur-fast) var(--ease-standard); }
-.navtabs a:hover { color: var(--text-primary); }
-.navtabs a.active { color: var(--text-primary); background: var(--bg-raised); }
+.appbar { display: flex; align-items: center; gap: var(--space-9); height: var(--size-bar); padding: 0 calc(var(--frame-inset, 0px) + var(--space-9)); background: var(--bg-page); }
+.brand { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: 1.625rem; line-height: 1; letter-spacing: -0.03em; color: var(--text-primary); }
+.navtabs { display: none; align-self: stretch; }
+.navtabs a { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: var(--type-base); color: var(--text-primary); text-decoration: none; padding: 0 var(--space-6); box-shadow: inset 0 0 0 transparent; transition: color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+.navtabs a:hover { box-shadow: inset 0 -3px var(--line-hairline); }
+.navtabs a.active { color: var(--text-accent); font-weight: var(--weight-strong); box-shadow: inset 0 -3px var(--text-accent); }
 .spacer { flex: 1; }
-
 @media (min-width: 37.5rem) {   /* --bp-shell-wide */
   .navtabs { display: flex; }
   .appbar { position: sticky; top: 0; z-index: var(--layer-shell); }

@@ -1,5 +1,5 @@
 /* design/system/components/rank.css - level 1, atom.
-   Reads: --text-secondary, --font-mono
+   Reads: --text-secondary
    Page:  design/kit/rank.html
    Stands on: 4 pages (measured at Stage 12 Step 5): 2.0, 6.1, 6.2, 6.4. 16 occurrences.
 
@@ -9,4 +9,4 @@
    No em dash anywhere in this file.
 */
 
-.rank { font-family: var(--font-mono); font-size: 0.75rem; /* kit.css:152, no type step is 12. Reverted at Step 6 */ color: var(--text-secondary); text-align: right; padding-top: 0.125rem; }
+.rank { font-family: var(--font-display); font-size: var(--type-md); font-weight: var(--weight-strong); color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; }

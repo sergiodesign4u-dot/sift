@@ -29,11 +29,11 @@
    No em dash anywhere in this file.
 */
 
-.bottomtabs { display: flex; min-height: var(--size-tabs); position: sticky; bottom: 0; border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
-.btab { display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; text-decoration: none; color: var(--text-secondary); font-size: var(--type-3xs); flex: 1; padding: var(--space-3) 0; }
+.bottomtabs { display: flex; flex-wrap: wrap;   /* at 200% text four labels need two rows */ min-height: var(--size-tabs); position: sticky; bottom: 0; border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
+.btab { display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; text-decoration: none; color: var(--text-secondary); font-size: var(--type-3xs); flex: 1 0 22%; padding: var(--space-3) 0; }
 .btab .ico { width: 20px; height: 20px; color: var(--text-secondary); }
 .btab .ico svg { width: 20px; height: 20px; display: block; }
-.btab.active { color: var(--text-accent); }
+.btab.active { color: var(--text-accent); font-weight: var(--weight-strong); }
 .btab.active .ico { color: var(--text-accent); }
 
 @media (min-width: 37.5rem) {   /* --bp-shell-wide */

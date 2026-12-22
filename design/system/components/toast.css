@@ -37,7 +37,7 @@
 }
 .toast[hidden] { display: none; opacity: 0; transform: translateY(var(--move-md)); transition-timing-function: var(--ease-exit); }
 @starting-style { .toast { opacity: 0; transform: translateY(var(--move-md)); } }
-.toast-ic { flex: none; width: 16px; height: 16px; color: var(--text-secondary); }
+.toast-ic { flex: none; width: 18px; height: 18px; color: var(--text-primary); }
 .toast-line { flex: 1; min-width: 0; padding: var(--space-5) 0; }
 
 @media (min-width: 37.5rem) {   /* --bp-shell-wide */

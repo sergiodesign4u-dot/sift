@@ -1,5 +1,5 @@
 /* design/system/components/scope.css - level 1, atom.
-   Reads: --text-secondary, --text-primary, --font-mono, --type-xs, --leading-body, --space-4, --container-text
+   Reads: --text-secondary, --text-primary, --type-xs, --leading-body, --space-4, --container-text
    Page:  design/kit/scope.html
    Stands on: 13 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.4, 3.5, 4.0 with
           its loading and error states, 4.1, 6.0, 6.5. 13 occurrences. Owned by 2.0.
@@ -16,5 +16,5 @@
 */
 
 .scope { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); margin-top: var(--space-4); max-width: var(--container-text); }
-.scope b { font-family: var(--font-mono); font-weight: var(--weight-medium); color: var(--text-primary); }
+.scope b { font-weight: var(--weight-medium); color: var(--text-primary); }
 .scope a { color: var(--text-primary); }

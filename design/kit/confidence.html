@@ -38,6 +38,8 @@
       <div class="kit-hero">
         <span class="conf"><span class="conf-n">n=42</span></span>
         <span class="conf"><span class="conf-n">n=6</span> <span class="badge-low">low signal</span></span>
+        <span class="conf thread-1"><span class="thread-num">42</span> <span class="conf-u">items</span></span>
+        <span class="conf thread-5"><span class="thread-num">6</span> <span class="conf-u">items</span></span>
         <p class="kit-hero-note">Not interactive, so there is nothing to hover</p>
       </div>
       <p class="kit-note">The count and the word carry the meaning: never colour alone.</p>
@@ -66,7 +68,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Frame</td><td>own class</td><td><code>.conf</code>: no box, no border</td><td>none: the class is required</td></tr>
-          <tr><td>Count</td><td>slot</td><td><code>.conf-n</code>, mono, primary ink: <code>n=X</code></td><td>required</td></tr>
+          <tr><td>Count</td><td>slot</td><td><code>.conf-n</code>, primary ink: <code>42 items</code>. The screens not yet redrawn still say <code>n=42</code></td><td>required</td></tr>
           <tr><td>Low-signal badge</td><td>slot</td><td><code>.badge-low</code> carrying the words "low signal"</td><td>absent</td></tr>
           <tr><td>Emphasis</td><td><b>not a property</b></td><td>A confidence indicator is never emphasised</td><td>none</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
@@ -141,7 +143,7 @@
       <section class="kit-sec" id="anatomy">
         <h2 class="kit-h2">Anatomy</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the count</td><td><code>.conf-n</code></td><td>Mono, primary ink. It is the number the whole product is judged on</td></tr>
+          <tr><td>the count</td><td><code>.conf-n</code></td><td>Primary ink, or <code>.thread-num</code> in the ink of its theme over <code>.conf-u</code>. It is the number the whole product is judged on</td></tr>
           <tr><td>the badge</td><td><code>.badge-low</code></td><td>Amber, and it carries a WORD. The colour is the second signal, never the first</td></tr>
           <tr><td>the frame</td><td><code>.conf</code></td><td>No box, no border. The indicator is information, not a control, and a pill around it would make it look pressable</td></tr>
         </tbody></table></div>
@@ -180,6 +182,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>The indicator wraps under text at 200% on a 360 screen (H13-13). At the default size nothing moves.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 11 pages, measured in a browser. Corrected: the page count (9 to 11, now with 5.0 and 5.1), the occurrence count and the grey wording.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Limits, R7: widened by the owner to every provenance line that names a theme, after the first screen built from the system named one on 5.0 without its count</td><td><code>docs/decisions.md</code>, "Stage 09 Step 5"</td></tr>

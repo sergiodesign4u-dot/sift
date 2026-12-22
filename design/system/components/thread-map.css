@@ -17,7 +17,7 @@
 .threadmap-lines { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 .threadmap-lines .thread { transition: opacity var(--dur-fast) var(--ease-standard); }
 .threadmap-grid { position: relative; display: grid; gap: var(--space-6); }
-.threadmap-col { min-width: 0; display: grid; gap: var(--space-2); align-content: start; }
+.threadmap-col { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); align-content: start; }
 .threadmap-node { transition: background-color var(--dur-fast) var(--ease-standard); }
 .threadmap-node.is-traced { background: var(--bg-selected); }
 
@@ -25,11 +25,32 @@
 .threadmap.is-tracing .thread { opacity: 0.12; }
 .threadmap.is-tracing .thread.is-traced { opacity: 1; }
 
-@container threads (width >= 60rem) {
+/* a named end: a source, a total */
+.threadmap-end { font-family: var(--font-display); font-size: var(--type-lg); font-weight: var(--weight-strong); line-height: 1.2; letter-spacing: var(--tracking-head); align-content: center; }
+.threadmap-end > span { display: block; font-family: var(--font-ui); font-size: var(--type-xs); font-weight: var(--weight-regular); letter-spacing: 0; color: var(--text-secondary); }
+@container threads (width < 56rem) {
+  .threadmap:not(.threadmap--flow) .threadmap-grid { display: block; }
+  .threadmap:not(.threadmap--flow) .threadmap-col + .threadmap-col { margin-top: var(--space-12); }
+  .threadmap-col--ends { display: none; }
+  .threadmap:not(.threadmap--flow) .threadmap-col--ends + .threadmap-col { margin-top: 0; }
+}
+@container threads (width >= 56rem) {
   .threadmap-lines { display: block; }
   .threadmap-grid { gap: clamp(5.5rem, 10cqi, 10rem); align-items: center; }
-  .threadmap-grid--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
-  .threadmap-grid--3 { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.5fr) minmax(0, 0.8fr); }
-  /* An end is never shorter than the lines that meet it. --lines is written by the script. */
+  .threadmap-grid--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: start; }
+  .threadmap-grid--3 { grid-template-columns: minmax(max-content, 0.42fr) minmax(0, 1.75fr) minmax(0, 0.95fr); }
+  .threadmap-grid--even { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .threadmap-col--ends { align-self: stretch; align-content: space-around; }
+  .threadmap-col--hold { position: sticky; top: calc(var(--size-bar) + var(--space-5)); }
   .threadmap [data-lines] { min-height: calc(var(--lines) * var(--thread-pitch) * 1px); }
+  .threadmap .bundle--strip { display: none; }
 }
+/* the small map in the head of 4.0: two sources and their total. Its numbers repeat the scope line, so it is
+   hidden from a screen reader, and it keeps its lines at every width */
+.threadmap--flow .threadmap-lines { display: block; }
+.threadmap--flow .threadmap-grid { grid-template-columns: minmax(0, auto) minmax(0, auto); justify-content: space-between; align-items: center; gap: var(--space-7); }
+.threadmap--flow .threadmap-col { gap: clamp(var(--space-7), 6cqi, 2.5rem); }
+.threadmap--flow [data-lines] { min-height: calc(var(--lines) * var(--thread-pitch) * 1px); align-content: center; }
+.threadmap--flow .threadmap-end { padding-right: var(--space-5); }
+.threadmap--flow .thread-num { display: block; font-size: clamp(3.5rem, 2.5rem + 6cqi, 5.75rem); line-height: 0.9; letter-spacing: -0.05em; font-family: var(--font-display); font-weight: var(--weight-strong); color: var(--thread-ink); }
+.threadmap--flow .threadmap-total { padding-left: var(--space-5); }

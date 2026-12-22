@@ -38,8 +38,8 @@
    No em dash anywhere in this file.
 */
 
-.breadcrumb { display: flex; align-items: center; gap: var(--space-2); font-size: 0.75rem; color: var(--text-secondary); padding: 0 calc(var(--frame-inset, 0px) + var(--gutter-page)); border-bottom: 1px solid var(--line-hairline); }
-.breadcrumb a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+.breadcrumb { display: flex; align-items: center; gap: var(--space-2); font-size: var(--type-xs); color: var(--text-secondary); padding: 0 calc(var(--frame-inset, 0px) + var(--gutter-page)); }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-secondary); text-decoration: underline; text-underline-offset: 4px; transition: color var(--dur-fast) var(--ease-standard); }
 .breadcrumb a:hover { color: var(--text-primary); }
 .breadcrumb .bc-sep, .breadcrumb [aria-current] { color: var(--text-secondary); }
 

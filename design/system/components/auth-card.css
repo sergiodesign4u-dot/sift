@@ -1,5 +1,5 @@
 /* design/system/components/auth-card.css - level 2, molecule.
-   Reads: --bg-surface, --bg-page, --line-hairline, --text-primary, --text-secondary, --radius-lg, --radius-md, --font-mono, --space-*, --type-*, --weight-*, --tracking-title, --leading-body
+   Reads: --bg-surface, --bg-page, --line-hairline, --text-primary, --text-secondary, --radius-lg, --radius-md, --space-*, --type-*, --weight-*, --tracking-title, --leading-body
    Page:  design/kit/auth-card.html
    Stands on: 6 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
           with its expired state. Per class: auth-wrap 6, auth-card 10, auth-value 6, auth-or 4,
@@ -21,13 +21,13 @@
    No em dash anywhere in this file.
 */
 
-.auth-wrap { max-width: 25rem; margin: 2.125rem auto; }
-.auth-card { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: var(--space-10); }
+.auth-wrap { max-width: 27.5rem; margin: 2.125rem auto; }
+.auth-card { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem); }
 .auth-card + .auth-card { margin-top: var(--space-7); }
-.auth-title { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.3125rem; }
-.auth-step { display: block; font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: var(--space-3); }
+.auth-title { font-size: var(--type-xl); line-height: 1.1; font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.3125rem; }
+.auth-step { display: block; font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); margin-bottom: var(--space-3); }
 .auth-value { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); margin: var(--space-1) 0 var(--space-8); }
-.auth-or { display: flex; align-items: center; gap: var(--space-4); font-size: 0.71875rem; color: var(--text-secondary); margin: var(--space-7) 0; }
+.auth-or { display: flex; align-items: center; gap: var(--space-4); font-size: var(--type-3xs); color: var(--text-secondary); margin: var(--space-7) 0; }
 .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line-hairline); }
 .auth-switch { font-size: var(--type-xs); color: var(--text-secondary); text-align: center; margin-top: 1.25rem; }
 .auth-sent { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); background: var(--bg-page); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); padding: var(--space-6); }

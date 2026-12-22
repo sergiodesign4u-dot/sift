@@ -46,14 +46,102 @@
 
       <div class="kit-hero">
         <div class="u-full">
-          <div class="selbar selbar--static">
-            <span class="selbar-note">3 themes, 89 feedback items behind them</span>
-            <a class="btn--ghost" href="#">Save draft</a>
-            <a class="btn--ghost" href="#">Preview</a>
-            <a class="btn" href="#">Generate share link</a>
+<div class="threadmap">
+          <svg class="threadmap-lines" aria-hidden="true"></svg>
+          <div class="threadmap-grid threadmap-grid--3">
+
+            <ul class="threadmap-col threadmap-col--ends list" aria-label="Sources of the themes shown">
+              <li class="threadmap-end" id="from-intercom">Intercom <span>78 items</span></li>
+              <li class="threadmap-end" id="from-csv">CSV <span>35 items</span></li>
+            </ul>
+
+            <div class="threadmap-col">
+              <ol class="list">
+                <li class="theme thread-1" id="theme-1" data-from="from-intercom:30 from-csv:12" data-to="your-brief:42">
+                  <span class="bundle bundle--strip" data-n="42" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing" checked>
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">1</span> <a href="#">Onboarding is confusing</a></h2>
+                    <p class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</p>
+                    <p class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-2" id="theme-2" data-from="from-intercom:28" data-to="your-brief:28">
+                  <span class="bundle bundle--strip" data-n="28" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Slow export on large accounts">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">2</span> <a href="#">Slow export on large accounts</a></h2>
+                    <p class="theme-quote">"Exporting our account data takes minutes and sometimes just fails."</p>
+                    <p class="theme-prov">Intercom &middot; latest feedback 5 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">28</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-3" id="theme-3" data-from="from-csv:19" data-to="your-brief:19">
+                  <span class="bundle bundle--strip" data-n="19" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Confusing billing and invoices">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">3</span> <a href="#">Confusing billing and invoices</a></h2>
+                    <p class="theme-quote">"I could not tell what I was being charged for on the invoice."</p>
+                    <p class="theme-prov">CSV &middot; latest feedback 3 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">19</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-4" id="theme-4" data-from="from-intercom:14" data-to="your-brief:14">
+                  <span class="bundle bundle--strip" data-n="14" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Mobile app crashes on upload">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">4</span> <a href="#">Mobile app crashes on upload</a></h2>
+                    <p class="theme-quote">"The app closes itself every time I attach a file over a few megabytes."</p>
+                    <p class="theme-prov">Intercom &middot; latest feedback 1 week ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">14</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-5" id="theme-5" data-from="from-intercom:6" data-to="your-brief:6" data-low>
+                  <span class="bundle bundle--strip" data-n="6" data-low aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Wants Salesforce integration">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">5</span> <a href="#">Wants Salesforce integration</a> <span class="badge-low">low signal</span></h2>
+                    <p class="theme-quote">"We keep our accounts in Salesforce, so right now I copy things across by hand."</p>
+                    <p class="theme-prov">Intercom only &middot; latest feedback 9 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">6</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-6" id="theme-6" data-from="from-csv:4" data-to="your-brief:4" data-low>
+                  <span class="bundle bundle--strip" data-n="4" data-low aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Dark mode requested">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">6</span> <a href="#">Dark mode requested</a> <span class="badge-low">low signal</span></h2>
+                    <p class="theme-quote">"Reading this at night is rough. A dark theme would help."</p>
+                    <p class="theme-prov">CSV only &middot; latest feedback 12 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">4</span> <span class="conf-u">items</span></span>
+                </li>
+              </ol>
+              <div class="list-foot"><button class="btn--bare">Load 6 more themes</button></div>
+            </div>
+
+            <aside class="brieftray on-decision" id="your-brief" aria-labelledby="your-brief-t">
+              <h2 class="brieftray-t" id="your-brief-t">Your brief</h2>
+              <p class="brieftray-hint" data-pick-none hidden>Select a theme and its evidence comes with it.</p>
+              <div class="brieftray-page" data-pick-any>
+                <ol class="brieftray-picks">
+                  <li class="thread-1" data-pick="theme-1">Onboarding is confusing <span>42</span><span class="bundle bundle--slim" data-n="42" aria-hidden="true"></span></li>
+                  <li class="thread-2" data-pick="theme-2" hidden>Slow export on large accounts <span>28</span><span class="bundle bundle--slim" data-n="28" aria-hidden="true"></span></li>
+                  <li class="thread-3" data-pick="theme-3" hidden>Confusing billing and invoices <span>19</span><span class="bundle bundle--slim" data-n="19" aria-hidden="true"></span></li>
+                  <li class="thread-4" data-pick="theme-4" hidden>Mobile app crashes on upload <span>14</span><span class="bundle bundle--slim" data-n="14" aria-hidden="true"></span></li>
+                  <li class="thread-5" data-pick="theme-5" hidden>Wants Salesforce integration <span>6</span><span class="bundle bundle--slim" data-n="6" data-low aria-hidden="true"></span></li>
+                  <li class="thread-6" data-pick="theme-6" hidden>Dark mode requested <span>4</span><span class="bundle bundle--slim" data-n="4" data-low aria-hidden="true"></span></li>
+                </ol>
+              </div>
+              <p class="brieftray-sum" role="status" data-pick-sum>1 theme, 42 items</p>
+              <a class="btn" href="#" data-pick-any>Build brief</a>
+            </aside>
+
           </div>
         </div>
-        <p class="kit-hero-note">Live. The static form, as it stands on 6.1 Build brief</p>
+        </div>
+        <p class="kit-hero-note">Live. The brief panel of 2.0. Tick a theme: its lines and its evidence come with it. Under it, the static form of 6.1</p>
       </div>
       <p class="kit-note">The other form appears only when a theme is ticked, and what shows it is a rule on the screen shell. Open <a href="../synthesis.html">2.0 Synthesis</a> and tick a theme to see it rise, and the head action go. The static form stands in place on <a href="../build-brief.html">6.1 Build brief</a>.</p>
 
@@ -64,8 +152,8 @@
           <table class="kit-matrix" inert>
             <thead><tr><th>Trigger</th><th>Content</th><th>Bar</th></tr></thead>
             <tbody>
-              <tr class="kit-group-end"><th>On selection<code>.selbar</code></th><td class="kit-st">2.0, 1 theme</td>
-                <td class="kit-cell-none">display:none until the screen shell shows it on a ticked checkbox. It cannot stand alone without faking the shell: see it on <a href="../synthesis.html">2.0 Synthesis</a>, where the note reads "1 theme selected" beside Build brief.</td></tr>
+              <tr class="kit-group-end"><th>On selection<code>.brieftray</code></th><td class="kit-st">2.0, 1 theme</td>
+                <td class="kit-cell-none">Live above. It needs the thread map around it, so it is not repeated in a cell.</td></tr>
               <tr><th rowspan="2">Always present<code>.selbar--static</code></th><td class="kit-st">6.1 Build brief</td>
                 <td><div class="selbar selbar--static"><span class="selbar-note">3 themes, 89 feedback items behind them</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div></td></tr>
               <tr><td class="kit-st">6.2 thin warning</td>
@@ -81,15 +169,15 @@
           <tr><td>the head action</td><td>leaves and returns at once: two primary actions never stand together</td><td>none</td><td>none</td><td>the same</td></tr>
           <tr><td>the static bar, 6.1 and 6.2</td><td>nothing: it is always there</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
-        <div class="scene"><div class="app"><header class="screenhead"><div class="screenhead-row"><div class="head-text"><p class="h1">Synthesis</p></div><a class="btn head-action" href="#motion">Build brief</a></div></header><ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#motion"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#motion" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul><div class="selbar"><span class="selbar-note">1 theme selected</span><a class="btn" href="#motion">Build brief</a></div></div></div>
-        <p class="kit-note">Live: the real screen shell, theme card and bar. Tick the box and untick it. A browser without <code>@starting-style</code> shows the bar at once, as before. Slowed down on <a href="motion.html#states">Motion</a>.</p>
-      </section>
+        <p class="kit-note">The panel above is live; narrow the window under 56rem of map and it becomes the bar.</p>
+              </section>
 
       <section class="kit-sec" id="props">
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
-          <tr><td>Bar</td><td>own class</td><td><code>.selbar</code></td><td>hidden: display:none</td></tr>
-          <tr><td>Trigger</td><td>variant</td><td>on selection, no class, shown by the shell &middot; always present <code>.selbar--static</code></td><td>on selection</td></tr>
+          <tr><td>Brief panel</td><td>own class</td><td><code>.brieftray.on-decision</code>, the last column of a thread map: title, hint, picked rows, sum, one action</td><td>a panel from 56rem of map, a bar under it</td></tr>
+          <tr><td>Picked row</td><td>zone</td><td><code>data-pick="theme-1"</code> shows with its checkbox; <code>data-pick-none</code>, <code>data-pick-any</code>, <code>data-pick-sum</code></td><td>the markup states what the page opens with</td></tr>
+          <tr><td>Trigger</td><td>variant</td><td>on selection <code>.brieftray</code> &middot; always present <code>.selbar--static</code></td><td>on selection</td></tr>
           <tr><td>Note</td><td>zone</td><td><code>.selbar-note</code>, first: the count, pushed left by <code>margin-right: auto</code></td><td>required</td></tr>
           <tr><td>Actions</td><td>atoms</td><td><code>.btn--ghost</code> then one <code>.btn</code>, last. On the static form they are anchors, and in a frame under 42rem each anchor grows to share the line</td><td>one filled action</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive; hidden or present belongs to the shell's trigger</td><td>none</td></tr>
@@ -101,7 +189,7 @@
         <div class="kit-when">
           <div>
             <h3>When</h3>
-            <p><b>On a list where the person selects:</b> the bar appears only when at least one item is selected, carries the count, and holds the next move. While it is up the head action is hidden, so the screen never shows two primary actions.</p>
+            <p><b>On a list where the person selects:</b> on a wide place the panel is always there and names what was picked; on a narrow one the bar appears only when at least one theme is selected. While it is up the head action is hidden, so the screen never shows two primary actions.</p>
             <p><b>On the composer:</b> the bar is always there. Nothing is being selected, the artifact IS the selection. Same component, one declared trigger variant, not a second bar.</p>
           </div>
           <div>
@@ -234,6 +322,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>On 2.0 the bar carries one action, "Build brief": "Set priority" left it</td><td><code>design/kit/docs/backlog.md</code>, H13-6; <code>handoff/docs/behaviour.md</code>, D-9</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the grey/colour status sentence.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 4, C1: the bar rises 12px and fades in over <code>--dur-base</code> on <code>--ease-enter</code>, and leaves on <code>--ease-exit</code>; a Motion sub-point with the live shell under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 4"</td></tr>
@@ -256,5 +345,6 @@
 
 <script src="_nav.js"></script>
 <script src="_states.js"></script>
+<script src="../system/threads.js"></script>
 </body>
 </html>

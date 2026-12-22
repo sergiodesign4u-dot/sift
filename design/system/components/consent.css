@@ -31,7 +31,7 @@
    No em dash anywhere in this file.
 */
 
-.consent { background: var(--bg-raised); border-top: 1px solid var(--line-hairline); padding: var(--space-7) calc(var(--frame-inset, 0px) + var(--gutter-page)); }
+.consent { background: var(--bg-raised); border-top: 1px solid var(--line-hairline); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: var(--space-7) calc(var(--frame-inset, 0px) + var(--gutter-page)); }
 .consent:is(.app > *) { order: 1; position: sticky; bottom: 0; z-index: var(--layer-shell); max-height: 85vh; overflow-y: auto; }
 html:has(.consent:is(.app > *)) { scroll-padding-bottom: min(24rem, 50vh); }
 

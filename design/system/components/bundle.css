@@ -24,6 +24,7 @@
 .bundle { display: block; flex: none; min-width: 0; line-height: 0; }
 .bundle svg { display: block; width: 100%; height: 100%; }
 .bundle--strip { align-self: stretch; }
+.bundle--strip .thread, .bundle--slim .thread { stroke-width: 1px; }   /* half the pitch, half the line */
 
 .thread { fill: none; stroke: var(--thread); stroke-width: var(--thread-width); stroke-linecap: round; }
 .thread--low { stroke-dasharray: 5 6; }

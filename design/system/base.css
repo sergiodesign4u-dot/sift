@@ -21,6 +21,7 @@ body {
   font-size: var(--type-base);
   line-height: 1.5;   /* kit.css:66, byte for byte. --leading-body is 1.6 and belongs to the 9 rules that drew 1.6; the body never did. Reverted at Step 6, decisions.md */
   letter-spacing: var(--tracking-body);
+  overflow-wrap: break-word;   /* at 200% text a long word breaks before the page scrolls sideways */
   color: var(--text-primary);
   background: var(--bg-page);
   -webkit-font-smoothing: antialiased;
@@ -56,7 +57,7 @@ a { color: inherit; }
 
 /* A list of rows is a list for the reader and a stack of blocks for the eye: the reset that says
    so. kit.css:143, moved at Step 6; worn 14 times on 11 screens. */
-.list { list-style: none; }
+.list { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 
 /* Two layout utilities, and there are only two. They exist so that a full-width button stays the
    same button: width is a layout decision and never an axis of a component. */

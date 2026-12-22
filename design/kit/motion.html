@@ -266,53 +266,7 @@
     </tbody></table></div>
     <div class="scene mo-comp">
       <nav class="breadcrumb" aria-label="Breadcrumb, live example"><a href="#components">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Onboarding is confusing</span></nav>
-      <ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#components"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#components" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul>
-      <a class="snippet" href="#components"><div class="snippet-quote">"Took me three tries to understand I had to import feedback before anything would show up."</div><div class="snippet-meta"><span class="cite">3</span> Intercom &middot; 5 days ago &middot; Customer, SMB</div></a>
-    </div>
-    <p class="mo-cap">The real molecules from <b>index.css</b>. Hover the breadcrumb link, the row and the snippet; tick the box in the row and the strip on its left edge fades in with the tick. The brief row, the source row and the legal TOC answer the same way on their own pages.</p>
-    <h3 class="kit-h3">Round 3, organisms: 12 = 3 move + 9 do not</h3>
-    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Organism</th><th>States in its css</th><th>Moments</th><th>What moves</th><th>Verdict</th></tr></thead><tbody>
-      <tr><td>App header</td><td>tab hover, current, from 37.5rem</td><td>R20</td><td>the tab's ink; it was 150 ms on the browser's curve. The current tab arrives with its document</td><td><b>moves</b></td></tr>
-      <tr><td>Account shell</td><td>nav hover, current</td><td>R21</td><td>ink and ground together; they were 150 and 120 ms on two curves. The last reader of <code>--ease</code>, which left with it</td><td><b>moves</b></td></tr>
-      <tr><td>Legal document</td><td>crumb hover (the crumb left at Stage 12 Step 1, B-10: 9.x wears the breadcrumb, R18), related hover</td><td>R22</td><td>the crumb link's ink; the related underline at once</td><td><b>moves, was 0</b></td></tr>
-      <tr><td>Screen shell, Dialog</td><td>the C1 trigger; the generating form</td><td>C1, S4, C5</td><td>a connection or a status</td><td>not in Step 3: Step 4</td></tr>
-      <tr><td>Form, Bottom tabs</td><td>submitting <code>[?]</code>; current only</td><td>none</td><td>a busy button does not exist (A11-9); the current tab arrives with its document</td><td>does not move</td></tr>
-      <tr><td>App footer, Public bar, Empty or error state, Public document, Marketing shell</td><td>none</td><td>none</td><td>not interactive (5)</td><td>does not move</td></tr>
-    </tbody></table></div>
-    <div class="scene mo-comp">
-      <div class="mo-row"><nav class="acct-nav" aria-label="Account sections, live example"><a class="acct-nav-link is-current" href="#components" aria-current="page">Plan and limits</a><a class="acct-nav-link" href="#components">Data and privacy</a><a class="acct-nav-link" href="#components">Members</a></nav></div>
-      <div class="mo-row"><nav class="breadcrumb" aria-label="Legal breadcrumb, live example"><a href="#components">Home</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Terms of Service</span></nav></div>
-    </div>
-    <p class="mo-cap">The account nav and the breadcrumb the legal screens wear (their own crumb was removed at Stage 12 Step 1, B-10) from <b>index.css</b>. Hover the links that are not current. The header tabs answer the same way on <a href="app-header.html#motion">App header</a>, from 37.5rem, where they are drawn.</p>
-    <h3 class="kit-h3">Patterns: 2 = 0 move + 2 do not</h3>
-    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Pattern</th><th>States in its css</th><th>Moments</th><th>Verdict</th></tr></thead><tbody>
-      <tr><td><a href="grouped-list.html">Grouped list</a></td><td>none: a heading over a body</td><td>none</td><td>does not move: its rows, cards and empty state move by their own rows</td></tr>
-      <tr><td><a href="filtered-list.html">Filtered list</a></td><td>none: a toolbar over its list</td><td>C2 needs an open filter panel, A11-1</td><td>does not move: a chip re-filters in place, an instant recompute with no job; the chip's <code>on</code> is its own response</td></tr>
-    </tbody></table></div>
-    <p class="kit-note">The moment inventory is sorted by event and names no pattern, so the patterns get a roll-call of their own. Step 4, part B, starts empty: the one composition with a connection, the list and its "Load more" foot (C3), is still a candidate and its state is A11-2.</p>
-    <h3 class="kit-h3">Step 3 closed: 53 = 17 move + 36 do not</h3>
-    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Level</th><th>N</th><th>Move</th><th>Do not move</th></tr></thead><tbody>
-      <tr><td>Atoms</td><td>17</td><td>8</td><td>9</td></tr>
-      <tr><td>Molecules</td><td>22</td><td>6</td><td>16</td></tr>
-      <tr><td>Organisms</td><td>12</td><td>3</td><td>9</td></tr>
-      <tr><td>Patterns</td><td>2</td><td>0</td><td>2</td></tr>
-      <tr><td><b>All</b></td><td><b>53</b></td><td><b>17</b></td><td><b>36</b></td></tr>
-    </tbody></table></div>
-    <p class="kit-note">At the close of Step 3, every transition in the system read <code class="kit-mono">var(--dur-fast) var(--ease-standard)</code> with its properties by name: 20 declarations, none on <code class="kit-mono">all</code>, no literal duration. The one literal left is the skeleton loop's 1.4 s period, which is Step 5. Nothing travels: colour, ground and line, one <code class="kit-mono">opacity</code> (the checkbox tick) and one <code class="kit-mono">box-shadow</code> approved by the owner by name (the selected strip). Six components wait for Step 4 by their job. Since then C1 reads <code class="kit-mono">--dur-base</code> on <code class="kit-mono">--ease-enter</code> and <code class="kit-mono">--ease-exit</code> (Step 4), and the 1.4 s period is <code class="kit-mono">--loop-period</code> (Step 5): no literal duration is left.</p>
-    </section>
-
-    <section class="kit-sec" id="states"><h2 class="kit-h2">Screen states</h2>
-    <p class="kit-lead">Each screen state is checked against its line of microcopy in four values: duration, curve, amplitude, direction. Since the decision <a href="#between">between screens</a> is A, a state that is its own page (an empty, an error, a loading, a success) arrives with its document and does not move. What moves is what changes inside a document.</p>
-    <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Screens and their line</th><th>Duration</th><th>Curve</th><th>Amplitude</th><th>Direction</th><th>Against the tone</th></tr></thead><tbody>
-      <tr><td>Empty</td><td>2.1 "Nothing to synthesize yet", 3.1 "No sources connected", 6.5 "No briefs yet"</td><td>none</td><td>none</td><td>0</td><td>none</td><td>holds: a calm arrival, no rise from below</td></tr>
-      <tr><td>Error</td><td>2.3 "Synthesis failed ... no feedback was lost", the theme error, the sync error band on 3.x</td><td>none</td><td>none</td><td>0</td><td>none</td><td>holds: short, no spring, by a margin</td></tr>
-      <tr><td>Guard notices</td><td>4.1 "Thin evidence", 5.1 "scrubbed beyond display", 6.2 the low-signal band</td><td>none</td><td>none</td><td>0</td><td>none</td><td>holds. The band arriving in the document (C7) is not drawn: A11-6</td></tr>
-      <tr><td>Success</td><td>6.3 "The link is live"</td><td>none</td><td>none</td><td>0</td><td>none</td><td>holds: name the fact, no celebration</td></tr>
-      <tr><td>Success in a document</td><td>R3, "Copy quote" to "Quote copied"</td><td>at once</td><td>none</td><td>0</td><td>none</td><td><b>kept, by decision</b>: a fade would leave the label unreadable for its length, and an instant fact is calm</td></tr>
-      <tr><td>Loading</td><td>2.2 "Reading 3,750 feedback items ... the work carries on", 4.2 "Opening the items and their citations", the skeletons</td><td>a 1.4 s loop</td><td><code>--ease-loop</code>, linear</td><td>the highlight across the bar</td><td>left to right</td><td><b>fixed</b>: it ran on the ease-out curve, fast, then a crawl, then a jump back, against "an even repeat"</td></tr>
-      <tr><td>Selection (C1)</td><td>2.0 "1 theme selected", Build brief</td><td><code>--dur-base</code></td><td><code>--ease-enter</code> in, <code>--ease-exit</code> out</td><td><code>--move-md</code>, 12px, and the fade</td><td>up from the edge the bar lives on</td><td><b>new</b>, a connection: the bar comes from where it stands, and the head action leaves at once</td></tr>
-    </tbody></table></div>
-    <div class="scene mo-c1"><div class="app"><header class="screenhead"><div class="screenhead-row"><div class="head-text"><p class="h1">Synthesis</p></div><a class="btn head-action" href="#states">Build brief</a></div></header><ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#states"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#states" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul><div class="selbar"><span class="selbar-note">1 theme selected</span><a class="btn" href="#states">Build brief</a></div></div></div>
+      <div class="threadmap"><div class="threadmap-grid"><div class="threadmap-col"><ul class="list"><li class="theme thread-1"><span class="bundle bundle--strip" data-n="42" aria-hidden="true"></span><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><div class="theme-main"><h3 class="theme-label"><span class="rank">1</span> <a href="#">Onboarding is confusing</a></h3><p class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</p><p class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</p></div><span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span></li><li class="theme thread-1"><span class="bundle bundle--strip" data-n="42" aria-hidden="true"></span><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><div class="theme-main"><h3 class="theme-label"><span class="rank">1</span> <a href="#">Onboarding is confusing</a></h3><p class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</p><p class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</p></div><span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span></li></ul></div><aside class="brieftray on-decision" aria-label="Your brief"><p class="brieftray-sum">1 theme, 42 items</p><a class="btn" href="#">Build brief</a></aside></div></div></div></div>
     <p class="mo-cap">The real screen shell, theme card and selection bar from <b>index.css</b>. Tick the box: the bar rises from below and the head action leaves at once, so the screen never holds two primary actions. Untick it: the bar sinks out on the exit curve. With <b>Slow every demo down 6x</b> on, the bar's own token is <b>1440ms</b> here; with less motion on, it appears at once.</p>
     </section>
 
@@ -573,5 +527,6 @@
     upd();
   })();
 </script>
+<script src="../system/threads.js"></script>
 </body>
 </html>

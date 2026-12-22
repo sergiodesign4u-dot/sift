@@ -24,16 +24,15 @@
 
 .brief-row {
   display: flex; align-items: center; gap: var(--space-5);
-  padding: var(--space-6) var(--space-3);
-  border-bottom: 1px solid var(--line-hairline);
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  padding: var(--space-7) var(--space-8);
+  background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); transition: background-color var(--dur-fast) var(--ease-standard);
 }
 .brief-row:hover { background: var(--bg-hover); }
 .brief-main { position: relative; flex: 1; min-width: 0; }
-.brief-title { display: block; font-size: var(--type-base); font-weight: var(--weight-medium); color: var(--text-primary); text-decoration: none; }
+.brief-title { display: block; font-family: var(--font-display); font-size: var(--type-lg); line-height: 1.2; letter-spacing: var(--tracking-head); font-weight: var(--weight-strong); color: var(--text-primary); text-decoration: none; }
 .brief-title:hover { text-decoration: underline; }
 .brief-title::after { content: ""; position: absolute; inset: -12px 0; }
-.brief-meta { font-size: 0.75rem; color: var(--text-secondary); margin-top: var(--space-1); line-height: 1.5; }
+.brief-meta { font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-2); line-height: 1.5; }
 .brief-actions { display: flex; gap: var(--space-3); flex: none; }
 
 /* threshold 28rem: below it the actions take their own row and the buttons share it */

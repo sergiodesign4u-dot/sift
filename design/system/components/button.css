@@ -37,10 +37,11 @@
   justify-content: center;
   gap: 0.4375rem;   /* kit.css:191, byte for byte; no space step is 7. Reverted at Step 6 */
   min-height: var(--size-target);
-  padding: 0 var(--space-7);
+  padding: 0 var(--space-8);
   border-radius: var(--radius-md);
   font-size: var(--type-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-strong);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   border: 0;   /* kit.css:191 and :326. Only the outline emphasis draws a border. Reverted at Step 6 */
@@ -66,17 +67,13 @@
        has one. ---- */
 .btn--bare {
   width: 100%;
-  padding: 0.8125rem var(--space-3);   /* kit.css:326, byte for byte. Reverted at Step 6 */
-  font-size: var(--type-xs);
-  font-weight: var(--weight-regular);   /* kit.css:326 declares no weight: the bare button is regular. Reverted at Step 6 */
-  color: var(--text-secondary);
-  border-radius: 0;
+  color: var(--text-primary);
 }
 .btn--bare:hover { color: var(--text-primary); background: var(--bg-hover); }
 
 /* ---- size: large. The marketing rows on 0.0 and nowhere else. Size is given by the density of
        the place, not by the importance of the action. ---- */
-.btn--lg { min-height: 50px; padding: 0 var(--space-9); font-size: var(--type-md); }
+.btn--lg { min-height: 52px; padding: 0 1.5rem; font-size: var(--type-base); }
 
 /* ---- content: icon only. The label goes to .vh, so the control keeps its name for a screen
        reader and its target for a thumb. ---- */
@@ -124,4 +121,4 @@
        the LIST and not to the control, which is why it is a flex container: an inline-flex
        button in a block parent sits on a line box, and the line box adds a pixel under the
        list. Measured at Stage 07 Step 5. ---- */
-.list-foot { display: flex; border-bottom: 1px solid var(--line-hairline); }
+.list-foot { display: flex; margin-top: var(--space-3); }

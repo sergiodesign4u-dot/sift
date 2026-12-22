@@ -1,5 +1,5 @@
 /* design/system/components/account-shell.css - level 3, organism.
-   Reads: --line-hairline, --bg-surface, --bg-page, --bg-action, --text-primary, --text-secondary, --font-mono, --radius-md, --radius-sm, --size-target, --space-*, --type-*, --weight-*, --tracking-caps, --dur-fast, --ease-standard
+   Reads: --line-hairline, --bg-surface, --bg-page, --bg-action, --text-primary, --text-secondary, --radius-md, --radius-sm, --size-target, --space-*, --type-*, --weight-*, --tracking-caps, --dur-fast, --ease-standard
    Page:  design/kit/account-shell.html
    Stands on: 4 pages (measured at Stage 12 Step 5): 7.0, 7.1, 7.2, 7.3. 4 layouts (.acct-layout 4)
           with 4 side navs (.acct-nav 4, 12 .acct-nav-link), 4 panels (.acct-panel), 1 identity
@@ -28,18 +28,19 @@
 */
 
 .acct-layout { display: flex; flex-direction: column; gap: var(--space-8); }
-.acct-nav { display: flex; flex-direction: column; gap: 0.125rem; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-2); }
-.acct-nav-home { display: flex; align-items: center; min-height: var(--size-target); padding: var(--space-1) var(--space-4); font-size: 0.75rem; font-weight: var(--weight-strong); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-primary); text-decoration: none; }
-.acct-nav-link { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); padding: var(--space-4); border-radius: var(--radius-sm); border-left: 2px solid transparent; font-size: var(--type-sm); color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
-.acct-nav-link:hover { color: var(--text-primary); background: var(--bg-page); /* a hover that goes darker than its surface: no state token carries it, so it reads the page ground. Accepted at Step 6 */ }
-.acct-nav-link.is-current { color: var(--text-primary); background: var(--bg-page); /* a hover that goes darker than its surface: no state token carries it, so it reads the page ground. Accepted at Step 6 */ border-left-color: var(--bg-action); }
+.acct-nav { display: flex; flex-direction: column; gap: 0.125rem; }
+.acct-nav-home { display: flex; align-items: center; min-height: var(--size-target); padding: var(--space-1) var(--space-4); font-size: var(--type-3xs); font-weight: var(--weight-strong); color: var(--text-primary); text-decoration: none; }
+.acct-nav-link { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); padding: var(--space-4); border-radius: var(--radius-md); font-size: var(--type-base); color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
+.acct-nav-link:hover { color: var(--text-primary); background: var(--bg-hover); }
+.acct-nav-link.is-current { color: var(--text-accent); background: var(--bg-surface); font-weight: var(--weight-strong); }
 .acct-panel { flex: 1; min-width: 0; }
 .acct-id { display: flex; align-items: center; gap: var(--space-6); padding-bottom: var(--space-7); margin-bottom: var(--space-7); border-bottom: 1px solid var(--line-hairline); }
 /* .acct-id-avatar is the avatar atom's 40px form and is declared in avatar.css only. Round 3 wrote it
    here too, identically; the duplicate was removed at Step 6, because an organism never redeclares an atom. */
-.acct-id-name { font-size: 0.90625rem; font-weight: var(--weight-strong); color: var(--text-primary); }
+.acct-id > div { min-width: 0; overflow-wrap: anywhere; }
+.acct-id-name { font-size: var(--type-base); font-weight: var(--weight-strong); color: var(--text-primary); }
 .acct-id-meta { font-size: var(--type-xs); color: var(--text-secondary); margin-top: 0.1875rem; }
-.acct-section-t { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); margin: var(--space-9) 0 var(--space-2); }
+.acct-section-t { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); margin: var(--space-9) 0 var(--space-2); }
 .acct-section-t:first-child { margin-top: 0; }
 /* one closing line pointing out of the settings and into the document that explains them */
 .acct-seclink { font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-8); }

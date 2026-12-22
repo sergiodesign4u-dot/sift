@@ -36,7 +36,7 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <p>New users cannot tell what to do first <span class="cited"><a class="citechip" href="#">Intercom +11</a>,</span> and the empty first-run screen is the most cited single point of friction <span class="cited"><a class="citechip" href="#">Intercom +8</a>.</span></p>
+        <p>New users cannot tell what to do first <span class="cited"><a class="citechip" href="#"><span class="cite">1</span> Intercom +11</a>,</span> and the empty first-run screen is the most cited single point of friction <span class="cited"><a class="citechip" href="#"><span class="cite">5</span> Intercom +8</a>.</span></p>
         <span class="cite">3</span>
         <p class="kit-hero-note">Live</p>
       </div>
@@ -51,11 +51,11 @@
             <thead><tr><th>Behaviour</th><th>State</th><th>Specimen</th></tr></thead>
             <tbody>
               <tr><th rowspan="3">Linked chip<code>.citechip</code></th><td class="kit-st">Rest</td>
-                <td><a class="citechip" href="#">Intercom +11</a></td></tr>
+                <td><a class="citechip" href="#"><span class="cite">1</span> Intercom +11</a></td></tr>
               <tr><td class="kit-st">Hover</td>
-                <td><a class="citechip" href="#" data-kit-st="hover">Intercom +11</a></td></tr>
+                <td><a class="citechip" href="#" data-kit-st="hover"><span class="cite">1</span> Intercom +11</a></td></tr>
               <tr class="kit-group-end"><td class="kit-st">Focus</td>
-                <td><a class="citechip" href="#" data-kit-st="focus">Intercom +11</a></td></tr>
+                <td><a class="citechip" href="#" data-kit-st="focus"><span class="cite">1</span> Intercom +11</a></td></tr>
               <tr><th rowspan="3">Static index<code>.cite</code></th><td class="kit-st">Rest</td>
                 <td><span class="cite">3</span></td></tr>
               <tr><td class="kit-st">Hover</td>
@@ -106,7 +106,7 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <p class="kit-dd-aside">Several accounts abandoned setup entirely <span class="cited"><a class="citechip" href="#">Intercom +4</a>.</span></p>
+              <p class="kit-dd-aside">Several accounts abandoned setup entirely <span class="cited"><a class="citechip" href="#"><span class="cite">5</span> Intercom +4</a>.</span></p>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">One clause, one citation</div>
               <div class="kit-dd-d">The citation names its source and its size.</div></div>
@@ -180,7 +180,7 @@
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;span class="cite"&gt;3&lt;/span&gt;
-&lt;span class="cited"&gt;&lt;a class="citechip" href="#e1"&gt;Intercom +11&lt;/a&gt;,&lt;/span&gt;</pre>
+&lt;span class="cited"&gt;&lt;a class="citechip" href="#e1"&gt;&lt;span class="cite"&gt;1&lt;/span&gt; Intercom +11&lt;/a&gt;,&lt;/span&gt;</pre>
         </div>
         <p class="kit-note">The static index (the 3 in the hero) sits inside the public document.</p>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/citation.css</code>. Stands on: 4.0, 4.1, 5.0, 5.1, 6.4. 25 static, 6 linked.</p>
@@ -192,6 +192,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 5 pages, measured in a browser. Corrected: the page list, the counts and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-21</td><td>The linked chip on hover takes the <code>--bg-action</code> ground with <code>--text-on-action</code> ink. The flat kit put the page ink on the 30 percent edge, 1.82:1 dark and 1.73:1 light, an AA failure</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

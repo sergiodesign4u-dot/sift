@@ -28,14 +28,14 @@
 
 .notice {
   font-size: var(--type-xs); line-height: var(--leading-body);
-  color: var(--text-secondary); background: var(--bg-surface);
-  border: 1px solid var(--line-hairline); border-left: 2px solid var(--line-control);
+  color: var(--text-primary); background: var(--bg-surface);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius-md);
-  padding: var(--space-5) var(--space-6); margin: var(--space-6) 0;
+  padding: var(--space-6) var(--space-8); margin: var(--space-6) 0;
   max-width: var(--container-text);
 }
 .notice b { color: var(--text-primary); font-weight: var(--weight-medium); }
 /* The two bands are built the same way and as kit.css drew them: a solid rule in the signal hue
    over its 10 percent wash. Step 6, owner's decision. */
-.notice--warn { border-left-color: var(--line-warning-strong); background: var(--bg-warning); }
-.notice--error { border-left-color: var(--line-danger); background: var(--bg-danger); }
+.notice--warn { border-color: var(--line-warning-strong); background: var(--bg-warning); }
+.notice--error { border-color: var(--line-danger); background: var(--bg-danger); }

@@ -17,3 +17,8 @@
     if (localStorage.getItem('sift-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) {}
 })();
+/* a page open in a frame follows the choice made around it */
+window.addEventListener('storage', function (e) {
+  if (e.key !== 'sift-theme') return;
+  if (e.newValue === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+});

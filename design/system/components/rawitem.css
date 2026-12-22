@@ -1,5 +1,5 @@
 /* design/system/components/rawitem.css - level 2, molecule.
-   Reads: --text-primary, --text-secondary, --line-strong, --font-mono, --type-md, --type-2xs,
+   Reads: --text-primary, --text-secondary, --line-strong, --type-md, --type-2xs,
           --leading-loose, --container-text, --space-4, --space-5, --space-6
    Page:  design/kit/rawitem.html
    Stands on: 2 pages (measured at Stage 12 Step 5): 5.0, 5.1. 5.0 carries meta and quote, 5.1 the
@@ -28,8 +28,7 @@
 */
 
 .rawitem-meta {
-  display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center;
-  font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary);
+  display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; font-size: var(--type-2xs); color: var(--text-secondary);
   margin-bottom: var(--space-5);
 }
 .rawitem-quote {

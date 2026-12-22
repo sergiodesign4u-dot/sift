@@ -41,7 +41,7 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <a class="avatar" href="#" aria-label="Account"></a>
+        <a class="avatar" href="#" aria-label="Account"><span aria-hidden="true">AR</span></a>
         <span class="acct-id-avatar"></span>
         <p class="kit-hero-note">Live</p>
       </div>
@@ -55,11 +55,11 @@
             <thead><tr><th>Disc</th><th>State</th><th>28px, app bar</th><th>40px, identity block</th></tr></thead>
             <tbody>
               <tr><th rowspan="3">Empty<code>.avatar</code><code>.acct-id-avatar</code></th><td class="kit-st">Rest</td>
-                <td><a class="avatar" href="#" aria-label="Account"></a></td><td><span class="acct-id-avatar"></span></td></tr>
+                <td><a class="avatar" href="#" aria-label="Account"><span aria-hidden="true">AR</span></a></td><td><span class="acct-id-avatar"></span></td></tr>
               <tr><td class="kit-st">Hover</td>
                 <td colspan="2" class="kit-cell-none">Nothing moves, deliberately. A 28px disc that changes under the pointer draws the eye to a corner the product wants quiet</td></tr>
               <tr><td class="kit-st">Focus</td>
-                <td><a class="avatar" href="#" aria-label="Account" data-kit-st="focus"></a></td>
+                <td><a class="avatar" href="#" aria-label="Account" data-kit-st="focus"><span aria-hidden="true">AR</span></a></td>
                 <td class="kit-cell-none">Not a control: the identity block is a span, not a link, so it takes no focus and has no ring</td></tr>
             </tbody>
           </table>
@@ -98,7 +98,7 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <a class="avatar" href="#" aria-label="Account"></a>
+              <a class="avatar" href="#" aria-label="Account"><span aria-hidden="true">AR</span></a>
               <span class="kit-dd-aside">28px, and the hand hits 44</span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Let the visual stay quiet and the target clear the floor</div>
@@ -224,6 +224,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>The overlay is inset -9px: at -8 it was hit at 42, measured from inside the 1px border (H13-9). The disc does not move.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 27 pages, measured in a browser. Corrected: the screen count and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The size is settled at 28px by the owner: the colour layer has carried 28 since Stage 07, so no screen moves. The grey keeps its 26 (<code>wireframes/_wf.css:146</code>), as the grey is never edited. The backlog row is closed</td><td><code>docs/decisions.md</code>, "Stage 09 Step 2"</td></tr>

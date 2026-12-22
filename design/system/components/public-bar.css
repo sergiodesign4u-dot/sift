@@ -1,5 +1,5 @@
 /* design/system/components/public-bar.css - level 3, organism (shell).
-   Reads: --bg-surface, --text-primary, --text-secondary, --line-hairline, --font-mono, --size-bar, --space-5, --space-9, --type-2xs
+   Reads: --bg-surface, --text-primary, --text-secondary, --line-hairline, --size-bar, --space-5, --space-9, --type-2xs
    Page:  design/kit/public-bar.html
    Stands on: 13 pages (measured at Stage 12 Step 5): 0.0, 1.0, 1.1 with its mismatch and SSO
           states, 1.2 with its expired state, 6.4, 8.1, 8.2, 9.0, 9.1, 9.2. 13 bars (.public-bar 13)
@@ -15,6 +15,15 @@
    No em dash anywhere in this file.
 */
 
-.public-bar { display: flex; align-items: center; gap: var(--space-5); height: var(--size-bar); padding: 0 var(--space-9); border-bottom: 1px solid var(--line-hairline); background: var(--bg-surface); }
+.public-bar { display: flex; align-items: center; gap: var(--space-5); height: var(--size-bar); padding: 0 var(--space-9); background: var(--bg-page); }
 .public-bar .brand { color: var(--text-primary); }
-.public-tag { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); }
+.public-tag { font-size: var(--type-2xs); color: var(--text-secondary); }
+/* 0.0 only: the ways into the page and into the product. The two links to the page itself leave first. */
+.public-bar--bands { flex-wrap: wrap; height: auto; min-height: var(--size-bar); padding: 0 max(clamp(1rem, 4cqi, 3.5rem), calc((100% - var(--container-page)) / 2)); }
+.public-bar .spacer ~ .public-tag { margin-left: auto; }
+.public-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.public-nav a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-6); text-decoration: none; white-space: nowrap; }
+.public-nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+@container (width < 40rem) {
+  .public-nav a[href^="#"] { display: none; }
+}

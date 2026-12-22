@@ -38,7 +38,7 @@
    list below (A2). kit.css:130
    Its measure, and the reason's below, is --container-text (52ch) since Stage 10 Step 4, round 3:
    at 88ch they ran 89 characters a line at 1440 (backlog B-25). */
-.summary { font-size: 0.90625rem; line-height: 1.8; color: var(--text-primary); margin-top: var(--space-7); max-width: var(--container-text); }
+.summary { font-size: var(--type-base); line-height: 1.8; color: var(--text-primary); margin-top: var(--space-7); max-width: var(--container-text); }
 
 /* 6.1 and 6.2 Build brief: the title row of an artifact. The name is typed where it will be read,
    and the marker beside it says the artifact has not been shared yet. kit.css:429 */
@@ -56,11 +56,11 @@
 
 /* The trust list: a list of claims, a rule above each one instead of a box around it. kit.css:655 */
 .mk-trust { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14.375rem, 100%), 1fr)); gap: var(--space-6) 1.5rem; margin-top: 1.25rem; }
-.mk-trust-item { padding-top: var(--space-6); border-top: 2px solid var(--line-strong); }
+.mk-trust-item { padding-top: var(--space-6); border-top: 1px solid var(--line-hairline); }
 .mk-trust-t { font-size: var(--type-base); font-weight: var(--weight-strong); letter-spacing: -0.01em; color: var(--text-primary); margin-bottom: 0.4375rem; }
 .mk-trust-t a { display: inline-flex; align-items: center; min-height: var(--size-target); color: var(--text-primary); text-decoration: none; }
 .mk-trust-t a:hover { text-decoration: underline; }
-.mk-trust-d { font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.65; max-width: var(--container-text); }   /* Stage 10 Step 6, N2: one column of the trust grid at a 480 window ran 54ch */
+.mk-trust-d { font-size: var(--type-xs); color: var(--text-secondary); line-height: 1.65; max-width: var(--container-text); }   /* Stage 10 Step 6, N2: one column of the trust grid at a 480 window ran 54ch */
 
 /* ---------- 6.3 Share link ---------- */
 
@@ -75,7 +75,7 @@
 
 /* Why these items are one theme, and what was LEFT OUT, which is the half that makes the
    explanation checkable. kit.css:682 */
-.reason { font-size: 0.8125rem; line-height: 1.7; color: var(--text-secondary); border-left: 2px solid var(--line-strong); padding-left: var(--space-6); margin-top: var(--space-8); max-width: var(--container-text); }
+.reason { font-size: var(--type-sm); line-height: 1.55; color: var(--text-secondary); margin-top: var(--space-8); max-width: var(--container-text); }
 .reason b { color: var(--text-primary); font-weight: var(--weight-medium); }
 
 /* 4.1: the line that closes a list with no "load more". kit.css:687 */
@@ -90,7 +90,7 @@
 .src-drop .iconslot { margin: 0 auto var(--space-6); }
 .src-drop-t { font-size: var(--type-base); font-weight: var(--weight-medium); color: var(--text-primary); }
 .src-drop-d { font-size: var(--type-xs); color: var(--text-secondary); margin: 0.3125rem 0 var(--space-7); }
-.src-file { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-bottom: var(--space-7); }
+.src-file { font-size: var(--type-3xs); color: var(--text-secondary); margin-bottom: var(--space-7); }
 .src-file b { color: var(--text-primary); font-weight: var(--weight-medium); }
 
 /* The column mapping. The SAMPLE is the point: a mapping screen without the customer's own data on
@@ -99,20 +99,20 @@
    shell declares; the head and the rows read the same container. */
 .src-map { display: block; }
 .src-map-head, .src-map-row { display: grid; grid-template-columns: 1fr 1.3fr 1fr 66px; gap: var(--space-6); align-items: center; }
-.src-map-head { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-hairline); }
+.src-map-head { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-hairline); }
 .src-map-row { padding: 0.6875rem 0; border-bottom: 1px solid var(--line-hairline); }
-.src-map-col { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--text-primary); }
-.src-sample { font-family: var(--font-mono); font-size: 0.71875rem; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.src-map-col { font-size: var(--type-xs); color: var(--text-primary); }
+.src-sample { font-size: var(--type-3xs); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .src-inc { display: flex; justify-content: center; }
 
 /* The review summary: the count, and the two facts about privacy that the default makes true,
    said before the import rather than in a settings screen afterwards. kit.css:710 */
 .src-review { border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); padding: var(--space-7) var(--space-8); margin-top: 1.25rem; }
-.src-review h2 { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); margin-bottom: var(--space-4); }
+.src-review h2 { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); margin-bottom: var(--space-4); }
 .src-review ul { list-style: none; display: grid; gap: 0.125rem; }
-.src-review li { display: flex; align-items: baseline; gap: var(--space-6); padding: 0.4375rem 0; font-size: 0.8125rem; color: var(--text-secondary); border-bottom: 1px solid var(--line-hairline); }
+.src-review li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-6); padding: 0.4375rem 0; font-size: var(--type-xs); color: var(--text-secondary); border-bottom: 1px solid var(--line-hairline); }
 .src-review li:last-child { border-bottom: 0; }
-.src-review b { margin-left: auto; font-family: var(--font-mono); font-weight: var(--weight-medium); color: var(--text-primary); white-space: nowrap; }
+.src-review b { margin-left: auto; font-weight: var(--weight-medium); color: var(--text-primary); white-space: nowrap; }
 
 /* ---------- 3.3 Intercom connect ---------- */
 
@@ -186,4 +186,64 @@
 @container (width >= 55rem) {
   .brief-compose { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--space-12); align-items: start; }
   .brief-compose > .block { margin-top: 0; }
+}
+
+/* ---- 0.0, the landing page of Threads 2 (2026-12-22). Behaviour of the calculator: design/_plans.js ---- */
+.mk-frame { margin-top: var(--space-12); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); overflow: hidden; }
+.mk-frame iframe:focus-visible { outline: 2px solid var(--line-focus); outline-offset: -2px; border-radius: var(--radius-lg); }
+.mk-frame iframe { display: block; width: 100%; height: 51rem; border: 0; }
+.mk-problems { list-style: none; margin-top: clamp(2.5rem, 2rem + 2cqi, 4.375rem); }
+.mk-problems li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2) var(--space-12); align-items: center; padding: var(--space-9) 0; border-top: 1px solid var(--line-hairline); }
+.mk-problems svg { display: block; width: 100%; height: 4.5rem; }
+.mk-problems .is-fading { mask-image: linear-gradient(90deg, black, transparent); -webkit-mask-image: linear-gradient(90deg, black, transparent); }
+.mk-problems h3, .mk-promises h3, .mk-links h3 { font-size: var(--type-lg); font-weight: var(--weight-strong); line-height: 1.2; letter-spacing: var(--tracking-head); }
+.mk-problems h3 { font-size: var(--type-xl); }
+.mk-problems p, .mk-promises p, .mk-links p { color: var(--text-secondary); max-width: var(--container-text); }
+.mk-steps { margin-top: clamp(2.5rem, 2rem + 2cqi, 3.75rem); }
+.mk-steps ol { list-style: none; }
+.mk-steps .mk-step + .mk-step { margin-top: var(--space-12); }
+.public-main--bands > .mk-example { margin-top: clamp(4.5rem, 3rem + 5cqi, 8.5rem); padding-block: clamp(3.5rem, 2.5rem + 4cqi, 7rem); background: var(--bg-decision); color: var(--text-on-decision); }
+.mk-example .mk-section-sub, .mk-example .mk-note { color: var(--text-on-decision); }
+.mk-example-in, .mk-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12) 4rem; align-items: center; }
+.mk-doc { min-width: 0; background: var(--bg-surface); border-radius: var(--radius-lg); padding: clamp(1.25rem, 0.8rem + 2cqi, 2.125rem); }
+.mk-doc h3 { font-size: 1.625rem; font-weight: var(--weight-strong); line-height: 1.12; letter-spacing: var(--tracking-display); margin-bottom: var(--space-8); }
+.mk-doc ol { list-style: none; }
+.mk-doc li { display: grid; grid-template-columns: minmax(1.5rem, 4rem) minmax(0, 1fr) minmax(0, auto); gap: var(--space-7); align-items: center; padding: var(--space-4) 0; font-size: var(--type-md); font-weight: var(--weight-strong); line-height: 1.25; }
+.mk-promises { list-style: none; display: grid; gap: var(--space-9); }
+.mk-promises li + li { padding-top: var(--space-9); border-top: 1px solid var(--line-hairline); }
+.mk-promises p { margin-top: var(--space-2); }
+.mk-calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12) 5rem; align-items: center; margin-top: 3.5rem; }
+.mk-calc[hidden] { display: none; }
+.mk-dials { display: grid; gap: var(--space-8); }
+.mk-dials h3 { font-size: var(--type-xl); font-weight: var(--weight-strong); line-height: 1.12; letter-spacing: var(--tracking-display); }
+.mk-dial { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--space-1) var(--space-7); font-weight: var(--weight-strong); }
+.mk-dial output { font-family: var(--font-display); font-size: var(--type-lg); color: var(--text-evidence); font-variant-numeric: tabular-nums; }
+.mk-dial input { --p: 0.5; --at: calc(var(--p) * (100% - 30px) + 15px); grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: var(--size-target); background: none; cursor: pointer; }
+.mk-dial input::-webkit-slider-runnable-track { height: 10px; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--text-evidence) var(--at), var(--line-strong) var(--at)); }
+.mk-dial input::-moz-range-track { height: 10px; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--text-evidence) var(--at), var(--line-strong) var(--at)); }
+.mk-dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 4px solid var(--text-evidence); }
+.mk-dial input::-moz-range-thumb { width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 4px solid var(--text-evidence); }
+.mk-answer { display: grid; gap: var(--space-9); justify-items: start; }
+.mk-answer-total { font-family: var(--font-display); font-size: var(--type-2xl); font-weight: var(--weight-strong); line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.mk-answer-why { margin-top: var(--space-5); }
+.mk-faq { max-width: 60rem; margin-top: var(--space-12); }
+.mk-faq details { border-bottom: 1px solid var(--line-hairline); }
+.mk-faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-9); padding: var(--space-9) 0; list-style: none; cursor: pointer; }
+.mk-faq summary::-webkit-details-marker { display: none; }
+.mk-faq h3 { font-size: var(--type-lg); font-weight: var(--weight-strong); line-height: 1.25; letter-spacing: var(--tracking-head); }
+.mk-faq summary .ic { flex: none; stroke-width: 2.4; }
+.mk-faq [open] summary .ic { transform: rotate(180deg); }
+.mk-faq p { padding-bottom: var(--space-10); color: var(--text-secondary); max-width: 38em; }
+.mk-links { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14.375rem, 100%), 1fr)); gap: var(--space-9) var(--space-12); margin-top: var(--space-12); }
+.mk-links a { display: inline-flex; align-items: center; min-height: var(--size-target); text-underline-offset: 4px; }
+@container (width >= 56rem) {
+  .mk-problems li { grid-template-columns: 1.3fr 0.7fr 1.2fr; }
+  .mk-problems svg { height: 6rem; }
+  .mk-steps .mk-step + .mk-step { margin-top: 0; }
+  .mk-steps .mk-step { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  .mk-steps .threadmap-grid { row-gap: 0; }
+  .mk-steps .mk-step-card { align-self: center; }
+  .mk-example-in { grid-template-columns: 1fr 1fr; }
+  .mk-split { grid-template-columns: 1fr 1.4fr; align-items: start; }
+  .mk-calc { grid-template-columns: 1.25fr 1fr; }
 }

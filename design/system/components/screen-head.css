@@ -1,56 +1,26 @@
-/* design/system/components/screen-head.css - level 2, molecule.
-   Reads: --line-hairline, --text-secondary, --type-xl, --type-xs, --type-sm,
-          --weight-strong, --tracking-head, --space-1, --space-4, --space-6, --space-7
+/* design/system/components/screen-head.css - level 3, organism.
    Page:  design/kit/screen-head.html
-   Stands on: 25 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5,
-          3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3, 6.5, 7.0,
-          7.1, 7.2, 7.3. 15 screen heads (.screenhead 15, .screenhead-row 13), 5 head actions
-          (.head-action), 4 meta rows (.head-meta), and the plain head: .main-head 8, .h1 22, .sub
-          20. Atoms inside it keep their own files: .btn (button.css), .scope (scope.css), .conf
-          (confidence.css).
 
-   Identity, the ONE action at rest, and the denominator. The head action and the selection bar are
-   mutually exclusive, so the screen never carries two primary actions (Design Principle 4).
-   Pure CSS, so the proof is clickable.
-
-   NOT IN THIS FILE: the rule that hides the action while the selection bar is up. kit.css writes
-   it twice, as `.appframe:has(.check:checked) .head-action` and `.app:has(.check:checked)
-   .head-action`. Both couple the head to the screen shell, which is an organism and comes in
-   round 3. It lives in screen-shell.css since round 3, as `.app:has(.check:checked) .head-action`,
-   narrowed to `.app:has(.theme .check:checked)` at Stage 09 Step 1.
-
-   .head-meta is the meta row of a detail head: confidence, recency, rank. Everything the ranked
-   row already said, restated where the decision is actually made, so the claim travels with the
-   screen.
-
-   .main-head, .h1 and .sub are the plain head of a screen that has no border under it and no
-   action (3.2, 7.0). .summary is the synthesis paragraph, a different block: one-off.css
-   since Step 6.
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2): it measures its PLACE. Beside the action, the
-   title of a detail head breaks in two under 395px of place (measured on 4.0, "Onboarding is
-   confusing" beside Add to brief), so below a 26rem place the action takes the full width under
-   the text. The placer declares the container (the page column, screen-shell.css). Until Stage
-   10 this was a viewport query at 820.
-   The sub keeps its 70ch: one sentence, not continuous text; at 52ch the 2.0 sub broke into two
-   lines with two words left alone (measured).
+   Threads 2 (2026-12-22). The name of the screen at display size, the line that says what it holds, and the
+   one primary action. No rule under it: the space and the size of the name do the work. .screenhead--split sets a
+   drawing beside the name on a wide place (4.0).
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.screenhead { padding: var(--space-7) 0 var(--space-6); border-bottom: 1px solid var(--line-hairline); }
-.screenhead-row { display: flex; align-items: flex-start; gap: var(--space-6); flex-wrap: wrap; }
-.head-text { flex: 1; min-width: 0; }
+.screenhead { padding: var(--space-7) 0 var(--space-9); }
+.screenhead-row { display: flex; align-items: flex-end; gap: var(--space-7) var(--space-12); flex-wrap: wrap; }
+.head-text { flex: 1 1 20rem; min-width: 0; }
 .head-action { flex: none; }
-
-.head-meta { display: flex; align-items: center; gap: var(--space-6); flex-wrap: wrap; font-size: var(--type-xs); color: var(--text-secondary); margin-top: 0.5625rem; }
-
-.main-head { padding: var(--space-7) 0 var(--space-6); }
-.h1 { font-size: var(--type-xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-head); }
-.sub { color: var(--text-secondary); font-size: var(--type-sm); margin-top: var(--space-1); max-width: 70ch; }
-
-/* threshold 26rem: below it the one action takes the full width and the meta row tightens its gap.
-   The same rule the whole kit follows: a row becomes a stack only where it would otherwise cut a
-   value in half. */
+.head-meta { display: flex; align-items: center; gap: var(--space-2) var(--space-7); flex-wrap: wrap; font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-4); }
+.main-head { padding: var(--space-7) 0 var(--space-9); }
+.h1 { font-size: var(--type-2xl); font-weight: var(--weight-strong); line-height: 1.04; letter-spacing: -0.035em; overflow-wrap: break-word; }
+.sub { color: var(--text-secondary); font-size: var(--type-base); margin-top: var(--space-4); max-width: 62ch; }
+.screenhead--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-9) var(--space-12); }
+.screenhead--split .btn { margin-top: var(--space-9); }
+@container (width >= 48rem) {
+  .screenhead--split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+}
 @container (width < 26rem) {
   .head-action { width: 100%; justify-content: center; }
-  .head-meta { gap: var(--space-4); }
 }

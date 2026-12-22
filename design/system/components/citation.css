@@ -1,46 +1,25 @@
 /* design/system/components/citation.css - level 1, atom.
-   Reads: --text-evidence, --bg-evidence, --line-evidence, --bg-action, --text-on-action, --font-mono,
-          --dur-fast, --ease-standard
    Page:  design/kit/citation.html
-   Stands on: 5 pages (measured at Stage 12 Step 5): 4.0, 4.1, 5.0, 5.1, 6.4. Per class: cite 25,
-          citechip 6, cited 6.
 
-   Two behaviours of one component: a static index inside a document, and a chip that resolves
-   into the evidence list. Same anatomy, different job.
-
-   THIS IS WHERE THE ACCENT GOES ON A DOCUMENT. Attribute A2 signs cyan as the evidence marker,
-   and on a page with no action to spend it on, the citation IS the trust surface. It reads
-   --text-evidence and not --bg-action, though both are the one cyan today: the action and the
-   evidence are different claims, and a rebrand can move one without the other.
-
-   The linked chip is a named exception to the 44px floor, for the same reason WCAG exempts an
-   inline link in running text.
+   Threads 2 (2026-12-22). The number that ties a claim to its quote (.cite), and the link that says how many
+   more items stand behind it (.citechip, "Intercom +11"). The number is filled in the citation ink, or in the ink
+   of the theme it stands in. As a link it is 26px high, above the 24px floor.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
 .cite {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 17px; height: 17px; padding: 0 var(--space-1);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono); font-size: 0.65625rem;
-  color: var(--text-evidence); background: var(--bg-evidence);
-  border: 1px solid var(--line-evidence);
-  vertical-align: 1px;
+  display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 var(--space-2);
+  border-radius: var(--radius-sm); background: var(--thread-ink, var(--text-evidence)); color: var(--text-on-action);
+  font-size: var(--type-3xs); font-weight: var(--weight-strong); line-height: 1; text-decoration: none; vertical-align: 1px;
 }
+a.cite { position: relative; }
+a.cite::after { content: ""; position: absolute; inset: -9px; }   /* 44px to the finger */
 .citechip {
-  display: inline-flex; align-items: center; gap: var(--space-1);
-  min-height: var(--size-check); padding: 0 var(--space-2);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono); font-size: 0.65625rem;
-  color: var(--text-evidence); background: var(--bg-evidence);
-  border: 1px solid var(--line-evidence);
-  text-decoration: none; white-space: nowrap; vertical-align: baseline;
-  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  display: inline-flex; align-items: center; gap: var(--space-3); min-height: 28px;
+  font-size: var(--type-xs); font-weight: var(--weight-strong); color: var(--text-primary);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-control); white-space: nowrap;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard);
 }
-/* Hover fills the chip with the action ground. kit.css:387 put the page ink on the 30 percent
-   edge, 1.82:1 dark and 1.73:1 light, which no text may sit on; the action ground carries
-   --text-on-action at 9.13 / 6.27. A named fix of a measured AA failure, Step 6. */
-.citechip:hover { background: var(--bg-action); color: var(--text-on-action); }
-/* a chip is an atomic inline, so a line could break between it and the sentence's full stop and
-   open the next line with a period. Chip and punctuation travel together. */
+.citechip:hover { text-decoration-color: currentColor; }
 .cited { white-space: nowrap; }

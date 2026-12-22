@@ -1,5 +1,5 @@
 /* design/system/components/legal-doc.css - level 3, organism.
-   Reads: --line-hairline, --text-primary, --text-secondary, --font-mono, --size-target, --space-*, --type-*, --weight-strong, --leading-loose, --leading-tight,
+   Reads: --line-hairline, --text-primary, --text-secondary, --size-target, --space-*, --type-*, --weight-strong, --leading-loose, --leading-tight,
           --tracking-title, --tracking-display, --container-text
    Page:  design/kit/legal-doc.html
    Stands on: 3 pages (measured at Stage 12 Step 5): 9.0, 9.1, 9.2. Per class: legal-title 3,
@@ -36,7 +36,7 @@
 */
 
 .legal-title { font-size: var(--type-2xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); color: var(--text-primary); }
-.legal-meta { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-3); }
+.legal-meta { font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-3); }
 .legal-prose { font-size: var(--type-legal); line-height: var(--leading-loose); color: var(--text-secondary); max-width: var(--container-text); }
 .legal-prose h2 { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin: 1.875rem 0 var(--space-4); padding-top: 1.25rem; border-top: 1px solid var(--line-hairline); scroll-margin-top: 4rem; }
 .legal-prose p { margin: 0 0 var(--space-5); }

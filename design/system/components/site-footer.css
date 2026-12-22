@@ -1,5 +1,5 @@
 /* design/system/components/site-footer.css - level 3, organism (shell).
-   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --font-ui, --font-mono,
+   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --font-ui,
           --gutter-page, --size-target, --space-2, --space-4, --space-8, --space-9, --space-12,
           --type-xs, --type-2xs, --type-3xs, --weight-medium
    Page:  design/kit/site-footer.html
@@ -51,16 +51,16 @@
 */
 
 /* ---------- full form ---------- */
-.site-footer { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; padding: 1.75rem var(--gutter-page) var(--space-12); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); color: var(--text-secondary); font-family: var(--font-ui); font-size: 0.8125rem; }
+.site-footer { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; padding: 1.75rem var(--gutter-page) var(--space-12); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); color: var(--text-secondary); font-family: var(--font-ui); font-size: var(--type-xs); }
 .site-footer-brand { display: flex; flex-direction: column; gap: var(--space-4); min-width: min(12.5rem, 100%); flex: 1; }
 .site-footer-tag { font-size: var(--type-xs); color: var(--text-secondary); max-width: 30ch; line-height: 1.55; }
 .site-footer-cols { display: flex; gap: 3rem; flex-wrap: wrap; }
 .site-footer-col { display: flex; flex-direction: column; }
-.site-footer-h { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.site-footer-h { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); }
 /* the target is extended, not enlarged: a 44px flex box around 12.5px text */
 .site-footer-col a { display: flex; align-items: center; min-height: var(--size-target); font-size: var(--type-xs); color: var(--text-secondary); text-decoration: none; }
 .site-footer-col a:hover { color: var(--text-primary); }
-.site-footer-legal { flex-basis: 100%; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); border-top: 1px solid var(--line-hairline); padding-top: var(--space-8); }
+.site-footer-legal { flex-basis: 100%; font-size: var(--type-2xs); color: var(--text-secondary); border-top: 1px solid var(--line-hairline); padding-top: var(--space-8); }
 
 /* threshold 34rem on the frame: below it the full form's gaps tighten */
 @container (width < 34rem) {
@@ -70,7 +70,7 @@
 
 /* ---------- compact form. After the threshold on purpose: the same specificity, so the later
    rule wins, and the full form's narrow padding never reaches the one line. ---------- */
-.site-footer--compact { align-items: center; gap: 0 var(--space-2); padding: 0 calc(var(--frame-inset, 0px) + var(--space-9)); font-family: var(--font-mono); font-size: var(--type-2xs); }
+.site-footer--compact { align-items: center; gap: 0 var(--space-2); padding: 0 calc(var(--frame-inset, 0px) + var(--space-9)); font-size: var(--type-2xs); }
 /* the target is extended, not enlarged: a 44 by 44 box around an 11px word */
 .site-footer--compact a { display: inline-flex; align-items: center; justify-content: flex-start; min-height: var(--size-target); min-width: var(--size-target); color: var(--text-secondary); text-decoration: none; }
 .site-footer--compact a:hover { color: var(--text-primary); }

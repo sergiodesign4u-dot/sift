@@ -439,7 +439,7 @@
           <input class="check" type="checkbox" aria-label="Select theme">
           <input class="check" type="checkbox" checked aria-label="Select theme">
           <span class="rank">4</span>
-          <span class="avatar"></span>
+          <span class="avatar">AR</span>
         </div>
       </div>
       <div class="spec-note">The active chip steps up a surface instead of taking the accent.
@@ -473,21 +473,25 @@
       <div class="spec-head"><span class="spec-name">Theme card</span><span class="spec-cls">.theme</span><span class="spec-where">2.0 &middot; the signature row</span></div>
       <div class="spec-body" style="padding:0 16px">
         <ul class="list">
-          <li class="theme">
-            <input class="check" type="checkbox" aria-label="Select"><span class="rank">1</span>
-            <a class="theme-main" href="#"><span class="theme-label">Onboarding is confusing</span>
-              <span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span>
-              <span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a>
-            <span class="conf"><span class="conf-n">n=42</span></span>
-            <a class="theme-drill" href="#" aria-label="Open theme">&rsaquo;</a>
+          <li class="theme thread-1">
+            <span class="bundle bundle--strip" data-n="42" aria-hidden="true"></span>
+            <input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing">
+            <div class="theme-main">
+              <h4 class="theme-label"><span class="rank">1</span> <a href="#">Onboarding is confusing</a></h4>
+              <p class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</p>
+              <p class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</p>
+            </div>
+            <span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span>
           </li>
-          <li class="theme">
-            <input class="check" type="checkbox" checked aria-label="Select"><span class="rank">5</span>
-            <a class="theme-main" href="#"><span class="theme-label">Wants Salesforce integration</span>
-              <span class="theme-quote">"We keep our accounts in Salesforce, so right now I copy things across by hand."</span>
-              <span class="theme-prov">Intercom only &middot; latest feedback 9 days ago</span></a>
-            <span class="conf"><span class="conf-n">n=6</span> <span class="badge-low">low signal</span></span>
-            <a class="theme-drill" href="#" aria-label="Open theme">&rsaquo;</a>
+          <li class="theme thread-5">
+            <span class="bundle bundle--strip" data-n="6" data-low aria-hidden="true"></span>
+            <input type="checkbox" class="check" aria-label="Select theme: Wants Salesforce integration" checked>
+            <div class="theme-main">
+              <h4 class="theme-label"><span class="rank">5</span> <a href="#">Wants Salesforce integration</a> <span class="badge-low">low signal</span></h4>
+              <p class="theme-quote">"We keep our accounts in Salesforce, so right now I copy things across by hand."</p>
+              <p class="theme-prov">Intercom only &middot; latest feedback 9 days ago</p>
+            </div>
+            <span class="conf"><span class="thread-num">6</span> <span class="conf-u">items</span></span>
           </li>
         </ul>
       </div>
@@ -499,13 +503,13 @@
     <div class="spec">
       <div class="spec-head"><span class="spec-name">Evidence snippet</span><span class="spec-cls">.snippet</span><span class="spec-where">4.0, 4.1 &middot; canonical, owner 4.0</span></div>
       <div class="spec-body" style="padding:0 16px">
-        <a class="snippet" href="#">
+        <a class="snippet" href="#"><span class="cite">1</span> 
           <div class="snippet-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</div>
-          <div class="snippet-meta"><span class="cite">1</span> Intercom &middot; 2 days ago</div>
+          <div class="snippet-meta">Intercom &middot; 2 days ago</div>
         </a>
-        <a class="snippet" href="#">
+        <a class="snippet" href="#"><span class="cite">2</span> 
           <div class="snippet-quote">"The first run took me twenty minutes and I still was not sure it worked."</div>
-          <div class="snippet-meta"><span class="cite">2</span> CSV import &middot; 5 days ago</div>
+          <div class="snippet-meta">CSV import &middot; 5 days ago</div>
         </a>
       </div>
       <div class="spec-note">The customer's words are in primary ink at reading size; everything
@@ -600,7 +604,7 @@
           <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
           <button class="link--action">Clear filters</button>
           <span class="sortnote">Sort: <b>signal rank</b></span></div></div></div>
-        <div class="selbar" style="display:flex"><span class="selbar-note">2 themes selected</span><button class="btn">Add to brief</button><button class="btn--ghost">Cancel</button></div>
+        <div class="selbar--static"><span class="selbar-note">2 themes selected</span><button class="btn">Add to brief</button><button class="btn--ghost">Cancel</button></div>
         <div class="actionbar"><span class="actionbar-note">Nothing is shared until you generate a link.</span><button class="btn--ghost">Save draft</button><button class="btn">Generate share link</button></div>
       </div>
       <div class="spec-note">The head action and the selection bar are mutually exclusive in CSS,
@@ -734,10 +738,10 @@
       <div class="spec-body" style="padding:16px">
         <div class="appframe" style="min-height:0">
           <header class="appbar">
-            <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span>
+            <span class="brand">Sift</span>
             <nav class="navtabs"><a href="#" class="active">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav>
             <span class="spacer"></span>
-            <span class="avatar"></span>
+            <span class="avatar">AR</span>
           </header>
           <main class="appmain" style="min-height:80px;display:flex;align-items:center;justify-content:center;color:var(--ash);font-size:12.5px">the screen goes here</main>
           <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
@@ -759,7 +763,7 @@
       <div class="spec-head"><span class="spec-name">Public shell</span><span class="spec-cls">.public-bar &middot; .public-main &middot; .pubfoot</span><span class="spec-where">10 screens</span></div>
       <div class="spec-body" style="padding:16px">
         <div class="appframe" style="min-height:0">
-          <header class="public-bar"><span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"></use></svg> Sift</span><span class="spacer"></span><span class="public-tag">read only</span></header>
+          <header class="public-bar"><span class="brand">Sift</span><span class="spacer"></span><span class="public-tag">read only</span></header>
           <main class="public-main" style="padding:22px 24px"><div class="public-eyebrow">Evidence brief</div><h1 class="pub-h1">Q3 onboarding themes</h1><p class="pub-lede">Six themes from 2,904 feedback items, each traceable to the customers behind it.</p></main>
           <footer class="pubfoot">Shared with Sift &middot; read-only, no login required &middot; PII scrubbed</footer>
         </div>
@@ -789,5 +793,6 @@
   ];
 </script>
 <script src="../../_nav.js"></script>
+<script src="../system/threads.js"></script>
 </body>
 </html>

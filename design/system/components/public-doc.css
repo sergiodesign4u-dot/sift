@@ -1,82 +1,58 @@
 /* design/system/components/public-doc.css - level 3, organism.
-   Reads: --line-hairline, --bg-surface, --text-primary, --text-secondary, --font-mono, --radius-md, --space-*, --type-*, --weight-*, --leading-*, --tracking-*, --container-text
    Page:  design/kit/public-doc.html
-   Stands on: 1 page (measured at Stage 12 Step 5): 6.4. Shared brief, design/shared-brief.html, 1
-          .pub-h1; .public-main (13 occurrences) and .public-eyebrow (2) are shared parts, also on
-          0.0 Home. One form: eyebrow, H1, lede, meta, key takeaways, rationale, themes, citations,
-          sources, method.
 
-   The same language at a completely different density: no app chrome, no actions, one column of
-   reading. The accent appears here on the citation markers (atom .cite) and nowhere else: on a
-   document with no action to spend it on, the citation IS the trust surface (kit.css, 6.4 block).
-   The rank (.rank), the confidence (.conf) and the citation (.cite) are atoms and are not
-   redeclared; the pub-* rules only place them (alignment, margin).
-   NOT HERE: .public-bar (public-bar.css), .public-main--wide (0.0 marketing shell). .pubfoot IS
-   here: the lead placed it after both agents read it as the other's.
-   The H1 grows from 24px at 360 to 29px (--type-2xl, fluid since Stage 10 Step 2); until then it
-   switched at 820, which the system forbids.
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 3). The column is 45rem (720px). Its padding is
-   FLUID: the sides are --gutter-page (16 to 22px), the top grows from 22 to 34px and the bottom
-   from 34 to 44px between a 360 and a 1040 window, the same span as the gutter; until Stage 10
-   all three switched at an 820 viewport (the sides were 24 above it). .public-main is the PLACE
-   of what it holds (the shared document, the marketing rows, the legal document), so it declares
-   container-type, and width: 100% with it: a flex item centred by auto margins is sized by its
-   content, which inline-size containment would take to zero. One container threshold, 21rem on
-   the column: below it the confidence follows the theme label instead of standing at the right
-   edge (measured: a key row breaks in two under a 320px column).
-   THE MEASURE (Stage 10 Step 6, D3, and N1 of the second pass): the lede, the rationale, the theme
-   summaries and the method note are continuous text and read --container-text; until then they had
-   none: about 92, 90, 85 and 116 characters a line at 1280 (B-25).
-   Stage 10 Step 6, D1 and D2: every size and space in px here is now the same value in rem.
+   Threads 2 (2026-12-22). The shared brief (6.4), read by someone with no login. The themes run down the page
+   as bundles, one line an item, and each turns into its own section, so what weighs most is seen before a word is
+   read. The order of priority stands on the pink ground: it is the decision. No app chrome, no action.
+   .public-main is also the plain column of the public pages; .public-main--brief is the document.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
 .public-main { width: 100%; max-width: 45rem; margin: 0 auto; padding: clamp(1.375rem, 0.978rem + 1.7647vw, 2.125rem) var(--gutter-page) clamp(2.125rem, 1.7941rem + 1.4706vw, 2.75rem); container-type: inline-size; }
-.public-eyebrow { font-family: var(--font-mono); font-size: var(--type-2xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
-.pub-h1 { font-size: var(--type-2xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); margin: var(--space-4) 0 var(--space-5); }
-.pub-lede { font-size: 0.96875rem; line-height: 1.65; color: var(--text-secondary); max-width: var(--container-text); }
-.pub-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-9); margin-top: 1.25rem; padding: var(--space-6) 0; border-top: 1px solid var(--line-hairline); border-bottom: 1px solid var(--line-hairline); font-size: 0.75rem; color: var(--text-secondary); }
-.pub-meta b { color: var(--text-primary); font-weight: var(--weight-medium); }
-
-/* Key takeaways, for the reader who will not scroll (A4: the order IS the recommendation) */
-.pub-key { margin: var(--space-10) 0 0; padding: var(--space-8) 1.25rem; background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); }
-.pub-key h2 { font-size: var(--type-2xs); font-weight: var(--weight-strong); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); margin-bottom: var(--space-5); }
-.pub-key ol { list-style: none; display: grid; gap: var(--space-4); }
-.pub-key li { display: flex; align-items: baseline; gap: var(--space-5); font-size: var(--type-md); color: var(--text-primary); }
-.pub-key .rank { text-align: left; min-width: 14px; padding-top: 0; }
-.pub-key .conf { margin-left: auto; }
-
-/* The author's judgement, attributed and visibly separate from the evidence (A5) */
-.pub-rationale { margin: var(--space-9) 0 0; padding-left: var(--space-6); border-left: 2px solid var(--line-hairline); font-size: var(--type-base); line-height: 1.7; color: var(--text-secondary); max-width: var(--container-text); }
-.pub-rationale b { color: var(--text-primary); font-weight: var(--weight-medium); }
-
-.pub-h2 { font-size: var(--type-2xs); font-weight: var(--weight-strong); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); margin: 2.125rem 0 var(--space-6); padding-top: var(--space-8); border-top: 1px solid var(--line-hairline); }
-.pub-theme { margin-bottom: var(--space-10); }
-.pub-theme h3 { display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.5625rem; }
-.pub-theme h3 .conf { margin-left: auto; }
-.pub-theme p { font-size: 0.90625rem; line-height: var(--leading-loose); color: var(--text-secondary); max-width: var(--container-text); }
-
-/* The customer's words, set as reading matter rather than as a card (A5) */
-.pub-quote { margin: var(--space-5) 0 0 0; padding-left: 0.9375rem; border-left: 1px solid var(--line-hairline); font-size: var(--type-base); line-height: 1.7; color: var(--text-primary); }
-
-.pub-cites { list-style: none; display: grid; gap: 0.6875rem; }
-.pub-cites li { display: flex; gap: 0.6875rem; font-size: 0.8125rem; line-height: 1.65; color: var(--text-secondary); }
-.pub-cites .cite { flex: none; margin-top: 0.125rem; }
-
-/* Coverage, not a bibliography: what the brief could and could not have seen (A2) */
-.pub-sources { list-style: none; display: grid; gap: 0; }
-.pub-sources li { display: flex; align-items: baseline; gap: var(--space-6); padding: var(--space-4) 0; border-bottom: 1px solid var(--line-hairline); font-size: var(--type-sm); color: var(--text-secondary); }
-.pub-sources li:last-child { border-bottom: 0; color: var(--text-primary); }
-.pub-sources b { margin-left: auto; font-family: var(--font-mono); font-weight: var(--weight-medium); color: var(--text-primary); }
-
-/* One honest line on how it was made (A3) */
-.pub-method { margin-top: var(--space-10); padding-top: var(--space-8); border-top: 1px solid var(--line-hairline); font-size: var(--type-xs); line-height: 1.7; color: var(--text-secondary); max-width: var(--container-text); }
-
-/* The foot of the shared document: one centred mono line under the reading column. Lead-added:
-   it sits in the 6.4 block of kit.css and is used only by design/shared-brief.html. */
-.pubfoot { padding: var(--space-7) 1.5rem; border-top: 1px solid var(--line-hairline); background: var(--bg-surface); font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); text-align: center; }
-
-/* threshold 21rem: below it the confidence follows the label instead of standing at the right edge */
-@container (width < 21rem) {
-  .pub-theme h3 .conf, .pub-key .conf { margin-left: 0; }
+.public-main--brief { --spine: 34px; position: relative; max-width: 72.5rem; padding-left: calc(var(--spine) + var(--space-8)); }
+.threadspine { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.public-main--brief > :not(.threadspine) { position: relative; }
+.public-eyebrow { font-size: var(--type-xs); color: var(--text-secondary); }
+.pub-h1 { font-size: var(--type-3xl); font-weight: var(--weight-strong); letter-spacing: -0.035em; line-height: 1.02; margin: var(--space-4) 0 var(--space-9); }
+.pub-lede { font-size: var(--type-lead); line-height: 1.5; color: var(--text-primary); max-width: 36em; text-wrap: pretty; }
+.pub-meta { display: flex; flex-wrap: wrap; gap: var(--space-7) var(--space-12); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--line-hairline); font-size: var(--type-xs); color: var(--text-secondary); }
+.pub-meta b { display: block; color: var(--text-primary); font-size: var(--type-sm); font-weight: var(--weight-strong); }
+.pub-key { margin-top: 3rem; padding: clamp(1.25rem, 0.8rem + 2cqi, 2.375rem); background: var(--bg-decision); color: var(--text-on-decision); border-radius: var(--radius-lg); }
+.pub-key h2, .pub-h2 { font-size: var(--type-xl); font-weight: var(--weight-strong); line-height: 1.1; letter-spacing: var(--tracking-display); }
+.pub-key ol { list-style: none; margin-top: var(--space-6); }
+.pub-key li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-6) 0; font-family: var(--font-display); font-size: var(--type-lg); font-weight: var(--weight-strong); line-height: 1.2; letter-spacing: var(--tracking-head); }
+.pub-key li + li { border-top: 1px solid var(--line-evidence); }
+.pub-key .rank { text-align: left; font-size: inherit; color: inherit; }
+.pub-key .bundle { grid-column: 2 / -1; }
+.pub-rationale { margin-top: var(--space-7); font-size: var(--type-base); line-height: 1.6; max-width: 40em; }
+.pub-h2 { margin: 5rem 0 var(--space-9); }
+.pub-theme { margin-bottom: var(--space-8); padding: clamp(1.25rem, 0.8rem + 2cqi, 2.375rem); background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); }
+.pub-theme-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-8); }
+.pub-theme h3 { flex: 1 1 9rem; min-width: 0; overflow-wrap: break-word; font-size: var(--type-xl); font-weight: var(--weight-strong); line-height: 1.1; letter-spacing: var(--tracking-display); color: var(--text-primary); }
+.pub-theme h3 .rank { font-size: inherit; color: var(--thread-ink); margin-right: var(--space-2); }
+.pub-theme .thread-num { font-size: var(--type-2xl); }
+.pub-theme p { font-size: var(--type-md); line-height: 1.6; color: var(--text-primary); max-width: 38em; margin-top: var(--space-6); text-wrap: pretty; }
+.pub-quote { padding: var(--space-7) 0; border-top: 1px solid var(--line-hairline); font-family: var(--font-display); font-size: clamp(1.1875rem, 1.05rem + 0.6cqi, 1.5rem); font-weight: var(--weight-medium); line-height: 1.32; letter-spacing: -0.012em; color: var(--text-primary); text-wrap: pretty; }
+.pub-theme p + .pub-quote { margin-top: var(--space-9); }
+.pub-quote:last-child { padding-bottom: 0; }
+.pub-cites { list-style: none; }
+.pub-cites li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6) var(--space-5); margin: 0 calc(var(--space-5) * -1); font-size: var(--type-base); line-height: 1.5; border-radius: var(--radius-md); }
+.pub-cites li:target { background: var(--bg-selected); }
+.pub-cites small { display: block; font-size: var(--type-xs); color: var(--text-secondary); }
+.pub-sources { list-style: none; }
+.pub-sources li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); padding: var(--space-5) 0; border-top: 1px solid var(--line-hairline); font-size: var(--type-base); }
+.pub-sources li:last-child { border-top: 2px solid var(--text-primary); font-weight: var(--weight-strong); }
+.pub-sources span { min-width: 0; overflow-wrap: anywhere; }
+.pub-sources b { font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.pub-method { margin-top: var(--space-12); font-size: var(--type-xs); line-height: 1.6; color: var(--text-secondary); max-width: 42em; }
+.pubfoot { padding: var(--space-9) var(--gutter-page) var(--space-12); border-top: 1px solid var(--line-hairline); font-size: var(--type-xs); color: var(--text-secondary); text-align: center; }
+@container (width >= 40rem) {
+  .public-main--brief { --spine: 110px; padding-left: calc(var(--spine) + 2.125rem); padding-top: 3rem; }
+}
+@container (width >= 60rem) {
+  .public-main--brief { --spine: 190px; padding-left: calc(var(--spine) + 3.75rem); padding-right: var(--space-12); padding-top: 4.375rem; }
+}
+@media print {
+  .threadspine { display: none; }
 }

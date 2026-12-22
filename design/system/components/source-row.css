@@ -1,6 +1,6 @@
 /* design/system/components/source-row.css - level 2, molecule.
    Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --line-warning-strong,
-          --font-mono, --weight-medium, --type-base, --type-xs, --type-2xs, --type-3xs, --space-*, --dur-fast, --ease-standard
+          --weight-medium, --type-base, --type-xs, --type-2xs, --type-3xs, --space-*, --dur-fast, --ease-standard
    Page:  design/kit/source-row.html
    Stands on: 2 pages (measured at Stage 12 Step 5): 3.0, 3.5. 4 rows (.src-row 4), 1 of them failed
           with the alert line (.rowalert 1).
@@ -30,25 +30,24 @@
 
 .src-row {
   display: flex; align-items: center; gap: var(--space-7);
-  padding: var(--space-6) var(--space-3);
-  border-bottom: 1px solid var(--line-hairline);
+  padding: var(--space-7) var(--space-8);
   flex-wrap: wrap;
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); transition: background-color var(--dur-fast) var(--ease-standard);
 }
 .src-row:hover { background: var(--bg-hover); }
 .src-main { flex: 1 1 150px; min-width: 0; }
-.src-name { display: block; font-size: var(--type-base); font-weight: var(--weight-medium); color: var(--text-primary); }
-.src-sub { display: block; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-1); }
+.src-name { display: block; font-family: var(--font-display); font-size: var(--type-lg); line-height: 1.2; letter-spacing: var(--tracking-head); font-weight: var(--weight-strong); color: var(--text-primary); }
+.src-sub { display: block; font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-1); }
 .src-stats { display: flex; gap: var(--space-9); flex-wrap: wrap; }
 .src-stat { display: flex; flex-direction: column; gap: 0.1875rem; }
-.src-stat-l { font-family: var(--font-mono); font-size: var(--type-3xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
-.src-stat-v { font-family: var(--font-mono); font-size: var(--type-xs); color: var(--text-primary); }
+.src-stat-l { font-size: var(--type-3xs); color: var(--text-secondary); }
+.src-stat-v { font-size: var(--type-base); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; color: var(--text-primary); }
 /* the two buttons wrap under text at 200% on a 360 screen (H13-13); at the default size they share one row */
 .src-rowactions { display: flex; flex-wrap: wrap; gap: var(--space-3); flex: none; align-items: center; }
 .rowalert {
-  display: block; font-size: 0.75rem; color: var(--text-secondary);
-  margin-top: var(--space-3); padding-left: var(--space-4);
-  border-left: 2px solid var(--line-warning-strong);
+  display: block; font-size: var(--type-3xs); color: var(--text-secondary);
+  margin-top: var(--space-3); padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-warning-strong); border-radius: var(--radius-sm); background: var(--bg-warning);
 }
 
 /* threshold 36rem: below it the stats and the actions take their own rows, the buttons share theirs.

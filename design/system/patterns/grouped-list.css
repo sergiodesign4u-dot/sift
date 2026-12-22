@@ -26,12 +26,5 @@
    No colour, no new visual decision. No em dash anywhere in this file.
 */
 
-.grouped-list { container-type: inline-size; }
-.grouped-list > .group-t { padding: var(--space-7) var(--space-3) var(--space-2); }
-
-/* threshold 20rem, the narrowest place a 360 window gives (316px) and no wider: below it the
-   heading keeps the 14 16 6 the phone was drawn with. kit.css:754 and :764 originally, then
-   group-heading.css until Stage 09, an 820 viewport query until Stage 10. */
-@container (width < 20rem) {
-  .grouped-list > .group-t { padding: 0.875rem var(--space-7) var(--space-2); }
-}
+.grouped-list > .group-t { padding: var(--space-9) 0 var(--space-4); }
+.grouped-list > .group-t:first-child { padding-top: 0; }

@@ -1,38 +1,40 @@
-/* design/system/components/marketing-shell.css - level 3, organism (shell).
-   Reads: --text-primary, --text-secondary, --line-hairline, --font-mono, --type-3xl, --type-lead, --type-xl, --type-2xs, --type-sm, --weight-strong, --tracking-head, --leading-body, --space-*, --container-text
+/* design/system/components/marketing-shell.css - level 3, organism.
    Page:  design/kit/marketing-shell.html
-   Stands on: 1 page (measured at Stage 12 Step 5): 0.0. design/index.html. 1 hero (.mk-hero), 7
-          sections (.mk-section 7), 2 card grids (.mk-grid 2), 4 .public-main--wide. One screen.
 
-   The only place in the product read by somebody who has not signed in, so it is the one screen
-   with a wider measure and a larger first line. One form: hero, steps, trust, pricing, footer
-   link block. The step card and the tier card are molecules and sit in .mk-grid, which lays them out.
-   .public-main--wide widens the public document's column to marketing measure: a shared brief is
-   prose at 720px, a landing page carries rows of cards. It modifies .public-main, which belongs to
-   the public document organism.
-   NOT in this file, by decision (Step 6 one-offs): .mk-trust* (one-off.css). The footer is the
-   component site-footer (site-footer.css) since Stage 12 Step 1, backlog B-22.
-   The first line and the lead GROW with the page (--type-3xl, --type-lead, fluid since Stage 10
-   Step 2); until then they switched to 27px and 14.5px at 820, which the system forbids.
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 3). The wide column is --container-page (85rem, the
-   same 1360px), and the card grid is auto-fit from a 13.75rem (220px) minimum, guarded by min()
-   so a place under the minimum still holds one full column. The census asked for --grid-col-min
-   (15rem) here; withdrawn on verification: at 15rem the fourth tier drops to a row of its own at
-   a 1440 window (4 x 240 + 3 gaps is 996px against a 992px column), so the tier grid keeps the
-   minimum its four cards were drawn at.
-   THE MEASURE (Stage 10 Step 6, owner's decision D5, and D4): the lead (58ch until then), the
-   section subs (60ch) and the note under the actions (none, 107ch at a 1040 window) are continuous
-   text and read --container-text. Narrower only wide: at 360 the column is under 52ch anyway.
+   Threads 2 (2026-12-22). The landing page. Each part is a band as wide as the window, its content held to
+   --container-page. The hero is the product in one drawing: every line is a feedback item, and it lands in its theme
+   (.weave, drawn by threads.js from the counts in the list; without the script the list stands under the text).
+   .public-main--wide with .mk-grid is the v1.1 form; the cookie screens still stand on it.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.mk-hero { padding: 1.875rem 0 var(--space-12); border-bottom: 1px solid var(--line-hairline); }
-.mk-h1 { font-size: var(--type-3xl); line-height: 1.15; font-weight: var(--weight-strong); letter-spacing: -0.025em; color: var(--text-primary); max-width: 20ch; }
-.mk-lead { font-size: var(--type-lead); line-height: 1.65; color: var(--text-secondary); margin-top: var(--space-7); max-width: var(--container-text); }
+.public-main--bands { --band: clamp(1rem, 4cqi, 3.5rem); max-width: none; padding: 0; }
+.public-main--bands > section { padding: clamp(4.5rem, 3rem + 5cqi, 8.5rem) max(var(--band), calc((100% - var(--container-page)) / 2)) 0; }
+.public-main--bands > section:last-child { padding-bottom: clamp(4.5rem, 3rem + 5cqi, 8.5rem); }
+.mk-hero { padding: 1.875rem 0 var(--space-12); }
+.mk-h1 { font-size: var(--type-3xl); line-height: 1.02; font-weight: var(--weight-strong); letter-spacing: -0.035em; color: var(--text-primary); max-width: 11em; }
+.mk-lead { font-size: var(--type-lead); line-height: 1.55; color: var(--text-secondary); margin-top: var(--space-9); max-width: 31em; }
 .mk-cta { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-10); }
-.mk-note { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-6); max-width: var(--container-text); }
-.mk-section { padding: var(--space-12) 0; border-bottom: 1px solid var(--line-hairline); }
-.mk-h2 { font-size: var(--type-xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-head); color: var(--text-primary); }
-.mk-section-sub { font-size: var(--type-sm); color: var(--text-secondary); margin-top: 0.4375rem; max-width: var(--container-text); line-height: var(--leading-body); }
+.mk-note { font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-6); max-width: var(--container-text); }
+.mk-section { padding: var(--space-12) 0; }
+.mk-h2 { font-size: var(--type-2xl); font-weight: var(--weight-strong); line-height: 1.04; letter-spacing: -0.035em; color: var(--text-primary); max-width: 18em; }
+.mk-section-sub { font-size: var(--type-md); color: var(--text-secondary); margin-top: var(--space-7); max-width: 40em; line-height: 1.5; text-wrap: pretty; }
 .mk-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr)); gap: var(--space-5); margin-top: 1.25rem; }
 .public-main--wide { max-width: var(--container-page); }
+.public-main--bands > .mk-hero { position: relative; padding-top: var(--space-9); padding-bottom: 0; overflow: hidden; }
+.weave { position: relative; height: 32rem; margin: var(--space-9) calc(var(--band) * -1) 0; font-size: var(--type-sm); }
+.weave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.weave ul { list-style: none; }
+.weave li { padding-left: var(--band); }
+.weave.is-drawn li { position: absolute; transform: translateY(-50%); padding: 0; line-height: 1.2; }
+.weave a { display: grid; align-content: center; min-height: var(--size-target); font-weight: var(--weight-strong); text-decoration: none; }
+.weave a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.weave span { display: block; font-weight: var(--weight-regular); font-size: var(--type-3xs); color: var(--text-secondary); }
+@container (width >= 68rem) {   /* under it the lines would cross the text, so they stand under it */
+  .public-main--bands > .mk-hero { height: 50rem; padding-top: var(--space-12); }
+  .mk-hero:has(.weave) .mk-h1 { max-width: 9.6em; }
+  .mk-hero:has(.weave) > :not(.weave) { position: relative; z-index: 1; }
+  .mk-hero .mk-lead { max-width: 28em; }
+  .weave { position: absolute; inset: 0; height: auto; margin: 0; font-size: var(--type-base); }
+}

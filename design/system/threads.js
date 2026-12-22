@@ -4,10 +4,17 @@
    without it a page still shows every name, number, quote and link.
 
    <span class="bundle" data-n="42">               lines across; data-low makes them dashed
-   <span class="bundle bundle--strip" data-n="42"> lines down the edge of a card
+   <span class="bundle bundle--strip" data-n="42"> lines down the edge of a card, at half the pitch
+   <span class="bundle bundle--slim" data-n="42">  lines across, at half the pitch
    <div class="threadmap"> with <svg class="threadmap-lines" aria-hidden="true">
      an element with data-from="id:30 id:12" and / or data-to="id:42" is tied to those ids,
      in the colour of its own .thread-1 to .thread-6
+     a checkbox inside such an element holds its data-to: the lines go on only while it is checked
+     [data-pick="id"] is shown while the checkbox in #id is checked, [data-pick-none] while none is,
+     and [data-pick-sum] says how many are checked and how many items they hold
+   <svg class="threadspine"> beside [data-spine] sections with data-n: every bundle runs down the
+     page and turns into its own section (6.4)
+   <div class="weave"><svg></svg><ul><li data-n="42">: loose items gather into themes (0.0)
    <p class="thread-scale" hidden>                 says the step when a line is more than one item
 
    ONE LINE IS ONE ITEM while the largest bundle has --thread-max items or fewer. Above that every
@@ -50,7 +57,9 @@
 
   function drawBundle(el, step, pitch) {
     var n = Math.max(1, Math.round(count(el) / step)), low = el.hasAttribute('data-low');
-    var strip = el.classList.contains('bundle--strip'), across = n * pitch, svg = document.createElementNS(NS, 'svg');
+    var strip = el.classList.contains('bundle--strip');
+    if (strip || el.classList.contains('bundle--slim')) pitch = token('--thread-pitch-slim') || pitch / 2;
+    var across = n * pitch, svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('viewBox', strip ? '0 0 ' + f(across) + ' 100' : '0 0 100 ' + f(across));
     el.style[strip ? 'width' : 'height'] = f(across) + 'px';
@@ -68,7 +77,9 @@
     var lines = function (n) { return Math.max(1, Math.round(n / step)); };
     var side = function (el, s) { if (!ends.has(el)) ends.set(el, { in: 0, out: 0 }); return ends.get(el)[s]; };
     all('[data-from],[data-to]', map).forEach(function (el) {
+      var box = el.querySelector('input[type=checkbox]');
       ['data-from', 'data-to'].forEach(function (a) {
+        if (a === 'data-to' && box && !box.checked) return;
         ties(el, a).forEach(function (t) {
           var o = document.getElementById(t.id); if (!o || !map.contains(o)) return;
           var j = { own: el, from: a === 'data-from' ? o : el, to: a === 'data-from' ? el : o, n: lines(t.n) };
@@ -78,6 +89,7 @@
         });
       });
     });
+    all('[data-lines]', map).forEach(function (el) { if (!ends.has(el)) { el.removeAttribute('data-lines'); el.style.removeProperty('--lines'); } });
     ends.forEach(function (v, el) { el.setAttribute('data-lines', ''); el.style.setProperty('--lines', Math.max(v.in, v.out)); });
     if (getComputedStyle(svg).display === 'none') return;
     var box = map.getBoundingClientRect(), all_ = document.createDocumentFragment();
@@ -119,18 +131,72 @@
     map.addEventListener('pointerover', over); map.addEventListener('focusin', over);
     map.addEventListener('pointerleave', function () { trace(map, null); });
     map.addEventListener('focusout', function (e) { if (!map.contains(e.relatedTarget)) trace(map, null); });
+    map.addEventListener('change', later);
+    if (map.querySelector('.threadmap-col--hold, .brieftray')) window.addEventListener('scroll', later, { passive: true });
     if (window.ResizeObserver) { var o = new ResizeObserver(later); o.observe(map); all('.threadmap-col', map).forEach(function (c) { o.observe(c); }); }
   }
 
+  /* What is checked, said in words. The markup already says it for the state the page opens in. */
+  function picks() {
+    var boxes = all('.threadmap [data-to] input[type=checkbox]'); if (!boxes.length) return;
+    var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.closest('[data-to]'); });
+    all('[data-pick]').forEach(function (el) { el.hidden = !on.some(function (o) { return o.id === el.getAttribute('data-pick'); }); });
+    all('[data-pick-none]').forEach(function (el) { el.hidden = on.length > 0; });
+    all('[data-pick-any]').forEach(function (el) { el.hidden = !on.length; });
+    var n = on.reduce(function (s, o) { return s + count(o); }, 0);
+    var text = on.length ? on.length + (on.length > 1 ? ' themes, ' : ' theme, ') + n + ' items' : '';
+    all('[data-pick-sum]').forEach(function (el) { if (el.textContent !== text) el.textContent = text; });
+  }
+
+  function drawSpine(svg, step) {
+    var page = svg.parentNode, S = all('[data-spine]', page); svg.textContent = ''; if (!S.length) return;
+    var box = page.getBoundingClientRect(), G = parseFloat(getComputedStyle(page).getPropertyValue('--spine')) || 34;
+    var N = S.map(function (s) { return Math.max(1, Math.round(count(s) / step)); }), sum = N.reduce(function (a, b) { return a + b; }, 0);
+    var wide = G > 60, gap = G * 0.045, g = (G - gap * (S.length - 1)) / (sum + 1), right = G + (wide ? 24 : 8), out = document.createDocumentFragment();
+    S.forEach(function (s, k) {
+      var r = s.getBoundingClientRect(), xe = r.left - box.left, ye = r.top - box.top + Math.min(110, r.height / 2);
+      for (var i = 0; i < N[k]; i++) {
+        var x = right - i * g, y = ye + (i - (N[k] - 1) / 2) * g * (wide ? 1 : 1.4), R = Math.min(120, G) + i * g;
+        var p = path('M' + f(x) + ' 0V' + f(y - R) + 'C' + f(x) + ' ' + f(y - R * 0.4) + ' ' + f(x + (xe - x) * 0.4) + ' ' + f(y) + ' ' + f(xe) + ' ' + f(y), s.hasAttribute('data-low'));
+        p.style.stroke = threadVar(s); p.style.strokeWidth = Math.max(0.45, g * 0.72).toFixed(2); out.appendChild(p);
+      }
+      right -= N[k] * g + gap;
+    });
+    svg.appendChild(out);
+  }
+
+  function drawWeave(box, step) {
+    var svg = box.querySelector('svg'), L = all('li[data-n]', box), W = box.clientWidth, H = box.clientHeight; if (!svg || !L.length || !W) return;
+    var seed = 9, R = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };   /* the same drawing every time */
+    var wide = getComputedStyle(box).position === 'absolute', g = wide ? 2.5 : 1.5, x1 = wide ? Math.min(W * 0.76, W - 290) : W * 0.46, xm = x1 - (wide ? 70 : 30), out = document.createDocumentFragment();
+    var N = L.map(function (l) { return Math.max(1, Math.round(count(l) / step)); }), total = N.reduce(function (a, b) { return a + b * g; }, 0);
+    var gap = (H * (wide ? 0.84 : 0.94) - total) / L.length, y = H * (wide ? 0.08 : 0.03) + gap / 2;
+    box.classList.add('is-drawn'); svg.textContent = '';
+    L.forEach(function (l, k) {
+      var h = N[k] * g;
+      for (var j = 0; j < N[k]; j++) {
+        var y0 = wide ? H * 0.85 + R() * H * 0.19 : R() * H, y1 = f(y + j * g);
+        var p = path('M-20 ' + f(y0) + 'C' + f(wide ? W * 0.63 : xm / 2) + ' ' + f(y0) + ' ' + f(wide ? W * 0.56 : xm / 2) + ' ' + y1 + ' ' + f(xm) + ' ' + y1 + 'H' + f(x1), l.hasAttribute('data-low'));
+        p.style.stroke = threadVar(l); out.appendChild(p);
+      }
+      l.style.left = f(x1 + (wide ? 14 : 10)) + 'px'; l.style.right = wide ? '20px' : '8px'; l.style.top = f(y + h / 2) + 'px';
+      y += h + gap;
+    });
+    svg.appendChild(out);
+  }
+
   function draw() {
+    picks();
     var pitch = token('--thread-pitch') || 2.6, ceiling = token('--thread-max') || 60, max = new Map(), steps = new Map();
     var maps = all('.threadmap'), bundles = all('.bundle[data-n]');
-    all('.bundle[data-n],.threadmap [data-from],.threadmap [data-to]').forEach(function (el) {
+    all('.bundle[data-n],[data-spine],.weave li[data-n],.threadmap [data-from],.threadmap [data-to]').forEach(function (el) {
       var s = scopeOf(el); max.set(s, Math.max(max.get(s) || 0, count(el)));
     });
     max.forEach(function (v, s) { steps.set(s, stepFor(v, ceiling)); });
     bundles.forEach(function (el) { drawBundle(el, steps.get(scopeOf(el)), pitch); });
     maps.forEach(function (m) { listen(m); if (steps.has(scopeOf(m))) drawMap(m, steps, pitch); });
+    all('.threadspine').forEach(function (s) { drawSpine(s, steps.get(scopeOf(s)) || 1); });
+    all('.weave').forEach(function (w) { drawWeave(w, steps.get(scopeOf(w)) || 1); });
     all('.thread-scale').forEach(function (el) {
       var s = steps.get(scopeOf(el)) || 1; el.hidden = s === 1; el.textContent = s === 1 ? '' : '1 line = ' + s + ' items';
     });

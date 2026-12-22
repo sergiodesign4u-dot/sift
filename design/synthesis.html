@@ -49,14 +49,14 @@
     <div class="ds-canvas">
       <div class="app">
     <header class="appbar">
-      <span class="brand"><svg class="ic mark" width="15" height="15" aria-hidden="true"><use href="#i-signal"/></svg> Sift</span>
+      <span class="brand">Sift</span>
       <nav class="navtabs" aria-label="Sections">
         <a class="active" href="synthesis.html" aria-current="page">Synthesis</a>
         <a href="sources.html">Sources</a>
         <a href="briefs.html">Briefs</a>
       </nav>
       <span class="spacer"></span>
-      <a class="avatar" href="account.html" aria-label="Account"></a>
+      <a class="avatar" href="account.html" aria-label="Account"><span aria-hidden="true">AR</span></a>
     </header>
 
     <main class="appmain">
@@ -91,81 +91,101 @@
           </div>
         </div>
 
-        <ul class="list">
-          <li class="theme">
-            <input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing">
-            <span class="rank" aria-hidden="true">1</span>
-            <a class="theme-main" href="theme.html">
-              <span class="theme-label">Onboarding is confusing</span>
-              <span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span>
-              <span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span>
-            </a>
-            <span class="conf"><span class="conf-n">n=42</span></span>
-            <a class="theme-drill" href="theme.html" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a>
-          </li>
-          <li class="theme">
-            <input type="checkbox" class="check" aria-label="Select theme: Slow export on large accounts">
-            <span class="rank" aria-hidden="true">2</span>
-            <a class="theme-main" href="theme.html">
-              <span class="theme-label">Slow export on large accounts</span>
-              <span class="theme-quote">"Exporting our account data takes minutes and sometimes just fails."</span>
-              <span class="theme-prov">Intercom &middot; latest feedback 5 days ago</span>
-            </a>
-            <span class="conf"><span class="conf-n">n=28</span></span>
-            <a class="theme-drill" href="theme.html" aria-label="Open theme: Slow export on large accounts">&rsaquo;</a>
-          </li>
-          <li class="theme">
-            <input type="checkbox" class="check" aria-label="Select theme: Confusing billing and invoices">
-            <span class="rank" aria-hidden="true">3</span>
-            <a class="theme-main" href="theme.html">
-              <span class="theme-label">Confusing billing and invoices</span>
-              <span class="theme-quote">"I could not tell what I was being charged for on the invoice."</span>
-              <span class="theme-prov">CSV &middot; latest feedback 3 days ago</span>
-            </a>
-            <span class="conf"><span class="conf-n">n=19</span></span>
-            <a class="theme-drill" href="theme.html" aria-label="Open theme: Confusing billing and invoices">&rsaquo;</a>
-          </li>
-          <li class="theme">
-            <input type="checkbox" class="check" aria-label="Select theme: Mobile app crashes on upload">
-            <span class="rank" aria-hidden="true">4</span>
-            <a class="theme-main" href="theme.html">
-              <span class="theme-label">Mobile app crashes on upload</span>
-              <span class="theme-quote">"The app closes itself every time I attach a file over a few megabytes."</span>
-              <span class="theme-prov">Intercom &middot; latest feedback 1 week ago</span>
-            </a>
-            <span class="conf"><span class="conf-n">n=14</span></span>
-            <a class="theme-drill" href="theme.html" aria-label="Open theme: Mobile app crashes on upload">&rsaquo;</a>
-          </li>
-          <li class="theme">
-            <input type="checkbox" class="check" aria-label="Select theme: Wants Salesforce integration">
-            <span class="rank" aria-hidden="true">5</span>
-            <a class="theme-main" href="theme.html">
-              <span class="theme-label">Wants Salesforce integration</span>
-              <span class="theme-quote">"We keep our accounts in Salesforce, so right now I copy things across by hand."</span>
-              <span class="theme-prov">Intercom only &middot; latest feedback 9 days ago</span>
-            </a>
-            <span class="conf"><span class="conf-n">n=6</span> <span class="badge-low">low signal</span></span>
-            <a class="theme-drill" href="theme.html" aria-label="Open theme: Wants Salesforce integration">&rsaquo;</a>
-          </li>
-          <li class="theme">
-            <input type="checkbox" class="check" aria-label="Select theme: Dark mode requested">
-            <span class="rank" aria-hidden="true">6</span>
-            <a class="theme-main" href="theme.html">
-              <span class="theme-label">Dark mode requested</span>
-              <span class="theme-quote">"Reading this at night is rough. A dark theme would help."</span>
-              <span class="theme-prov">CSV only &middot; latest feedback 12 days ago</span>
-            </a>
-            <span class="conf"><span class="conf-n">n=4</span> <span class="badge-low">low signal</span></span>
-            <a class="theme-drill" href="theme.html" aria-label="Open theme: Dark mode requested">&rsaquo;</a>
-          </li>
-        </ul>
-      </div>
+        <p class="thread-scale" hidden></p>
+        <div class="threadmap">
+          <svg class="threadmap-lines" aria-hidden="true"></svg>
+          <div class="threadmap-grid threadmap-grid--3">
 
-      <div class="list-foot"><button class="btn--bare">Load 6 more themes</button></div>
+            <ul class="threadmap-col threadmap-col--ends list" aria-label="Sources of the themes shown">
+              <li class="threadmap-end" id="from-intercom">Intercom <span>78 items</span></li>
+              <li class="threadmap-end" id="from-csv">CSV <span>35 items</span></li>
+            </ul>
 
-      <div class="selbar">
-        <span class="selbar-note">1 theme selected</span>
-        <a class="btn" href="build-brief.html"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-evidence"/></svg> Build brief</a>
+            <div class="threadmap-col">
+              <ol class="list">
+                <li class="theme thread-1" id="theme-1" data-from="from-intercom:30 from-csv:12" data-to="your-brief:42">
+                  <span class="bundle bundle--strip" data-n="42" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing" checked>
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">1</span> <a href="theme.html">Onboarding is confusing</a></h2>
+                    <p class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</p>
+                    <p class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-2" id="theme-2" data-from="from-intercom:28" data-to="your-brief:28">
+                  <span class="bundle bundle--strip" data-n="28" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Slow export on large accounts">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">2</span> <a href="theme.html">Slow export on large accounts</a></h2>
+                    <p class="theme-quote">"Exporting our account data takes minutes and sometimes just fails."</p>
+                    <p class="theme-prov">Intercom &middot; latest feedback 5 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">28</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-3" id="theme-3" data-from="from-csv:19" data-to="your-brief:19">
+                  <span class="bundle bundle--strip" data-n="19" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Confusing billing and invoices">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">3</span> <a href="theme.html">Confusing billing and invoices</a></h2>
+                    <p class="theme-quote">"I could not tell what I was being charged for on the invoice."</p>
+                    <p class="theme-prov">CSV &middot; latest feedback 3 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">19</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-4" id="theme-4" data-from="from-intercom:14" data-to="your-brief:14">
+                  <span class="bundle bundle--strip" data-n="14" aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Mobile app crashes on upload">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">4</span> <a href="theme.html">Mobile app crashes on upload</a></h2>
+                    <p class="theme-quote">"The app closes itself every time I attach a file over a few megabytes."</p>
+                    <p class="theme-prov">Intercom &middot; latest feedback 1 week ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">14</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-5" id="theme-5" data-from="from-intercom:6" data-to="your-brief:6" data-low>
+                  <span class="bundle bundle--strip" data-n="6" data-low aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Wants Salesforce integration">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">5</span> <a href="theme-low-signal.html">Wants Salesforce integration</a> <span class="badge-low">low signal</span></h2>
+                    <p class="theme-quote">"We keep our accounts in Salesforce, so right now I copy things across by hand."</p>
+                    <p class="theme-prov">Intercom only &middot; latest feedback 9 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">6</span> <span class="conf-u">items</span></span>
+                </li>
+                <li class="theme thread-6" id="theme-6" data-from="from-csv:4" data-to="your-brief:4" data-low>
+                  <span class="bundle bundle--strip" data-n="4" data-low aria-hidden="true"></span>
+                  <input type="checkbox" class="check" aria-label="Select theme: Dark mode requested">
+                  <div class="theme-main">
+                    <h2 class="theme-label"><span class="rank">6</span> <a href="theme.html">Dark mode requested</a> <span class="badge-low">low signal</span></h2>
+                    <p class="theme-quote">"Reading this at night is rough. A dark theme would help."</p>
+                    <p class="theme-prov">CSV only &middot; latest feedback 12 days ago</p>
+                  </div>
+                  <span class="conf"><span class="thread-num">4</span> <span class="conf-u">items</span></span>
+                </li>
+              </ol>
+              <div class="list-foot"><button class="btn--bare">Load 6 more themes</button></div>
+            </div>
+
+            <aside class="brieftray on-decision" id="your-brief" aria-labelledby="your-brief-t">
+              <h2 class="brieftray-t" id="your-brief-t">Your brief</h2>
+              <p class="brieftray-hint" data-pick-none hidden>Select a theme and its evidence comes with it.</p>
+              <div class="brieftray-page" data-pick-any>
+                <ol class="brieftray-picks">
+                  <li class="thread-1" data-pick="theme-1">Onboarding is confusing <span>42</span><span class="bundle bundle--slim" data-n="42" aria-hidden="true"></span></li>
+                  <li class="thread-2" data-pick="theme-2" hidden>Slow export on large accounts <span>28</span><span class="bundle bundle--slim" data-n="28" aria-hidden="true"></span></li>
+                  <li class="thread-3" data-pick="theme-3" hidden>Confusing billing and invoices <span>19</span><span class="bundle bundle--slim" data-n="19" aria-hidden="true"></span></li>
+                  <li class="thread-4" data-pick="theme-4" hidden>Mobile app crashes on upload <span>14</span><span class="bundle bundle--slim" data-n="14" aria-hidden="true"></span></li>
+                  <li class="thread-5" data-pick="theme-5" hidden>Wants Salesforce integration <span>6</span><span class="bundle bundle--slim" data-n="6" data-low aria-hidden="true"></span></li>
+                  <li class="thread-6" data-pick="theme-6" hidden>Dark mode requested <span>4</span><span class="bundle bundle--slim" data-n="4" data-low aria-hidden="true"></span></li>
+                </ol>
+              </div>
+              <p class="brieftray-sum" role="status" data-pick-sum>1 theme, 42 items</p>
+              <a class="btn" href="build-brief.html" data-pick-any>Build brief</a>
+            </aside>
+
+          </div>
+        </div>
       </div>
     </main>
 
@@ -182,6 +202,7 @@
   </div>
 </div>
 
+<script src="system/threads.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

@@ -41,25 +41,29 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <div class="kit-forms u-full">
-          <div class="mk-step">
-            <span class="mk-step-n">1</span>
-            <h3 class="mk-step-t">Connect a source</h3>
-            <p class="mk-step-d">Import a CSV export or connect Intercom. Feedback is normalized on the way in, and PII is scrubbed by default.</p>
-          </div>
-          <div class="mk-step">
-            <span class="mk-step-n">2</span>
-            <h3 class="mk-step-t">See ranked themes with confidence</h3>
-            <p class="mk-step-d">Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one.</p>
-            <span class="conf"><span class="conf-n">n=42</span></span>
-          </div>
-          <div class="mk-step">
-            <span class="mk-step-n">3</span>
-            <h3 class="mk-step-t">Trace every claim to evidence</h3>
-            <p class="mk-step-d">Open any theme to read the exact customer quotes behind it. If a claim cannot be traced, it is marked, not dressed up.</p>
-          </div>
+        <div class="u-full">
+<div class="public-main public-main--bands"><section><div class="threadmap thread-1 mk-steps">
+              <svg class="threadmap-lines" aria-hidden="true"></svg>
+              <ol class="threadmap-grid threadmap-grid--even">
+                <li class="mk-step">
+                  <div class="mk-step-card" id="how-item">"I signed up and just stared at an empty dashboard. No idea what to do first."<small>One item, PII scrubbed</small></div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">1</span> Connect a source</h3>
+                  <p class="mk-step-d">Import a CSV export or connect Intercom. Feedback is normalized on the way in, and PII is scrubbed by default.</p>
+                </li>
+                <li class="mk-step">
+                  <div class="mk-step-card" id="how-theme" data-from="how-item:1" data-to="how-brief:42"><b>Onboarding is confusing</b>42 items: Intercom 30, CSV 12</div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">2</span> See ranked themes with confidence</h3>
+                  <p class="mk-step-d">Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one.</p>
+                </li>
+                <li class="mk-step">
+                  <div class="mk-step-card on-decision" id="how-brief"><b>Q3 roadmap: what customers need most</b>First priority: Onboarding is confusing<small>Backed by 42 items you can open</small></div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">3</span> Trace every claim to evidence</h3>
+                  <p class="mk-step-d">Open any theme to read the exact customer quotes behind it. If a claim cannot be traced, it is marked, not dressed up.</p>
+                </li>
+              </ol>
+            </div></section></div>
         </div>
-        <p class="kit-hero-note">Live. Copy from 0.0, How Sift works</p>
+        <p class="kit-hero-note">Live. Copy from 0.0, How Sift works. The lines are the thread map</p>
       </div>
 
       <section class="kit-sec" id="variants">
@@ -70,21 +74,20 @@
             <thead><tr><th>Step</th><th>Specimen</th><th>Form</th></tr></thead>
             <tbody>
               <tr><th>Step 1<code>.mk-step</code></th><td class="kit-cell-fixed"><div class="mk-step">
-            <span class="mk-step-n">1</span>
-            <h3 class="mk-step-t">Connect a source</h3>
-            <p class="mk-step-d">Import a CSV export or connect Intercom. Feedback is normalized on the way in, and PII is scrubbed by default.</p>
-          </div></td><td class="kit-cell-none">No proof: the step is a promise about the import.</td></tr>
+                  <div class="mk-step-card">"I signed up and just stared at an empty dashboard. No idea what to do first."<small>One item, PII scrubbed</small></div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">1</span> Connect a source</h3>
+                  <p class="mk-step-d">Import a CSV export or connect Intercom. Feedback is normalized on the way in, and PII is scrubbed by default.</p>
+                </div></td><td class="kit-cell-none">No proof: the step is a promise about the import.</td></tr>
               <tr><th>Step 2<code>.mk-step</code></th><td class="kit-cell-fixed"><div class="mk-step">
-            <span class="mk-step-n">2</span>
-            <h3 class="mk-step-t">See ranked themes with confidence</h3>
-            <p class="mk-step-d">Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one.</p>
-            <span class="conf"><span class="conf-n">n=42</span></span>
-          </div></td><td class="kit-cell-none">The proof: a real confidence indicator, <code>n=42</code>.</td></tr>
+                  <div class="mk-step-card"><b>Onboarding is confusing</b>42 items: Intercom 30, CSV 12</div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">2</span> See ranked themes with confidence</h3>
+                  <p class="mk-step-d">Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one.</p>
+                </div></td><td class="kit-cell-none">The proof: a real confidence indicator, <code>n=42</code>.</td></tr>
               <tr><th>Step 3<code>.mk-step</code></th><td class="kit-cell-fixed"><div class="mk-step">
-            <span class="mk-step-n">3</span>
-            <h3 class="mk-step-t">Trace every claim to evidence</h3>
-            <p class="mk-step-d">Open any theme to read the exact customer quotes behind it. If a claim cannot be traced, it is marked, not dressed up.</p>
-          </div></td><td class="kit-cell-none">No proof: the step is a promise about the drill-down.</td></tr>
+                  <div class="mk-step-card on-decision"><b>Q3 roadmap: what customers need most</b>First priority: Onboarding is confusing<small>Backed by 42 items you can open</small></div>
+                  <h3 class="mk-step-t"><span class="mk-step-n">3</span> Trace every claim to evidence</h3>
+                  <p class="mk-step-d">Open any theme to read the exact customer quotes behind it. If a claim cannot be traced, it is marked, not dressed up.</p>
+                </div></td><td class="kit-cell-none">No proof: the step is a promise about the drill-down.</td></tr>
             </tbody>
           </table>
         </div>
@@ -172,10 +175,9 @@
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;li class="mk-step"&gt;
-  &lt;span class="mk-step-n"&gt;2&lt;/span&gt;
-  &lt;h3 class="mk-step-t"&gt;See ranked themes with confidence&lt;/h3&gt;
-  &lt;p class="mk-step-d"&gt;Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one.&lt;/p&gt;
-  &lt;span class="conf"&gt;&lt;span class="conf-n"&gt;n=42&lt;/span&gt;&lt;/span&gt;
+  &lt;div class="mk-step-card" id="how-item"&gt;"I signed up and ..."&lt;small&gt;One item, PII scrubbed&lt;/small&gt;&lt;/div&gt;
+  &lt;h3 class="mk-step-t"&gt;&lt;span class="mk-step-n"&gt;1&lt;/span&gt; Connect a source&lt;/h3&gt;
+  &lt;p class="mk-step-d"&gt;Import a CSV export or connect Intercom.&lt;/p&gt;
 &lt;/li&gt;</pre>
         </div>
         <p class="kit-note">The grid that lays the cards out, <code class="kit-mono">.mk-grid</code>, is a layout of the page and is not part of this molecule.</p>
@@ -190,6 +192,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 1 pages, measured in a browser. Corrected: the grey/colour status sentence.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/step-card.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>
           <tr><td>2026-08-18</td><td>Written into <code>kit.css</code> from the colour layer as the marketing step card: the numbered circle, the promise, and a real confidence indicator as the proof</td><td>commit <code>d461e12</code>, "UI + Visual Step 3: the kit, grown out of the colour layer rather than written again"</td></tr>
@@ -204,5 +207,6 @@
 
 <script src="_nav.js"></script>
 <script src="_states.js"></script>
+<script src="../system/threads.js"></script>
 </body>
 </html>

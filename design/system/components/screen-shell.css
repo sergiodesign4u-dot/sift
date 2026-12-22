@@ -64,8 +64,6 @@
 .app { --frame-inset: max(0px, (100% - var(--container-page)) / 2); container-type: inline-size; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg-page); color: var(--text-primary); }
 .app > .appmain, .app > .public-main { flex: 1; }
 .app > .notice { margin: var(--space-6) calc(var(--frame-inset) + var(--gutter-page)); }
-.app:has(.theme .check:checked) .selbar { display: flex; opacity: 1; transform: none; transition-timing-function: var(--ease-enter); }
-@starting-style { .app:has(.theme .check:checked) .selbar { opacity: 0; transform: translateY(var(--move-md)); } }
 /* C1 leaving (Stage 11 Step 6, found by the Stage 12 reader): the head action comes back only when
    the bar has gone, so the two primary actions never stand together, not even while the bar fades.
    Its place comes back at once and its ink after --dur-base, the bar's exit: it starts hidden
@@ -85,5 +83,9 @@
 /* a block that IS the screen is centred in the canvas, under the public bar too (Stage 12 Step 4,
    batch 3: the grey centres the only-child state of every main, wireframes/_wf.css:162, and 8.1
    and 8.2 stand in .public-main; the 8.1 block stood at the top, 74px down and 359px clear below) */
+.app { --dock: var(--size-tabs); }   /* what stands at the bottom edge: the tabs, or nothing */
+@media (min-width: 37.5rem) {   /* --bp-shell-wide */
+  .app { --dock: 0px; }
+}
 .appmain:has(> .state:only-child), .public-main:has(> .state:only-child) { display: flex; align-items: center; justify-content: center; }
 .appmain:has(> .dialog:only-child) { display: flex; align-items: center; justify-content: center; }

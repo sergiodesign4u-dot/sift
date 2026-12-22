@@ -1,6 +1,6 @@
 /* design/system/components/chip.css - level 1, atom.
    Reads: --bg-surface, --bg-raised, --text-secondary, --text-primary, --line-control, --line-hover,
-          --opacity-disabled, --font-mono, --type-xs, --size-target, --space-2, --space-5, --radius-md, --dur-fast, --ease-standard
+          --opacity-disabled, --type-xs, --size-target, --space-2, --space-5, --radius-md, --dur-fast, --ease-standard
    Page:  design/kit/chip.html
    Stands on: 3 pages (measured at Stage 12 Step 5): 2.0, 4.0, 4.1. 10 chips, 8 counts
           (.chip-count).
@@ -21,6 +21,7 @@
   min-height: var(--size-target);
   padding: 0 var(--space-5);
   font-size: var(--type-xs);
+  font-weight: var(--weight-strong);
   color: var(--text-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--line-control);
@@ -30,8 +31,8 @@
 }
 .chip:hover { color: var(--text-primary); border-color: var(--line-hover); }
 .chip .ic { width: 14px; height: 14px; }
-.chip-count { font-family: var(--font-mono); font-size: 0.71875rem; /* kit.css:106. Reverted at Step 6 */ color: var(--text-secondary);
+.chip-count { font-size: var(--type-3xs); /* kit.css:106. Reverted at Step 6 */ color: var(--text-secondary);
   transition: color var(--dur-fast) var(--ease-standard);   /* the count fades with its chip on R9, Stage 11 Step 3; it used to snap */ }
-.chip.is-on { color: var(--text-primary); background: var(--bg-raised); border-color: var(--line-hover); }
-.chip.is-on .chip-count { color: var(--text-primary); }
+.chip.is-on { color: var(--text-on-action); background: var(--bg-action); border-color: var(--bg-action); }
+.chip.is-on .chip-count { color: var(--text-on-action); }
 .chip[disabled] { opacity: var(--opacity-disabled); cursor: not-allowed; }

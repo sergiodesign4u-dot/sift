@@ -1,29 +1,20 @@
 /* design/system/components/snippet.css - level 2, molecule.
-   Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --font-mono,
-          --type-sm, --type-2xs, --space-3, --space-4, --container-text, --dur-fast, --ease-standard
    Page:  design/kit/snippet.html
-   Stands on: 2 pages (measured at Stage 12 Step 5): 4.0, 4.1. 12 snippets (.snippet 12,
-          .snippet-quote 12, .snippet-meta 12). Canonical, owner 4.0.
-   Contains: .cite, the static citation index, an atom in components/citation.css.
 
-   The customer's words at reading size and in primary ink; everything about the words is
-   secondary and set in mono. A5, and Voice principle 2: speak the customer's words, not the
-   product's. The whole snippet is the link to the item in context (5.0), so the strip is the
-   target and the hover lifts the whole of it.
-
-   NO REDACTED MARK (Stage 12 Step 5, the owner, backlog B-06). PII is scrubbed by default and the
-   product says so where it happened, rather than silently showing a gap; 5.1 says it with a notice
-   and a reason line, as its grey draws it. The .redacted mark in the meta line was worn by no page,
-   and B-06 set the condition at Stage 08: if 5.1 keeps the notice, the mark is deleted. Deleted.
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2): a CONTAINER. The quote stops at --container-text
-   (52ch, about 70 characters) and wraps; until Stage 10 it read --measure-prose, 92ch. No query.
-   MOTION (Stage 11 Step 3, round 2): RESPONSE, R15 hover. The ground fades over --dur-fast (was
-   120 ms written in the file). Arriving at a snippet from its citation (C4) is the page's anchor
-   scroll in base.css, not this file.
+   Threads 2 (2026-12-22). One customer quote, a card. The number first, then the words at reading size, then
+   the source with its date and who said it. The card is one link and opens the item. A quote that a claim points
+   at, by the lines or by the address, is marked with the selected ground.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.snippet { display: block; padding: 0.9375rem var(--space-3); border-bottom: 1px solid var(--line-hairline); text-decoration: none; color: inherit; transition: background-color var(--dur-fast) var(--ease-standard); }
+.snippet { display: grid; gap: var(--space-3) var(--space-6); padding: var(--space-7) var(--space-8); background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); text-decoration: none; color: inherit; transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
+.snippet:has(> .cite) { grid-template-columns: auto minmax(0, 1fr); }
+.snippet:has(> .cite) > :not(.cite) { grid-column: 2; }
+.snippet > .cite { margin-top: 1px; }
 .snippet:hover { background: var(--bg-hover); }
-.snippet-quote { font-size: var(--type-sm); color: var(--text-primary); line-height: 1.65; max-width: var(--container-text); }
-.snippet-meta { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: var(--space-3); }
+.snippet.is-traced, :target > .snippet { background: var(--bg-selected); border-color: var(--text-evidence); }
+.snippet-quote { font-size: var(--type-md); line-height: 1.45; color: var(--text-primary); max-width: var(--container-text); text-wrap: pretty; }
+.snippet-meta { display: flex; gap: var(--space-1) var(--space-6); flex-wrap: wrap; align-items: center; font-size: var(--type-xs); color: var(--text-secondary); }
+.snippet-meta b { color: var(--text-primary); font-weight: var(--weight-strong); }
+li:has(> .snippet) { scroll-margin-top: calc(var(--size-bar) + var(--space-7)); }

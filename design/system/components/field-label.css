@@ -26,7 +26,7 @@
    No em dash anywhere in this file.
 */
 
-.field-label { display: block; font-size: 0.75rem; /* kit.css:372. Reverted at Step 6 */ color: var(--text-secondary); margin-bottom: var(--space-2); }
+.field-label { display: block; font-size: var(--type-3xs); /* kit.css:372. Reverted at Step 6 */ color: var(--text-secondary); margin-bottom: var(--space-2); }
 .field-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5); }
-.field-label-link { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: 0.75rem; /* the label's own size, as the grey */ color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+.field-label-link { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: var(--type-3xs); /* the label's own size, as the grey */ color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
 .field-label-link:hover { color: var(--text-primary); }

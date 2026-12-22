@@ -1,55 +1,46 @@
-/* design/system/components/selbar.css - level 2, molecule.
-   Reads: --line-hairline, --bg-surface, --text-secondary, --type-xs, --space-3, --space-4,
-          --space-5, --space-6, --gutter-page, --dur-base, --ease-exit, --move-md
+/* design/system/components/selbar.css - level 3, organism.
    Page:  design/kit/selbar.html
-   Stands on: 3 pages (measured at Stage 12 Step 5): 2.0, 6.1, 6.2. 3 bars (.selbar 3,
-          .selbar--static 2). 2.0 shows it on selection; 6.1 and 6.2 always present. Not interactive
-          itself: its buttons are the button atom and keep their own states.
 
-   Present only while something is selected, and while it is up the head action is gone. One
-   primary action on the screen at any moment: the fourth design principle, made structural in
-   CSS and without script.
-
-   On the composer the bar is always there: nothing is being selected, the artifact IS the
-   selection. Same component, one declared trigger variant, not a second bar.
-
-   THE TRIGGER IS NOT IN THIS FILE. .selbar is display:none here, and what shows it is a rule on
-   the screen shell, .app:has(.theme .check:checked) .selbar, which also hides the head action. That rule
-   couples the bar to the shell organism and moves with the shell, not with the bar.
-
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2). The static bar stands in the FRAME, not in the
-   page column, so its place is the frame (.app, which screen-shell.css declares a container). Its
-   note and buttons hold one line from about 650px of frame and wrap under it (measured on 6.1), so
-   below a 42rem frame the buttons share their line. Its side gutter is --gutter-page, 16px at 360
-   growing to 22px, where it switched from 22 to 16 at an 820 viewport (the owner's option A at
-   Step 2). Until Stage 10 both were a viewport query at 820.
-   At 360 the static bar's note and its buttons would squeeze into narrow columns and every one of
-   them would wrap; the buttons share the line. This is LAYOUT on the bar's own children, not an
-   undeclared variant of the button: no size, colour or weight is touched.
-
-   MOTION (Stage 11 Step 4): CONNECTION, moment C1. On the first tick the bar rises --move-md (12px)
-   from the edge it lives on and fades in, over --dur-base on --ease-enter; when the last tick goes,
-   it sinks and fades out on --ease-exit, and only then leaves the layout (display is a discrete
-   transition, so the bar is not cut off mid-fade). Only transform and opacity move: cheap, and
-   nothing above the bar shifts, because it stands at the end of the page. This file holds the
-   hidden pose and the transition list; the shown pose, the enter curve and the starting pose
-   (@starting-style) are on the trigger in screen-shell.css, which owns every rule tying this bar to
-   the shell. The starting pose must sit there: it cascades like any rule, and written here with a
-   weaker selector the trigger's shown pose overrode it and the bar arrived at once (measured). The
-   static bar is always there and does not move. Under less motion the tokens give 1ms and 0px:
-   the bar still appears, at once. A browser without @starting-style shows it at once, as before.
+   Threads 2 (2026-12-22). What was chosen, and the one action on it. Two forms.
+   .brieftray, the brief panel of 2.0: on a wide place a pink panel to the right of the themes, always there, where
+   the lines of every selected theme arrive; on a narrow one a bar above the bottom tabs, and only while something
+   is selected. The names, the counts and the sum are text; the script only shows and hides the picked rows.
+   .selbar--static, the foot of the composer (6.1): it never leaves.
+   MOTION: the bar rises from its edge over --dur-base (C1, motion.md). The panel does not move.
+   The pink ground is .on-decision (tokens.css): the brief is paper in both themes.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.selbar {
-  display: none; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-5) var(--space-3) 0;
-  opacity: 0; transform: translateY(var(--move-md));
-  transition: opacity var(--dur-base) var(--ease-exit), transform var(--dur-base) var(--ease-exit), display var(--dur-base) var(--ease-exit) allow-discrete;
+.brieftray { background: var(--bg-decision); color: var(--text-on-decision); }
+.brieftray-t { font-size: var(--type-xl); font-weight: var(--weight-strong); line-height: 1.1; letter-spacing: var(--tracking-display); }
+.brieftray-hint { font-size: var(--type-sm); margin-top: var(--space-3); }
+.brieftray-page { background: var(--bg-surface); border-radius: var(--radius-md); padding: var(--space-7); margin-top: var(--space-7); }
+.brieftray-picks { list-style: none; display: grid; gap: var(--space-6); }
+.brieftray-picks > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-5); font-size: var(--type-sm); font-weight: var(--weight-strong); line-height: 1.3; }
+.brieftray-picks > li[hidden] { display: none; }
+.brieftray-picks .bundle { grid-column: 1 / -1; }
+.brieftray-sum { font-size: var(--type-sm); font-weight: var(--weight-strong); }
+.brieftray-page + .brieftray-sum { margin-top: var(--space-6); }
+@container threads (width >= 56rem) {
+  .brieftray { align-self: start; position: sticky; top: calc(var(--size-bar) + var(--space-5)); display: flex; flex-direction: column; min-height: 20rem; padding: var(--space-10); border-radius: var(--radius-lg); }
+  .brieftray .btn { margin-top: auto; }
+  .brieftray-sum { margin-bottom: var(--space-7); }
 }
-.selbar--static { display: flex; padding: var(--space-6) calc(var(--frame-inset, 0px) + var(--gutter-page)); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); opacity: 1; transform: none; transition: none; }
+@container threads (width < 56rem) {
+  .brieftray {
+    display: none; position: sticky; bottom: calc(var(--dock, 0px) + var(--space-3)); z-index: 2; align-items: center; justify-content: space-between; gap: var(--space-5);
+    padding: var(--space-4) var(--space-4) var(--space-4) var(--space-7); margin-top: var(--space-3); border-radius: var(--radius-lg); box-shadow: var(--shadow-sheet);
+    opacity: 0; transform: translateY(var(--move-md));
+    transition: opacity var(--dur-base) var(--ease-exit), transform var(--dur-base) var(--ease-exit), display var(--dur-base) var(--ease-exit) allow-discrete;
+  }
+  .brieftray-t, .brieftray-hint, .brieftray-page { display: none; }
+  .brieftray-page + .brieftray-sum { margin-top: 0; }
+  .threadmap:has(.theme .check:checked) .brieftray { display: flex; opacity: 1; transform: none; transition-timing-function: var(--ease-enter); }
+  @starting-style { .threadmap:has(.theme .check:checked) .brieftray { opacity: 0; transform: translateY(var(--move-md)); } }
+}
+.selbar--static { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-6) calc(var(--frame-inset, 0px) + var(--gutter-page)); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
 .selbar-note { font-size: var(--type-xs); color: var(--text-secondary); margin-right: auto; }
-
-/* threshold 42rem of the frame: below it the static bar's buttons share their line */
 @container (width < 42rem) {
   .selbar--static > a { flex: 1; }
 }

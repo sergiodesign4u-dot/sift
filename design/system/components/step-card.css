@@ -1,16 +1,18 @@
 /* design/system/components/step-card.css - level 2, molecule.
-   Reads: --bg-surface, --line-hairline, --line-control, --text-primary, --text-secondary, --radius-md, --radius-pill, --font-mono, --space-*, --weight-strong, --tracking-title, --leading-body
    Page:  design/kit/step-card.html
-   Stands on: 1 page (measured at Stage 12 Step 5): 0.0. 3 steps (.mk-step 3).
 
-   The marketing step card: the numbered circle, the promise, and a real confidence indicator as
-   the proof. The product's own component is the evidence for the claim. The circle's edge is
-   --line-control: the circle identifies the step, so its boundary has to be visible.
-   Not interactive.
+   Threads 2 (2026-12-22). One step of three, on the landing. A card that shows the thing the step makes, the
+   heading and one paragraph under it. In a wide place the three cards are tied by lines (thread-map.css): one item,
+   then the theme of 42 it belongs to, then the brief.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.mk-step { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); padding: var(--space-8); }
-.mk-step-n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: var(--radius-pill); border: 1px solid var(--line-control); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); }
-.mk-step-t { font-size: 0.9375rem; font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin: var(--space-6) 0 var(--space-2); }
-.mk-step-d { font-size: 0.8125rem; color: var(--text-secondary); line-height: var(--leading-body); }
+.mk-step { min-width: 0; }
+.mk-step-card { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: var(--space-10); font-size: var(--type-md); line-height: 1.45; color: var(--text-primary); }
+.mk-step-card.on-decision { background: var(--bg-decision); border-color: var(--bg-decision); }
+.mk-step-card b { display: block; font-family: var(--font-display); font-size: var(--type-lg); font-weight: var(--weight-strong); line-height: 1.15; letter-spacing: var(--tracking-head); margin-bottom: var(--space-3); }
+.mk-step-card small { display: block; font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-5); }
+.mk-step-n { font-family: var(--font-display); font-size: var(--type-md); font-weight: var(--weight-strong); color: var(--text-secondary); }
+.mk-step-t { font-size: var(--type-lg); font-weight: var(--weight-strong); line-height: 1.15; letter-spacing: var(--tracking-head); color: var(--text-primary); margin: var(--space-7) 0 var(--space-3); }
+.mk-step-d { font-size: var(--type-base); color: var(--text-secondary); line-height: var(--leading-body); }

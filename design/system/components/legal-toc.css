@@ -1,5 +1,5 @@
 /* design/system/components/legal-toc.css - level 2, molecule.
-   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --radius-md, --font-mono, --size-target, --space-*, --type-*, --weight-medium, --tracking-caps, --dur-fast, --ease-standard
+   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --radius-md, --size-target, --space-*, --type-*, --weight-medium, --tracking-caps, --dur-fast, --ease-standard
    Page:  design/kit/legal-toc.html
    Stands on: 3 pages (measured at Stage 12 Step 5): 9.0, 9.1, 9.2. 3 contents boxes (.legal-toc 3).
           One form.
@@ -16,7 +16,7 @@
 */
 
 .legal-toc { margin: var(--space-8) 0 var(--space-4); padding: var(--space-6) var(--space-7); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); }
-.legal-toc-t { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); margin-bottom: var(--space-2); }
+.legal-toc-t { font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); margin-bottom: var(--space-2); }
 .legal-toc ul { list-style: none; display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
 .legal-toc a { display: inline-flex; align-items: center; min-height: var(--size-target); font-size: var(--type-xs); color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
 .legal-toc a:hover { color: var(--text-primary); }

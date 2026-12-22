@@ -1,41 +1,17 @@
 /* design/system/components/state.css - level 3, organism.
-   Reads: --text-primary, --text-secondary, --line-hairline, --space-2, --space-3, --space-4, --space-6,
-          --space-9, --type-sm, --weight-strong, --tracking-head, --leading-body
    Page:  design/kit/state.html
-   Stands on: 8 pages (measured at Stage 12 Step 5): 2.1, 2.3, 3.4, the error state of 4.0, 6.5,
-          8.0, 8.1, 8.2. 8 blocks (.state 8): 6 centred on the canvas, 2 inline as an empty first
-          group (.state--inline 2).
 
-   Empty / error state block. It always carries an icon, a title, ONE explanation and at least one
-   exit, because every state names the next move; the inline form may hand that exit to the list
-   right below it (3.0 with no source yet), decided at Stage 08 Step 9. Two placements: it takes the canvas and centres,
-   or, inside a screen that is otherwise populated, it sits in the flow of the list, left aligned,
-   because the next action is further down the screen and not in here.
-
-   NOT HERE: `.state-ic` and `.state-ic .ic`. The 44px icon circle is the iconslot atom's
-   (components/iconslot.css), already in the system. `.appmain:has(> .state:only-child)`, the rule
-   that centres the block on the canvas, is the screen shell's (it comes with screen-shell).
-   19px (the title) and the 20px and 24px paddings have no exact step on the primitive scales and
-   stay literals: values migrate, they are never rounded.
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 3): a CONTAINER, 27.5rem (440px until Stage 10, so the
-   same pixels at the default font size, and it grows with the reader's). The inline description
-   keeps its 60ch: one or two sentences, not continuous text.
-   THE GLYPH AND THE NOTE (Stage 12 Step 4, the owner, rollout Q-27 and Q-28). The glyph names the
-   kind of state: i-alert a failure (2.3, 4.0, 8.0, 8.1), i-clock a planned wait (8.2), the
-   section's own glyph an empty state. In the centred form a .notice may stand between the
-   explanation and the exits (8.2 only: "nothing to do on your end"). Nothing here styles it: the
-   notice keeps its band, its measure and its margin, and takes the centred text from the block,
-   as the grey draws it. R4 and R5 still hold: one notice, on the page ground.
+   Threads 2 (2026-12-22). Nothing here yet, or it failed: what happened, in one heading, and the next move.
+   A card on the page, so the empty screen has a place to look at.
+   The v1.1 form and its record stand in git under the tag v1.1 and in History on the page.
    No em dash anywhere in this file.
 */
 
-.state { max-width: 27.5rem; margin: 2.5rem auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-6); padding: 1.25rem; }
-.state-t { font-size: 1.1875rem; font-weight: var(--weight-strong); letter-spacing: var(--tracking-head); color: var(--text-primary); }
-.state-d { font-size: var(--type-sm); color: var(--text-secondary); line-height: var(--leading-body); }
-.state-actions { display: flex; gap: var(--space-4); margin-top: var(--space-2); flex-wrap: wrap; justify-content: center; }
-
-/* An empty group inside a screen that is otherwise populated: it sits in the flow of the list,
-   left aligned, because the next action is further down the screen and not in here. */
-.state--inline { max-width: none; margin: 0; text-align: left; align-items: flex-start; padding: var(--space-9) var(--space-3) 1.5rem; border-bottom: 1px solid var(--line-hairline); }
+.state { width: 100%; max-width: 34rem; margin: 2.5rem auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-5); padding: clamp(1.75rem, 1.2rem + 2.4vw, 3rem) clamp(1.25rem, 0.8rem + 2vw, 2.5rem); background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); }
+.state-t, .state-d { max-width: 100%; overflow-wrap: break-word; }
+.state-t { font-size: var(--type-xl); font-weight: var(--weight-strong); line-height: 1.12; letter-spacing: var(--tracking-display); color: var(--text-primary); }
+.state-d { font-size: var(--type-base); color: var(--text-secondary); line-height: var(--leading-body); max-width: var(--container-text); text-wrap: pretty; }
+.state-actions { display: flex; gap: var(--space-4); margin-top: var(--space-4); flex-wrap: wrap; justify-content: center; }
+.state--inline { max-width: none; margin: 0 0 var(--space-3); text-align: left; align-items: flex-start; padding: var(--space-10); }
 .state--inline .state-d { max-width: 60ch; }
 .state--inline .state-actions { justify-content: flex-start; }
