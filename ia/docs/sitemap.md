@@ -343,7 +343,7 @@ the source-type enum. Recorded in `docs/decisions.md` and in `blocks.md` Type 3.
 
 #### 8.3 - Cookie consent
 - Type: component / dialog · Group: global
-- INCLUDES: prior-consent banner (EU law), accept / reject equally easy, link to policy; analytics / marketing opt-in off by default. Grounded in law at Step 6.
+- INCLUDES: prior-consent banner (EU law), accept / reject equally easy, link to policy; analytics opt-in, off by default; no marketing category (9.0). Grounded in law at Step 6.
 - TRANSITIONS: -> 9.0 Privacy.
 - Serves: GDPR / ePrivacy compliance.
 

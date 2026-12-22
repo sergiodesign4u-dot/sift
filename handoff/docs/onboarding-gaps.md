@@ -175,7 +175,7 @@ decision no document can make), **product** (a fix of the product or the system:
 | E-8 | The policy link: no "Cookie policy" page; 9.0 was taken (`privacy.html#cookies`), as the node allows | docs | `ia/docs/pages/system.md`, 8.3 "Policy link": 9.0 `#cookies`, no separate page |
 | E-9 | `acct-row` used outside the account although its Limits say "a setting of the account" | docs | `one-shot.md`, "Markup": Limits that refuse are not a licence; the case goes to list 5 |
 | E-10 | A state that needs data (consent stored and reopened) cannot be drawn; the prompt does not say so | docs | `behaviour.md`, "How to read this file", and `one-shot.md`: not drawn, named in the roll call |
-| E-11 | The node's Marketing cookie category against 9.0 "We do not use advertising cookies" | owner | backlog H13-15 |
+| E-11 | The node's Marketing cookie category against 9.0 "We do not use advertising cookies" | owner | backlog H13-15, closed 2026-12-22: no Marketing category |
 | E-12 | GDPR's equal Accept and Reject against "exactly one primary action": the banner was given no filled button | owner | backlog H13-16 |
 | E-13 | The dialog titles "Cookie consent" and "Cookie settings", invented from the IA names | owner | backlog H13-17 |
 | E-14 | Strings taken from the mockup that break the voice: a bare "Manage", US "Anonymized" against "anonymised" on 0.0 | owner | backlog H13-18 |

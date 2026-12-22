@@ -166,7 +166,7 @@
       <thead><tr><th scope="col">State</th><th scope="col">What it shows</th><th scope="col">Page</th></tr></thead>
       <tbody>
         <tr><th scope="row">Banner (first visit)</th><td>the explanation, Accept all and Reject all with equal prominence, Manage, the policy link</td><td>base state</td></tr>
-        <tr><th scope="row">Manage</th><td>three categories: Strictly necessary always on, Analytics and Marketing off; Reject all, Save choices</td><td>own page</td></tr>
+        <tr><th scope="row">Manage</th><td>two categories: Strictly necessary always on, Analytics off; Reject all, Save choices</td><td>own page</td></tr>
         <tr><th scope="row">Reopened with a stored choice</th><td>the manage state with what the person chose, from the footer, Cookie settings</td><td>none in the prototype: it needs stored data, the build makes it</td></tr>
       </tbody>
     </table>
@@ -228,7 +228,7 @@
     <div class="wsite">
       <div class="state-cap">8.3 banner (first visit)</div>
       <div class="wcookie">
-        <div class="wcookie-msg">We use strictly necessary cookies to run Sift. With your consent we also use analytics and marketing cookies. You can accept, reject, or choose.</div>
+        <div class="wcookie-msg">We use strictly necessary cookies to run Sift. With your consent we also use analytics cookies. You can accept, reject, or choose.</div>
         <div class="wcookie-actions">
           <span class="wbtn">Accept all</span>
           <span class="wbtn-ghost">Reject all</span>
@@ -247,10 +247,6 @@
         </div>
         <div class="wcat">
           <div class="wcat-body"><div class="wcat-t">Analytics</div><div class="wcat-d">Anonymized usage. Off until you allow it.</div></div>
-          <div class="wtoggle"><span class="wknob"></span></div>
-        </div>
-        <div class="wcat">
-          <div class="wcat-body"><div class="wcat-t">Marketing</div><div class="wcat-d">Tracks activity across sites. Off by default.</div></div>
           <div class="wtoggle"><span class="wknob"></span></div>
         </div>
       </div>
@@ -276,7 +272,7 @@
       <div class="werr-links" style="margin-top:12px"><span class="werr-link">Synthesis</span><span class="werr-link">Home</span></div>
     </div>
     <div class="wcookie" style="border-top:1px solid var(--w-line);padding:14px">
-      <div class="wcookie-msg" style="margin-bottom:10px">Strictly necessary cookies keep Sift running. Analytics and marketing need your consent.</div>
+      <div class="wcookie-msg" style="margin-bottom:10px">Strictly necessary cookies keep Sift running. Analytics cookies need your consent.</div>
       <div class="wcookie-actions"><span class="wbtn" style="flex:1;text-align:center">Accept all</span><span class="wbtn-ghost" style="flex:1;text-align:center">Reject all</span></div>
       <div style="text-align:center;margin-top:8px"><span class="werr-link" style="border:none;color:var(--w-ink-2)">Manage · Cookie policy</span></div>
     </div>
@@ -289,7 +285,7 @@
   <div class="section-header"><span class="section-num">03</span><h2>SEO, law, accessibility</h2></div>
   <ul class="notes">
     <li><b>8.0</b> returns <b>HTTP 404 + noindex</b>; <b>8.2</b> returns <b>HTTP 503 + Retry-After</b>; <b>8.1</b> is transient and not indexed. None is a soft-404.</li>
-    <li><b>Cookie law (grounded in gdpr.eu):</b> no non-essential cookies before consent; Reject all is as easy as Accept all; analytics and marketing are opt-in, off by default; strictly necessary is always on and explained; a link to the policy; consent is stored and re-openable from the footer.</li>
+    <li><b>Cookie law (grounded in gdpr.eu):</b> no non-essential cookies before consent; Reject all is as easy as Accept all; analytics is opt-in, off by default, and there is no marketing category, because 9.0 says Sift uses no advertising cookies; strictly necessary is always on and explained; a link to the policy; consent is stored and re-openable from the footer.</li>
     <li>The banner is keyboard operable with equal-prominence actions; the toast uses aria-live; every action is at least 44px.</li>
   </ul>
 </section>

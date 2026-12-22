@@ -2096,3 +2096,8 @@ token was added; tag `v1.0` stays where the handoff closed.
 | 6.3 is a named dialog without `aria-modal` | The page draws the shell around it as usable; calling it modal would hide that from a screen reader. The build opens it over the page and adds modality | `aria-modal` in the prototype; a script in a screen file |
 | Every chip says `aria-pressed`, on or off | Its page already showed it; the screens had only the tone | the class alone |
 | The brief title of 6.0 leaves H13-9 | Its target is 67px and more; the check skipped an overlay placed by a parent | enlarging a target that is already large |
+
+**8.3 has no Marketing cookie category (2026-12-22, the owner's "yes", H13-15).** The banner asks for one
+optional category, Analytics, as the text of 9.0 already says. Changed in `ia/docs/pages/system.md`,
+`ia/system.html` and `ia/docs/sitemap.md`; the legal text did not move and the screen is not built.
+Rejected: rewriting 9.0 to allow advertising cookies the product has no use for.
