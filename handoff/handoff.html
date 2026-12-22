@@ -125,7 +125,7 @@
 <p><i>Stage 13, Step 2. What the static screens do not show: when each state appears, what counts as valid, what an empty list shows, where success leads. Everything else is read through the link. Its visible place: <code>handoff/handoff.html</code>, section "Behaviour" (Step 5).</i></p>
 <p><i>Internal document, English. No em dash anywhere in this file.</i></p>
 <h3 class="ov-h3">How to read this file</h3>
-<ul><li><b>The source of the spec is the colour product, <code>design/*.html</code>.</b> A row names one of four sources, and a row with none is not written here but goes to "Not decided" at the end: <b>screen</b> (the state exists in the markup of the named file), <b>flow</b> (the transition exists in <code>ia/docs/flows.md</code>), <b>node</b> (a requirement of <code>ia/docs/pages/&lt;node&gt;.md</code>), <b>grey, screen in the backlog</b> (only for a step whose screen was never built in colour).</li><li><b>The spec links, it does not copy.</b> A string is a key into <code>voice/docs/microcopy.md</code>, written <code>mc §&lt;section&gt; &lt;screen&gt; · &lt;zone&gt;</code> (for example <code>mc §3 CSV (3.2) · Notice</code> is the row whose first two cells are "CSV (3.2)" and "Notice" in section 3). A look is a component and its variant, with its page in <code>design/kit/</code>. A number is the name of a token.</li><li><b>The package boundary.</b> This is a clickable prototype: no data, no API, no router, no script beyond the theme switch and the panel. A state is a file of its own, and a transition is a link between two files. Where the product would decide at run time (a request returns, a timer ends), the spec names the decision and the file of each outcome; the prototype shows each outcome as a page and links them the way the person would travel.</li><li><b>A state that needs data is not drawn.</b> What exists only because the product remembers something (a stored cookie choice shown again on 8.3, a form reopened with the person's own values) has no file: the node describes it, the build makes it, and a page that drew it would invent the data.</li></ul>
+<ul><li><b>The source of the spec is the colour product, <code>design/*.html</code>.</b> A row names one of four sources, and a row with none is not written here but goes to "Not decided" at the end: <b>screen</b> (the state exists in the markup of the named file), <b>flow</b> (the transition exists in <code>ia/docs/flows.md</code>), <b>node</b> (a requirement of <code>ia/docs/pages/&lt;node&gt;.md</code>), <b>grey, screen in the backlog</b> (only for a step whose screen was never built in colour).</li><li><b>The spec links, it does not copy.</b> A string is a key into <code>voice/docs/microcopy.md</code>, written <code>mc §&lt;section&gt; &lt;screen&gt; · &lt;zone&gt;</code> (for example <code>mc §3 CSV (3.2) · Notice</code> is the row whose first two cells are "CSV (3.2)" and "Notice" in section 3). A look is a component and its variant, with its page in <code>design/kit/</code>. A number is the name of a token.</li><li><b>The package boundary.</b> This is a clickable prototype: no data, no API, no router, no script beyond the theme switch and the panel. A state is a file of its own, and a transition is a link between two files. Where the product would decide at run time (a request returns, a timer ends), the spec names the decision and the file of each outcome; the prototype shows each outcome as a page and links them the way the person would travel.</li><li><b>A state that needs data is not drawn.</b> What exists only because the product remembers something (a stored cookie choice shown again on 8.3, a form reopened with the person's own values) has no file: the node describes it, the build makes it, and a page that drew it would invent the data.</li><li><b>A control whose effect needs a script is drawn and does nothing.</b> Close on a message, Copy, a checkbox: the prototype shows the control, its name and its states, and the build gives it its effect. If the effect is another page, it is a link to that page.</li></ul>
 <h3 class="ov-h3">Flow 1: Bring the signal in (first-run activation)</h3>
 <p><code>ia/docs/flows.md</code>, Flow 1. From an empty workspace to a first synthesis on the PM's own data. Two branches, CSV and Intercom, meet at the same loading and the same success.</p>
 <h4 class="ov-h4">Steps</h4>
@@ -375,11 +375,18 @@ WHERE EACH THING COMES FROM
 - Structure, states, SEO: the IA node ia/docs/pages/&lt;node&gt;.md. Its States section is the set of
   pages you build, every one of them, not only empty, error, loading and success. One md may cover
   several nodes, and yours may have no States section of its own: then the states are the captions
-  of its mockup in ia/&lt;node&gt;.html, and you say so in your report. Named in neither place, the
-  feature or its states: stop, a new screen is written in IA first (CLAUDE.md, "Wireframes stay
+  of its mockup in ia/&lt;node&gt;.html, and you say so in your report. Kinds or states named only in the
+  node's prose count as named: build each one whose event the repository gives (what happened, on
+  which screen), and put the others in list 5. Named nowhere in the node, the feature or its states:
+  stop, a new screen is written in IA first (CLAUDE.md, "Wireframes stay
   grey"), and that is the owner's step, not yours. A state that exists only with data or memory (a
   stored choice shown again) is not drawn: see handoff/docs/behaviour.md, "How to read this file";
-  name it in the roll call as not drawn, with the reason. ia/docs/sitemap.md says whether
+  name it in the roll call as not drawn, with the reason. A global component (a toast, a banner) is
+  "not a page" for the product, but here it is shown on one: a copy of the screen where its event
+  happens (handoff/docs/behaviour.md and ia/docs/flows.md name it), with the component on it, under
+  the component's own key and file name; no document names that screen: list 5. A node some document
+  still calls outside, or "after the handoff", is built now: this task is the decision to build it.
+  ia/docs/sitemap.md says whether
   the node is MVP or LATER; ia/docs/flows.md says where it sits in a flow.
 - Behaviour: handoff/docs/behaviour.md. When an error appears, what counts as valid, what an empty
   list shows: from there. A line under "Not decided", or marked [?], is not built by common sense;
@@ -390,7 +397,8 @@ WHERE EACH THING COMES FROM
   string lives in voice/docs/microcopy.md: read its introduction, sections A and B, and the
   section of your neighbour screens. A string that already exists is reused, never retyped
   differently. A new string is added there first, as a row of the table of your screen's section
-  (Screen | Zone | Line | Type), and then placed on the screen word for word.
+  (Screen | Zone | Line | Type), and then placed on the screen word for word. The types are in its
+  "Legend". Where an IA mockup and microcopy.md word the same line differently, microcopy.md wins.
 - Markup: the components and patterns of design/system/. For each one you place, read its page
   design/kit/&lt;component&gt;.html: "When to use" and "Limits" decide whether it is the right one, and
   its markup is the markup you write. If the Limits refuse the case you have, that is not a licence
@@ -399,17 +407,23 @@ WHERE EACH THING COMES FROM
   product (design/kit/docs/inventory.md), also where an IA mockup draws a toggle. The shell (app header, bottom tabs, footers, the icon sprite)
   comes from design/kit/shell.html, and on public pages also design/kit/site-footer.html and
   design/kit/public-bar.html.
-  A component is missing: it enters the system as the five things of
+  The hidden name of an icon-only button is a .vh text inside it, as design/kit/button.html shows.
+  Announcing: a notice of an error carries role="alert"; a line that names a wait, or answers what
+  the person just did, carries role="status"; everything else carries no role
+  (design/kit/notice.html, "Limits").
+  A component is missing: you DRAFT it, as the five things of
   design/kit/docs/architecture.md, "A component: five things": its css with its states in
   design/system/components/&lt;name&gt;.css; its page design/kit/&lt;name&gt;.html; its entry in
   design/kit/_nav.js in the group of its level; its @import in the group of its level in
   design/system/index.css, never at the end; its row in design/kit/docs/inventory.md with its
-  level. Only then does it go on the screen. A block that stands on one screen only goes to
-  design/system/one-off.css with no page; its second use makes it a component.
+  level. Only then does it go on the screen. A draft is not yet the system: it stays uncommitted and
+  comes first in list 5, with every choice of look you made, and it and its screen ship only when the
+  owner says "keep" (CLAUDE.md, "Contributing to the system"). A block that stands on one screen only
+  is drafted the same way, in design/system/one-off.css with no page; its second use makes it a component.
   A component that exists but does not reach your place: widening its rule to one more place, with
   no new look, is yours to make, in its css and on its page (the table that states the rule, and a
   row in "Changes"), and it is reported in list 3. A new look, variant or value is the owner's
-  "keep": list 5.
+  "keep": it is not drafted, it goes to list 5.
 - Values: colour, spacing, type, radius and motion from design/system/tokens.css. Colour is read
   through a semantic role, never a primitive. A token is missing: it enters tokens.css first, a
   colour role at once in BOTH themes (:root and [data-theme="light"]), and only then is read
@@ -444,7 +458,12 @@ THE RECORD (after the checks below are clean)
 - node scripts/handoff/map.js rewrites handoff/docs/map.md, and python3 scripts/handoff/page.py
   rebuilds handoff/handoff.html from it. Without them the map does not know your screen.
 - "Where it stands" on the page design/kit/&lt;component&gt;.html of each component you placed: recount it
-  from the new map.md and date the count.
+  from the new map.md and date the count. The map counts every class of a component's css file, so a
+  component with a part used alone elsewhere (.brand of app-header on the public pages) reads
+  higher there: count the pages that wear the class the kit page is about.
+- The same counts stand in four more places: the component's row in design/kit/docs/inventory.md, its
+  twin on design/kit/overview.html, `uses` in design/kit/_nav.js, and the hand-written totals of
+  handoff/handoff.html (components, pages, screens). The "Stands on" comments in the css are history.
 - docs/decisions.md: one section for the feature, what was decided, why, what was rejected. No row
   in the README status table and no flag in /_nav.js: those are per stage.
 
@@ -464,7 +483,10 @@ CHECK YOUR OWN WORK (from the repository root)
   both themes, a Tab walk, text at 200%, emulated reduced motion, names, targets):
   node scripts/handoff/a11y.js &lt;file&gt;.html ...
   A failure is fixed, or, if it lies outside your work, written down in your report.
-- A component or token you added: its page in design/kit/ opens, and the same checks pass on it.
+- A component or token you added: its page in design/kit/ opens with no error in the console, and
+  node scripts/rollout/accept.js and node scripts/handoff/a11y.js run on kit/&lt;name&gt;.html find nothing
+  that the same run on kit/notice.html does not find too (the stand's own panel and tables fail
+  there). gate.sh and textcheck.js are for product screens only.
 
 HAND BACK, five lists:
 1. the files you made or changed;
@@ -473,7 +495,9 @@ HAND BACK, five lists:
    every existing component whose rule you widened;
 4. every place you stumbled or had to guess, with the document that should have answered it.
    A silent guess hides a defect of the documentation; a question costs less than a guess;
-5. what is missing and you did NOT invent: a component, a state, a string, a number, a decision.</pre>
+5. what waits for the owner: first the drafts that need a "keep", then what is missing and you did
+   NOT invent: a component, a state, a string, a number, a decision. Each missing thing is also a row
+   in design/kit/docs/backlog.md, with the next free ID, a level and a priority.</pre>
 <!-- /md:oneshot -->
   </section>
 
@@ -505,6 +529,10 @@ HAND BACK, five lists:
 <div class="tbl-wrap"><table class="inv"><thead><tr><th>#</th><th>Where the reader stumbled or guessed</th><th>Class</th><th>Closed by</th></tr></thead><tbody><tr><td>E-1</td><td>8.3 has no States section, and the prompt says to stop then; the two states were found in the captions of the mockup <code>ia/system.html</code></td><td>docs</td><td><code>one-shot.md</code>, "Structure, states, SEO": the captions of the mockup when the md covers several nodes; <code>ia/docs/pages/system.md</code>, "States (8.3)"</td></tr><tr><td>E-2</td><td>Whether widening a rule of an existing component (<code>screen-shell.css</code>) needs the owner's "keep"</td><td>docs</td><td><code>one-shot.md</code>, "Markup": widening a rule with no new look is the builder's, reported in list 3; a new look is the owner's</td></tr><tr><td>E-3</td><td>A toggle drawn as a checkbox, guessed from 3.2 (<code>inventory.md</code>: radio and toggle do not exist)</td><td>docs</td><td><code>one-shot.md</code>, "Markup": an on and off choice is a checkbox</td></tr><tr><td>E-4</td><td>Title and robots of a global component the node does not give; taken from the 8.x neighbours</td><td>docs</td><td><code>one-shot.md</code>, "The file and its registration": the form of the neighbours in the cluster</td></tr><tr><td>E-5</td><td>Whether the measured "Where it stands" counts on kit pages are updated when a screen reuses a component</td><td>docs</td><td><code>one-shot.md</code>, "The record": recounted from the new <code>map.md</code>, dated</td></tr><tr><td>E-6</td><td>Where the decision of a feature is written: README says <code>docs/decisions.md</code>, the prompt says nothing</td><td>docs</td><td><code>one-shot.md</code>, "The record": <code>docs/decisions.md</code></td></tr><tr><td>E-7</td><td><code>handoff/docs/map.md</code> goes stale after a new screen; the prompt does not say to regenerate it</td><td>docs</td><td><code>one-shot.md</code>, "The record": <code>map.js</code>, then <code>page.py</code></td></tr><tr><td>E-8</td><td>The policy link: no "Cookie policy" page; 9.0 was taken (<code>privacy.html#cookies</code>), as the node allows</td><td>docs</td><td><code>ia/docs/pages/system.md</code>, 8.3 "Policy link": 9.0 <code>#cookies</code>, no separate page</td></tr><tr><td>E-9</td><td><code>acct-row</code> used outside the account although its Limits say "a setting of the account"</td><td>docs</td><td><code>one-shot.md</code>, "Markup": Limits that refuse are not a licence; the case goes to list 5</td></tr><tr><td>E-10</td><td>A state that needs data (consent stored and reopened) cannot be drawn; the prompt does not say so</td><td>docs</td><td><code>behaviour.md</code>, "How to read this file", and <code>one-shot.md</code>: not drawn, named in the roll call</td></tr><tr><td>E-11</td><td>The node's Marketing cookie category against 9.0 "We do not use advertising cookies"</td><td>owner</td><td>backlog H13-15</td></tr><tr><td>E-12</td><td>GDPR's equal Accept and Reject against "exactly one primary action": the banner was given no filled button</td><td>owner</td><td>backlog H13-16</td></tr><tr><td>E-13</td><td>The dialog titles "Cookie consent" and "Cookie settings", invented from the IA names</td><td>owner</td><td>backlog H13-17</td></tr><tr><td>E-14</td><td>Strings taken from the mockup that break the voice: a bare "Manage", US "Anonymized" against "anonymised" on 0.0</td><td>owner</td><td>backlog H13-18</td></tr><tr><td>E-15</td><td>The node asks for a bottom sheet at 360 and a bottom bar on the desktop; the system has no dialog over a page, so 6.3's form was used</td><td>product</td><td>backlog H13-19</td></tr><tr><td>E-16</td><td>Usage rule R8 does not name 8.3 among the public pages</td><td>product</td><td>backlog H13-20</td></tr><tr><td>E-17</td><td>The prototype panel always adds "Grey original" to <code>../wireframes/&lt;file&gt;</code>; for a screen with no grey page the link leads nowhere (<code>design/_nav.js:187</code>)</td><td>product</td><td>backlog H13-21</td></tr></tbody></table></div>
 <p>Already in the backlog, named again by the reader: the footer's "Cookie settings" link (R12-12) and the dialog semantics (H13-10).</p>
 <p><b>Closed 2026-12-22, the owner took the recommendation:</b> the probe screen is deleted (fork B, see <code>docs/decisions.md</code>, Stage 13 Step 7); E-1 to E-10 are closed in the documents the table names; E-11 to E-17 are backlog rows H13-15 to H13-21, for when 8.3 is built properly. Whether the ten documentation answers work is not proved by writing them: run 2, on 8.4 Toast, tests that, and its list has to be shorter than 17.</p>
+<h3 class="ov-h3">5. The Step 7 exam, run 2 (a clean-context subagent, 8.4 Toast, 2026-12-22)</h3>
+<p>The same terms as run 1; also forbidden: section 4 above and the rows H13-15 to H13-21. Its 67 tool calls were scanned: no forbidden file was read, so the run is valid. It built one page (<code>design/toast.html</code>, the success toast over 2.2) and one new component. Re-run by Claude on that page: the gate, <code>accept.js</code>, <code>textcheck.js</code> and <code>cover.js</code> clean, <code>a11y.js</code> one failure older than the run (H13-9). <b>18 gaps, against a gate of fewer than 17: not passed.</b> Two repeat known backlog rows, which leaves 16; that is not counted as a pass. The feature was harder: it needed a new component, and run 1 did not.</p>
+<div class="tbl-wrap"><table class="inv"><thead><tr><th>#</th><th>Where the reader stumbled or guessed</th><th>Class</th><th>Closed by</th></tr></thead><tbody><tr><td>F-1</td><td>The stop clause: the kinds of 8.4 are named only in the node's prose</td><td>docs</td><td><code>one-shot.md</code>, "Structure, states, SEO": prose counts; a kind with no event goes to list 5</td></tr><tr><td>F-2</td><td>A global component is "not a page", and the prompt asks for a page: on which screen</td><td>docs</td><td><code>one-shot.md</code>, the same place: a copy of the screen where its event happens</td></tr><tr><td>F-3</td><td>Three documents keep 8.4 outside until after the handoff</td><td>docs (exists, not seen)</td><td><code>one-shot.md</code>, the same place: the task is the decision to build it</td></tr><tr><td>F-4</td><td>"Share link copied." in the mockup, "Link copied" in <code>microcopy.md</code></td><td>docs (exists, not seen)</td><td><code>one-shot.md</code>, "Text": <code>microcopy.md</code> wins</td></tr><tr><td>F-5</td><td>Who approves a new component: the prompt lets the builder add one, <code>CLAUDE.md</code> asks for the owner's "keep"</td><td>docs</td><td><code>one-shot.md</code>, "Markup", and <code>CLAUDE.md</code>, "Contributing to the system": the builder drafts, the owner's "keep" admits</td></tr><tr><td>F-6</td><td>The look of a toast</td><td>owner</td><td>backlog H13-22</td></tr><tr><td>F-7</td><td>Its place above the tabs: the height of the bar is not a token</td><td>owner</td><td>backlog H13-23</td></tr><tr><td>F-8</td><td>The role of the announcement, taken by analogy with D6</td><td>docs</td><td><code>one-shot.md</code>, "Markup": alert, status or none</td></tr><tr><td>F-9</td><td>No line type for a toast or a hidden name</td><td>docs</td><td><code>microcopy.md</code>, "Legend"</td></tr><tr><td>F-10</td><td>The name of an icon button: <code>.vh</code> on the kit page, <code>aria-label</code> on some screens</td><td>docs</td><td><code>one-shot.md</code>, "Markup": <code>.vh</code>, as the kit page</td></tr><tr><td>F-11</td><td>Close does nothing, and no document says whether it should</td><td>docs</td><td><code>behaviour.md</code>, "How to read this file"</td></tr><tr><td>F-12</td><td>2.2 has no <code>aria-current</code> on its step and tab</td><td>product</td><td>already backlog H13-11 and H13-12</td></tr><tr><td>F-13</td><td><code>map.md</code> counts app-header by <code>.brand</code> too, the kit page by <code>.appbar</code></td><td>docs</td><td><code>one-shot.md</code>, "The record": which class to count</td></tr><tr><td>F-14</td><td><code>map.js</code> keyed two rows of the page to the wrong place</td><td>product</td><td>backlog H13-24</td></tr><tr><td>F-15</td><td>"Grey original" leads nowhere</td><td>product</td><td>already backlog H13-21</td></tr><tr><td>F-16</td><td>"The same checks pass" on a kit page, though the tools are for product screens</td><td>docs</td><td><code>one-shot.md</code>, "Check your own work": two tools, compared with <code>kit/notice.html</code></td></tr><tr><td>F-17</td><td>Counts the prompt does not name (inventory, overview, <code>uses</code>, the handoff page)</td><td>docs</td><td><code>one-shot.md</code>, "The record": the four places</td></tr><tr><td>F-18</td><td>Where a missing thing goes: list 5 or a backlog row</td><td>docs</td><td><code>one-shot.md</code>, list 5: both</td></tr></tbody></table></div>
+<p><b>Closed 2026-12-22, on the owner's yes:</b> the probe is deleted, 13 gaps are closed in the documents, 3 are new backlog rows, 2 were there already. Run 3 tests the new wording on a state the product needs anyway: the unmapped-column error of 3.2 (R12-26). Its gate: fewer than 16.</p>
 <!-- /md:gaps -->
   </section>
 

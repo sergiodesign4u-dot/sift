@@ -178,7 +178,9 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
 New appears in `design/system/` FIRST and on a screen second, never the other way round; something
 new on a screen with none of the five below is forbidden, and what the system lacks is a row in
 `design/kit/docs/backlog.md` with an ID, a level and a priority, shown in full on
-`design/kit/why.html#backlog`. When the owner says "keep" («залишаємо»):
+`design/kit/why.html#backlog`. A builder may DRAFT a missing component in its five places,
+uncommitted and named first in the report; it is in the system, and its screen ships, only when the
+owner says "keep" («залишаємо»):
 - about a **value**: the token of its level in `design/system/tokens.css`, said as "variable, value,
   why", in both themes if it is a role or a state; it reaches every screen by itself.
 - about a **component**: `design/system/components/<name>.css` and `design/kit/<name>.html`, plus its

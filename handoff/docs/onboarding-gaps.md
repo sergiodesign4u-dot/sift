@@ -191,3 +191,38 @@ the dialog semantics (H13-10).
 E-11 to E-17 are backlog rows H13-15 to H13-21, for when 8.3 is built properly. Whether the ten
 documentation answers work is not proved by writing them: run 2, on 8.4 Toast, tests that, and its
 list has to be shorter than 17.
+
+## 5. The Step 7 exam, run 2 (a clean-context subagent, 8.4 Toast, 2026-12-22)
+
+The same terms as run 1; also forbidden: section 4 above and the rows H13-15 to H13-21. Its 67 tool
+calls were scanned: no forbidden file was read, so the run is valid. It built one page
+(`design/toast.html`, the success toast over 2.2) and one new component. Re-run by Claude on that
+page: the gate, `accept.js`, `textcheck.js` and `cover.js` clean, `a11y.js` one failure older than the
+run (H13-9). **18 gaps, against a gate of fewer than 17: not passed.** Two repeat known backlog rows,
+which leaves 16; that is not counted as a pass. The feature was harder: it needed a new component,
+and run 1 did not.
+
+| # | Where the reader stumbled or guessed | Class | Closed by |
+|---|---|---|---|
+| F-1 | The stop clause: the kinds of 8.4 are named only in the node's prose | docs | `one-shot.md`, "Structure, states, SEO": prose counts; a kind with no event goes to list 5 |
+| F-2 | A global component is "not a page", and the prompt asks for a page: on which screen | docs | `one-shot.md`, the same place: a copy of the screen where its event happens |
+| F-3 | Three documents keep 8.4 outside until after the handoff | docs (exists, not seen) | `one-shot.md`, the same place: the task is the decision to build it |
+| F-4 | "Share link copied." in the mockup, "Link copied" in `microcopy.md` | docs (exists, not seen) | `one-shot.md`, "Text": `microcopy.md` wins |
+| F-5 | Who approves a new component: the prompt lets the builder add one, `CLAUDE.md` asks for the owner's "keep" | docs | `one-shot.md`, "Markup", and `CLAUDE.md`, "Contributing to the system": the builder drafts, the owner's "keep" admits |
+| F-6 | The look of a toast | owner | backlog H13-22 |
+| F-7 | Its place above the tabs: the height of the bar is not a token | owner | backlog H13-23 |
+| F-8 | The role of the announcement, taken by analogy with D6 | docs | `one-shot.md`, "Markup": alert, status or none |
+| F-9 | No line type for a toast or a hidden name | docs | `microcopy.md`, "Legend" |
+| F-10 | The name of an icon button: `.vh` on the kit page, `aria-label` on some screens | docs | `one-shot.md`, "Markup": `.vh`, as the kit page |
+| F-11 | Close does nothing, and no document says whether it should | docs | `behaviour.md`, "How to read this file" |
+| F-12 | 2.2 has no `aria-current` on its step and tab | product | already backlog H13-11 and H13-12 |
+| F-13 | `map.md` counts app-header by `.brand` too, the kit page by `.appbar` | docs | `one-shot.md`, "The record": which class to count |
+| F-14 | `map.js` keyed two rows of the page to the wrong place | product | backlog H13-24 |
+| F-15 | "Grey original" leads nowhere | product | already backlog H13-21 |
+| F-16 | "The same checks pass" on a kit page, though the tools are for product screens | docs | `one-shot.md`, "Check your own work": two tools, compared with `kit/notice.html` |
+| F-17 | Counts the prompt does not name (inventory, overview, `uses`, the handoff page) | docs | `one-shot.md`, "The record": the four places |
+| F-18 | Where a missing thing goes: list 5 or a backlog row | docs | `one-shot.md`, list 5: both |
+
+**Closed 2026-12-22, on the owner's yes:** the probe is deleted, 13 gaps are closed in the documents,
+3 are new backlog rows, 2 were there already. Run 3 tests the new wording on a state the product
+needs anyway: the unmapped-column error of 3.2 (R12-26). Its gate: fewer than 16.

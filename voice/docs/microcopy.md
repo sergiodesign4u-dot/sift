@@ -29,7 +29,8 @@ end.
 
 - **Line type:** brand, nav, tab, h1, subhead, h2 (section head), button, ghost-button, link,
   field-label, placeholder, helper, state-title, state-body, notice, breadcrumb, meta, footer,
-  eyebrow, table-label, option, field-error.
+  eyebrow, table-label, option, field-error, toast (a transient message), aria-label (a name only a
+  screen reader hears, also when it is a `.vh` text; say of what in brackets).
 - **`[DIV-n]`** marks a line that is part of divergence n (see the Divergences section).
 - **`[UGC]`** marks user content or synthesis output (customer quotes, theme names, brief titles,
   rationale, profile values, a user's own CSV schema). We do not rewrite these. Voice governs the

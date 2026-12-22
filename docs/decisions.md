@@ -2017,3 +2017,14 @@ the final commit of Step 8.
 The prompt now stands whole on `handoff/handoff.html`, section "How to add a feature", rendered from
 `one-shot.md` by `scripts/handoff/page.py`. The same script dropped the last empty cell of a table
 row and printed a stray bar instead; fixed there.
+
+**Step 7, exam run 2 on 8.4 Toast and the owner's answers (2026-12-22, "yes" to the recommendation):**
+18 gaps, against a gate of fewer than 17, so the run did not pass
+(`handoff/docs/onboarding-gaps.md`, section 5).
+
+| # | Decision | Why | Rejected |
+|---|---|---|---|
+| 1 | The 8.4 probe is deleted: `design/toast.html`, `design/kit/toast.html`, `toast.css`, and its edits in 26 files | Its look was the agent's choice, how long it stays is undecided, and no screen leads to it | keeping it as the first version of 8.4 |
+| 2 | A builder may draft a missing component in its five places, uncommitted; it is in the system only after the owner's "keep" | The prompt and `CLAUDE.md` disagreed (F-5). A draft shows the owner something to judge without letting an agent's taste into the system | a builder who adds on their own; a builder who stops with nothing to show |
+| 3 | 13 gaps closed in the documents, F-6, F-7 and F-14 as backlog H13-22 to H13-24 | F-12 and F-15 were in the backlog already | - |
+| 4 | Run 3, short, on the unmapped-column error of 3.2 (R12-26), gate: fewer than 16. Passed, the stage goes to Step 8 | A state the product needs, on a screen that exists | accepting run 2 as "16 without the repeats" |

@@ -26,6 +26,9 @@ Its visible place: `handoff/handoff.html`, section "Behaviour" (Step 5).*
   something (a stored cookie choice shown again on 8.3, a form reopened with the person's own
   values) has no file: the node describes it, the build makes it, and a page that drew it would
   invent the data.
+- **A control whose effect needs a script is drawn and does nothing.** Close on a message, Copy, a
+  checkbox: the prototype shows the control, its name and its states, and the build gives it its
+  effect. If the effect is another page, it is a link to that page.
 
 ## Flow 1: Bring the signal in (first-run activation)
 

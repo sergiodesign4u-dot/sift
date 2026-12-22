@@ -25,11 +25,18 @@ WHERE EACH THING COMES FROM
 - Structure, states, SEO: the IA node ia/docs/pages/<node>.md. Its States section is the set of
   pages you build, every one of them, not only empty, error, loading and success. One md may cover
   several nodes, and yours may have no States section of its own: then the states are the captions
-  of its mockup in ia/<node>.html, and you say so in your report. Named in neither place, the
-  feature or its states: stop, a new screen is written in IA first (CLAUDE.md, "Wireframes stay
+  of its mockup in ia/<node>.html, and you say so in your report. Kinds or states named only in the
+  node's prose count as named: build each one whose event the repository gives (what happened, on
+  which screen), and put the others in list 5. Named nowhere in the node, the feature or its states:
+  stop, a new screen is written in IA first (CLAUDE.md, "Wireframes stay
   grey"), and that is the owner's step, not yours. A state that exists only with data or memory (a
   stored choice shown again) is not drawn: see handoff/docs/behaviour.md, "How to read this file";
-  name it in the roll call as not drawn, with the reason. ia/docs/sitemap.md says whether
+  name it in the roll call as not drawn, with the reason. A global component (a toast, a banner) is
+  "not a page" for the product, but here it is shown on one: a copy of the screen where its event
+  happens (handoff/docs/behaviour.md and ia/docs/flows.md name it), with the component on it, under
+  the component's own key and file name; no document names that screen: list 5. A node some document
+  still calls outside, or "after the handoff", is built now: this task is the decision to build it.
+  ia/docs/sitemap.md says whether
   the node is MVP or LATER; ia/docs/flows.md says where it sits in a flow.
 - Behaviour: handoff/docs/behaviour.md. When an error appears, what counts as valid, what an empty
   list shows: from there. A line under "Not decided", or marked [?], is not built by common sense;
@@ -40,7 +47,8 @@ WHERE EACH THING COMES FROM
   string lives in voice/docs/microcopy.md: read its introduction, sections A and B, and the
   section of your neighbour screens. A string that already exists is reused, never retyped
   differently. A new string is added there first, as a row of the table of your screen's section
-  (Screen | Zone | Line | Type), and then placed on the screen word for word.
+  (Screen | Zone | Line | Type), and then placed on the screen word for word. The types are in its
+  "Legend". Where an IA mockup and microcopy.md word the same line differently, microcopy.md wins.
 - Markup: the components and patterns of design/system/. For each one you place, read its page
   design/kit/<component>.html: "When to use" and "Limits" decide whether it is the right one, and
   its markup is the markup you write. If the Limits refuse the case you have, that is not a licence
@@ -49,17 +57,23 @@ WHERE EACH THING COMES FROM
   product (design/kit/docs/inventory.md), also where an IA mockup draws a toggle. The shell (app header, bottom tabs, footers, the icon sprite)
   comes from design/kit/shell.html, and on public pages also design/kit/site-footer.html and
   design/kit/public-bar.html.
-  A component is missing: it enters the system as the five things of
+  The hidden name of an icon-only button is a .vh text inside it, as design/kit/button.html shows.
+  Announcing: a notice of an error carries role="alert"; a line that names a wait, or answers what
+  the person just did, carries role="status"; everything else carries no role
+  (design/kit/notice.html, "Limits").
+  A component is missing: you DRAFT it, as the five things of
   design/kit/docs/architecture.md, "A component: five things": its css with its states in
   design/system/components/<name>.css; its page design/kit/<name>.html; its entry in
   design/kit/_nav.js in the group of its level; its @import in the group of its level in
   design/system/index.css, never at the end; its row in design/kit/docs/inventory.md with its
-  level. Only then does it go on the screen. A block that stands on one screen only goes to
-  design/system/one-off.css with no page; its second use makes it a component.
+  level. Only then does it go on the screen. A draft is not yet the system: it stays uncommitted and
+  comes first in list 5, with every choice of look you made, and it and its screen ship only when the
+  owner says "keep" (CLAUDE.md, "Contributing to the system"). A block that stands on one screen only
+  is drafted the same way, in design/system/one-off.css with no page; its second use makes it a component.
   A component that exists but does not reach your place: widening its rule to one more place, with
   no new look, is yours to make, in its css and on its page (the table that states the rule, and a
   row in "Changes"), and it is reported in list 3. A new look, variant or value is the owner's
-  "keep": list 5.
+  "keep": it is not drafted, it goes to list 5.
 - Values: colour, spacing, type, radius and motion from design/system/tokens.css. Colour is read
   through a semantic role, never a primitive. A token is missing: it enters tokens.css first, a
   colour role at once in BOTH themes (:root and [data-theme="light"]), and only then is read
@@ -94,7 +108,12 @@ THE RECORD (after the checks below are clean)
 - node scripts/handoff/map.js rewrites handoff/docs/map.md, and python3 scripts/handoff/page.py
   rebuilds handoff/handoff.html from it. Without them the map does not know your screen.
 - "Where it stands" on the page design/kit/<component>.html of each component you placed: recount it
-  from the new map.md and date the count.
+  from the new map.md and date the count. The map counts every class of a component's css file, so a
+  component with a part used alone elsewhere (.brand of app-header on the public pages) reads
+  higher there: count the pages that wear the class the kit page is about.
+- The same counts stand in four more places: the component's row in design/kit/docs/inventory.md, its
+  twin on design/kit/overview.html, `uses` in design/kit/_nav.js, and the hand-written totals of
+  handoff/handoff.html (components, pages, screens). The "Stands on" comments in the css are history.
 - docs/decisions.md: one section for the feature, what was decided, why, what was rejected. No row
   in the README status table and no flag in /_nav.js: those are per stage.
 
@@ -114,7 +133,10 @@ CHECK YOUR OWN WORK (from the repository root)
   both themes, a Tab walk, text at 200%, emulated reduced motion, names, targets):
   node scripts/handoff/a11y.js <file>.html ...
   A failure is fixed, or, if it lies outside your work, written down in your report.
-- A component or token you added: its page in design/kit/ opens, and the same checks pass on it.
+- A component or token you added: its page in design/kit/ opens with no error in the console, and
+  node scripts/rollout/accept.js and node scripts/handoff/a11y.js run on kit/<name>.html find nothing
+  that the same run on kit/notice.html does not find too (the stand's own panel and tables fail
+  there). gate.sh and textcheck.js are for product screens only.
 
 HAND BACK, five lists:
 1. the files you made or changed;
@@ -123,5 +145,7 @@ HAND BACK, five lists:
    every existing component whose rule you widened;
 4. every place you stumbled or had to guess, with the document that should have answered it.
    A silent guess hides a defect of the documentation; a question costs less than a guess;
-5. what is missing and you did NOT invent: a component, a state, a string, a number, a decision.
+5. what waits for the owner: first the drafts that need a "keep", then what is missing and you did
+   NOT invent: a component, a state, a string, a number, a decision. Each missing thing is also a row
+   in design/kit/docs/backlog.md, with the next free ID, a level and a priority.
 ```
