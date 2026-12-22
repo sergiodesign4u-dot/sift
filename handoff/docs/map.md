@@ -76,7 +76,7 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `dialog` | `design/system/components/dialog.css` | 3 | 3 | `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-4` `--space-7` `--text-primary` `--text-secondary` `--tracking-title` `--type-lg` `--type-xs` `--weight-strong` |
 | `drag` | `design/system/components/drag.css` | 1 | 2 | `--size-check` `--size-target` `--text-secondary` |
 | `field-label` | `design/system/components/field-label.css` | 1 | 9 | `--dur-fast` `--ease-standard` `--size-target` `--space-2` `--space-5` `--text-primary` `--text-secondary` |
-| `field` | `design/system/components/field.css` | 2 | 7 | `--space-2` `--space-6` `--text-danger` |
+| `field` | `design/system/components/field.css` | 2 | 8 | `--space-2` `--space-6` `--text-danger` |
 | `form` | `design/system/components/form.css` | 3 | 7 | `--container-text` `--space-8` |
 | `group-heading` | `design/system/components/group-heading.css` | 1 | 16 | `--font-mono` `--space-4` `--text-secondary` `--tracking-caps` `--type-3xs` `--weight-medium` |
 | `iconslot` | `design/system/components/iconslot.css` | 1 | 13 | `--bg-surface` `--line-hairline` `--radius-md` `--radius-pill` `--radius-sm` `--text-secondary` |
@@ -376,6 +376,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 CSV (3.2) · Review` | `one-off` |
 | `mc §3 CSV (3.2) · Map rows` | `one-off` |
 | `mc §3 CSV (3.2) · Map samples` | `one-off` |
+| `mc §3 CSV (3.2) · Field error (unmapped-column error)` | `field` |
 | `mc §3 CSV (3.2) · Notice (unmapped-column error)` | `notice` |
 | `mc §3 CSV (3.2) · Section` | `one-off` |
 | `mc §3 CSV (3.2) · Review (unmapped-column error)` | `one-off` |
@@ -931,7 +932,7 @@ tokens a component reads to reach it.
 | `--radius-md` | primitive | direct | all 46 |
 | `--radius-pill` | primitive | direct | 36: 404, 500, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--radius-sm` | primitive | direct | all 46 |
-| `--red-300` | primitive | through `--text-danger` | 7: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth |
+| `--red-300` | primitive | through `--text-danger` | 8: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, connect-csv-unmapped-error |
 | `--red-400` | primitive | through `--line-danger` | 10: auth-reset-expired, auth-sso-error, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
 | `--red-700` | primitive | through `--line-danger` `--text-danger` | 15: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
 | `--red-a10` | primitive | through `--bg-danger` | 10: auth-reset-expired, auth-sso-error, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
@@ -959,7 +960,7 @@ tokens a component reads to reach it.
 | `--space-9` | primitive | direct | all 46 |
 | `--step-current-line` | semantic, light pair | direct | 11: build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, share-link-loading, share-link, synthesis-empty, synthesis-loading, toast-link-copied, toast |
 | `--text-accent` | semantic, light pair | direct | all 46 |
-| `--text-danger` | semantic, light pair | direct | 7: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth |
+| `--text-danger` | semantic, light pair | direct | 8: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, connect-csv-unmapped-error |
 | `--text-evidence` | semantic, light pair | direct | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
 | `--text-on-action` | semantic, light pair | direct | 41: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--text-primary` | semantic, light pair | direct | all 46 |

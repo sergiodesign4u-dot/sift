@@ -55,7 +55,7 @@ is not a separate design and the next action is never one navigation away.
   today's ranking is counted from two-day-old data.
 - **3.2 ready to import:** every column with Import on has its field, "Feedback text" among them. The same
   screen with no message on it, its last step current, and the one primary action leads to 2.2.
-- Plus the recoverable errors inside the flows (in 3.2, no column set as "Feedback text", the one required field, fixed on the mapping itself; in 3.3, auth failed) and the loading state during normalize and cluster. Recoveries loop back into the connect step; the only true dead-end (no usable feedback anywhere) lives in Flow 1, not on a screen.
+- Plus the recoverable errors inside the flows (in 3.2, no column set as "Feedback text", the one required field, fixed on the mapping itself, where the column that is on and has no field says so under its select; in 3.3, auth failed) and the loading state during normalize and cluster. Recoveries loop back into the connect step; the only true dead-end (no usable feedback anywhere) lives in Flow 1, not on a screen.
 
 ## Primary CTA
 

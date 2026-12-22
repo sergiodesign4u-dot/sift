@@ -28,10 +28,10 @@
 /* The tick is drawn at rest and hidden, so it can fade in with the fill instead of popping at the
    first frame while the fill is still on its way (R7, Stage 11 Step 3). Opacity only. */
 .check::after {
-  content: ""; position: absolute; left: 5px; top: 2px;
+  content: ""; position: absolute; left: 50%; top: 50%;
   width: 4px; height: 8px;
   border: solid var(--text-on-action); border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+  transform: translate(-50%, -60%) rotate(45deg);   /* the middle of the box at any size; a little up, because the corner of the tick is its heavy end */
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-standard);
 }

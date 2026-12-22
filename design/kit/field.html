@@ -84,7 +84,7 @@
           <div>
             <h3>When not</h3>
             <ul>
-              <li>For a control that is a column of a grid, such as the mapping grid on 3.2: those are dense inputs with a name from <code>aria-label</code>, and a label above each would stack the grid.</li>
+              <li>For a control that is a column of a grid, such as the mapping grid on 3.2: those are dense inputs with a name from <code>aria-label</code>, and a label above each would stack the grid. The error line alone does stand there: <code>.field-err</code> under the select, both in one <code>span</code>, tied by <code>aria-describedby</code> (3.2, unmapped column).</li>
               <li>To show an error as a red border: input.css paints none, and the line under the field is the declared form.</li>
               <li>To put two controls in one field: one field is one value.</li>
             </ul>
@@ -110,11 +110,12 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">7 pages, measured in a browser at Stage 12 Step 5: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 7.3. 17 <code class="kit-mono">.field</code>, 1 <code class="kit-mono">.field-err</code>. The screens:</p>
+        <p class="kit-note">8 pages, measured in a browser on 2026-12-22: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 3.2 with an unmapped column (the error line alone), 7.3. 17 <code class="kit-mono">.field</code>, 2 <code class="kit-mono">.field-err</code>. The screens:</p>
         <div class="kit-where">
           <a href="../auth-signup.html">1.0 Sign up</a>
           <a href="../auth.html">1.1 Log in</a>
           <a href="../auth-reset.html">1.2 Reset password</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Import a CSV, unmapped column</a>
           <a href="../account-profile.html">7.3 Profile</a>
         </div>
       </section>
@@ -185,6 +186,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The error line stands in the mapping grid of 3.2 too, without the wrapper</td><td><code>design/kit/docs/backlog.md</code>, H13-26</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 7 pages, measured in a browser. Corrected: the 'wrapper stands in no colour screen' claim (here and in the Technical tab note), the screen list and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/field.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>
           <tr><td>2026-08-18</td><td><code>.field</code> and <code>.field-err</code> were touched again while the kit was proved on the seed screens</td><td>commit <code>2461d5a</code></td></tr>

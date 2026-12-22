@@ -328,6 +328,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | CSV (3.2) | Field labels | Import customer_message / Import created_at / Import channel / Import email / Import priority | aria-label of the import checkbox `[UGC]` (the column name) |
 | CSV (3.2) | Notice | "priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off. | notice `[UGC]` (the column name) |
 | CSV (3.2) | Notice (unmapped-column error) | No column is set as "Feedback text", so there is nothing to import. Choose it for the column that holds your customers' words. | notice (new, 2026-12-22); screen: `connect-csv-unmapped-error.html`, in place of the row above |
+| CSV (3.2) | Field error (unmapped-column error) | Choose a field for this column. | field-error (new, 2026-12-22, H13-26); under the select of a column that is on and has no field; screen: `connect-csv-unmapped-error.html` |
 | CSV (3.2) | Section | What will be imported | h2 |
 | CSV (3.2) | Review | Feedback items / 840 | table-label / value `[UGC]` `[DIV-1]` |
 | CSV (3.2) | Review | Columns imported / 4 of 5 | table-label / value `[UGC]` |

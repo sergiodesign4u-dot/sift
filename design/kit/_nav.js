@@ -161,7 +161,7 @@ window.KIT_NAV = {
 
     { file: 'field.html', css: 'field.css', title: 'Form field', category: 'forms', level: 2, card: true,
       purpose: 'A label, a control, an optional trailing link and an optional error line under it.',
-      uses: '7 pages', screens: '1.0, 1.1, 1.2, 7.3', states: 'error line; hover and focus are the input\'s' },
+      uses: '8 pages', screens: '1.0, 1.1, 1.2, 3.2, 7.3', states: 'error line; hover and focus are the input\'s' },
     { file: 'auth-card.html', css: 'auth-card.css', title: 'Auth card', category: 'forms', level: 2, card: true,
       purpose: 'The sheet of the logged-out screens: the form, the value beside it, the sent confirmation.',
       uses: '6 pages', screens: '1.0, 1.1, 1.2', states: 'none, not interactive' },
