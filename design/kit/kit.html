@@ -361,7 +361,7 @@
       <div class="spec-body">
         <div class="lbl">Emphasis: fill, outline, bare. One filled button per zone, and it is the next move.</div>
         <div class="row">
-          <button class="btn"><svg class="ic"><use href="#i-brief"></use></svg> Build brief</button>
+          <button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-brief"></use></svg> Build brief</button>
           <button class="btn--ghost">Save draft</button>
           <button class="btn--bare" style="width:auto">Load 6 more themes</button>
         </div>
@@ -372,8 +372,8 @@
         </div>
         <div class="lbl" style="margin-top:22px">Content: icon only, with the label kept for a screen reader. Disabled.</div>
         <div class="row">
-          <button class="btn--icon"><svg class="ic"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
-          <button class="btn--icon"><svg class="ic"><use href="#i-copy"></use></svg><span class="vh">Copy quote</span></button>
+          <button class="btn--icon"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
+          <button class="btn--icon"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg><span class="vh">Copy quote</span></button>
           <button class="btn" disabled>Import 840 items</button>
         </div>
       </div>
@@ -433,8 +433,8 @@
       <div class="spec-head"><span class="spec-name">Filter chip, checkbox, rank, avatar</span><span class="spec-cls">.chip &middot; .check &middot; .rank &middot; .avatar</span><span class="spec-where">5, 2, 4, 28 screens</span></div>
       <div class="spec-body">
         <div class="row">
-          <button class="chip"><svg class="ic"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-          <button class="chip is-on">Last 30 days <span class="chip-count">2,904</span></button>
+          <button class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+          <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
           <input class="check" type="checkbox" aria-label="Select theme">
           <input class="check" type="checkbox" checked aria-label="Select theme">
           <span class="rank">4</span>
@@ -455,9 +455,9 @@
           <span class="tag tag--alert">sync failed</span>
           <span class="cite">3</span>
           <a class="citechip" href="#">Intercom <span>12</span></a>
-          <span class="iconslot iconslot--row"><svg class="ic"><use href="#i-source"></use></svg></span>
-          <span class="iconslot iconslot--card"><svg class="ic"><use href="#i-upload"></use></svg></span>
-          <span class="drag"><svg class="ic"><use href="#i-drag"></use></svg></span>
+          <span class="iconslot iconslot--row"><svg class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>
+          <span class="iconslot iconslot--card"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+          <span class="drag"><svg class="ic" aria-hidden="true"><use href="#i-drag"></use></svg></span>
         </div>
       </div>
       <div class="spec-note">Three classes with identical anatomy (source status, brief status,
@@ -516,14 +516,14 @@
       <div class="spec-head"><span class="spec-name">Source row, source card</span><span class="spec-cls">.src-row &middot; .src-card &middot; .rowalert</span><span class="spec-where">3.0, 3.4, 3.5, 3.6</span></div>
       <div class="spec-body" style="padding:0 16px">
         <div class="src-row">
-          <span class="iconslot iconslot--row"><svg class="ic"><use href="#i-source"></use></svg></span>
+          <span class="iconslot iconslot--row"><svg class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>
           <div class="src-main"><span class="src-name">Intercom</span><span class="src-sub">conversations &middot; syncs every hour</span></div>
           <div class="src-stats"><div class="src-stat"><span class="src-stat-l">items</span><span class="src-stat-v">2,431</span></div><div class="src-stat"><span class="src-stat-l">last sync</span><span class="src-stat-v">14 min ago</span></div></div>
           <span class="tag">connected</span>
           <div class="src-rowactions"><a class="btn--ghost" href="#">Manage</a></div>
         </div>
         <div class="src-row">
-          <span class="iconslot iconslot--row"><svg class="ic"><use href="#i-alert"></use></svg></span>
+          <span class="iconslot iconslot--row"><svg class="ic" aria-hidden="true"><use href="#i-alert"></use></svg></span>
           <div class="src-main"><span class="src-name">Zendesk</span><span class="src-sub">tickets</span>
             <span class="rowalert">The last sync did not finish. The 1,204 items already imported are still here and still in the synthesis.</span></div>
           <span class="tag tag--alert">sync failed</span>
@@ -531,13 +531,13 @@
         </div>
         <div class="src-avail">
           <div class="src-card">
-            <span class="iconslot iconslot--card"><svg class="ic"><use href="#i-upload"></use></svg></span>
+            <span class="iconslot iconslot--card"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg></span>
             <span class="src-card-name">CSV file</span>
             <span class="src-card-d">Upload an export from any tool. Map the columns once and re-import on the same mapping.</span>
             <button class="btn--ghost">Connect</button>
           </div>
           <div class="src-card">
-            <span class="iconslot iconslot--card"><svg class="ic"><use href="#i-source"></use></svg></span>
+            <span class="iconslot iconslot--card"><svg class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>
             <span class="src-card-name">Salesforce</span>
             <span class="src-card-d">Pull feedback attached to accounts and opportunities.</span>
             <span class="src-card-note">Not available yet</span>
@@ -565,7 +565,7 @@
       <div class="spec-head"><span class="spec-name">Brief rows, account row, phase strip, breadcrumb</span><span class="spec-cls">.brief-row &middot; .briefrow &middot; .acct-row &middot; .steps &middot; .breadcrumb</span><span class="spec-where">6.0, 6.1, 7.x, 9 screens</span></div>
       <div class="spec-body" style="padding:0">
         <nav class="breadcrumb"><a href="#">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span>Onboarding is confusing</span></nav>
-        <div class="steps"><span class="step"><span class="step-n">1</span> Sources</span><span class="step-sep">&rsaquo;</span><span class="step is-current"><span class="step-n">2</span> Select themes</span><span class="step-sep">&rsaquo;</span><span class="step"><span class="step-n">3</span> Share</span></div>
+        <div class="steps"><span class="step"><span class="step-n">1</span> Sources</span><span class="step-sep">&rsaquo;</span><span class="step is-current" aria-current="step"><span class="step-n">2</span> Select themes</span><span class="step-sep">&rsaquo;</span><span class="step"><span class="step-n">3</span> Share</span></div>
         <div style="padding:0 16px">
           <div class="brief-row">
             <div class="brief-main"><a class="brief-title" href="#">Q3 onboarding themes</a><div class="brief-meta">6 themes &middot; shared 4 days ago &middot; 18 views</div></div>
@@ -573,9 +573,9 @@
             <div class="brief-actions"><a class="btn--ghost" href="#">Open</a></div>
           </div>
           <div class="briefrow">
-            <span class="drag"><svg class="ic"><use href="#i-drag"></use></svg></span>
+            <span class="drag"><svg class="ic" aria-hidden="true"><use href="#i-drag"></use></svg></span>
             <div class="briefrow-main"><span class="briefrow-label">Onboarding is confusing</span><span class="briefrow-meta">n=42 &middot; CSV, Intercom</span></div>
-            <button class="btn--icon"><svg class="ic"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
+            <button class="btn--icon"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
           </div>
           <label class="acct-row">
             <input class="check" type="checkbox" checked>
@@ -593,10 +593,10 @@
       <div class="spec-body" style="padding:0 16px">
         <div class="screenhead"><div class="screenhead-row"><div class="head-text"><h1 class="h1">Synthesis</h1><p class="sub">Your feedback, clustered into ranked themes. Open one to trace the evidence behind it.</p>
           <p class="scope"><b>12</b> themes from <b>2,904</b> of 3,750 feedback items in the last 30 days, across 2 sources.</p></div>
-          <div class="head-action"><button class="btn"><svg class="ic"><use href="#i-brief"></use></svg> Build brief</button></div></div></div>
+          <div class="head-action"><button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-brief"></use></svg> Build brief</button></div></div></div>
         <div class="filtered-list"><div class="toolbar"><div class="toolbar-full">
-          <button class="chip"><svg class="ic"><use href="#i-filter"></use></svg> Confidence: all <span class="chip-count">12</span></button>
-          <button class="chip is-on">Last 30 days <span class="chip-count">2,904</span></button>
+          <button class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-filter"></use></svg> Confidence: all <span class="chip-count">12</span></button>
+          <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
           <button class="link--action">Clear filters</button>
           <span class="sortnote">Sort: <b>signal rank</b></span></div></div></div>
         <div class="selbar" style="display:flex"><span class="selbar-note">2 themes selected</span><button class="btn">Add to brief</button><button class="btn--ghost">Cancel</button></div>
@@ -615,13 +615,13 @@
       <div class="spec-head"><span class="spec-name">Empty and error state</span><span class="spec-cls">.state &middot; .state--inline</span><span class="spec-where">8 screens</span></div>
       <div class="spec-body">
         <div class="state">
-          <span class="state-ic"><svg class="ic"><use href="#i-signal"></use></svg></span>
+          <span class="state-ic"><svg class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>
           <div class="state-t">Nothing to synthesize yet</div>
           <div class="state-d">Connect a source and Sift starts clustering as soon as the first items land.</div>
           <div class="state-actions"><a class="btn" href="#">Connect a source</a><a class="btn--ghost" href="#">Open an example brief</a></div>
         </div>
         <div class="state state--inline">
-          <span class="state-ic"><svg class="ic"><use href="#i-source"></use></svg></span>
+          <span class="state-ic"><svg class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>
           <div class="state-t">No sources connected</div>
           <div class="state-d">The sources you connect appear here. The ones you can connect are below.</div>
           <div class="state-actions"><a class="btn--ghost" href="#">Import a file</a></div>
@@ -741,7 +741,7 @@
           <main class="appmain" style="min-height:80px;display:flex;align-items:center;justify-content:center;color:var(--ash);font-size:12.5px">the screen goes here</main>
           <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
           <nav class="bottomtabs">
-            <a href="#" class="btab active"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
+            <a href="#" class="btab active" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>
             <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-source"></use></svg></span>Sources</a>
             <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-brief"></use></svg></span>Briefs</a>
             <a href="#" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-user"></use></svg></span>Account</a>

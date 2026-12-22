@@ -2081,3 +2081,18 @@ section 8: one condition was not met by the second exam and was met by the third
 file no exam may read. The backlog stands in full on `design/kit/why.html` (113 rows). `v1.0` moves from
 `b03fff0` to the closing commit, as Step 6 said it would: the first `v1.0` lacked the feature prompt and
 the 3.2 states. Rejected: a new tag `v1.1`, which would leave the unfinished package under the name of the release.
+
+---
+
+## After the handoff: accessibility and the window of 4.0 (2026-12-22, the owner's "yes")
+
+Seven backlog rows, H13-5 and H13-8 to H13-13, and one found on the way (H13-31). No look changed and no
+token was added; tag `v1.0` stays where the handoff closed.
+
+| Decision | Why | Rejected |
+|---|---|---|
+| 4.0 says "42 items in the last 30 days, from 2 sources" in all four states | D-8: the count belongs to the window it was opened from | the window beside "first seen", which is a fact about the theme |
+| Three components wrap (toolbar, source row, confidence), with no new threshold | The overflow comes from the reader's text size, not from the place. The boxes of all 42 pages at 360, 768 and 1280 are the same before and after, but for the longer line of 4.0 | smaller type or spacing at 360 |
+| 6.3 is a named dialog without `aria-modal` | The page draws the shell around it as usable; calling it modal would hide that from a screen reader. The build opens it over the page and adds modality | `aria-modal` in the prototype; a script in a screen file |
+| Every chip says `aria-pressed`, on or off | Its page already showed it; the screens had only the tone | the class alone |
+| The brief title of 6.0 leaves H13-9 | Its target is 67px and more; the check skipped an overlay placed by a parent | enlarging a target that is already large |

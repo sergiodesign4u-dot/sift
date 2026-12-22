@@ -72,7 +72,7 @@
           <tr><td>Size</td><td>variant</td><td>28px <code>.avatar</code>, 27 &middot; 40px <code>.acct-id-avatar</code>, 1</td><td>28px</td></tr>
           <tr><td>Content</td><td>a prohibition, not a slot</td><td>empty: no image, no initials, no generated colour</td><td>empty</td></tr>
           <tr><td>Element</td><td>markup</td><td><code>a.avatar</code> with <code>href</code> and <code>aria-label</code> &middot; <code>span.acct-id-avatar</code></td><td>none: one is required</td></tr>
-          <tr><td>Hit area</td><td>fixed</td><td>44px, through <code>.avatar::after</code> at inset -8px</td><td>44px</td></tr>
+          <tr><td>Hit area</td><td>fixed</td><td>44px, through <code>.avatar::after</code> at inset -9px</td><td>44px</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; focus-visible. Hover is deliberately empty</td><td>rest</td></tr>
         </tbody></table></div>
       </section>
@@ -113,7 +113,7 @@
           </div>
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+              <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
               <span class="kit-dd-aside">Intercom</span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">A channel token where a source needs an identity</div>
@@ -174,7 +174,7 @@
         </div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the disc</td><td><code>.avatar</code></td><td>28px, raised ground, control border (<code>--line-control</code>, 3.55 dark, 3.30 light: it is a control)</td></tr>
-          <tr><td>the target</td><td><code>.avatar::after</code></td><td>A transparent overlay at inset -8px, which makes the hit area 44. THE VISUAL AND THE TARGET MAY DIFFER, and where they do the component says so instead of leaving a 28px target</td></tr>
+          <tr><td>the target</td><td><code>.avatar::after</code></td><td>A transparent overlay at inset -9px, which makes the hit area 44. THE VISUAL AND THE TARGET MAY DIFFER, and where they do the component says so instead of leaving a 28px target</td></tr>
           <tr><td>the large form</td><td><code>.acct-id-avatar</code></td><td>40px, on the one screen that is about the person rather than about the work</td></tr>
         </tbody></table></div>
       </section>
@@ -224,6 +224,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The overlay is inset -9px: at -8 it was hit at 42, measured from inside the 1px border (H13-9). The disc does not move.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 27 pages, measured in a browser. Corrected: the screen count and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The size is settled at 28px by the owner: the colour layer has carried 28 since Stage 07, so no screen moves. The grey keeps its 26 (<code>wireframes/_wf.css:146</code>), as the grey is never edited. The backlog row is closed</td><td><code>docs/decisions.md</code>, "Stage 09 Step 2"</td></tr>
           <tr><td>2026-11-24</td><td>The edge of the 28px disc moved from <code>--line-hairline</code> (1.26 dark, 1.20 light) to <code>--line-control</code> (3.55, 3.30): a control boundary owes 3:1. Found by the theme stress test, decided by the owner</td><td><code>docs/decisions.md</code>, "Step 7: the theme pair stress-tested"; <code>tokens-audit.md</code></td></tr>

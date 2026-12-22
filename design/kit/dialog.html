@@ -39,7 +39,7 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <div class="dialog"><h1>The link is live</h1><p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p><p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p><div class="dialog-actions"><button class="btn--ghost u-apart">Disable link</button><a class="btn--ghost" href="../briefs.html">Done</a><a class="btn" href="../shared-brief.html">See what they see</a></div></div>
+        <div class="dialog" role="dialog" aria-labelledby="dialog-t1"><h1 id="dialog-t1">The link is live</h1><p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p><p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p><div class="dialog-actions"><button class="btn--ghost u-apart">Disable link</button><a class="btn--ghost" href="../briefs.html">Done</a><a class="btn" href="../shared-brief.html">See what they see</a></div></div>
         <p class="kit-hero-note">Live. Title, one paragraph, the actions</p>
       </div>
       <p class="kit-note">Text from the colour screen share-link (6.3). The screen also holds a link row, an input with a Copy button between the paragraph and the actions. <code class="kit-mono">.linkrow</code> is a one-off block and is not in the system yet [?], so it is left out here and no rule is invented for it: the dialog is shown without it. The centring on the canvas, <code class="kit-mono">.appmain:has(&gt; .dialog:only-child)</code>, is the screen shell's. The shadow is <code class="kit-mono">--shadow-sheet</code>.</p>
@@ -51,8 +51,8 @@
           <table class="kit-matrix" inert>
             <thead><tr><th>Content</th><th>State</th><th>Dialog</th></tr></thead>
             <tbody>
-              <tr><th rowspan="2">Link and actions<code>.dialog</code></th><td class="kit-st">Rest</td><td><div class="dialog"><h1>The link is live</h1><p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p><p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p><div class="dialog-actions"><button class="btn--ghost u-apart">Disable link</button><a class="btn--ghost" href="#">Done</a><a class="btn" href="#">See what they see</a></div></div></td></tr>
-              <tr><td class="kit-st">Generating</td><td><div class="dialog" aria-busy="true"><h1>Generating share link</h1><p>Publishing the brief and creating a public link. This takes a moment.</p><div class="skelcard"><div class="skel c"></div><div class="skel a"></div></div><div class="dialog-actions"><a class="btn" href="#">Continue</a></div></div></td></tr>
+              <tr><th rowspan="2">Link and actions<code>.dialog</code></th><td class="kit-st">Rest</td><td><div class="dialog" role="dialog" aria-labelledby="dialog-t2"><h1 id="dialog-t2">The link is live</h1><p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p><p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p><div class="dialog-actions"><button class="btn--ghost u-apart">Disable link</button><a class="btn--ghost" href="#">Done</a><a class="btn" href="#">See what they see</a></div></div></td></tr>
+              <tr><td class="kit-st">Generating</td><td><div class="dialog" role="dialog" aria-labelledby="dialog-t3" aria-busy="true"><h1 id="dialog-t3">Generating share link</h1><p>Publishing the brief and creating a public link. This takes a moment.</p><div class="skelcard"><div class="skel c"></div><div class="skel a"></div></div><div class="dialog-actions"><a class="btn" href="#">Continue</a></div></div></td></tr>
             </tbody>
           </table>
         </div>
@@ -66,6 +66,8 @@
           <tr><td>Title</td><td>zone</td><td><code>h1</code> inside, 17px, strong weight</td><td>required</td></tr>
           <tr><td>Text</td><td>zone</td><td><code>p</code> inside, 12.5px, secondary ink</td><td>one or more</td></tr>
           <tr><td>Actions</td><td>zone</td><td><code>.dialog-actions</code>, a wrapping row. The destructive action takes <code>.u-apart</code> and sits at the left edge</td><td>required</td></tr>
+          <tr><td>Name</td><td>attribute</td><td><code>role="dialog"</code> and <code>aria-labelledby</code> to the title</td><td>required</td></tr>
+          <tr><td>Behaviour</td><td>the build's</td><td>The prototype has no script and draws the sheet as a page, so the build adds four things: <code>aria-modal="true"</code>, focus moved in and kept inside, Escape closes, focus returns to the control that opened it</td><td>required in the build</td></tr>
           <tr><td>Busy</td><td>attribute</td><td><code>aria-busy='true'</code> while generating, with a skeleton in the body</td><td>absent</td></tr>
           <tr><td>Centring</td><td>not a property</td><td><code>.appmain:has(&gt; .dialog:only-child)</code>, the screen shell's</td><td>n/a</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>n/a</td></tr>
@@ -98,14 +100,14 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <div class="dialog"><h1>The link is live</h1><p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p><p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p><div class="dialog-actions"><button class="btn--ghost u-apart">Disable link</button><a class="btn--ghost" href="#">Done</a><a class="btn" href="#">See what they see</a></div></div>
+              <div class="dialog" role="dialog" aria-labelledby="dialog-t4"><h1 id="dialog-t4">The link is live</h1><p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p><p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p><div class="dialog-actions"><button class="btn--ghost u-apart">Disable link</button><a class="btn--ghost" href="#">Done</a><a class="btn" href="#">See what they see</a></div></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Hold the destructive action apart</div>
               <div class="kit-dd-d">"Disable link" sits at the left edge; the primary action is on the right. The rule is <code>.u-apart</code> in <code>base.css</code> and the design principle: one primary action on a screen.</div></div>
           </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
-              <div class="dialog"><h1>The link is live</h1><p>Anyone with this link can read the brief without logging in.</p><div class="dialog-actions"><a class="btn--ghost" href="#">Done</a><button class="btn--ghost">Disable link</button><a class="btn" href="#">See what they see</a></div></div>
+              <div class="dialog" role="dialog" aria-labelledby="dialog-t5"><h1 id="dialog-t5">The link is live</h1><p>Anyone with this link can read the brief without logging in.</p><div class="dialog-actions"><a class="btn--ghost" href="#">Done</a><button class="btn--ghost">Disable link</button><a class="btn" href="#">See what they see</a></div></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">Put the destructive action beside the primary one</div>
               <div class="kit-dd-d">The kit comment: a destructive action never sits beside the primary one. The text is shortened from 6.3 and the order changed, to show the mistake.</div></div>
@@ -143,8 +145,8 @@
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A container with a cap</b> (Stage 10 Step 4, round 3). <code class="kit-mono">.dialog</code> is <code class="kit-mono">width: 100%</code> up to <code class="kit-mono">max-width: 28.75rem</code> (460px until Stage 10: the same pixels at the default font size, and it grows with the reader's). Below it the sheet takes its place and its actions wrap; nothing switches and there is no query. The same sheet, live, in two places:</p>
         <div class="kit-widths">
-          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the sheet takes it</div><div class="dialog"><h1>The link is live</h1><p>Anyone with this link can read the brief without logging in.</p><div class="dialog-actions"><a class="btn" href="#">Copy link</a><a class="btn--ghost" href="#">Done</a></div></div></div>
-          <div class="kit-width kit-width--full"><div class="kit-width-cap">a full row: the sheet stops at 28.75rem</div><div class="dialog"><h1>The link is live</h1><p>Anyone with this link can read the brief without logging in.</p><div class="dialog-actions"><a class="btn" href="#">Copy link</a><a class="btn--ghost" href="#">Done</a></div></div></div>
+          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the sheet takes it</div><div class="dialog" role="dialog" aria-labelledby="dialog-t6"><h1 id="dialog-t6">The link is live</h1><p>Anyone with this link can read the brief without logging in.</p><div class="dialog-actions"><a class="btn" href="#">Copy link</a><a class="btn--ghost" href="#">Done</a></div></div></div>
+          <div class="kit-width kit-width--full"><div class="kit-width-cap">a full row: the sheet stops at 28.75rem</div><div class="dialog" role="dialog" aria-labelledby="dialog-t7"><h1 id="dialog-t7">The link is live</h1><p>Anyone with this link can read the brief without logging in.</p><div class="dialog-actions"><a class="btn" href="#">Copy link</a><a class="btn--ghost" href="#">Done</a></div></div></div>
         </div>
       </section>
 
@@ -178,8 +180,8 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;div class="dialog"&gt;
-  &lt;h1&gt;The link is live&lt;/h1&gt;
+          <pre class="kit-pre">&lt;div class="dialog" role="dialog" aria-labelledby="dialog-t"&gt;
+  &lt;h1 id="dialog-t"&gt;The link is live&lt;/h1&gt;
   &lt;p&gt;Anyone with this link can read the brief without logging in. ...&lt;/p&gt;
   &lt;div class="dialog-actions"&gt;
     &lt;button class="btn--ghost u-apart"&gt;Disable link&lt;/button&gt;
@@ -198,6 +200,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The sheet is a named dialog, and the page says what the build adds: modality, focus, Escape, the return of focus (H13-10). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 2 pages, measured in a browser. Corrected: the grey 3.6 link and the sentence that it carries a confirm that is not a dialog.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. The sheet is a container, <code>max-width: 28.75rem</code> (460px until Stage 10). Live pair under Behaviour at width</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-26</td><td>The 3.6 content form removed from the inventory row: the grey 3.6 draws its confirm inline. The open question now links to its backlog rows, B-08 and S6-2</td><td><code>docs/decisions.md</code>, "Stage 09 Step 6"</td></tr>

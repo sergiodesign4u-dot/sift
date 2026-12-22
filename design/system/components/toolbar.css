@@ -41,5 +41,5 @@
 /* threshold 39rem: below it the full row gives way to the compact Filter button */
 @container (width < 39rem) {
   .toolbar-full { display: none; }
-  .toolbar-compact { display: flex; align-items: center; gap: var(--space-3); margin-left: 0; }
+  .toolbar-compact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-left: 0; }
 }

@@ -23,8 +23,9 @@ trace there. Order is mobile-first; density is reasoned from desktop.*
    citation-cannot-resolve guard, which until now had no block anywhere.
 4. **Theme header:** label in the customer's language, the confidence indicator (n=X plus the
    low-signal badge), recency, sources, and the single primary action Add to brief.
-5. **Evidence denominator, broken down by source:** `42 items from 2 sources: Intercom 30, CSV 12`.
-   Diversity is legible before any click, and a theme carried by one loud channel looks different from
+5. **Evidence denominator, broken down by source:** `42 items in the last 30 days, from 2
+   sources: Intercom 30, CSV 12`. The window is the one the theme was opened from on 2.0, and the line
+   names it in every state of the screen; "first seen" stays a fact about the theme. Diversity is legible before any click, and a theme carried by one loud channel looks different from
    a theme several channels agree on.
 6. **Summary with an inline citation on every claim.** Each sentence carries a chip naming the source
    and the count behind it (`Intercom +3`), and the chip is a real link into the items below. An

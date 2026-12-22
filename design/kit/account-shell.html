@@ -146,7 +146,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Layout</td><td>class</td><td><code>.acct-layout</code>: a column; a row from a 35rem place</td><td>required</td></tr>
           <tr><td>Nav</td><td>zone</td><td><code>.acct-nav</code> on a <code>nav</code> with <code>aria-label="Account sections"</code>; 13rem (208px) wide from a 35rem place</td><td>required</td></tr>
-          <tr><td>Home link</td><td>zone</td><td><code>.acct-nav-home</code>, uppercase, 12px</td><td>required</td></tr>
+          <tr><td>Home link</td><td>zone</td><td><code>.acct-nav-home</code>, uppercase, 12px; on 7.0 itself it carries <code>aria-current="page"</code></td><td>required</td></tr>
           <tr><td>Nav link</td><td>zone</td><td><code>.acct-nav-link</code>, 44px target, a 2px transparent left edge</td><td>required</td></tr>
           <tr><td>Current</td><td>modifier</td><td><code>.is-current</code> on the link, with <code>aria-current="page"</code></td><td>off</td></tr>
           <tr><td>Panel</td><td>zone</td><td><code>.acct-panel</code>, takes the remaining width. Holds the molecules <code>account-row</code>, <code>cardrow</code> and the three classes below</td><td>required</td></tr>
@@ -294,6 +294,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The home link carries <code>aria-current="page"</code> on 7.0 (H13-11). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-07</td><td>The section title is an <code>h2</code>, not a <code>div</code> (the owner, Stage 12 Step 5): every specimen and the markup on this page; 7.1 and 7.2 rebuilt by new agents to carry it. Nothing seen moves</td><td><code>design/kit/docs/backlog.md</code>, R12-3</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 4 pages, measured in a browser. Corrected: the nav-link count (13 in the inventory, 12 plus 4 homes measured).</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 3 round 3: the nav link's ink and ground read <code>--dur-fast</code> and <code>--ease-standard</code> instead of 150 and 120 ms on two curves; the last reader of the <code>--ease</code> alias, which left tokens.css; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>

@@ -373,7 +373,7 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Theme | Head | Onboarding is confusing | h1 `[UGC]` |
 | Theme | Head meta | n=42 / latest feedback 2 days ago / rank 1 of 12 by signal | confidence / meta `[DIV-1]` `[UGC]` |
 | Theme | Head | Add to brief | button `[DIV-5]` |
-| Theme | Scope | 42 items from 2 sources: Intercom 30, CSV 12. First seen 5 weeks ago, latest 2 days ago. | helper `[UGC]` counts |
+| Theme | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. First seen 5 weeks ago, latest 2 days ago. | helper `[UGC]` counts |
 | Theme | Summary | New users cannot tell what to do first Intercom +11, and the empty first-run screen is the most cited single point of friction Intercom +8. A second group describes the same problem from the import side: setup does not make it clear that feedback has to be brought in before anything appears CSV +6. Several accounts abandoned setup entirely Intercom +4. | body `[UGC]` synthesis output, the four chips read "Intercom +11 / Intercom +8 / CSV +6 / Intercom +4" |
 | Theme | Reason | Why these items are one theme: all 42 describe not knowing the first action after sign-up, across both sources and both segments. Items about pricing confusion during sign-up were left out and sit under "Confusing billing and invoices" instead. | body `[UGC]` synthesis output |
 | Theme | Section | Evidence · 42 items | h2 `[DIV-1]` |
@@ -390,7 +390,7 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Low-signal (4.1) | Head | Wants Salesforce integration | h1 `[UGC]` |
 | Low-signal (4.1) | Head meta | n=6 / low signal / latest feedback 9 days ago / rank 5 of 12 by signal | confidence / badge / meta `[DIV-1]` `[UGC]` |
 | Low-signal (4.1) | Head | Add to brief | button `[DIV-5]` |
-| Low-signal (4.1) | Scope | 6 items from 1 source: Intercom 6, CSV 0. First seen 5 weeks ago, latest 9 days ago. | helper `[UGC]` counts |
+| Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6, CSV 0. First seen 5 weeks ago, latest 9 days ago. | helper `[UGC]` counts |
 | Low-signal (4.1) | Summary | Six accounts ask to push themes into Salesforce so their CS and RevOps teams can see them without a Sift seat Intercom +4. Two of the six name it as the reason a wider rollout is on hold Intercom +2. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Reason | Why these items are one theme: all six name Salesforce specifically and ask for the same direction of travel, out of Sift and into their CRM. Requests to import Salesforce records into Sift were left out: that is the opposite direction and it sits under "Wants CRM context on feedback", which has 2 items and is below the reporting floor. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Notice | Thin evidence. Six mentions is a weak signal, not a confirmed pattern, so treat this as a lead to watch rather than a decision. All six arrived through Intercom, which means this is one channel's view of the problem. What would change it is more of the same over time, and the count above is the thing to watch. Every item is open below, exactly as on a strong theme. | notice `[DIV-1]` |
@@ -402,12 +402,12 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Low-signal (4.1) | List note | No CSV item mentions Salesforce. The group is shown so the gap is visible rather than assumed. | helper |
 | Low-signal (4.1) | List note | All 6 items are on this screen. There is nothing further to load. | helper |
 | Loading (4.0) | Breadcrumb / head | Synthesis › Onboarding is confusing / n=42 / latest feedback 2 days ago / rank 1 of 12 by signal / Add to brief (as on 4.0) | breadcrumb / h1 / meta / button `[UGC]` |
-| Loading (4.0) | Scope | 42 items from 2 sources: Intercom 30, CSV 12. Opening the items and their citations. | helper `[UGC]` counts |
+| Loading (4.0) | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. Opening the items and their citations. | helper `[UGC]` counts |
 | Loading (4.0) | Section | Evidence · 42 items | h2 `[DIV-1]` |
 | Loading (4.0) | Evidence controls | Sort: most recent | sort-label |
 | Loading (4.0) | Group heads | Intercom · 30 items / CSV · 12 items | h2 `[DIV-1]` |
 | Error (4.0) | Breadcrumb / head | Synthesis › Onboarding is confusing / n=42 / latest feedback 2 days ago / rank 1 of 12 by signal (as on 4.0, no action button) | breadcrumb / h1 / meta `[UGC]` |
-| Error (4.0) | Scope | 42 items from 2 sources: Intercom 30, CSV 12. The count comes from the ranked list and still holds. What did not load is the items behind it. | helper `[UGC]` counts |
+| Error (4.0) | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. The count comes from the ranked list and still holds. What did not load is the items behind it. | helper `[UGC]` counts |
 | Error (4.0) | State | Could not load this theme | state-title |
 | Error (4.0) | State | The evidence for this theme did not come back this time. Nothing is lost and no item was removed. Until it opens, treat the count above as unverified: the point of this screen is that you can check it. | state-body |
 | Error (4.0) | State | Back to Synthesis | ghost-button |

@@ -46,10 +46,10 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <button class="btn"><svg class="ic" viewBox="0 0 24 24"><use href="#i-brief"></use></svg> Build brief</button>
+        <button class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brief"></use></svg> Build brief</button>
         <button class="btn--ghost">Save draft</button>
         <div class="kit-cell-fixed"><div class="list-foot"><button class="btn--bare">Load 6 more themes</button></div></div>
-        <button class="btn--icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
+        <button class="btn--icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
         <button class="btn" disabled>Import 840 items</button>
         <p class="kit-hero-note">Live. Hover, tab to it, hold it down: this is the product's own CSS entry point</p>
       </div>
@@ -107,7 +107,7 @@
           <tr><td>R3 "Quote copied"</td><td>nothing: the icon and the label swap at once. A fade would leave the label unreadable for its whole length</td><td>none</td><td>none</td><td>the same</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
-        <div class="scene"><button class="btn" type="button">Build brief</button> <button class="btn--ghost" type="button">Save draft</button> <button class="btn--bare" type="button">Load 6 more themes</button> <button class="btn--icon" type="button"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span class="vh">Remove</span></button></div>
+        <div class="scene"><button class="btn" type="button">Build brief</button> <button class="btn--ghost" type="button">Save draft</button> <button class="btn--bare" type="button">Load 6 more themes</button> <button class="btn--icon" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg><span class="vh">Remove</span></button></div>
         <p class="kit-note">Live. Hover, hold down, tab to them. Every value is a token; the same curves, slowed down, are on <a href="motion.html#components">Motion</a>.</p>
       </section>
 
@@ -116,16 +116,16 @@
         <div class="kit-forms">
           <div>
             <div class="kit-form-c" inert>
-              <button class="btn--icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
-              <button class="btn--icon" data-kit-st="hover"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
-              <button class="btn--icon" data-kit-st="focus"><svg class="ic" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
+              <button class="btn--icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
+              <button class="btn--icon" data-kit-st="hover"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
+              <button class="btn--icon" data-kit-st="focus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg><span class="vh">Remove from brief</span></button>
             </div>
             <div class="kit-form-t">Icon only: rest, hover, focus</div>
             <div class="kit-form-d"><code>.btn--icon</code> with the label in <code>.vh</code>. For a control that repeats down a list. 13 in the product, medium only: the target is already the 44px floor.</div>
           </div>
           <div>
             <div class="kit-form-c" inert>
-              <button class="btn"><svg class="ic" viewBox="0 0 24 24"><use href="#i-evidence"></use></svg> Add to brief</button>
+              <button class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-evidence"></use></svg> Add to brief</button>
             </div>
             <div class="kit-form-t">Icon and label</div>
             <div class="kit-form-d"><code>svg.ic</code> before the label. A leading icon promises "acts here". 12 in the product.</div>
@@ -147,7 +147,7 @@
           </div>
           <div>
             <div class="kit-form-c" inert>
-              <button class="btn" type="button"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"></use></svg> Quote copied</button>
+              <button class="btn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Quote copied</button>
               <span class="vh" role="status">Quote copied with its citation</span>
             </div>
             <div class="kit-form-t">Done, after a copy</div>
@@ -161,7 +161,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Emphasis</td><td>variant</td><td>fill <code>.btn</code> &middot; outline <code>.btn--ghost</code> &middot; bare <code>.btn--bare</code></td><td>none: one class is required</td></tr>
           <tr><td>Size</td><td>variant</td><td>medium, no class &middot; large <code>.btn--lg</code>, 0.0 only</td><td>medium</td></tr>
-          <tr><td>Leading icon</td><td>slot</td><td><code>svg.ic</code> before the label, 15px</td><td>empty</td></tr>
+          <tr><td>Leading icon</td><td>slot</td><td><code>svg.ic</code> before the label, 15px, <code>aria-hidden="true"</code></td><td>empty</td></tr>
           <tr><td>Icon only</td><td>own class</td><td><code>.btn--icon</code>, label in <code>.vh</code></td><td>no</td></tr>
           <tr><td>Width</td><td>layout, not a property</td><td><code>.u-full</code> from base.css</td><td>auto</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; pressed &middot; focus-visible &middot; disabled</td><td>rest</td></tr>
@@ -343,7 +343,7 @@
           <pre class="kit-pre">&lt;button class="btn"&gt;Build brief&lt;/button&gt;
 &lt;button class="btn--ghost"&gt;Save draft&lt;/button&gt;
 &lt;div class="list-foot"&gt;&lt;button class="btn--bare"&gt;Load 6 more themes&lt;/button&gt;&lt;/div&gt;
-&lt;button class="btn--icon"&gt;&lt;svg class="ic"&gt;&lt;use href="#i-close"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;span class="vh"&gt;Remove&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn--icon"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-close"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;span class="vh"&gt;Remove&lt;/span&gt;&lt;/button&gt;
 &lt;a class="btn btn--lg" href="#"&gt;Start free&lt;/a&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/button.css</code>, imported in the atoms group of
@@ -358,6 +358,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The glyph beside a word is <code>aria-hidden</code> (H13-8). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 34 pages, measured in a browser. Corrected: the wireframe count and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>Limits, R1: on 1.2 Reset the count is per step card, as on 0.0 it is per section (the owner, Stage 12 Step 4, Q-21)</td><td><code>design/kit/docs/rollout.md</code>, Q-21</td></tr>
           <tr><td>2026-12-02</td><td>Limits: a destructive action that is itself the confirm is the plain filled button; no danger tone on a button (S6-2, decided with B-08 at Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, S6-2</td></tr>

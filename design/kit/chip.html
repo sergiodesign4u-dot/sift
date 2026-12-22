@@ -37,10 +37,10 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <button class="chip"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-        <button class="chip is-on">Last 30 days <span class="chip-count">2,904</span></button>
-        <button class="chip">CSV <span class="chip-count">12</span></button>
-        <button class="chip" disabled>Confidence <span class="chip-count">0</span></button>
+        <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+        <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
+        <button class="chip" aria-pressed="false">CSV <span class="chip-count">12</span></button>
+        <button class="chip" aria-pressed="false" disabled>Confidence <span class="chip-count">0</span></button>
         <p class="kit-hero-note">Live. Hover, tab to it, press it: this is the product's own CSS entry point</p>
       </div>
       <p class="kit-note">A chip is a button and never a link: it changes what the current screen shows; it does not travel.</p>
@@ -55,21 +55,21 @@
             <thead><tr><th>Facet</th><th>State</th><th>Off, with a count</th><th>On, reads its value</th><th>Label only</th></tr></thead>
             <tbody>
               <tr><th rowspan="4">Filter chip<code>.chip</code></th><td class="kit-st">Rest</td>
-                <td><button class="chip">Source: all <span class="chip-count">2</span></button></td>
-                <td><button class="chip is-on">Intercom <span class="chip-count">30</span></button></td>
-                <td><button class="chip">Group by source</button></td></tr>
+                <td><button class="chip" aria-pressed="false">Source: all <span class="chip-count">2</span></button></td>
+                <td><button class="chip is-on" aria-pressed="true">Intercom <span class="chip-count">30</span></button></td>
+                <td><button class="chip" aria-pressed="false">Group by source</button></td></tr>
               <tr><td class="kit-st">Hover</td>
-                <td><button class="chip" data-kit-st="hover">Source: all <span class="chip-count">2</span></button></td>
-                <td><button class="chip is-on" data-kit-st="hover">Intercom <span class="chip-count">30</span></button></td>
-                <td><button class="chip" data-kit-st="hover">Group by source</button></td></tr>
+                <td><button class="chip" aria-pressed="false" data-kit-st="hover">Source: all <span class="chip-count">2</span></button></td>
+                <td><button class="chip is-on" aria-pressed="true" data-kit-st="hover">Intercom <span class="chip-count">30</span></button></td>
+                <td><button class="chip" aria-pressed="false" data-kit-st="hover">Group by source</button></td></tr>
               <tr><td class="kit-st">Focus</td>
-                <td><button class="chip" data-kit-st="focus">Source: all <span class="chip-count">2</span></button></td>
-                <td><button class="chip is-on" data-kit-st="focus">Intercom <span class="chip-count">30</span></button></td>
-                <td><button class="chip" data-kit-st="focus">Group by source</button></td></tr>
+                <td><button class="chip" aria-pressed="false" data-kit-st="focus">Source: all <span class="chip-count">2</span></button></td>
+                <td><button class="chip is-on" aria-pressed="true" data-kit-st="focus">Intercom <span class="chip-count">30</span></button></td>
+                <td><button class="chip" aria-pressed="false" data-kit-st="focus">Group by source</button></td></tr>
               <tr><td class="kit-st">Disabled</td>
-                <td><button class="chip" disabled>Confidence <span class="chip-count">0</span></button></td>
-                <td><button class="chip is-on" disabled>Intercom <span class="chip-count">0</span></button></td>
-                <td><button class="chip" disabled>Group by source</button></td></tr>
+                <td><button class="chip" aria-pressed="false" disabled>Confidence <span class="chip-count">0</span></button></td>
+                <td><button class="chip is-on" aria-pressed="true" disabled>Intercom <span class="chip-count">0</span></button></td>
+                <td><button class="chip" aria-pressed="false" disabled>Group by source</button></td></tr>
             </tbody>
           </table>
         </div>
@@ -89,7 +89,7 @@
         <div class="kit-forms">
           <div>
             <div class="kit-form-c" inert>
-              <button class="chip is-on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span></button>
+              <button class="chip is-on" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span></button>
             </div>
             <div class="kit-form-t">Compact Filter chip, in a place under 39rem</div>
             <div class="kit-form-d">2.0 Synthesis, in <code>.toolbar-compact</code> (see <a href="toolbar.html">the toolbar</a>). One chip stands for the whole facet row, so its count is the <b>number of filters applied</b>, not the size of an answer, and it is on whenever that number is above 0. It takes <code>#i-filter</code>. Off with no filter applied, it reads "Filter" with no count.</div>
@@ -101,7 +101,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Chip</td><td>own class</td><td><code>.chip</code> on a <code>button</code>, never a link</td><td>none: the class is required</td></tr>
-          <tr><td>State, on</td><td>modifier</td><td><code>.is-on</code>: the on chip reads its value instead of the word "all"</td><td>off</td></tr>
+          <tr><td>State, on</td><td>modifier</td><td><code>.is-on</code> with <code>aria-pressed="true"</code>; off is <code>aria-pressed="false"</code>. The on chip reads its value instead of the word "all"</td><td>off</td></tr>
           <tr><td>Count</td><td>slot</td><td><code>.chip-count</code> after the label, mono</td><td>empty</td></tr>
           <tr><td>Leading icon</td><td>slot</td><td><code>svg.ic</code>, 14px. A facet over a source type or a confidence level takes the glyph of that category (<code>#i-source</code>, <code>#i-signal</code>); a facet over time or a grouping takes none. The compact Filter chip takes <code>#i-filter</code></td><td>empty</td></tr>
           <tr><td>Disabled</td><td>attribute</td><td><code>disabled</code>, dimmed by <code>--opacity-disabled</code></td><td>enabled</td></tr>
@@ -131,8 +131,8 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <button class="chip is-on">Intercom <span class="chip-count">30</span></button>
-              <button class="chip">CSV <span class="chip-count">12</span></button>
+              <button class="chip is-on" aria-pressed="true">Intercom <span class="chip-count">30</span></button>
+              <button class="chip" aria-pressed="false">CSV <span class="chip-count">12</span></button>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">The active facet reads its own value</div>
               <div class="kit-dd-d">Both chips carry the size of the answer.</div></div>
@@ -140,7 +140,7 @@
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
               <button class="btn">Intercom</button>
-              <button class="chip">CSV</button>
+              <button class="chip" aria-pressed="false">CSV</button>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">The accent spent on a filter, and no counts</div>
               <div class="kit-dd-d">Now two things on the screen claim to be the next move, and neither facet says how much it holds. The on chip steps up a surface instead.</div></div>
@@ -214,8 +214,8 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;button class="chip"&gt;Source: all &lt;span class="chip-count"&gt;2&lt;/span&gt;&lt;/button&gt;
-&lt;button class="chip is-on"&gt;Last 30 days &lt;span class="chip-count"&gt;2,904&lt;/span&gt;&lt;/button&gt;</pre>
+          <pre class="kit-pre">&lt;button class="chip" aria-pressed="false"&gt;Source: all &lt;span class="chip-count"&gt;2&lt;/span&gt;&lt;/button&gt;
+&lt;button class="chip is-on" aria-pressed="true"&gt;Last 30 days &lt;span class="chip-count"&gt;2,904&lt;/span&gt;&lt;/button&gt;</pre>
         </div>
         <p class="kit-note">The filter facet, and the one control in this product that carries its own count. A facet without a count is a filter you have to guess at; with one, the person can see the size of the answer before they ask for it.</p>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/chip.css</code>. Stands on: 2.0, 3.0, 4.0, 5.0, 6.0. 12 occurrences.</p>
@@ -227,6 +227,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>On and off are said with <code>aria-pressed</code>, not by tone alone; the glyph is <code>aria-hidden</code> (H13-8). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the grey counts (12 on 5 screens) and the grey link; the Stage 08 fact about 6.1 and 6.2 is kept.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>
           <tr><td>2026-11-21</td><td><code>.chip-count</code> is 11.5px again, as in <code>kit.css</code>, instead of <code>--type-2xs</code> (11px). Drift nobody approved, reverted</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

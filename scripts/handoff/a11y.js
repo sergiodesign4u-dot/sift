@@ -168,7 +168,9 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
         /* a target may be extended by a transparent overlay (::before or ::after, absolute, negative inset):
            its box is the padding box of the control grown by the inset, so measure that, not the visual */
         const cs = getComputedStyle(e); let W = r.width, H = r.height;
-        for (const ps of ['::before', '::after']) { const a = getComputedStyle(e, ps); if (a.content === 'none' || a.position !== 'absolute' || cs.position === 'static') continue;
+        for (const ps of ['::before', '::after']) { const a = getComputedStyle(e, ps); if (a.content === 'none' || a.position !== 'absolute') continue;
+          /* a static control: the overlay is placed by the nearest positioned ancestor (offsetParent), its computed size is the target */
+          if (cs.position === 'static') { W = Math.max(W, parseFloat(a.width) || 0); H = Math.max(H, parseFloat(a.height) || 0); continue; }
           const px = v => parseFloat(v) || 0, bl = px(cs.borderLeftWidth) + px(cs.borderRightWidth), bt = px(cs.borderTopWidth) + px(cs.borderBottomWidth);
           W = Math.max(W, r.width - bl - px(a.left) - px(a.right)); H = Math.max(H, r.height - bt - px(a.top) - px(a.bottom)); }
         if (H >= 44 && W >= 24) continue;

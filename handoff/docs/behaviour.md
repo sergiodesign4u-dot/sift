@@ -146,7 +146,7 @@ re-reading the raw data.
 | 4.0 | loading | the scope line keeps the count and says the items are opening (`mc §4 Loading (4.0) · Scope`, announced); the groups stand with their counts and no items | screen `theme-loading.html` |
 | 4.0 | error | the count still holds, the items did not load; "treat the count as unverified until it opens"; "Try again" back to loading, "Back to Synthesis" (`mc §4 Error (4.0) · State`) | screen `theme-error.html` |
 | 4.0 | more items | "Load N more items" (button, bare; `mc §4 Theme · List foot`); on 4.1 all items are on screen and the list says so | screen `theme.html`, `theme-low-signal.html` |
-| 4.0 | under a recency window | 4.0 counts its items in the window it was opened from and names the window in its scope line; "first seen" stays a fact about the theme. The colour 4.0 does not name the window yet: backlog H13-5 | the owner, 2026-12-15 (D-8) |
+| 4.0 | under a recency window | 4.0 counts its items in the window it was opened from and names the window in its scope line; "first seen" stays a fact about the theme (`mc §4 Theme · Scope`) | the owner, 2026-12-15 (D-8) |
 | 5.0 | copy | "Copy quote" copies the quote with its citation; the button reads "Quote copied", then returns, and the status region says it (`mc §5 Evidence · Action, done`, `· Status`). **Not drawn:** the prototype has no script | screen `evidence.html` (the status region exists); `mc §5` |
 | 5.1 | the raw item cannot be shown | scrubbed beyond display (GDPR): Sift says so rather than show a broken quote; the citation is flagged as unresolved and the theme stands on its other evidence; "Back to theme" | screen `evidence-redacted.html` |
 | 3.5 | a source unavailable | the citations to items already stored still open; what pauses is new feedback; the failed source carries its own status and "Try again" | screen `sources-sync-error.html` (`mc §3 Sync-error (3.5) · Notice`); flow (Avail, SrcErr) |
@@ -186,6 +186,7 @@ flow: no loading state (flow, States).
 | 6.5 | empty | the count of themes to build from and the items the top three carry; one state block, "Build your first brief" | screen `briefs-empty.html` |
 | 6.2 | a thin theme in the brief | a notice names the theme, its position and its weakness; nothing is removed and the order stays the PM's; the theme keeps "low signal" in the shared brief; the action bar counts the thin themes | screen `build-brief-thin-warning.html` (`mc §6 Thin-warning (6.2) · Notice`); node `briefs.md` 6.2; flow (ThinWarn) |
 | 6.3 | copy the link | "Copy", then "Link copied" in the button and the status region (`mc §6 Share-link (6.3) · Dialog, done`). **Not drawn:** no script | `mc §6` (the row names it) |
+| 6.3 | the dialog itself | it takes focus and keeps it, Escape closes it, and focus returns to "Generate share link". **Not drawn:** no script | `design/kit/dialog.html`, Properties |
 | 6.3 | disable the link | it stops working for everyone (`mc §6 Share-link (6.3) · Dialog`) | screen `share-link.html` |
 | 6.4 | the stakeholder never opens it | not a dead end: the PM defends live in the session, Flow 3 | flow (Fallback) |
 
@@ -218,7 +219,7 @@ their screen files; Step 2 covers the flows, as the pack asks.
 | D-5 | How the person learns that 2.2 finished, when they left | `[?]`, open: notifications (8.4 Toast) stay outside the product until after the handoff | Flow 1 |
 | D-6 | The threshold of "low signal" | n below 10, an MVP assumption read from the mock (badge on 6 and 4, none on 14); thresholds stay v2 (D2) | Flows 0 and 2 |
 | D-7 | The formula of "signal rank" | `[?]`, a product decision, not a design one | Flow 0 |
-| D-8 | 4.0 under the 30-day window | 4.0 inherits the window it was opened from and names it in its scope line; "first seen" stays a fact about the theme | Flow 2; the colour 4.0 does not name it yet: backlog H13-5 |
+| D-8 | 4.0 under the 30-day window | 4.0 inherits the window it was opened from and names it in its scope line; "first seen" stays a fact about the theme | Flow 2; drawn since 2026-12-22 |
 | D-9 | What "Set priority" on the selection bar of 2.0 does, and where a priority is kept | The priority is kept in one place, the order of the themes in the brief (6.1); "Set priority" leaves the selection bar, so the bar carries one action, "Build brief" | Flow 0; the colour 2.0 still draws the button: backlog H13-6 |
 | D-10 | What the fields keep after a sign-in error (1.1) | The email stays in its field, the password is cleared | 1.x, outside the five flows; the colour 1.1 error and SSO error draw the email as a placeholder only, an empty field: backlog H13-7 |
 | D-11 | When is a missing field on 3.2 a warning, and when an error? (the owner, 2026-12-22) | A warning when the column is optional: map it or turn its Import off. An error when no column is set as "Feedback text". "Import N items" is unavailable in both | Flow 1, Validation |

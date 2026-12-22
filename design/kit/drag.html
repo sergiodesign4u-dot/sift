@@ -39,7 +39,7 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <span class="drag"><svg class="ic" viewBox="0 0 24 24"><use href="#i-drag"></use></svg></span>
+        <span class="drag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"></use></svg></span>
         <span class="rank">1</span>
         <span>Onboarding is confusing</span>
         <span>n=42 &middot; CSV, Intercom</span>
@@ -55,8 +55,8 @@
             <thead><tr><th>Form</th><th>State</th><th>Handle alone</th><th>In a composer row</th></tr></thead>
             <tbody>
               <tr><th>Handle<code>.drag</code></th><td class="kit-st">Rest</td>
-                <td><span class="drag"><svg class="ic" viewBox="0 0 24 24"><use href="#i-drag"></use></svg></span></td>
-                <td><span class="drag"><svg class="ic" viewBox="0 0 24 24"><use href="#i-drag"></use></svg></span><span class="rank">1</span><span>Onboarding is confusing</span></td></tr>
+                <td><span class="drag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"></use></svg></span></td>
+                <td><span class="drag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"></use></svg></span><span class="rank">1</span><span>Onboarding is confusing</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -93,14 +93,14 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <span class="drag"><svg class="ic" viewBox="0 0 24 24"><use href="#i-drag"></use></svg></span><span class="rank">2</span><span>Slow export on large accounts</span>
+              <span class="drag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"></use></svg></span><span class="rank">2</span><span>Slow export on large accounts</span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">The handle first, then the position it produces</div>
               <div class="kit-dd-d">Reading order and the order of the zones agree.</div></div>
           </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
-              <span>Slow export on large accounts</span><span class="drag"><svg class="ic" viewBox="0 0 24 24"><use href="#i-drag"></use></svg></span>
+              <span>Slow export on large accounts</span><span class="drag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"></use></svg></span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">The handle at the far end</div>
               <div class="kit-dd-d">Beside the remove control, the two things a hand can do to a row sit together, and the one that reorders looks like the one that deletes.</div></div>
@@ -160,7 +160,7 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;span class="drag"&gt;&lt;svg class="ic"&gt;&lt;use href="#i-drag"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;</pre>
+          <pre class="kit-pre">&lt;span class="drag"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-drag"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/drag.css</code>, imported in the atoms group of <code class="kit-mono">design/system/index.css</code>. A grip, not a decision, so it stays secondary ink. Its glyph is sized in the component, which is the rule the drag handle itself broke once.</p>
       </section>

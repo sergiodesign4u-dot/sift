@@ -41,19 +41,19 @@
       <div class="kit-hero">
         <div class="src-avail u-full">
 <div class="src-card">
-  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-upload"></use></svg></span>
+  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span>
   <span class="src-card-name">CSV or spreadsheet</span>
   <span class="src-card-d">Sift reads the feedback text, its date and its channel. You choose which columns are read, and you can leave contact columns out entirely.</span>
   <a class="btn--ghost" href="#">Import a file</a>
 </div>
 <div class="src-card">
-  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
   <span class="src-card-name">Intercom</span>
   <span class="src-card-d">Sift reads conversations, not contacts. New conversations arrive on their own once connected.</span>
   <a class="btn--ghost" href="#">Connect</a>
 </div>
 <div class="src-card">
-  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
   <span class="src-card-name">Zendesk</span>
   <span class="src-card-d">Sift will read tickets and their replies, the same way it reads Intercom conversations.</span>
   <span class="src-card-note">Not connectable yet. Import your tickets as a CSV in the meantime.</span>
@@ -70,8 +70,8 @@
           <table class="kit-matrix" inert>
             <thead><tr><th>State</th><th>Card</th></tr></thead>
             <tbody>
-              <tr><th>Connectable<code>.src-card</code> + button</th><td><div class="kit-cell-fixed"><div class="src-card"> <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span> <span class="src-card-name">Intercom</span> <span class="src-card-d">Sift reads conversations, not contacts. New conversations arrive on their own once connected.</span> <a class="btn--ghost" href="#">Connect</a> </div></div></td></tr>
-              <tr><th>Not yet available<code>.src-card-note</code></th><td><div class="kit-cell-fixed"><div class="src-card"> <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span> <span class="src-card-name">Zendesk</span> <span class="src-card-d">Sift will read tickets and their replies, the same way it reads Intercom conversations.</span> <span class="src-card-note">Not connectable yet. Import your tickets as a CSV in the meantime.</span> </div></div></td></tr>
+              <tr><th>Connectable<code>.src-card</code> + button</th><td><div class="kit-cell-fixed"><div class="src-card"> <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <span class="src-card-name">Intercom</span> <span class="src-card-d">Sift reads conversations, not contacts. New conversations arrive on their own once connected.</span> <a class="btn--ghost" href="#">Connect</a> </div></div></td></tr>
+              <tr><th>Not yet available<code>.src-card-note</code></th><td><div class="kit-cell-fixed"><div class="src-card"> <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <span class="src-card-name">Zendesk</span> <span class="src-card-d">Sift will read tickets and their replies, the same way it reads Intercom conversations.</span> <span class="src-card-note">Not connectable yet. Import your tickets as a CSV in the meantime.</span> </div></div></td></tr>
             </tbody>
           </table>
         </div>
@@ -107,7 +107,7 @@
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
 <div class="kit-cell-fixed"><div class="src-card">
-  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
   <span class="src-card-name">Zendesk</span>
   <span class="src-card-d">Sift will read tickets and their replies, the same way it reads Intercom conversations.</span>
   <span class="src-card-note">Not connectable yet. Import your tickets as a CSV in the meantime.</span>
@@ -119,7 +119,7 @@
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
 <div class="kit-cell-fixed"><div class="src-card">
-  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+  <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
   <span class="src-card-name">Zendesk</span>
   <span class="src-card-d">Sift will read tickets and their replies, the same way it reads Intercom conversations.</span>
 </div></div>
@@ -159,33 +159,33 @@
         <p class="kit-note"><b>Fluid, no threshold</b> (Stage 10 Step 4). <code class="kit-mono">.src-avail</code> counts its own columns with <code class="kit-mono">auto-fill</code> from <code class="kit-mono">--grid-col-min</code>, 15rem (240px), the literal it carried until Stage 10, and a gap of <code class="kit-mono">--grid-gap</code> (10px). The number of columns is never a token. In a narrow place the grid falls to one column on its own. The minimum is <code class="kit-mono">min(--grid-col-min, 100%)</code>, so in a place narrower than 15rem, like the 260px box here or a phone with a large reader font, the one column fills the place instead of spilling past it. The same grid, live, in two places:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><div class="src-avail"><div class="src-card">
-              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-upload"></use></svg></span>
+              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span>
               <span class="src-card-name">CSV or spreadsheet</span>
               <span class="src-card-d">Sift reads the feedback text, its date and its channel. You choose which columns are read.</span>
               <a class="btn--ghost" href="#">Import a file</a>
             </div><div class="src-card">
-              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
               <span class="src-card-name">Intercom</span>
               <span class="src-card-d">Sift reads conversations, not contacts. New conversations arrive on their own once connected.</span>
               <a class="btn--ghost" href="#">Connect</a>
             </div><div class="src-card">
-              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
               <span class="src-card-name">Zendesk</span>
               <span class="src-card-d">Reads tickets and their replies once connected.</span>
               <a class="btn--ghost" href="#">Connect</a>
             </div></div></div>
           <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: the wide form</div><div class="src-avail"><div class="src-card">
-              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-upload"></use></svg></span>
+              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span>
               <span class="src-card-name">CSV or spreadsheet</span>
               <span class="src-card-d">Sift reads the feedback text, its date and its channel. You choose which columns are read.</span>
               <a class="btn--ghost" href="#">Import a file</a>
             </div><div class="src-card">
-              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
               <span class="src-card-name">Intercom</span>
               <span class="src-card-d">Sift reads conversations, not contacts. New conversations arrive on their own once connected.</span>
               <a class="btn--ghost" href="#">Connect</a>
             </div><div class="src-card">
-              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-source"></use></svg></span>
+              <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
               <span class="src-card-name">Zendesk</span>
               <span class="src-card-d">Reads tickets and their replies once connected.</span>
               <a class="btn--ghost" href="#">Connect</a>
@@ -223,7 +223,7 @@
         <div class="scene">
           <pre class="kit-pre">&lt;div class="src-avail"&gt;
   &lt;div class="src-card"&gt;
-    &lt;span class="iconslot iconslot--card" aria-hidden="true"&gt;&lt;svg class="ic"&gt;&lt;use href="#i-source"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;span class="iconslot iconslot--card" aria-hidden="true"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-source"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;
     &lt;span class="src-card-name"&gt;Zendesk&lt;/span&gt;
     &lt;span class="src-card-d"&gt;Sift will read tickets and their replies, ...&lt;/span&gt;
     &lt;span class="src-card-note"&gt;Not connectable yet. Import your tickets as a CSV in the meantime.&lt;/span&gt;

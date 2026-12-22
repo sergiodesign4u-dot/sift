@@ -61,18 +61,18 @@
         <nav class="steps" aria-label="Brief steps">
           <span class="step"><span class="step-n">1</span> Build</span>
           <span class="step-sep" aria-hidden="true">&rsaquo;</span>
-          <span class="step is-current"><span class="step-n">2</span> Share</span>
+          <span class="step is-current" aria-current="step"><span class="step-n">2</span> Share</span>
           <span class="step-sep" aria-hidden="true">&rsaquo;</span>
           <span class="step"><span class="step-n">3</span> What they see</span>
         </nav>
 
         <main class="appmain">
-          <div class="dialog">
-            <h1>The link is live</h1>
+          <div class="dialog" role="dialog" aria-labelledby="dialog-t">
+            <h1 id="dialog-t">The link is live</h1>
             <p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p>
             <div class="linkrow">
               <input class="input input--mono" type="text" value="https://sift.app/b/7fq2-k9xa" readonly aria-label="Public brief link">
-              <button class="btn--ghost"><svg class="ic"><use href="#i-copy"></use></svg> Copy</button>
+              <button class="btn--ghost"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg> Copy</button>
             </div>
             <p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p>
             <div class="dialog-actions">

@@ -67,7 +67,7 @@
             <h1 class="h1">Synthesis</h1>
             <p class="sub">Your feedback, clustered into ranked themes. Open one to trace the evidence behind it.</p>
           </div>
-          <a class="btn head-action" href="build-brief.html"><svg class="ic" width="15" height="15"><use href="#i-evidence"/></svg> Build brief</a>
+          <a class="btn head-action" href="build-brief.html"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-evidence"/></svg> Build brief</a>
         </div>
         <p class="scope">
           <b>12</b> themes from <b>2,904</b> of 3,750 feedback items in the last 30 days,
@@ -78,14 +78,14 @@
       <div class="filtered-list">
         <div class="toolbar">
           <div class="toolbar-full">
-            <button class="chip"><svg class="ic"><use href="#i-source"/></svg> Source: all <span class="chip-count">2</span></button>
-            <button class="chip is-on">Last 30 days <span class="chip-count">2,904</span></button>
-            <button class="chip"><svg class="ic"><use href="#i-signal"/></svg> Confidence: all <span class="chip-count">12</span></button>
+            <button class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-source"/></svg> Source: all <span class="chip-count">2</span></button>
+            <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
+            <button class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg> Confidence: all <span class="chip-count">12</span></button>
             <button class="link--action">Clear filters</button>
             <span class="sortnote">Sort: <b>signal rank</b></span>
           </div>
           <div class="toolbar-compact">
-            <button class="chip is-on"><svg class="ic"><use href="#i-filter"/></svg> Filter <span class="chip-count">1</span></button>
+            <button class="chip is-on" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg> Filter <span class="chip-count">1</span></button>
             <button class="link--action">Clear</button>
             <span class="sortnote"><b>signal rank</b></span>
           </div>
@@ -165,15 +165,15 @@
 
       <div class="selbar">
         <span class="selbar-note">1 theme selected</span>
-        <button class="btn--ghost"><svg class="ic" width="15" height="15"><use href="#i-flag"/></svg> Set priority</button>
-        <a class="btn" href="build-brief.html"><svg class="ic" width="15" height="15"><use href="#i-evidence"/></svg> Build brief</a>
+        <button class="btn--ghost"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-flag"/></svg> Set priority</button>
+        <a class="btn" href="build-brief.html"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-evidence"/></svg> Build brief</a>
       </div>
     </main>
 
     <footer class="appfoot">Sift workspace · feedback from CSV and Intercom, PII scrubbed by default</footer>
 
     <nav class="bottomtabs" aria-label="Sections">
-      <a class="btab active" href="synthesis.html"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></span>Synthesis</a>
+      <a class="btab active" aria-current="page" href="synthesis.html"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></span>Synthesis</a>
       <a class="btab" href="sources.html"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-source"/></svg></span>Sources</a>
       <a class="btab" href="briefs.html"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></span>Briefs</a>
       <a class="btab" href="account.html"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>Account</a>
