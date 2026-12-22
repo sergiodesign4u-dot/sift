@@ -166,12 +166,13 @@
   }
 
   function drawWeave(box, step) {
+    box.classList.add('is-drawn');   /* first: the place it is measured in depends on it */
     var svg = box.querySelector('svg'), L = all('li[data-n]', box), W = box.clientWidth, H = box.clientHeight; if (!svg || !L.length || !W) return;
     var seed = 9, R = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };   /* the same drawing every time */
     var wide = getComputedStyle(box).position === 'absolute', g = wide ? 2.5 : 1.5, x1 = wide ? Math.min(W * 0.76, W - 290) : W * 0.46, xm = x1 - (wide ? 70 : 30), out = document.createDocumentFragment();
     var N = L.map(function (l) { return Math.max(1, Math.round(count(l) / step)); }), total = N.reduce(function (a, b) { return a + b * g; }, 0);
     var gap = (H * (wide ? 0.84 : 0.94) - total) / L.length, y = H * (wide ? 0.08 : 0.03) + gap / 2;
-    box.classList.add('is-drawn'); svg.textContent = '';
+    svg.textContent = '';
     L.forEach(function (l, k) {
       var h = N[k] * g;
       for (var j = 0; j < N[k]; j++) {

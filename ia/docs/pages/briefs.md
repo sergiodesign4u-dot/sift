@@ -46,7 +46,8 @@
 4. **6.3 dialog:** a plain sentence naming the consequence (anyone with the link can read it without
    logging in, and it contains scrubbed customer feedback), the link shown in full, Copy, and
    **Disable link**.
-5. **6.4 public view:** brief title, recommended priority, each theme with its confidence and a few evidence quotes, a light Sift mark, no app nav.
+5. **6.4 public view:** brief title, recommended priority, each theme with its confidence and a few evidence quotes, a light Sift mark, no app nav. The themes run down the
+   page as bundles, as thick as their counts, and each turns into its own section (redesign, 2026-12-22).
 6. **App footer** (0.2) on the private pages; 6.4 has only a minimal public line.
 
 **Deliberately not built: an editor for the content of a brief item.** Every composer source has one.

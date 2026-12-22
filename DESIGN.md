@@ -303,89 +303,64 @@ product; mixing sets is a visual desync.
 
 ## Components
 
-*The form below is that of v1.1 and is redrawn at the next step. Its colour names read as roles: Cyan is
-now the action colour (and `--text-evidence` on a citation), Canvas the page, Surface and Elevated the card
-and the raised sheet, Line the hairline, Porcelain and Ash the two inks, Amber and Red the two signals.
-Sizes and radii come from the new tokens.*
+Values are read from `design/system/components/`; the form of v1.1 stands in git under its tag.
 
-### Threads (draft, not kept yet)
+### Threads
 
-- **Bundle** (atom): one theme's items as lines, across a row or down the edge of a card.
+- **Bundle** (atom): one theme's items as lines, one line for each item, across a row or down the edge of a card.
+  A thin theme is dashed. The name and the number always stand beside it.
 - **Claim** (molecule): a sentence of the synthesis with the citation it rests on.
-- **Thread map** (organism): lines between columns, from 60rem of its own width; narrower, the columns stack.
+- **Thread map** (organism): lines between columns, from 56rem of its own width; narrower, the columns stack and the
+  bundle down the edge of each card carries the thickness.
 
 ### Buttons
 
-- **Shape:** small radius (6px), 44px minimum height, 16px horizontal padding, 7px gap to an icon.
-- **Primary:** Cyan fill with Canvas text. One per view. Hover is `filter: brightness(1.08)`, so the
-  hover state needs no second token. Icons inside it are 15px.
-- **Ghost:** transparent with a Line border and Porcelain text, same geometry as primary. Hover
-  lightens the border only. This is the shape every secondary action takes; there is no third button
-  emphasis.
-- **Focus:** the global `:focus-visible` ring, a 2px Cyan outline at 2px offset with a 4px radius.
-  Focus is the keyboard's version of active, so it takes the same color as active, and
-  `:focus-visible` keeps it off a mouse click.
+- **Shape:** 14px radius, 44px minimum height, 16px label in the strong weight.
+- **Primary:** filled in the action ink, one per view.
+- **Ghost:** the same geometry with a control line and no fill. There is no third emphasis with an outline.
+- **Focus:** the global `:focus-visible` ring.
 
 ### Chips
 
-- **Style:** Surface fill, Line border, Ash text, 6px radius, 44px tall, 12px horizontal padding,
-  with the facet count set in mono beside the label.
-- **State:** the on-chip steps up to Elevated with a lighter neutral border and Porcelain text,
-  including its count. It does not take the accent, by rule.
-- **Clear:** a borderless underlined text control at the end of the row, present only while
-  something is filtered.
+- **Style:** card surface, control line, 14px radius, 44px tall, the count beside the label.
+- **State:** the chip that is on is filled in the action ink, count included, and says so in `aria-pressed`.
+- **Clear:** an underlined text control at the end of the row, only while something is filtered.
 
-### Cards / Containers
+### Cards and sheets
 
-- **Corner Style:** 12px on the app frame, 6px on inner panels.
-- **Background:** Canvas for the frame, Surface for panels and the key-takeaways block.
-- **Shadow Strategy:** none on inner containers. See Elevation and Depth.
-- **Border:** 1px Line on everything.
-- **Internal Padding:** 18px by 20px on a panel, 20px by 22px on the app main region.
+- **Corner:** 14px on a row, 22px on a sheet: the frame, the dialog, the brief.
+- **Surface:** white on the tinted page; the dark theme keeps the same roles on aubergine.
+- **The brief is pink** (`.on-decision`) wherever it stands: the panel of 2.0, the priority of 6.4, the plan that fits on
+  0.0. It is the one coloured surface, and it means "this is the decision".
 
-### Inputs / Fields
+### Inputs
 
-- **Checkbox:** 24px square, Elevated fill, 4px radius, neutral outline. Checked state fills Cyan and
-  draws a Canvas-colored tick with a rotated border, so the mark needs no icon asset.
-- **Focus:** the global ring.
-- **Text field, textarea, select:** one component, Input (`design/system/components/input.css`,
-  `design/kit/input.html`), with the field label (Field label), the form field (Form field) and the
-  form rhythm (Form) around it. Textarea and select were folded into Input at Stage 08 Step 5.
-  They are in colour on 1.0, 1.1, 1.2, 3.2, 6.1, 6.2, 6.3 and 7.3.
-- **Radio and toggle:** declared absent. The product has no such control (`design/kit/docs/inventory.md`,
-  "Totals"), and none is invented.
+- **Checkbox:** 24px, 8px radius, hit at 44px. Ticked, it takes the ink of its theme, or the action ink outside a theme.
+- **Text field, textarea, select:** one component, Input, with Field label, Form field and Form around it.
+- **Radio and toggle:** declared absent. The product has no such control (`design/kit/docs/inventory.md`, "Totals").
 
 ### Navigation
 
-- **Desktop:** a 52px Surface bar carrying the wordmark, three text tabs, and the avatar. A tab is
-  Ash at rest, Porcelain on hover, and Porcelain on Elevated when active. Tabs are 44px tall inside
-  a 52px bar.
-- **Narrow (under 37.5rem, 600px):** the tab row is replaced by a sticky bottom tab bar on Surface with a Line
-  top border. The active tab is the one place cyan appears in navigation, on both the icon and the
-  label.
-- **Public surfaces** carry a bar with the mark and a read-only tag, and no navigation at all.
+- **Desktop:** a 68px bar on the page ground with the wordmark, three text tabs and the avatar. The active tab is in the
+  accent, in the strong weight, over a 3px line.
+- **Narrow (under 37.5rem, 600px):** the tabs move to a bar at the bottom of the screen, 61px high.
+- **Public surfaces:** 6.4 carries the wordmark and a read-only line; 0.0 carries Product, Pricing, Log in and Start free.
 
 ### The Ranked Theme Row (signature component)
 
-The component the whole product is built around, and the reason the language exists.
+In reading order: the bundle down the edge, a checkbox, the rank and the name of the theme at 22px, a customer quote, the
+provenance line, and the count at display size over the word "items", with a dashed "low signal" badge when the evidence is
+thin. The whole row opens the theme; the checkbox alone selects it.
 
-A single row carries, in reading order: a select checkbox, a mono rank number, the theme label in
-Porcelain at 500 weight, a representative customer quote in Ash behind a leading hairline, a mono
-provenance line naming which sources fed it and how recent it is, the confidence indicator (`n=X` in
-mono Porcelain, plus the amber low-signal tag when the evidence is thin), and a drill affordance that
-shifts 2px on hover.
-
-Three things about it are load-bearing. The quote is on the row because the trust chain starts before
-the click. The rank is written as a number because a ranking claim is only quotable if the position
-is written down. And the confidence indicator is never color-only: the count and the badge word carry
-the meaning, so it survives grayscale and color blindness.
+Three things about it are load-bearing. The quote is on the row because the trust chain starts before the click. The rank
+is written as a number because a ranking claim is only quotable if the position is written down. The strength of a theme is
+said three times, by the lines, the number and the word, so it survives grayscale and colour blindness.
 
 ### The Scope Line (signature component)
 
-One line of Ash text under the screen head, with its numbers in mono Porcelain, stating the result
-count and its denominator. It restates itself when a filter narrows the list, and it stays in every
-state, including when the count is zero, because a ranking with no denominator cannot be checked. In
-the error state it states what is still true and links to it.
+One line under the screen head, its numbers in the primary ink, stating the result count and its denominator. It restates
+itself when a filter narrows the list, and it stays in every state, including when the count is zero, because a ranking with
+no denominator cannot be checked. In the error state it states what is still true and links to it.
 
 ## Do's and Don'ts
 

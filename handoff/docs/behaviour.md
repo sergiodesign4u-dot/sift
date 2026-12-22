@@ -105,11 +105,11 @@ repeating it.
 | # | Screen, action, screen | Source |
 |---|---|---|
 | 0.1 | 2.0 Synthesis (`synthesis.html`): is a synthesis ready for this cycle? No (first run or stale): Flow 1. Yes: the ranked themes | flow (Open, Ready); screen `synthesis.html` |
-| 0.2 | The ranked list: theme cards (component `theme-card`) ranked by signal rank, each with `n=X` and, on thin evidence, the "low signal" badge (component `confidence`); the whole card opens 4.0 | screen `synthesis.html`; node `synthesis.md` Theme card, Behavior |
+| 0.2 | The ranked list: theme cards (component `theme-card`) ranked by signal rank, each with its count ("42 items"), one line for each item, and, on thin evidence, the "low signal" badge (component `confidence`); the whole card opens 4.0 | screen `synthesis.html`; node `synthesis.md` Theme card, Behavior |
 | 0.3 | Filters (component `chip`, in the `toolbar`): source, recency, confidence, each with its count (`mc §2 Synthesis · Toolbar`); they narrow the ranking in place and the scope line restates itself (`mc §2 Synthesis · Scope`). The recency default is the last 30 days | screen `synthesis.html`; node `synthesis.md` Filter / sort control, Scope line (the owner, 2026-12-15) |
 | 0.4 | "Load 6 more themes" (button, bare; `mc §2 Synthesis · List foot`): the rest of the ranking under the same denominator | screen `synthesis.html`; node `synthesis.md` block 6 |
 | 0.5 | Spot-check a theme: 4.0, then 5.0. Detailed in Flow 2 | flow (Drill, Raw, Trust) |
-| 0.6 | Select themes (component `checkbox` on each card): the selection bar (component `selbar`) rises with the count and "Build brief" (`mc §2 Synthesis · Action bar`; one action, D-9); while it is up, the head action "Build brief" stands down, so one primary action is on screen | screen `synthesis.html` (CSS, no script); node `synthesis.md` block 7. In the redesign the bar becomes a panel to the right of the list on desktop (the owner, 2026-12-22); the screen of v1.1 still shows the bar |
+| 0.6 | Select themes (component `checkbox` on each card): the brief panel (`.brieftray`, component `selbar`) names each picked theme, its lines run into the panel, and the sum and "Build brief" follow (`mc §2 Synthesis · Brief panel`; one action, D-9). On a wide screen the panel is always there and with nothing picked it says what to do; on a narrow one it is a bar at the bottom, only while something is picked. On a real first open nothing is picked: the prototype opens with theme 1 so the lines can be seen | screen `synthesis.html` with `design/system/threads.js`; node `synthesis.md` block 7 |
 | 0.7 | Build and share the brief: 6.1, 6.3, 6.4. Detailed in Flow 4 | flow (Prioritize, Brief, Share, Shared) |
 | 0.8 | In the session: the call stands, or it is pushed back and defended live. Detailed in Flow 3 | flow (Session, Challenge, Defend) |
 
@@ -122,7 +122,7 @@ repeating it.
 | 2.0 | theme strong enough to trust? | thin themes carry "low signal" (n below 10, D-6) and are still shown and still selectable | flow (Strong, Thin); screen `synthesis.html`; the owner (D-6) |
 | 2.0 | one theme fails the spot-check | discard it and pick another: back to the ranked list | flow (Discard, Themes) |
 | 2.0 | the trail is systematically broken | the dead end of the whole product: the synthesis is not trusted, the PM falls back to reading by hand | flow (Dead) |
-| 2.0 | where a priority is kept | in the order of the themes in the brief, nowhere else; the selection bar has no action for it | the owner, 2026-12-15 (D-9) |
+| 2.0 | where a priority is kept | in the order of the themes in the brief, nowhere else; the brief panel has no action for it | the owner, 2026-12-15 (D-9) |
 
 ## Flow 2: Trust the synthesis (confidence and spot-check)
 
@@ -133,7 +133,7 @@ re-reading the raw data.
 
 | # | Screen, action, screen | Source |
 |---|---|---|
-| 2.1 | 4.0 Theme detail (`theme.html`): the label, `n=X`, the rank, the scope line with the count per source and first and latest feedback (`mc §4 Theme · Scope`), the summary with its citations (component `citation`) | screen `theme.html` |
+| 2.1 | 4.0 Theme detail (`theme.html`): the label, the scope line with the count per source, first and latest feedback and the rank (`mc §4 Theme · Scope`), the claims (component `claim`), each with the citations it rests on; pointing at a claim or tabbing to its citation keeps its lines and fades the rest | screen `theme.html` |
 | 2.2 | Strong or low signal? Low: 4.1 (`theme-low-signal.html`), the badge and a notice that names the weakness (component `notice`; `mc §4 Low-signal (4.1) · Notice`); treat it as a lead, act on the trusted themes | screen `theme-low-signal.html`; flow (Conf, Low, Decide) |
 | 2.3 | The evidence list: snippets (component `snippet`) grouped by source, each opens 5.0; a source with no item keeps its group, at 0, so the gap is visible (`mc §4 Low-signal (4.1) · List note`) | screen `theme.html`, `theme-low-signal.html` |
 | 2.4 | 5.0 Evidence source (`evidence.html`): the raw item in context, its provenance (component `provlist`), "Copy quote" (button, primary) and "Back to theme" | screen `evidence.html` |
@@ -158,7 +158,7 @@ flow: no loading state (flow, States).
 
 | # | Step | Behaviour | Source |
 |---|---|---|---|
-| 3.1 | The brief is open, or Sift is at hand | pull the theme live: 6.4 (`shared-brief.html`) for anyone in the room, or 4.0 and 5.0 for the PM: `n=X` and the verbatim quotes on the spot | flow (HasBrief, Pull, Show); screen `shared-brief.html`, `theme.html`, `evidence.html` |
+| 3.1 | The brief is open, or Sift is at hand | pull the theme live: 6.4 (`shared-brief.html`) for anyone in the room, or 4.0 and 5.0 for the PM: the count and the verbatim quotes on the spot | flow (HasBrief, Pull, Show); screen `shared-brief.html`, `theme.html`, `evidence.html` |
 | 3.2 | Evidence holds | the call stands; the job is closed | flow (Grounded) |
 | 3.3 | The challenge is a genuine new signal | it is noted for the next import (Flow 1); single-item capture in the meeting is fast-follow, not MVP, so there is no screen for it | flow (Capture, Reframe) and its note |
 | 3.4 | Neither the brief nor Sift at hand | the As-Is failure, kept in the flow on purpose: the defence against it is a brief made before the session (Flow 4) | flow (Scramble) |
@@ -171,7 +171,7 @@ flow: no loading state (flow, States).
 
 | # | Screen, action, screen | Source |
 |---|---|---|
-| 4.1 | Into 6.1 from 2.0 ("Build brief" in the head or the selection bar), from 4.0 ("Add to brief"), or from 6.0 ("Build brief"; on 6.5 empty, "Build your first brief") | screen `synthesis.html`, `theme.html`, `briefs.html`, `briefs-empty.html` |
+| 4.1 | Into 6.1 from 2.0 ("Build brief" in the brief panel), from 4.0 ("Add to brief"), or from 6.0 ("Build brief"; on 6.5 empty, "Build your first brief") | screen `synthesis.html`, `theme.html`, `briefs.html`, `briefs-empty.html` |
 | 4.2 | 6.1 Build (`build-brief.html`): the title with a draft marker; the ordered themes, the order IS the recommended priority (`mc §6 Build (6.1), Thin-warning (6.2) · Toolbar`); "Add themes", remove one (button, icon); "Why this order" in the PM's words, kept apart from the evidence (component `field`, textarea) | screen `build-brief.html`; node `briefs.md` 6.1 |
 | 4.3 | The action bar (component `selbar`, variant `static`): the count of themes and items behind them, "Save draft" (to 6.0), "Preview" (6.4 as the stakeholder will see it), "Generate share link" (button, primary) | screen `build-brief.html` (`mc §6 Build (6.1), Thin-warning (6.2) · Action bar`); node `briefs.md` 6.1 f |
 | 4.4 | Generating: 6.3 loading (`share-link-loading.html`), announced (`mc §6 Share-link loading · Dialog`); then 6.3 | screen `share-link-loading.html`; flow (Gen) |
@@ -225,6 +225,10 @@ flow: no loading state (flow, States).
 Screens outside the five flows, described by their node and not by a flow: 1.x Auth, 3.6 Manage,
 7.x Account, 8.x System, 9.x Legal, 0.0 Home. Their behaviour is their node's States section and
 their screen files; Step 2 covers the flows, as the pack asks.
+
+0.0 has one behaviour of its own since 2026-12-22: the plan calculator (`design/_plans.js`). Up to 4 seats is Starter, 5 to 20
+is Growth, above 20 is Enterprise; one person with up to 250 items a month is Free. The plan that fits is marked and takes
+the filled button. Without the script the page opens on 5 people and the calculator is hidden.
 
 ## Decided by the owner (2026-12-15), formerly "not decided"
 

@@ -24,7 +24,7 @@ changes" (Step 5).*
   them; the data inside (a count, a name, a date, a title) is user content or synthesis output, `[UGC]`, never rewritten
   (the Legend of `microcopy.md`: voice governs the interface around user content, not the content inside it). A run that
   is only data (a count, a rank) has no row of its own and is counted in section 6, not listed as a zone.
-- **Not tokens:** `--frame-inset`, `--thread`, `--thread-ink` are custom properties a component declares and reads itself
+- **Not tokens:** `--frame-inset`, `--thread`, `--thread-ink`, `--band`, `--spine`, `--dock`, `--at`, `--p` are custom properties a component declares and reads itself
   (`--frame-inset` is the page frame, declared by `screen-shell` on `.app`).
 
 ## 1. Roll call
@@ -45,7 +45,7 @@ stands on every page that carries the shell. One row each, not one per page.
 | global | `bottom-tabs` | 31: 404, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, evidence, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast | `mc §A · Bottom tabs` |
 | global | `app-footer` | 33: 404, 500, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, evidence, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast | `mc §3 Empty (3.4) · Footer`; `mc §A · App footer`; `mc §B 500 · Footer`; `mc §B Maintenance · Footer` |
 | global | `site-footer` | 12: auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, privacy, security, terms | `mc §B Auth (all, compact footer) · Footer`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column head`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer legal row`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer links` |
-| global | `public-bar` | 15: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms | `mc §B 500 / Maintenance · Public bar`; `mc §B Auth (log in / sign up / reset and their states) · Public bar`; `mc §B Home · Public bar`; `mc §B Privacy (9.0) · Public bar`; `mc §B Security (9.2) · Public bar`; `mc §B Shared brief · Public bar`; `mc §B Terms (9.1) · Public bar` |
+| global | `public-bar` | 15: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms | `mc §0 Home (0.0) · Pricing`; `mc §5 Evidence · Raw quote`; `mc §B 500 / Maintenance · Public bar`; `mc §B Auth (log in / sign up / reset and their states) · Public bar`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column head`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links`; `mc §B Home · Public bar`; `mc §B Privacy (9.0) · Public bar`; `mc §B Security (9.2) · Public bar`; `mc §B Shared brief · Public bar`; `mc §B Terms (9.1) · Public bar` |
 | global, outside the product | the stage panel (`ds-panel`), rendered by `design/_nav.js`, styled by `design/_panel.css` | all 46 | none: prototype chrome on `--pf-*`, never in the system and never in `microcopy.md` |
 
 ## 3. Component to tokens
@@ -56,68 +56,68 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | Component | File | Level | Pages | Tokens read |
 |---|---|---|--:|---|
 | `account-row` | `design/system/components/account-row.css` | 2 | 3 | `--line-hairline` `--space-1` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-sm` `--type-xs` `--weight-medium` |
-| `account-shell` | `design/system/components/account-shell.css` | 3 | 4 | `--bg-action` `--bg-page` `--bg-surface` `--dur-fast` `--ease-standard` `--font-mono` `--line-hairline` `--radius-md` `--radius-sm` `--size-target` `--space-1` `--space-2` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-caps` `--type-3xs` `--type-sm` `--type-xs` `--weight-medium` `--weight-strong` |
+| `account-shell` | `design/system/components/account-shell.css` | 3 | 4 | `--bg-hover` `--bg-surface` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--size-target` `--space-1` `--space-2` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--space-9` `--text-accent` `--text-primary` `--text-secondary` `--type-3xs` `--type-base` `--type-xs` `--weight-medium` `--weight-strong` |
 | `actionbar` | `design/system/components/actionbar.css` | 2 | 10 | `--space-4` `--space-8` `--text-secondary` `--type-xs` |
-| `app-footer` | `design/system/components/app-footer.css` | 3 | 33 | `--bg-surface` `--font-mono` `--line-hairline` `--space-6` `--space-9` `--text-secondary` `--type-2xs` |
-| `app-header` | `design/system/components/app-header.css` | 3 | 46 | `--bg-raised` `--bg-surface` `--dur-fast` `--ease-standard` `--layer-shell` `--line-hairline` `--radius-md` `--size-bar` `--size-target` `--space-3` `--space-5` `--space-6` `--space-8` `--text-accent` `--text-primary` `--text-secondary` `--type-sm` `--weight-strong` |
-| `auth-card` | `design/system/components/auth-card.css` | 2 | 6 | `--bg-page` `--bg-surface` `--font-mono` `--leading-body` `--line-hairline` `--radius-lg` `--radius-md` `--space-1` `--space-10` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-title` `--type-3xs` `--type-lg` `--type-xs` `--weight-medium` `--weight-strong` |
-| `avatar` | `design/system/components/avatar.css` | 1 | 31 | `--bg-raised` `--line-control` `--line-hairline` `--radius-pill` |
-| `bottom-tabs` | `design/system/components/bottom-tabs.css` | 3 | 31 | `--bg-surface` `--line-hairline` `--size-tabs` `--space-3` `--text-accent` `--text-secondary` `--type-3xs` |
-| `breadcrumb` | `design/system/components/breadcrumb.css` | 2 | 14 | `--dur-fast` `--ease-standard` `--gutter-page` `--line-hairline` `--size-target` `--space-2` `--text-primary` `--text-secondary` |
-| `brief-row` | `design/system/components/brief-row.css` | 2 | 1 | `--bg-hover` `--dur-fast` `--ease-standard` `--line-hairline` `--space-1` `--space-3` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-base` `--weight-medium` |
-| `bundle` | `design/system/components/bundle.css` | 1 | 0 | `--font-display` `--line-thread-1` `--line-thread-2` `--line-thread-3` `--line-thread-4` `--line-thread-5` `--line-thread-6` `--text-secondary` `--text-thread-1` `--text-thread-2` `--text-thread-3` `--text-thread-4` `--text-thread-5` `--text-thread-6` `--thread-width` `--tracking-display` `--type-xl` `--type-xs` `--weight-strong` |
-| `button` | `design/system/components/button.css` | 1 | 40 | `--bg-action` `--bg-action-hover` `--bg-hover` `--dur-fast` `--ease-standard` `--line-control` `--line-hairline` `--line-hover` `--opacity-disabled` `--radius-md` `--size-target` `--space-3` `--space-7` `--space-9` `--text-on-action` `--text-primary` `--text-secondary` `--type-md` `--type-sm` `--type-xs` `--weight-medium` `--weight-regular` |
+| `app-footer` | `design/system/components/app-footer.css` | 3 | 33 | `--line-hairline` `--space-6` `--space-9` `--text-secondary` `--type-2xs` |
+| `app-header` | `design/system/components/app-header.css` | 3 | 46 | `--bg-page` `--dur-fast` `--ease-standard` `--font-display` `--layer-shell` `--line-hairline` `--size-bar` `--size-target` `--space-6` `--space-9` `--text-accent` `--text-primary` `--type-base` `--weight-strong` |
+| `auth-card` | `design/system/components/auth-card.css` | 2 | 6 | `--bg-page` `--bg-surface` `--leading-body` `--line-hairline` `--radius-lg` `--radius-md` `--space-1` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-title` `--type-3xs` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
+| `avatar` | `design/system/components/avatar.css` | 1 | 31 | `--bg-selected` `--bg-surface` `--line-hairline` `--radius-pill` `--text-primary` `--type-3xs` `--type-md` `--weight-strong` |
+| `bottom-tabs` | `design/system/components/bottom-tabs.css` | 3 | 31 | `--bg-surface` `--line-hairline` `--size-tabs` `--space-3` `--text-accent` `--text-secondary` `--type-3xs` `--weight-strong` |
+| `breadcrumb` | `design/system/components/breadcrumb.css` | 2 | 14 | `--dur-fast` `--ease-standard` `--gutter-page` `--size-target` `--space-2` `--text-primary` `--text-secondary` `--type-xs` |
+| `brief-row` | `design/system/components/brief-row.css` | 2 | 1 | `--bg-hover` `--bg-surface` `--dur-fast` `--ease-standard` `--font-display` `--line-hairline` `--radius-md` `--space-2` `--space-3` `--space-5` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-head` `--type-lg` `--type-xs` `--weight-strong` |
+| `bundle` | `design/system/components/bundle.css` | 1 | 4 | `--font-display` `--line-thread-1` `--line-thread-2` `--line-thread-3` `--line-thread-4` `--line-thread-5` `--line-thread-6` `--text-secondary` `--text-thread-1` `--text-thread-2` `--text-thread-3` `--text-thread-4` `--text-thread-5` `--text-thread-6` `--thread-width` `--tracking-display` `--type-xl` `--type-xs` `--weight-strong` |
+| `button` | `design/system/components/button.css` | 1 | 40 | `--bg-action` `--bg-action-hover` `--bg-hover` `--dur-fast` `--ease-standard` `--line-control` `--line-hover` `--opacity-disabled` `--radius-md` `--size-target` `--space-3` `--space-8` `--text-on-action` `--text-primary` `--text-secondary` `--type-base` `--type-md` `--type-sm` `--weight-strong` |
 | `cardrow` | `design/system/components/cardrow.css` | 1 | 1 | `--bg-hover` `--dur-fast` `--ease-standard` `--line-hairline` `--space-1` `--space-3` `--text-primary` `--text-secondary` `--type-sm` `--type-xs` `--weight-medium` |
-| `checkbox` | `design/system/components/checkbox.css` | 1 | 6 | `--bg-action` `--bg-raised` `--dur-fast` `--ease-standard` `--line-control` `--line-hover` `--opacity-disabled` `--radius-sm` `--size-check` `--text-on-action` |
-| `chip` | `design/system/components/chip.css` | 1 | 3 | `--bg-raised` `--bg-surface` `--dur-fast` `--ease-standard` `--font-mono` `--line-control` `--line-hover` `--opacity-disabled` `--radius-md` `--size-target` `--space-2` `--space-5` `--text-primary` `--text-secondary` `--type-xs` |
-| `citation` | `design/system/components/citation.css` | 1 | 5 | `--bg-action` `--bg-evidence` `--dur-fast` `--ease-standard` `--font-mono` `--line-evidence` `--radius-sm` `--size-check` `--space-1` `--space-2` `--text-evidence` `--text-on-action` |
-| `claim` | `design/system/components/claim.css` | 2 | 0 | `--bg-selected` `--bg-surface` `--dur-fast` `--ease-standard` `--leading-body` `--line-hairline` `--radius-md` `--space-2` `--space-4` `--text-primary` `--type-md` |
-| `composer-row` | `design/system/components/composer-row.css` | 2 | 2 | `--font-mono` `--line-hairline` `--space-2` `--space-3` `--space-5` `--text-primary` `--text-secondary` `--type-2xs` `--type-sm` `--weight-medium` |
-| `confidence` | `design/system/components/confidence.css` | 1 | 13 | `--bg-warning` `--font-mono` `--line-warning` `--radius-sm` `--space-2` `--space-3` `--text-primary` `--text-warning` `--type-2xs` `--type-xs` |
-| `consent` | `design/system/components/consent.css` | 3 | 2 | `--bg-raised` `--container-text` `--gutter-page` `--layer-shell` `--leading-body` `--line-hairline` `--space-3` `--space-4` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--tracking-title` `--type-lg` `--type-xs` `--weight-strong` |
-| `dialog` | `design/system/components/dialog.css` | 3 | 3 | `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-4` `--space-7` `--text-primary` `--text-secondary` `--tracking-title` `--type-lg` `--type-xs` `--weight-strong` |
-| `drag` | `design/system/components/drag.css` | 1 | 2 | `--size-check` `--size-target` `--text-secondary` |
-| `field-label` | `design/system/components/field-label.css` | 1 | 9 | `--dur-fast` `--ease-standard` `--size-target` `--space-2` `--space-5` `--text-primary` `--text-secondary` |
-| `field` | `design/system/components/field.css` | 2 | 8 | `--space-2` `--space-6` `--text-danger` |
+| `checkbox` | `design/system/components/checkbox.css` | 1 | 6 | `--bg-action` `--bg-surface` `--dur-fast` `--ease-standard` `--line-control` `--line-hover` `--opacity-disabled` `--radius-sm` `--size-check` `--text-on-action` |
+| `chip` | `design/system/components/chip.css` | 1 | 3 | `--bg-action` `--bg-surface` `--dur-fast` `--ease-standard` `--line-control` `--line-hover` `--opacity-disabled` `--radius-md` `--size-target` `--space-2` `--space-5` `--text-on-action` `--text-primary` `--text-secondary` `--type-3xs` `--type-xs` `--weight-strong` |
+| `citation` | `design/system/components/citation.css` | 1 | 5 | `--dur-fast` `--ease-standard` `--line-control` `--radius-sm` `--space-2` `--space-3` `--text-evidence` `--text-on-action` `--text-primary` `--type-3xs` `--type-xs` `--weight-strong` |
+| `claim` | `design/system/components/claim.css` | 2 | 1 | `--bg-selected` `--bg-surface` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-4` `--space-6` `--space-8` `--text-primary` `--type-md` `--weight-medium` |
+| `composer-row` | `design/system/components/composer-row.css` | 2 | 2 | `--bg-surface` `--line-hairline` `--radius-md` `--space-2` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-2xs` `--type-md` `--weight-strong` |
+| `confidence` | `design/system/components/confidence.css` | 1 | 12 | `--font-ui` `--radius-sm` `--space-1` `--space-3` `--text-primary` `--text-secondary` `--text-warning` `--type-3xs` `--type-xs` `--weight-strong` |
+| `consent` | `design/system/components/consent.css` | 3 | 2 | `--bg-raised` `--container-text` `--gutter-page` `--layer-shell` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-3` `--space-4` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--tracking-title` `--type-lg` `--type-xs` `--weight-strong` |
+| `dialog` | `design/system/components/dialog.css` | 3 | 3 | `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-12` `--space-4` `--space-7` `--text-primary` `--text-secondary` `--tracking-title` `--type-sm` `--type-xl` `--weight-strong` |
+| `drag` | `design/system/components/drag.css` | 1 | 2 | `--size-check` `--size-target` `--text-secondary` `--type-xs` |
+| `field-label` | `design/system/components/field-label.css` | 1 | 9 | `--dur-fast` `--ease-standard` `--size-target` `--space-2` `--space-5` `--text-primary` `--text-secondary` `--type-3xs` |
+| `field` | `design/system/components/field.css` | 2 | 8 | `--space-2` `--space-6` `--text-danger` `--type-3xs` |
 | `form` | `design/system/components/form.css` | 3 | 7 | `--container-text` `--space-8` |
-| `group-heading` | `design/system/components/group-heading.css` | 1 | 16 | `--font-mono` `--space-4` `--text-secondary` `--tracking-caps` `--type-3xs` `--weight-medium` |
-| `iconslot` | `design/system/components/iconslot.css` | 1 | 13 | `--bg-surface` `--line-hairline` `--radius-md` `--radius-pill` `--radius-sm` `--text-secondary` |
-| `input` | `design/system/components/input.css` | 1 | 14 | `--bg-surface` `--dur-fast` `--ease-standard` `--font-mono` `--line-control` `--line-hover` `--opacity-disabled` `--radius-md` `--ring-offset-wide` `--size-target` `--space-2` `--space-4` `--space-5` `--text-primary` `--text-secondary` `--tracking-head` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
-| `legal-doc` | `design/system/components/legal-doc.css` | 3 | 3 | `--container-text` `--font-mono` `--leading-loose` `--leading-tight` `--line-hairline` `--size-target` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-title` `--type-2xl` `--type-2xs` `--type-legal` `--type-lg` `--type-xs` `--weight-strong` |
-| `legal-toc` | `design/system/components/legal-toc.css` | 2 | 3 | `--bg-surface` `--dur-fast` `--ease-standard` `--font-mono` `--line-hairline` `--radius-md` `--size-target` `--space-2` `--space-4` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-caps` `--type-3xs` `--type-xs` `--weight-medium` |
-| `link` | `design/system/components/link.css` | 1 | 10 | `--dur-fast` `--ease-standard` `--size-target` `--text-primary` `--text-secondary` |
-| `marketing-shell` | `design/system/components/marketing-shell.css` | 3 | 6 | `--container-page` `--container-text` `--font-mono` `--leading-body` `--line-hairline` `--space-10` `--space-12` `--space-4` `--space-5` `--space-6` `--space-7` `--text-primary` `--text-secondary` `--tracking-head` `--type-2xs` `--type-3xl` `--type-lead` `--type-sm` `--type-xl` `--weight-strong` |
-| `notice` | `design/system/components/notice.css` | 2 | 10 | `--bg-danger` `--bg-surface` `--bg-warning` `--container-text` `--leading-body` `--line-control` `--line-danger` `--line-hairline` `--line-warning-strong` `--radius-md` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-xs` `--weight-medium` |
-| `panel` | `design/system/components/panel.css` | 3 | 2 | `--bg-surface` `--container-text` `--line-control` `--radius-md` `--space-1` `--space-7` `--text-primary` `--type-base` `--type-xs` `--weight-strong` |
-| `phase-strip` | `design/system/components/phase-strip.css` | 2 | 11 | `--bg-raised` `--font-mono` `--line-control` `--line-hairline` `--radius-pill` `--space-3` `--step-current-line` `--text-primary` `--text-secondary` `--type-3xs` |
-| `provlist` | `design/system/components/provlist.css` | 2 | 4 | `--line-hairline` `--space-1` `--space-2` `--space-5` `--text-primary` `--text-secondary` `--weight-strong` |
-| `public-bar` | `design/system/components/public-bar.css` | 3 | 15 | `--bg-surface` `--font-mono` `--line-hairline` `--size-bar` `--space-5` `--space-9` `--text-primary` `--text-secondary` `--type-2xs` |
-| `public-doc` | `design/system/components/public-doc.css` | 3 | 15 | `--bg-surface` `--container-text` `--font-mono` `--gutter-page` `--leading-loose` `--leading-tight` `--line-hairline` `--radius-md` `--space-10` `--space-2` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-caps` `--tracking-display` `--tracking-title` `--type-2xl` `--type-2xs` `--type-base` `--type-lg` `--type-md` `--type-sm` `--type-xs` `--weight-medium` `--weight-strong` |
-| `rank` | `design/system/components/rank.css` | 1 | 4 | `--font-mono` `--text-secondary` |
-| `rawitem` | `design/system/components/rawitem.css` | 2 | 2 | `--container-text` `--font-mono` `--leading-loose` `--line-strong` `--space-4` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-2xs` `--type-md` |
-| `scope` | `design/system/components/scope.css` | 1 | 14 | `--container-text` `--font-mono` `--leading-body` `--space-4` `--text-primary` `--text-secondary` `--type-xs` `--weight-medium` |
-| `screen-head` | `design/system/components/screen-head.css` | 2 | 29 | `--line-hairline` `--space-1` `--space-4` `--space-6` `--space-7` `--text-secondary` `--tracking-head` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
-| `screen-shell` | `design/system/components/screen-shell.css` | 3 | 46 | `--bg-page` `--container-page` `--dur-base` `--dur-fast` `--ease-enter` `--ease-standard` `--gutter-page` `--move-md` `--space-6` `--space-9` `--text-primary` |
+| `group-heading` | `design/system/components/group-heading.css` | 1 | 16 | `--font-ui` `--space-4` `--text-primary` `--type-base` `--weight-strong` |
+| `iconslot` | `design/system/components/iconslot.css` | 1 | 13 | `--bg-selected` `--radius-lg` `--radius-md` `--radius-sm` `--text-evidence` |
+| `input` | `design/system/components/input.css` | 1 | 14 | `--bg-surface` `--dur-fast` `--ease-standard` `--font-display` `--line-control` `--line-hover` `--opacity-disabled` `--radius-md` `--ring-offset-wide` `--size-target` `--space-2` `--space-4` `--space-5` `--text-primary` `--text-secondary` `--tracking-head` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
+| `legal-doc` | `design/system/components/legal-doc.css` | 3 | 3 | `--container-text` `--leading-loose` `--leading-tight` `--line-hairline` `--size-target` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-title` `--type-2xl` `--type-2xs` `--type-legal` `--type-lg` `--type-xs` `--weight-strong` |
+| `legal-toc` | `design/system/components/legal-toc.css` | 2 | 3 | `--bg-surface` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--size-target` `--space-2` `--space-4` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--type-3xs` `--type-xs` `--weight-medium` |
+| `link` | `design/system/components/link.css` | 1 | 10 | `--dur-fast` `--ease-standard` `--size-target` `--text-primary` `--text-secondary` `--type-3xs` |
+| `marketing-shell` | `design/system/components/marketing-shell.css` | 3 | 6 | `--container-page` `--container-text` `--size-target` `--space-10` `--space-12` `--space-4` `--space-5` `--space-6` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--type-2xl` `--type-3xl` `--type-3xs` `--type-base` `--type-lead` `--type-md` `--type-sm` `--type-xs` `--weight-regular` `--weight-strong` |
+| `notice` | `design/system/components/notice.css` | 2 | 10 | `--bg-danger` `--bg-surface` `--bg-warning` `--container-text` `--leading-body` `--line-control` `--line-danger` `--line-warning-strong` `--radius-md` `--space-6` `--space-8` `--text-primary` `--type-xs` `--weight-medium` |
+| `panel` | `design/system/components/panel.css` | 3 | 2 | `--bg-surface` `--container-text` `--font-display` `--line-hairline` `--radius-lg` `--space-1` `--space-10` `--text-primary` `--tracking-head` `--type-lg` `--type-xs` `--weight-strong` |
+| `phase-strip` | `design/system/components/phase-strip.css` | 2 | 46 | `--gutter-page` `--line-control` `--line-hairline` `--radius-pill` `--space-3` `--space-6` `--step-current-line` `--text-on-action` `--text-primary` `--text-secondary` `--type-3xs` `--type-xs` `--weight-strong` |
+| `provlist` | `design/system/components/provlist.css` | 2 | 4 | `--line-hairline` `--space-1` `--space-2` `--space-5` `--text-primary` `--text-secondary` `--type-3xs` `--weight-strong` |
+| `public-bar` | `design/system/components/public-bar.css` | 3 | 15 | `--bg-page` `--container-page` `--size-bar` `--size-target` `--space-1` `--space-5` `--space-6` `--space-9` `--text-primary` `--text-secondary` `--type-2xs` |
+| `public-doc` | `design/system/components/public-doc.css` | 3 | 15 | `--bg-decision` `--bg-selected` `--bg-surface` `--font-display` `--gutter-page` `--line-evidence` `--line-hairline` `--radius-lg` `--radius-md` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-head` `--type-2xl` `--type-3xl` `--type-base` `--type-lead` `--type-lg` `--type-md` `--type-sm` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
+| `rank` | `design/system/components/rank.css` | 1 | 4 | `--font-display` `--text-secondary` `--type-md` `--weight-strong` |
+| `rawitem` | `design/system/components/rawitem.css` | 2 | 2 | `--container-text` `--leading-loose` `--line-strong` `--space-4` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-2xs` `--type-md` |
+| `scope` | `design/system/components/scope.css` | 1 | 14 | `--container-text` `--leading-body` `--space-4` `--text-primary` `--text-secondary` `--type-xs` `--weight-medium` |
+| `screen-head` | `design/system/components/screen-head.css` | 2 | 29 | `--space-12` `--space-2` `--space-4` `--space-7` `--space-9` `--text-secondary` `--type-2xl` `--type-base` `--type-xs` `--weight-strong` |
+| `screen-shell` | `design/system/components/screen-shell.css` | 3 | 31 | `--bg-page` `--container-page` `--dur-base` `--dur-fast` `--ease-standard` `--gutter-page` `--size-tabs` `--space-6` `--space-9` `--text-primary` |
 | `section-note` | `design/system/components/section-note.css` | 1 | 3 | `--container-text` `--space-4` `--text-secondary` `--type-xs` |
-| `selbar` | `design/system/components/selbar.css` | 2 | 3 | `--bg-surface` `--dur-base` `--ease-exit` `--gutter-page` `--line-hairline` `--move-md` `--space-3` `--space-4` `--space-5` `--space-6` `--text-secondary` `--type-xs` |
-| `site-footer` | `design/system/components/site-footer.css` | 3 | 12 | `--bg-surface` `--font-mono` `--font-ui` `--gutter-page` `--line-hairline` `--size-target` `--space-12` `--space-2` `--space-4` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--type-2xs` `--type-3xs` `--type-xs` `--weight-medium` |
-| `skeleton-card` | `design/system/components/skeleton-card.css` | 2 | 4 | `--bg-surface` `--line-hairline` `--radius-sm` `--space-2` `--space-3` `--space-6` |
+| `selbar` | `design/system/components/selbar.css` | 2 | 5 | `--bg-decision` `--bg-surface` `--dur-base` `--ease-enter` `--ease-exit` `--gutter-page` `--line-hairline` `--move-md` `--radius-lg` `--radius-md` `--shadow-sheet` `--size-bar` `--space-10` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--text-on-decision` `--text-secondary` `--tracking-display` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
+| `site-footer` | `design/system/components/site-footer.css` | 3 | 12 | `--bg-surface` `--font-ui` `--gutter-page` `--line-hairline` `--size-target` `--space-12` `--space-2` `--space-4` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--type-2xs` `--type-3xs` `--type-xs` `--weight-medium` |
+| `skeleton-card` | `design/system/components/skeleton-card.css` | 2 | 4 | `--bg-page` `--bg-surface` `--line-hairline` `--radius-md` `--radius-sm` `--space-2` `--space-3` `--space-6` `--space-7` `--space-8` |
 | `skeleton` | `design/system/components/skeleton.css` | 1 | 4 | `--bg-raised` `--bg-surface` `--ease-loop` `--loop-period` `--radius-sm` |
-| `snippet` | `design/system/components/snippet.css` | 2 | 2 | `--bg-hover` `--container-text` `--dur-fast` `--ease-standard` `--font-mono` `--line-hairline` `--space-3` `--space-4` `--text-primary` `--text-secondary` `--type-2xs` `--type-sm` |
-| `source-card` | `design/system/components/source-card.css` | 2 | 3 | `--bg-surface` `--font-mono` `--grid-col-min` `--grid-gap` `--line-hairline` `--radius-md` `--space-2` `--space-3` `--space-7` `--text-primary` `--text-secondary` `--type-2xs` `--type-sm` `--type-xs` `--weight-medium` |
-| `source-row` | `design/system/components/source-row.css` | 2 | 2 | `--bg-hover` `--dur-fast` `--ease-standard` `--font-mono` `--line-hairline` `--line-warning-strong` `--space-1` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--type-2xs` `--type-3xs` `--type-base` `--type-xs` `--weight-medium` |
-| `state` | `design/system/components/state.css` | 3 | 8 | `--leading-body` `--line-hairline` `--space-2` `--space-3` `--space-4` `--space-6` `--space-9` `--text-primary` `--text-secondary` `--tracking-head` `--type-sm` `--weight-strong` |
-| `step-card` | `design/system/components/step-card.css` | 2 | 3 | `--bg-surface` `--font-mono` `--leading-body` `--line-control` `--line-hairline` `--radius-md` `--radius-pill` `--space-2` `--space-6` `--space-8` `--text-primary` `--text-secondary` `--tracking-title` `--weight-strong` |
-| `tag` | `design/system/components/tag.css` | 1 | 5 | `--bg-warning` `--font-mono` `--line-hairline` `--line-warning` `--radius-sm` `--space-2` `--text-secondary` `--text-warning` `--type-3xs` |
-| `theme-card` | `design/system/components/theme-card.css` | 2 | 1 | `--bg-action` `--bg-hover` `--dur-fast` `--ease-standard` `--font-mono` `--line-hairline` `--size-target` `--space-2` `--space-3` `--space-4` `--space-6` `--text-primary` `--text-secondary` `--type-2xs` `--type-base` `--type-xs` `--weight-medium` |
-| `thread-map` | `design/system/components/thread-map.css` | 3 | 0 | `--bg-selected` `--dur-fast` `--ease-standard` `--space-2` `--space-6` `--thread-pitch` |
-| `tier-card` | `design/system/components/tier-card.css` | 2 | 3 | `--bg-surface` `--font-mono` `--line-hairline` `--radius-md` `--space-3` `--space-4` `--space-6` `--space-8` `--text-primary` `--text-secondary` `--tier-mark` `--type-2xs` `--type-base` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
-| `toast` | `design/system/components/toast.css` | 2 | 2 | `--bg-raised` `--container-text` `--dur-base` `--ease-enter` `--ease-exit` `--gutter-page` `--layer-shell` `--leading-body` `--line-hairline` `--move-md` `--radius-md` `--shadow-sheet` `--size-tabs` `--space-4` `--space-5` `--space-6` `--space-9` `--text-primary` `--text-secondary` `--type-sm` |
-| `toolbar` | `design/system/components/toolbar.css` | 2 | 6 | `--line-hairline` `--space-3` `--space-6` `--text-primary` `--text-secondary` `--type-xs` `--weight-medium` |
+| `snippet` | `design/system/components/snippet.css` | 2 | 2 | `--bg-hover` `--bg-selected` `--bg-surface` `--container-text` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--size-bar` `--space-1` `--space-3` `--space-6` `--space-7` `--space-8` `--text-evidence` `--text-primary` `--text-secondary` `--type-md` `--type-xs` `--weight-strong` |
+| `source-card` | `design/system/components/source-card.css` | 2 | 3 | `--bg-surface` `--font-display` `--grid-col-min` `--grid-gap` `--line-hairline` `--radius-lg` `--space-2` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-head` `--type-2xs` `--type-lg` `--type-xs` `--weight-strong` |
+| `source-row` | `design/system/components/source-row.css` | 2 | 2 | `--bg-hover` `--bg-surface` `--bg-warning` `--dur-fast` `--ease-standard` `--font-display` `--line-hairline` `--line-warning-strong` `--radius-md` `--radius-sm` `--space-1` `--space-2` `--space-3` `--space-4` `--space-5` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-head` `--type-2xs` `--type-3xs` `--type-base` `--type-lg` `--weight-strong` |
+| `state` | `design/system/components/state.css` | 3 | 8 | `--bg-surface` `--container-text` `--leading-body` `--line-hairline` `--radius-lg` `--space-10` `--space-3` `--space-4` `--space-5` `--text-primary` `--text-secondary` `--tracking-display` `--type-base` `--type-xl` `--weight-strong` |
+| `step-card` | `design/system/components/step-card.css` | 2 | 3 | `--bg-decision` `--bg-surface` `--font-display` `--leading-body` `--line-hairline` `--radius-lg` `--space-10` `--space-3` `--space-5` `--space-7` `--text-primary` `--text-secondary` `--tracking-head` `--type-base` `--type-lg` `--type-md` `--type-xs` `--weight-strong` |
+| `tag` | `design/system/components/tag.css` | 1 | 5 | `--bg-warning` `--line-hairline` `--line-warning-strong` `--radius-sm` `--space-3` `--text-secondary` `--text-warning` `--type-3xs` `--weight-strong` |
+| `theme-card` | `design/system/components/theme-card.css` | 2 | 1 | `--bg-hover` `--bg-selected` `--bg-surface` `--dur-fast` `--ease-standard` `--line-evidence` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-3` `--space-5` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-head` `--type-2xs` `--type-lg` `--type-md` `--type-sm` `--weight-strong` |
+| `thread-map` | `design/system/components/thread-map.css` | 3 | 3 | `--bg-selected` `--dur-fast` `--ease-standard` `--font-display` `--font-ui` `--size-bar` `--space-12` `--space-2` `--space-5` `--space-6` `--space-7` `--text-secondary` `--thread-pitch` `--tracking-head` `--type-lg` `--type-xs` `--weight-regular` `--weight-strong` |
+| `tier-card` | `design/system/components/tier-card.css` | 2 | 3 | `--bg-decision` `--bg-surface` `--font-display` `--line-hairline` `--radius-lg` `--space-1` `--space-10` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tier-mark` `--tracking-display` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
+| `toast` | `design/system/components/toast.css` | 2 | 2 | `--bg-raised` `--container-text` `--dur-base` `--ease-enter` `--ease-exit` `--gutter-page` `--layer-shell` `--leading-body` `--line-hairline` `--move-md` `--radius-md` `--shadow-sheet` `--size-tabs` `--space-4` `--space-5` `--space-6` `--space-9` `--text-primary` `--type-sm` |
+| `toolbar` | `design/system/components/toolbar.css` | 2 | 6 | `--space-3` `--space-6` `--space-7` `--text-primary` `--text-secondary` `--tracking-display` `--type-xl` `--type-xs` `--weight-strong` |
 | `patterns/filtered-list` | `design/system/patterns/filtered-list.css` | pattern | 6 | `--space-2` |
-| `patterns/grouped-list` | `design/system/patterns/grouped-list.css` | pattern | 8 | `--space-2` `--space-3` `--space-7` |
-| `base` | `design/system/base.css` | frame | 46 | `--bg-page` `--font-display` `--font-ui` `--line-focus` `--radius-sm` `--ring-offset` `--ring-width` `--text-primary` `--text-secondary` `--tracking-body` `--type-base` |
-| `one-off` | `design/system/one-off.css` | frame | 14 | `--bg-raised` `--bg-surface` `--container-text` `--font-mono` `--leading-body` `--line-control` `--line-hairline` `--line-strong` `--radius-md` `--size-target` `--space-10` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-caps` `--type-3xs` `--type-base` `--type-xs` `--weight-medium` `--weight-strong` |
+| `patterns/grouped-list` | `design/system/patterns/grouped-list.css` | pattern | 8 | `--space-4` `--space-9` |
+| `base` | `design/system/base.css` | frame | 40 | `--bg-page` `--font-display` `--font-ui` `--line-focus` `--radius-sm` `--ring-offset` `--ring-width` `--space-2` `--text-primary` `--text-secondary` `--tracking-body` `--type-base` |
+| `one-off` | `design/system/one-off.css` | frame | 14 | `--bg-decision` `--bg-raised` `--bg-surface` `--container-text` `--font-display` `--leading-body` `--line-control` `--line-focus` `--line-hairline` `--line-strong` `--radius-lg` `--radius-md` `--radius-pill` `--radius-sm` `--size-target` `--space-1` `--space-10` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-evidence` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-head` `--type-2xl` `--type-3xs` `--type-base` `--type-lg` `--type-md` `--type-sm` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
 | `fonts` | `design/system/fonts.css` | frame, loaded by index.css | 46 | none |
 
 ## 4. Screen, zone, component, key
@@ -129,26 +129,30 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §0 Home (0.0) · Hero` | `public-doc` |
 | `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
+| `mc §0 Home (0.0) · Pricing` | `button` |
 | `mc §0 Home (0.0) · Hero` | `button` |
 | `mc §0 Home (0.0) · Hero` | `marketing-shell` |
+| `mc §0 Home (0.0) · How it works` | `bundle` |
+| `mc §0 Home (0.0) · Hero` | `bundle` |
+| `mc §2 Synthesis · Theme card` | `bundle` |
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `step-card` |
 | `mc §0 Home (0.0) · Example brief` | `button` |
 | `mc §0 Home (0.0) · Example brief` | `marketing-shell` |
+| `mc §0 Home (0.0) · How it works` | `one-off` |
+| `mc §0 Home (0.0) · Hero` | `confidence` |
 | `mc §0 Home (0.0) · Trust strip` | `marketing-shell` |
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
-| `mc §0 Home (0.0) · Pricing` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
-| `mc §0 Home (0.0) · Pricing` | `button` |
+| `mc §0 Home (0.0) · Calculator` | `one-off` |
 | `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| no text | `base`, `screen-shell`, `fonts` |
+| no text | `base`, `phase-strip`, `public-doc`, `selbar`, `thread-map`, `fonts` |
 
 ### 1.0 Auth, log in (1.1) (`design/auth.html`)
 
@@ -161,7 +165,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §1 Log in · Switch` | `auth-card` |
 | `mc §1 Log in · Switch` | `link` |
 | `mc §1 Log in · Field` | `input` |
-| no text | `field`, `form`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `field`, `form`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 1.0 Auth, log in, no match (`design/auth-error.html`)
 
@@ -175,7 +179,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §1 Log in · Switch` | `auth-card` |
 | `mc §1 Log in · Switch` | `link` |
 | `mc §1 Log in · Field` | `input` |
-| no text | `form`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `form`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 1.0 Auth, log in, SSO failed (`design/auth-sso-error.html`)
 
@@ -189,7 +193,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §1 Log in · Switch` | `auth-card` |
 | `mc §1 Log in · Switch` | `link` |
 | `mc §1 Log in · Field` | `input` |
-| no text | `field`, `form`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `field`, `form`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 1.0 Auth, sign up (1.0) (`design/auth-signup.html`)
 
@@ -204,7 +208,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §1 Log in · Card` | `link` |
 | `mc §1 Log in · Field` | `input` |
 | `mc §1 Sign up · Field` | `input` |
-| no text | `field`, `form`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `field`, `form`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 1.0 Auth, forgot / reset (1.2) (`design/auth-reset.html`)
 
@@ -217,7 +221,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §1 Reset · Body` | `auth-card` |
 | `mc §1 Reset · Switch` | `link` |
 | `mc §1 Reset · Field` | `input` |
-| no text | `field`, `form`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `field`, `form`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 1.0 Auth, reset, link expired (`design/auth-reset-expired.html`)
 
@@ -231,24 +235,29 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §1 Reset · Form notice (in the step 3 card)` | `notice` |
 | `mc §1 Reset · Switch` | `link` |
 | `mc §1 Reset · Field` | `input` |
-| no text | `field`, `form`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `field`, `form`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 2.0 Synthesis view, populated (`design/synthesis.html`)
 
 | Zone (key) | Component |
 |---|---|
 | `mc §2 Synthesis · Head` | `screen-head` |
-| `mc §2 Synthesis · Head` | `button`, `screen-head` |
 | `mc §2 Synthesis · Scope` | `scope` |
 | `mc §2 Synthesis · Toolbar` | `chip` |
 | `mc §2 Synthesis · Toolbar` | `link` |
 | `mc §2 Synthesis · Toolbar` | `toolbar` |
 | `mc §2 Synthesis · Toolbar (compact)` | `toolbar` |
+| `mc §2 Synthesis · Source column` | `thread-map` |
 | `mc §2 Synthesis · Theme card` | `theme-card` |
+| `mc §2 Synthesis · Scope` | `confidence` |
 | `mc §2 Synthesis · Theme card` | `confidence` |
 | `mc §2 Synthesis · List foot` | `button` |
+| `mc §2 Synthesis · Brief panel` | `selbar` |
+| `mc §2 Synthesis · Theme card` | `bundle` |
+| `mc §2 Synthesis · Head` | `button` |
+| `mc §2 Synthesis · Source column` | `base`, `thread-map` |
 | `mc §2 Synthesis · Theme card` | `checkbox` |
-| no text | `base`, `patterns/filtered-list`, `rank`, `screen-shell`, `selbar`, `fonts` |
+| no text | `patterns/filtered-list`, `phase-strip`, `rank`, `screen-shell`, `fonts` |
 
 ### 2.0 Synthesis view, first-run empty (2.1) (`design/synthesis-empty.html`)
 
@@ -278,7 +287,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §2 Error (2.3) · Scope` | `scope` |
 | `mc §2 Error (2.3) · State` | `state` |
 | `mc §2 Error (2.3) · State` | `button` |
-| no text | `base`, `iconslot`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 3.0 Sources, list (`design/sources.html`)
 
@@ -301,7 +310,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Sources (3.0) · Card` | `source-card` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Group` | `button` |
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Card note` | `source-card` |
-| no text | `base`, `iconslot`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 3.0 Sources, none connected (3.4) (`design/sources-empty.html`)
 
@@ -317,7 +326,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Card` | `button` |
 | `mc §3 Empty (3.4) · Card` | `button` |
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Card note` | `source-card` |
-| no text | `base`, `iconslot`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 3.0 Sources, sync error (3.5) (`design/sources-sync-error.html`)
 
@@ -339,7 +348,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Card` | `source-card` |
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Card` | `button` |
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Card note` | `source-card` |
-| no text | `base`, `iconslot`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 3.2 Connect CSV, upload and mapping (`design/connect-csv.html`)
 
@@ -423,7 +432,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Intercom (3.3) · Panel` | `section-note` |
 | `mc §3 Intercom (3.3) · Scopes` | `one-off` |
 | `mc §3 Intercom (3.3) · Action` | `button` |
-| no text | `actionbar`, `base`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 3.6 Source manage, detail and disconnect (`design/sources-manage.html`)
 
@@ -437,7 +446,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Manage (3.6) · Body` | `section-note` |
 | `mc §3 Manage (3.6) · Button` | `button` |
 | `mc §3 Manage (3.6) · Buttons` | `button` |
-| no text | `actionbar`, `base`, `panel`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `panel`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 4.0 Theme detail, strong (`design/theme.html`)
 
@@ -445,22 +454,22 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §4 Theme · Breadcrumb` | `breadcrumb` |
 | `mc §4 Theme · Head` | `screen-head` |
-| `mc §4 Theme · Head meta` | `screen-head` |
-| `mc §4 Theme · Head` | `button` |
 | `mc §4 Theme · Scope` | `scope` |
 | `mc §4 Theme · Evidence controls` | `scope` |
-| `mc §4 Theme · Summary` | `one-off` |
-| `mc §4 Theme · Summary` | `citation` |
+| `mc §4 Theme · Head` | `button` |
+| `mc §4 Theme · Head map` | `thread-map` |
+| `mc §4 Theme · Section` | `toolbar` |
+| `mc §4 Theme · Claims` | `claim` |
+| `mc §4 Theme · Citation link` | `citation` |
 | `mc §4 Theme · Reason` | `one-off` |
-| `mc §4 Theme · Section` | `group-heading` |
 | `mc §4 Theme · Evidence controls` | `chip` |
-| `mc §4 Theme · Scope` | `chip` |
+| `mc §4 Theme · Head map` | `chip` |
 | `mc §4 Theme · Evidence controls` | `toolbar` |
 | `mc §4 Theme · Group heads` | `group-heading` |
 | `mc §4 Theme · Snippet` | `snippet` |
 | `mc §4 Theme · Snippet meta` | `snippet` |
-| `mc §4 Theme · List foot` | `button` |
-| no text | `base`, `patterns/filtered-list`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| `mc §4 Theme · List foot` | `base`, `button` |
+| no text | `patterns/filtered-list`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `selbar`, `fonts` |
 
 ### 4.0 Theme detail, low signal (4.1) (`design/theme-low-signal.html`)
 
@@ -487,7 +496,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §4 Low-signal (4.1) · Snippet meta` | `snippet` |
 | `mc §4 Low-signal (4.1) · List note` | `one-off` |
 | `mc §4 Theme · Breadcrumb` | `breadcrumb` |
-| no text | `base`, `patterns/filtered-list`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| no text | `base`, `patterns/filtered-list`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 4.0 Theme detail, loading (`design/theme-loading.html`)
 
@@ -495,15 +504,16 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §4 Theme · Breadcrumb` | `breadcrumb` |
 | `mc §4 Theme · Head` | `screen-head` |
-| `mc §4 Theme · Head meta` | `screen-head` |
+| `mc §4 Loading (4.0) · Breadcrumb / head` | `screen-head` |
+| `mc §4 Theme · Scope` | `screen-head` |
 | `mc §4 Theme · Head` | `button` |
 | `mc §4 Theme · Scope` | `scope` |
 | `mc §4 Theme · Evidence controls` | `scope` |
 | `mc §4 Loading (4.0) · Scope` | `scope` |
-| `mc §4 Theme · Section` | `group-heading` |
+| `mc §4 Loading (4.0) · Section` | `group-heading` |
 | `mc §4 Theme · Evidence controls` | `toolbar` |
-| `mc §4 Theme · Group heads` | `group-heading` |
-| no text | `base`, `patterns/filtered-list`, `patterns/grouped-list`, `screen-shell`, `skeleton`, `skeleton-card`, `fonts` |
+| `mc §4 Loading (4.0) · Group heads` | `group-heading` |
+| no text | `base`, `patterns/filtered-list`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `skeleton`, `skeleton-card`, `fonts` |
 
 ### 4.0 Theme detail, error (`design/theme-error.html`)
 
@@ -511,13 +521,14 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §4 Theme · Breadcrumb` | `breadcrumb` |
 | `mc §4 Theme · Head` | `screen-head` |
-| `mc §4 Theme · Head meta` | `screen-head` |
+| `mc §4 Loading (4.0) · Breadcrumb / head` | `screen-head` |
+| `mc §4 Theme · Scope` | `screen-head` |
 | `mc §4 Theme · Scope` | `scope` |
 | `mc §4 Theme · Evidence controls` | `scope` |
 | `mc §4 Error (4.0) · Scope` | `scope` |
 | `mc §4 Error (4.0) · State` | `state` |
 | `mc §4 Error (4.0) · State` | `button` |
-| no text | `base`, `iconslot`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 5.0 Evidence source, raw in context (`design/evidence.html`)
 
@@ -530,7 +541,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §5 Evidence · Section` | `group-heading` |
 | `mc §5 Evidence · Provenance` | `provlist` |
 | `mc §5 Evidence · Action` | `button` |
-| no text | `actionbar`, `base`, `citation`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `citation`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 5.0 Evidence source, redacted (5.1) (`design/evidence-redacted.html`)
 
@@ -544,7 +555,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §5 Redacted (5.1) · List` | `provlist` |
 | `mc §5 Redacted (5.1) · Action` | `button` |
 | `mc §5 Evidence · Breadcrumb` | `breadcrumb` |
-| no text | `actionbar`, `base`, `citation`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `citation`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 6.0 Briefs list, list (`design/briefs.html`)
 
@@ -558,18 +569,19 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Briefs (6.0) · Row meta` | `brief-row` |
 | `mc §6 Briefs (6.0) · Status` | `tag` |
 | `mc §6 Briefs (6.0) · Row action` | `button` |
-| no text | `base`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| no text | `base`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 6.0 Briefs list, empty (6.5) (`design/briefs-empty.html`)
 
 | Zone (key) | Component |
 |---|---|
-| `mc §6 Empty (6.5) · Head` | `screen-head` |
+| `mc §A · App header nav` | `screen-head` |
+| `mc §6 Briefs (6.0) · Head` | `screen-head` |
 | `mc §6 Empty (6.5) · Scope` | `scope` |
 | `mc §6 Empty (6.5) · Group head` | `group-heading` |
 | `mc §6 Empty (6.5) · State` | `state` |
 | `mc §6 Empty (6.5) · State` | `button` |
-| no text | `base`, `iconslot`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `patterns/grouped-list`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 6.1 Build brief, building (`design/build-brief.html`)
 
@@ -624,6 +636,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Share-link (6.3) · Dialog` | `button` |
 | `mc §6 Share-link (6.3) · Dialog` | `screen-head` |
 | `mc §6 Share-link (6.3) · Action` | `base`, `button` |
+| `mc §6 Shared brief (6.4) · Theme blocks` | `button` |
 | `mc §6 Share-link (6.3) · Action` | `button` |
 | `mc §6 Share-link (6.3) · Field` | `input` |
 | no text | `one-off`, `screen-shell`, `fonts` |
@@ -644,13 +657,18 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Shared brief (6.4) · Head` | `public-doc` |
 | `mc §6 Shared brief (6.4) · Head meta` | `public-doc` |
 | `mc §6 Shared brief (6.4) · Section` | `public-doc` |
-| `mc §6 Shared brief (6.4) · Theme blocks` | `public-doc` |
+| `mc §6 Shared brief (6.4) · Theme blocks` | `bundle` |
+| `mc §6 Shared brief (6.4) · Head` | `confidence` |
+| `mc §6 Shared brief (6.4) · Priority list` | `confidence` |
 | `mc §6 Shared brief (6.4) · Rationale` | `public-doc` |
-| `mc §6 Shared brief (6.4) · Citations` | `public-doc` |
+| `mc §6 Shared brief (6.4) · Theme blocks` | `public-doc` |
+| `mc §6 Shared brief (6.4) · Theme blocks` | `bundle`, `public-doc` |
+| `mc §6 Shared brief (6.4) · Citations` | `bundle` |
 | `mc §6 Shared brief (6.4) · Sources` | `public-doc` |
 | `mc §6 Shared brief (6.4) · Method` | `public-doc` |
 | `mc §B Shared brief · Footer` | `public-doc` |
-| no text | `base`, `citation`, `rank`, `screen-shell`, `fonts` |
+| `mc §6 Shared brief (6.4) · Citation number` | `citation` |
+| no text | `phase-strip`, `rank`, `fonts` |
 
 ### 7.0 Account, shell (`design/account.html`)
 
@@ -662,7 +680,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
 | `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `cardrow` |
 | `mc §7 Account · Card` | `cardrow` |
-| no text | `base`, `screen-shell`, `fonts` |
+| no text | `base`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 7.0 Account, plan and limits (7.1) (`design/account-plan.html`)
 
@@ -679,7 +697,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §7 Plan (7.1) · Meter label` | `one-off` |
 | `mc §7 Plan (7.1) · Action bar` | `button` |
 | `mc §7 Plan (7.1) · Body` | `section-note` |
-| no text | `actionbar`, `base`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 7.0 Account, data and privacy (7.2) (`design/account-data.html`)
 
@@ -694,17 +712,19 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §7 Data (7.2) · Link` | `account-shell` |
 | `mc §7 Data (7.2) · Link` | `link` |
 | `mc §7 Data (7.2) · Action bar` | `button` |
-| no text | `actionbar`, `base`, `checkbox`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `checkbox`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 7.0 Account, profile (7.3) (`design/account-profile.html`)
 
 | Zone (key) | Component |
 |---|---|
+| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `screen-head` |
 | `mc §7 Profile (7.3) · Head` | `screen-head` |
 | `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
+| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `field-label` |
 | `mc §7 Profile (7.3) · Fields` | `field-label` |
 | `mc §7 Profile (7.3) · Actions` | `button` |
-| no text | `actionbar`, `base`, `field`, `form`, `input`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `field`, `form`, `input`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 8.0 404 not found, 404 (`design/404.html`)
 
@@ -712,7 +732,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §8 404 (8.0) · State` | `state` |
 | `mc §8 404 (8.0) · State` | `button` |
-| no text | `base`, `iconslot`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `phase-strip`, `screen-shell`, `fonts` |
 
 ### 8.1 500 server error, 500 (`design/500.html`)
 
@@ -720,7 +740,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §8 500 (8.1) · State` | `state` |
 | `mc §8 500 (8.1) · State` | `button` |
-| no text | `base`, `iconslot`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 8.2 Maintenance (503), 503 (`design/maintenance.html`)
 
@@ -729,7 +749,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §8 Maintenance (8.2) · State` | `state` |
 | `mc §8 Maintenance (8.2) · Notice` | `notice` |
 | `mc §8 Maintenance (8.2) · State` | `button` |
-| no text | `base`, `iconslot`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `base`, `iconslot`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 8.3 Cookie consent, banner, first visit (`design/cookie-consent.html`)
 
@@ -738,10 +758,11 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §8 Cookie consent (8.3) · Banner` | `consent` |
 | `mc §8 Cookie consent (8.3) · Banner, settings` | `link` |
 | `mc §8 Cookie consent (8.3) · Banner` | `button` |
-| `mc §0 Home (0.0) · Hero` | `public-doc` |
+| **not found in microcopy.md** | `public-doc` |
 | `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
 | `mc §0 Home (0.0) · Hero` | `button` |
+| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `button` |
 | `mc §0 Home (0.0) · Hero` | `marketing-shell` |
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
@@ -752,12 +773,13 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
 | `mc §0 Home (0.0) · Pricing` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
-| `mc §0 Home (0.0) · Pricing` | `button` |
+| **not found in microcopy.md** | `tier-card` |
+| **not found in microcopy.md** | `button` |
 | `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| no text | `base`, `screen-shell`, `fonts` |
+| no text | `phase-strip`, `fonts` |
 
 ### 8.3 Cookie consent, cookie settings (`design/cookie-consent-manage.html`)
 
@@ -768,10 +790,11 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §8 Cookie consent (8.3) · Settings` | `account-row` |
 | `mc §8 Cookie consent (8.3) · Banner` | `button` |
 | `mc §8 Cookie consent (8.3) · Settings` | `button` |
-| `mc §0 Home (0.0) · Hero` | `public-doc` |
+| **not found in microcopy.md** | `public-doc` |
 | `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
 | `mc §0 Home (0.0) · Hero` | `button` |
+| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links` | `button` |
 | `mc §0 Home (0.0) · Hero` | `marketing-shell` |
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
@@ -782,12 +805,13 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
 | `mc §0 Home (0.0) · Pricing` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
-| `mc §0 Home (0.0) · Pricing` | `button` |
+| **not found in microcopy.md** | `tier-card` |
+| **not found in microcopy.md** | `button` |
 | `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| no text | `base`, `checkbox`, `screen-shell`, `fonts` |
+| no text | `checkbox`, `phase-strip`, `fonts` |
 
 ### 8.4 Toast / notification, source connected (`design/toast.html`)
 
@@ -809,6 +833,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Share-link (6.3) · Dialog, done` | `button` |
 | `mc §6 Share-link (6.3) · Dialog` | `screen-head` |
 | `mc §6 Share-link (6.3) · Action` | `base`, `button` |
+| `mc §6 Shared brief (6.4) · Theme blocks` | `button` |
 | `mc §6 Share-link (6.3) · Action` | `button` |
 | `mc §8 Toast (8.4) · Link copied` | `toast` |
 | `mc §8 Toast (8.4) · Close` | `base` |
@@ -825,7 +850,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §9 Privacy (9.0), Terms (9.1), Security (9.2) · Related` | `legal-doc` |
 | `mc §9 Privacy (9.0), Terms (9.1), Security (9.2) · Crumb` | `breadcrumb` |
 | `mc §9 Privacy (9.0), Terms (9.1), Security (9.2) · TOC` | `legal-toc` |
-| no text | `base`, `marketing-shell`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `marketing-shell`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 9.1 Terms of service, terms (`design/terms.html`)
 
@@ -838,7 +863,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §9 Terms (9.1) · Related` | `legal-doc` |
 | `mc §9 Privacy (9.0), Terms (9.1), Security (9.2) · Crumb` | `breadcrumb` |
 | `mc §9 Privacy (9.0), Terms (9.1), Security (9.2) · TOC` | `legal-toc` |
-| no text | `base`, `marketing-shell`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `marketing-shell`, `phase-strip`, `public-doc`, `fonts` |
 
 ### 9.2 Security / GDPR, security (`design/security.html`)
 
@@ -851,7 +876,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §9 Security (9.2) · Related` | `legal-doc` |
 | `mc §9 Privacy (9.0), Terms (9.1), Security (9.2) · Crumb` | `breadcrumb` |
 | `mc §9 Privacy (9.0), Terms (9.1), Security (9.2) · TOC` | `legal-toc` |
-| no text | `base`, `marketing-shell`, `public-doc`, `screen-shell`, `fonts` |
+| no text | `marketing-shell`, `phase-strip`, `public-doc`, `fonts` |
 
 ## 5. What moves if a token changes
 
@@ -861,59 +886,73 @@ tokens a component reads to reach it.
 
 | Token | Level | Reached | Pages |
 |---|---|---|---|
-| `--bg-action` | semantic, dark pair | direct | 42: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--bg-action` | semantic, dark pair | direct | 40: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--bg-action-hover` | semantic, dark pair | direct | 40: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--bg-danger` | semantic, dark pair | direct | 10: auth-reset-expired, auth-sso-error, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
-| `--bg-evidence` | semantic, dark pair | direct | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
+| `--bg-decision` | semantic, dark pair | direct | 27: 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link, shared-brief, synthesis, terms, theme-low-signal, theme, toast-link-copied |
 | `--bg-hover` | semantic, dark pair | direct | 41: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--bg-page` | semantic, dark pair | direct | all 46 |
-| `--bg-raised` | semantic, dark pair | direct | all 46 |
+| `--bg-raised` | semantic, dark pair | direct | 18: account-plan, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, share-link-loading, share-link, synthesis-loading, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--bg-selected` | semantic, dark pair | direct | all 46 |
 | `--bg-surface` | semantic, dark pair | direct | all 46 |
-| `--bg-warning` | semantic, dark pair | direct | 22: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
-| `--black-a40` | primitive | through `--shadow-sheet` | 4: share-link-loading, share-link, toast-link-copied, toast |
-| `--bp-shell-wide` | primitive | as the literal of an `@media` in `app-header` and `bottom-tabs` and `toast` (a media query cannot read `var()`) | all 46 |
+| `--bg-warning` | semantic, dark pair | direct | 13: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, sources, theme-low-signal |
+| `--black-a40` | primitive | through `--shadow-sheet` | 11: build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, index, share-link-loading, share-link, synthesis, theme, toast-link-copied, toast |
+| `--bp-shell-wide` | primitive | as the literal of an `@media` in `app-header` and `bottom-tabs` and `screen-shell` and `toast` (a media query cannot read `var()`) | all 46 |
+| `--clay-300` | primitive | through `--line-thread-6` `--text-thread-6` | 4: index, shared-brief, synthesis, theme |
+| `--clay-500` | primitive | through `--line-thread-6` | 4: index, shared-brief, synthesis, theme |
+| `--clay-700` | primitive | through `--text-thread-6` | 4: index, shared-brief, synthesis, theme |
 | `--container-page` | primitive | direct | all 46 |
-| `--container-text` | primitive | direct | 42: 500, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--coral-300` | primitive | through `--text-evidence` | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
-| `--coral-700` | primitive | through `--text-evidence` | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
-| `--dur-base` | primitive, less motion | direct | all 46 |
+| `--container-text` | primitive | direct | 42: 404, 500, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--coral-300` | primitive | through `--line-thread-1` `--text-evidence` `--text-thread-1` | 28: 404, 500, account-plan, briefs-empty, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link, shared-brief, sources-empty, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-low-signal, theme, toast-link-copied |
+| `--coral-500` | primitive | through `--line-thread-1` | 4: index, shared-brief, synthesis, theme |
+| `--coral-700` | primitive | through `--text-evidence` `--text-thread-1` | 28: 404, 500, account-plan, briefs-empty, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link, shared-brief, sources-empty, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-low-signal, theme, toast-link-copied |
+| `--dur-base` | primitive, less motion | direct | 32: 404, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, evidence, index, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--dur-fast` | primitive, less motion | direct | all 46 |
-| `--ease-enter` | primitive | direct | all 46 |
-| `--ease-exit` | primitive | direct | 5: build-brief-thin-warning, build-brief, synthesis, toast-link-copied, toast |
+| `--ease-enter` | primitive | direct | 7: build-brief-thin-warning, build-brief, index, synthesis, theme, toast-link-copied, toast |
+| `--ease-exit` | primitive | direct | 7: build-brief-thin-warning, build-brief, index, synthesis, theme, toast-link-copied, toast |
 | `--ease-loop` | primitive | direct | 4: share-link-loading, synthesis-loading, theme-loading, toast |
 | `--ease-standard` | primitive | direct | all 46 |
 | `--font-display` | primitive | direct | all 46 |
-| `--font-mono` | primitive | direct | all 46 |
-| `--font-ui` | primitive | direct; through `--font-mono` | all 46 |
+| `--font-ui` | primitive | direct | all 46 |
 | `--grid-col-min` | primitive | direct | 3: sources-empty, sources-sync-error, sources |
 | `--grid-gap` | primitive | direct | 3: sources-empty, sources-sync-error, sources |
 | `--gutter-page` | primitive | direct | all 46 |
-| `--honey-100` | primitive | through `--bg-warning` | 22: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
-| `--honey-200` | primitive | through `--line-warning` | 16: briefs, build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
-| `--honey-300` | primitive | through `--line-focus` `--line-warning-strong` `--text-warning` | all 46 |
-| `--honey-700` | primitive | through `--line-warning-strong` `--text-warning` | 22: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
-| `--honey-800` | primitive | through `--line-warning` | 16: briefs, build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
-| `--honey-900` | primitive | through `--bg-warning` | 22: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
+| `--honey-100` | primitive | through `--bg-warning` | 13: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, sources, theme-low-signal |
+| `--honey-300` | primitive | through `--line-focus` `--line-thread-2` `--line-warning-strong` `--text-thread-2` `--text-warning` | 43: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--honey-500` | primitive | through `--line-thread-2` | 4: index, shared-brief, synthesis, theme |
+| `--honey-700` | primitive | through `--line-warning-strong` `--text-thread-2` `--text-warning` | 22: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
+| `--honey-900` | primitive | through `--bg-warning` | 13: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, sources, theme-low-signal |
+| `--jade-300` | primitive | through `--line-thread-3` `--text-thread-3` | 4: index, shared-brief, synthesis, theme |
+| `--jade-500` | primitive | through `--line-thread-3` | 4: index, shared-brief, synthesis, theme |
+| `--jade-700` | primitive | through `--text-thread-3` | 4: index, shared-brief, synthesis, theme |
 | `--layer-shell` | primitive | direct | all 46 |
-| `--leading-body` | primitive | direct | 40: 404, 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, index, maintenance, privacy, security, share-link-loading, share-link, sources-empty, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--leading-loose` | primitive | direct | 17: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, shared-brief, terms |
-| `--leading-tight` | primitive | direct | 15: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms |
-| `--line-control` | semantic, dark pair | direct | 42: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--leading-body` | primitive | direct | 37: 404, 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, index, maintenance, share-link-loading, share-link, sources-empty, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--leading-loose` | primitive | direct | 5: evidence-redacted, evidence, privacy, security, terms |
+| `--leading-tight` | primitive | direct | 3: privacy, security, terms |
+| `--line-control` | semantic, dark pair | direct | all 46 |
 | `--line-danger` | semantic, dark pair | direct | 10: auth-reset-expired, auth-sso-error, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
-| `--line-evidence` | semantic, dark pair | direct | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
-| `--line-focus` | semantic, dark pair | direct | all 46 |
+| `--line-evidence` | semantic, dark pair | direct | 16: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, synthesis, terms |
+| `--line-focus` | semantic, dark pair | direct | 42: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--line-hairline` | semantic, dark pair | direct | all 46 |
 | `--line-hover` | semantic, dark pair | direct | 40: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--line-strong` | semantic, dark pair | direct | 16: account-plan, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link, theme-low-signal, theme, toast-link-copied |
-| `--line-warning` | semantic, dark pair | direct | 16: briefs, build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
-| `--line-warning-strong` | semantic, dark pair | direct | 11: auth-reset-expired, auth-sso-error, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, sources, theme-low-signal |
+| `--line-thread-1` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--line-thread-2` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--line-thread-3` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--line-thread-4` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--line-thread-5` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--line-thread-6` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--line-warning-strong` | semantic, dark pair | direct | 13: auth-reset-expired, auth-sso-error, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, sources, theme-low-signal |
 | `--loop-period` | primitive | direct | 4: share-link-loading, synthesis-loading, theme-loading, toast |
-| `--move-md` | primitive, less motion | direct | all 46 |
+| `--magenta-300` | primitive | through `--line-thread-5` `--text-thread-5` | 4: index, shared-brief, synthesis, theme |
+| `--magenta-500` | primitive | through `--line-thread-5` | 4: index, shared-brief, synthesis, theme |
+| `--magenta-700` | primitive | through `--text-thread-5` | 4: index, shared-brief, synthesis, theme |
+| `--move-md` | primitive, less motion | direct | 7: build-brief-thin-warning, build-brief, index, synthesis, theme, toast-link-copied, toast |
 | `--opacity-disabled` | semantic, dark pair | direct | 40: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--pink-100` | primitive | through `--bg-evidence` | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
-| `--pink-200` | primitive | through `--line-evidence` | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
-| `--pink-300` | primitive | through `--bg-action` `--text-accent` | all 46 |
-| `--pink-500` | primitive | through `--line-evidence` | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
+| `--pink-100` | primitive | through `--bg-selected` | all 46 |
+| `--pink-200` | primitive | through `--line-evidence` | 16: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, synthesis, terms |
+| `--pink-300` | primitive | through `--bg-action` `--bg-decision` `--text-accent` | all 46 |
+| `--pink-500` | primitive | through `--line-evidence` | 16: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, synthesis, terms |
 | `--pink-700` | primitive | through `--text-accent` | all 46 |
 | `--plum-050` | primitive | through `--step-current-line` `--text-primary` | all 46 |
 | `--plum-075` | primitive | through `--bg-hover` | 41: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
@@ -921,74 +960,84 @@ tokens a component reads to reach it.
 | `--plum-200` | primitive | through `--line-hairline` | all 46 |
 | `--plum-300` | primitive | through `--line-hover` `--text-secondary` | all 46 |
 | `--plum-400` | primitive | through `--line-strong` `--tier-mark` | 16: account-plan, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link, theme-low-signal, theme, toast-link-copied |
-| `--plum-450` | primitive | through `--line-control` `--line-strong` `--tier-mark` | 42: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--plum-500` | primitive | through `--line-control` | 42: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--plum-450` | primitive | through `--line-control` `--line-strong` `--tier-mark` | all 46 |
+| `--plum-500` | primitive | through `--line-control` | all 46 |
 | `--plum-600` | primitive | through `--line-hover` `--text-secondary` | all 46 |
 | `--plum-700` | primitive | through `--line-hairline` | all 46 |
 | `--plum-750` | primitive | through `--bg-action-hover` | 40: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--plum-800` | primitive | through `--bg-evidence` | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
-| `--plum-850` | primitive | through `--bg-hover` `--bg-raised` | all 46 |
+| `--plum-800` | primitive | through `--bg-selected` | all 46 |
+| `--plum-850` | primitive | through `--bg-hover` `--bg-raised` | 42: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--plum-900` | primitive | through `--bg-surface` | all 46 |
-| `--plum-950` | primitive | through `--bg-action` `--bg-page` `--step-current-line` `--text-on-action` `--text-primary` | all 46 |
-| `--plum-a14` | primitive | through `--shadow-sheet` | 4: share-link-loading, share-link, toast-link-copied, toast |
-| `--radius-lg` | primitive | direct | 9: auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, share-link-loading, share-link, toast-link-copied |
+| `--plum-950` | primitive | through `--bg-action` `--bg-page` `--step-current-line` `--text-on-action` `--text-on-decision` and 1 more | all 46 |
+| `--plum-a14` | primitive | through `--shadow-sheet` | 11: build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, index, share-link-loading, share-link, synthesis, theme, toast-link-copied, toast |
+| `--radius-lg` | primitive | direct | 37: 404, 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-low-signal, theme, toast-link-copied |
 | `--radius-md` | primitive | direct | all 46 |
-| `--radius-pill` | primitive | direct | 36: 404, 500, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--radius-sm` | primitive | direct | all 46 |
+| `--radius-pill` | primitive | direct | all 46 |
+| `--radius-sm` | primitive | direct | 43: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--red-100` | primitive | through `--bg-danger` | 10: auth-reset-expired, auth-sso-error, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
 | `--red-300` | primitive | through `--line-danger` `--text-danger` | 15: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
 | `--red-700` | primitive | through `--line-danger` `--text-danger` | 15: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
 | `--red-900` | primitive | through `--bg-danger` | 10: auth-reset-expired, auth-sso-error, build-brief-thin-warning, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, maintenance, sources-sync-error, theme-low-signal |
-| `--ring-offset` | primitive | direct | all 46 |
+| `--ring-offset` | primitive | direct | 40: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--ring-offset-wide` | primitive | direct | 14: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, share-link, toast-link-copied |
-| `--ring-width` | primitive | direct | all 46 |
-| `--shadow-dark` | primitive | through `--shadow-sheet` | 4: share-link-loading, share-link, toast-link-copied, toast |
-| `--shadow-light` | primitive | through `--shadow-sheet` | 4: share-link-loading, share-link, toast-link-copied, toast |
-| `--shadow-sheet` | semantic, dark pair | direct | 4: share-link-loading, share-link, toast-link-copied, toast |
+| `--ring-width` | primitive | direct | 40: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--shadow-dark` | primitive | through `--shadow-sheet` | 11: build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, index, share-link-loading, share-link, synthesis, theme, toast-link-copied, toast |
+| `--shadow-light` | primitive | through `--shadow-sheet` | 11: build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, index, share-link-loading, share-link, synthesis, theme, toast-link-copied, toast |
+| `--shadow-sheet` | semantic, dark pair | direct | 11: build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, index, share-link-loading, share-link, synthesis, theme, toast-link-copied, toast |
 | `--size-bar` | primitive | direct | all 46 |
-| `--size-check` | primitive | direct | 13: account-data, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, cookie-consent-manage, evidence-redacted, evidence, shared-brief, synthesis, theme-low-signal, theme |
+| `--size-check` | primitive | direct | 8: account-data, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, cookie-consent-manage, synthesis |
 | `--size-tabs` | primitive | direct | 31: 404, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, evidence, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--size-target` | primitive | direct | all 46 |
-| `--sky-700` | primitive | through `--line-focus` | all 46 |
-| `--space-1` | primitive | direct | 37: account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, evidence-redacted, evidence, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--space-10` | primitive | direct | 26: 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link, shared-brief, terms, theme-low-signal, theme, toast-link-copied |
-| `--space-12` | primitive | direct | 23: account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, privacy, security, share-link, terms, theme-low-signal, theme, toast-link-copied |
+| `--sky-300` | primitive | through `--line-thread-4` `--text-thread-4` | 4: index, shared-brief, synthesis, theme |
+| `--sky-500` | primitive | through `--line-thread-4` | 4: index, shared-brief, synthesis, theme |
+| `--sky-700` | primitive | through `--line-focus` `--text-thread-4` | 43: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--space-1` | primitive | direct | 37: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-manage, sources-sync-error, sources, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied |
+| `--space-10` | primitive | direct | 27: 404, 500, account-plan, briefs-empty, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link, sources-empty, sources-manage, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-low-signal, theme, toast-link-copied |
+| `--space-12` | primitive | direct | 45: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--space-2` | primitive | direct | all 46 |
 | `--space-3` | primitive | direct | all 46 |
 | `--space-4` | primitive | direct; through `--grid-gap` | all 46 |
-| `--space-5` | primitive | direct | all 46 |
+| `--space-5` | primitive | direct | 42: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-low-signal, theme, toast-link-copied, toast |
 | `--space-6` | primitive | direct | all 46 |
-| `--space-7` | primitive | direct | all 46 |
+| `--space-7` | primitive | direct | 45: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--space-8` | primitive | direct | all 46 |
 | `--space-9` | primitive | direct | all 46 |
-| `--step-current-line` | semantic, dark pair | direct | 11: build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, share-link-loading, share-link, synthesis-empty, synthesis-loading, toast-link-copied, toast |
+| `--step-current-line` | semantic, dark pair | direct | all 46 |
 | `--text-accent` | semantic, dark pair | direct | all 46 |
 | `--text-danger` | semantic, dark pair | direct | 8: account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, connect-csv-unmapped-error |
-| `--text-evidence` | semantic, dark pair | direct | 5: evidence-redacted, evidence, shared-brief, theme-low-signal, theme |
-| `--text-on-action` | semantic, dark pair | direct | 41: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--text-evidence` | semantic, dark pair | direct | 27: 404, 500, account-plan, briefs-empty, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link, shared-brief, sources-empty, sources-sync-error, sources, synthesis-empty, synthesis-error, theme-error, theme-low-signal, theme, toast-link-copied |
+| `--text-on-action` | semantic, dark pair | direct | all 46 |
+| `--text-on-decision` | semantic, dark pair | direct | 27: 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link, shared-brief, synthesis, terms, theme-low-signal, theme, toast-link-copied |
 | `--text-primary` | semantic, dark pair | direct | all 46 |
 | `--text-secondary` | semantic, dark pair | direct | all 46 |
-| `--text-warning` | semantic, dark pair | direct | 16: briefs, build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal, theme |
+| `--text-thread-1` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--text-thread-2` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--text-thread-3` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--text-thread-4` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--text-thread-5` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--text-thread-6` | semantic, dark pair | direct | 4: index, shared-brief, synthesis, theme |
+| `--text-warning` | semantic, dark pair | direct | 15: briefs, build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, shared-brief, sources-sync-error, sources, synthesis, theme-error, theme-loading, theme-low-signal |
+| `--thread-pitch` | primitive | direct | 3: index, synthesis, theme |
+| `--thread-width` | primitive | direct | 4: index, shared-brief, synthesis, theme |
 | `--tier-mark` | semantic, dark pair | direct | 3: cookie-consent-manage, cookie-consent, index |
-| `--tracking-body` | primitive | direct | all 46 |
-| `--tracking-caps` | primitive | direct | 38: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, terms, theme-loading, theme-low-signal, theme, toast-link-copied |
-| `--tracking-display` | primitive | direct | 15: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms |
-| `--tracking-head` | primitive | direct | 44: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--tracking-title` | primitive | direct | 18: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, terms, toast-link-copied |
-| `--type-2xl` | primitive | direct | 15: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms |
+| `--tracking-body` | primitive | direct | 40: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--tracking-display` | primitive | direct | 34: 404, 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied |
+| `--tracking-head` | primitive | direct | 33: 500, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis, terms, theme-low-signal, theme, toast-link-copied |
+| `--tracking-title` | primitive | direct | 14: auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, privacy, security, share-link-loading, share-link, terms, toast-link-copied |
+| `--type-2xl` | primitive | direct | 44: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--type-2xs` | primitive | direct | all 46 |
-| `--type-3xl` | primitive | direct | 6: cookie-consent-manage, cookie-consent, index, privacy, security, terms |
-| `--type-3xs` | primitive | direct | 43: 404, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, privacy, security, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--type-3xl` | primitive | direct | 15: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms |
+| `--type-3xs` | primitive | direct | all 46 |
 | `--type-base` | primitive | direct | all 46 |
-| `--type-lead` | primitive | direct | 6: cookie-consent-manage, cookie-consent, index, privacy, security, terms |
+| `--type-lead` | primitive | direct | 15: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms |
 | `--type-legal` | primitive | direct | 3: privacy, security, terms |
-| `--type-lg` | primitive | direct | 18: 500, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, terms, toast-link-copied |
-| `--type-md` | primitive | direct | 44: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--type-sm` | primitive | direct | all 46 |
-| `--type-xl` | primitive | direct | 41: account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, privacy, security, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--type-lg` | primitive | direct | 32: 500, account-plan, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis, terms, theme-low-signal, theme, toast-link-copied |
+| `--type-md` | primitive | direct | all 46 |
+| `--type-sm` | primitive | direct | 45: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--type-xl` | primitive | direct | 36: 404, 500, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied |
 | `--type-xs` | primitive | direct | all 46 |
-| `--weight-medium` | primitive | direct | all 46 |
-| `--weight-regular` | primitive | direct | 40: 404, 500, account-data, account-plan, account-profile, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--weight-medium` | primitive | direct | 42: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-expired, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--weight-regular` | primitive | direct | 8: cookie-consent-manage, cookie-consent, index, privacy, security, synthesis, terms, theme |
 | `--weight-strong` | primitive | direct | all 46 |
 | `--white` | primitive | through `--bg-action-hover` `--bg-raised` `--bg-surface` `--text-on-action` | all 46 |
 
@@ -996,11 +1045,11 @@ tokens a component reads to reach it.
 
 | Check | Count | Items |
 |---|--:|---|
-| Token in `tokens.css` that no chain reaches | 31 | `--bg-decision` `--bg-selected` `--clay-300` `--clay-500` `--clay-700` `--coral-500` `--honey-500` `--jade-300` `--jade-500` `--jade-700` `--line-thread-1` `--line-thread-2` `--line-thread-3` `--line-thread-4` `--line-thread-5` `--line-thread-6` `--magenta-300` `--magenta-500` `--magenta-700` `--sky-300` `--sky-500` `--text-on-decision` `--text-thread-1` `--text-thread-2` `--text-thread-3` `--text-thread-4` `--text-thread-5` `--text-thread-6` `--thread-max` `--thread-pitch` `--thread-width` |
-| File of the system worn on no page | 3 | `bundle` `claim` `thread-map`; the Stage 12 census (`design/kit/docs/census.md`, list 3) found none either |
+| Token in `tokens.css` that no chain reaches | 8 | `--bg-evidence` `--font-mono` `--honey-200` `--honey-800` `--line-warning` `--thread-max` `--thread-pitch-slim` `--tracking-caps` |
+| File of the system worn on no page | 0 | none; the Stage 12 census (`design/kit/docs/census.md`, list 3) found none either |
 | Screen of `design/_nav.js` missing from the coverage map (`design/overview.html#coverage`) | 0 | none |
 | Token read by no `var()`, only as the literal of an `@media` | 1 | `--bp-shell-wide`: counted as reached, by the rule in `tokens.css` |
-| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 515) |
-| Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 0 | |
-| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 66 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
+| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 532) |
+| Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 6 | |
+| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 94 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
 | `var()` read in the system and declared nowhere | 1 | `--lines` |

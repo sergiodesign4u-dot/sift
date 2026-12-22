@@ -37,8 +37,7 @@ PM does the work.*
    counts of the selected themes, their total, and, while nothing is selected, one line that says to
    select a theme. On a phone it is a bar above the bottom tabs, and it appears only when at least one
    theme is selected. While a theme is selected, the head action in block 2 is hidden, so the screen
-   never shows two primary actions. (Decided 2026-12-22 for the redesign; the colour screen of v1.1
-   still shows the bar at every width.)
+   never shows two primary actions. (Decided and built 2026-12-22, the redesign.)
 8. **App footer** (0.2, minimal).
 
 **What changed against the first Detail-layer pass (and why):** blocks 3, 6 and the counts in 4 are

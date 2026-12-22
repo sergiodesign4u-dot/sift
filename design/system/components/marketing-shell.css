@@ -24,6 +24,7 @@
 .public-main--wide { max-width: var(--container-page); }
 .public-main--bands > .mk-hero { position: relative; padding-top: var(--space-9); padding-bottom: 0; overflow: hidden; }
 .weave { position: relative; height: 32rem; margin: var(--space-9) calc(var(--band) * -1) 0; font-size: var(--type-sm); }
+.weave:not(.is-drawn) { height: auto; }   /* no script: a plain list under the text */
 .weave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .weave ul { list-style: none; }
 .weave li { padding-left: var(--band); }
@@ -36,5 +37,5 @@
   .mk-hero:has(.weave) .mk-h1 { max-width: 9.6em; }
   .mk-hero:has(.weave) > :not(.weave) { position: relative; z-index: 1; }
   .mk-hero .mk-lead { max-width: 28em; }
-  .weave { position: absolute; inset: 0; height: auto; margin: 0; font-size: var(--type-base); }
+  .weave.is-drawn { position: absolute; inset: 0; height: auto; margin: 0; font-size: var(--type-base); }
 }

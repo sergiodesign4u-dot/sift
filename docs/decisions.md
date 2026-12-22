@@ -2202,8 +2202,27 @@ Funnel Sans replace Inter and IBM Plex Mono; `--font-mono` stays as a name for t
 Funnel Sans until its last reader is gone. The citation ink is `#B83614`, darker than in the concept, where it read
 4.4:1. The palette of v1.1 stands in git under its tag.
 
-**Three components are drafted:** the bundle, the claim, the thread map. They are in the system when the owner
-says "keep".
+**Three components were drafted:** the bundle, the claim, the thread map. The owner kept them the same day.
 
 **Found on the way.** The theme button of the prototype panel did nothing on a screen from Stage 09 Step 6 on: it
 looked for a mount that the panel had already replaced. Repaired in `design/_nav.js`.
+
+## The first four screens (2026-12-22)
+
+Steps 4 and 5 of the plan, on the branch `redesign`. The three thread components are in the system: 59 components.
+All 56 earlier ones moved to Threads 2: 16 with a new composition, 19 with a new shape, 21 on the new values.
+0.0, 2.0, 4.0 and 6.4 are built from them. The other 42 pages carry the new components and values on their old
+composition until the owner approves the look.
+
+- **A count reads "42 items", not `n=42`,** on the redrawn screens. The large number and its word stand beside the lines,
+  and a person outside research reads it at once. The other screens follow with their batch.
+- **The decision surface is a class, `.on-decision`.** It holds the light roles inside the pink panel in both themes. Rejected:
+  a copy of the roles in every component that stands on it.
+- **The calculator and the hero drawing stay one-offs of 0.0** (`design/_plans.js`, `design/system/one-off.css`). They
+  stand once. The hero drawing uses the script of the system.
+- **0.0 shows the product, not a picture of it:** the 2.0 screen in a frame. Rejected: a screenshot, which would age.
+- **The hero drawing goes behind the text from 68rem only.** At 56rem the lines crossed the headline.
+- **Three quotes of 4.0 rested on no claim** (3, 4 and 6), against principle 5. The claims were split and every quote tied.
+- **Contact sales goes to 1.0.** The project has no contact page.
+- **8.3 still stands over the v1.1 landing.** Both cookie pages carry a copy of the old 0.0 and follow in their batch; until then
+  the handoff map marks six of their lines as missing from the texts.

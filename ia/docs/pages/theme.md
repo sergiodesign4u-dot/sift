@@ -21,13 +21,16 @@ trace there. Order is mobile-first; density is reasoned from desktop.*
    happened, and where to go instead. Present only in that case, and it is the top block when it is,
    because everything below it would otherwise read as current. Closes the Flow 2
    citation-cannot-resolve guard, which until now had no block anywhere.
-4. **Theme header:** label in the customer's language, the confidence indicator (n=X plus the
-   low-signal badge), recency, sources, and the single primary action Add to brief.
+4. **Theme header:** label in the customer's language, the scope line with recency and rank, the single
+   primary action Add to brief, and the confidence indicator drawn: one line for each item runs from its
+   source into the count (`42 items`, plus the low-signal badge).
 5. **Evidence denominator, broken down by source:** `42 items in the last 30 days, from 2
    sources: Intercom 30, CSV 12`. The window is the one the theme was opened from on 2.0, and the line
    names it in every state of the screen; "first seen" stays a fact about the theme. Diversity is legible before any click, and a theme carried by one loud channel looks different from
    a theme several channels agree on.
-6. **Summary with an inline citation on every claim.** Each sentence carries a chip naming the source
+6. **What they say: a citation on every claim.** The summary is a list of claims, one sentence each, beside
+   the evidence on a wide screen, and lines run from a claim to the quotes it rests on. No quote on the page
+   is without a claim (redesign, 2026-12-22). Each sentence carries a chip naming the source
    and the count behind it (`Intercom +3`), and the chip is a real link into the items below. An
    uncited summary is exactly the black-box output the primary persona refuses to act on, so this is
    the block the differentiator rests on.

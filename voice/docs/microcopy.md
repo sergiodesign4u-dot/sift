@@ -94,6 +94,8 @@ full footer draw it in capitals by style. The shell of the app screens is sectio
 
 ### 0.0 Home (marketing landing) - `index.html`
 
+*Redesign, 2026-12-22: the rows of `index.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
 The public bar and the full site footer of this page are section B. The SEO copy of this page
@@ -103,11 +105,14 @@ page-only card text. The pointer rows say where an SEO position stands.
 
 | Zone | Line | Type |
 |---|---|---|
-| Hero | For product teams drowning in scattered signal | eyebrow |
 | Hero | (H1 and the hero paragraph: `home.md` block B and block C) | seo, IA-owned |
 | Hero | Start free | button `[DIV-7]` |
-| Hero | Log in | ghost-button `[DIV-7]` |
+| Hero | See the app | ghost-button |
 | Hero | Free plan, no card required. Start with a CSV export or connect Intercom. | helper |
+| Hero | The six theme names with "42 items" / "28 items" / "19 items" / "14 items" / "6 items, low signal" / "4 items, low signal" | link + helper `[UGC]` |
+| Hero | Example themes and the feedback behind them | list label |
+| Live product | (H2 and the sentence under it: `home.md` block B and block C, live product) | seo, IA-owned |
+| Live product | Sift on example data | title of the frame |
 | Problem | (H2 and the paragraph under it: `home.md` block B and block C, problem) | seo, IA-owned |
 | Problem | Scattered | h3 |
 | Problem | Tickets, calls, reviews and interviews live in separate tools, and none of them counts the same thing twice. | body |
@@ -121,7 +126,9 @@ page-only card text. The pointer rows say where an SEO position stands.
 | How it works | Import a CSV export or connect Intercom. Feedback is normalized on the way in, and PII is scrubbed by default. | body `[DIV-6]` |
 | How it works | See ranked themes with confidence | h3 |
 | How it works | Sift clusters the feedback into themes and shows how strong each one is, so you can tell a real pattern from a thin one. | body |
-| How it works | n=42 | confidence demo (static, canonical indicator of 2.0) |
+| How it works | "I signed up and just stared at an empty dashboard. No idea what to do first." / One item, PII scrubbed | step card 1 `[UGC]` |
+| How it works | Onboarding is confusing / 42 items: Intercom 30, CSV 12 | step card 2 `[UGC]` |
+| How it works | Q3 roadmap: what customers need most / First priority: Onboarding is confusing / Backed by 42 items you can open | step card 3 `[UGC]` |
 | How it works | Trace every claim to evidence | h3 |
 | How it works | Open any theme to read the exact customer quotes behind it. If a claim cannot be traced, it is marked, not dressed up. | body |
 | Example brief | (H2 and the paragraph under it: `home.md` block B and block C, brief) | seo, IA-owned |
@@ -139,22 +146,27 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Pricing | (H2 and the paragraph under it: `home.md` block B and block C, pricing) | seo, IA-owned |
 | Pricing | Free / Starter / Growth / Enterprise | tier-name x4 |
 | Pricing | $0 / $30 to $40 / $20 to $25 / Custom | tier-price (Starter and Growth from `strategy.md` 3, pricing hypothesis v2; the owner, 2026-12-15) |
-| Pricing | per seat / month (Starter) | tier-unit |
-| Pricing | per seat / month (Growth) | tier-unit |
+| Pricing | One person trying a first synthesis / A PM, or a PM with a few close colleagues / A product team that decides together / A company with its own security review | tier-who x4 |
+| Pricing | 1 seat / per seat / month, billed annually (Starter, Growth) / more than 20 seats | tier-unit |
+| Pricing | Includes / Everything in Free, plus / Everything in Starter, plus / Everything in Growth, plus | tier-inc x4 |
+| Pricing | Fits 5 people (with the number of the calculator; "Fits one person", "Fits more than 20 people") | tier-tab |
 | Pricing | Up to 250 feedback items per month | feature `[DIV-1]` |
 | Pricing | Theme clusters, basic synthesis | feature `[DIV-2]` |
 | Pricing | 1 source | feature |
 | Pricing | Unlimited feedback volume | feature |
 | Pricing | Full synthesis with traceability | feature |
 | Pricing | 3 sources, up to 4 seats | feature |
-| Pricing | 3 sources, 5 to 20 seats | feature (the owner, Stage 12 Step 7, D1, 2026-12-15: was "All sources, 5 to 15 seats"; the seats from `research/docs/strategy.md:115`, the sources to the canon of 7.0 and 7.1, "2 of 3") |
+| Pricing | 5 to 20 seats | feature (the sources come with "Everything in Starter") |
 | Pricing | Team collaboration | feature |
 | Pricing | Roadmap sync and usage analytics | feature |
 | Pricing | Unlimited seats | feature |
 | Pricing | SSO and audit log | feature |
 | Pricing | Dedicated support and SLA | feature |
-| Pricing | Start free | button `[DIV-7]` |
-| Pricing | See plans and limits | ghost-button |
+| Pricing | Start free / Choose Starter / Choose Growth / Contact sales | button on the plan that fits, ghost-button on the rest `[DIV-7]` |
+| Calculator | Not sure which one? Set your numbers. | h3 |
+| Calculator | Feedback items a month / People who need a seat | label |
+| Calculator | $100 to $125 a month / $0 / Custom | total |
+| Calculator | Growth, 5 seats, billed annually. / Free covers one person and up to 250 items a month. / Above 20 seats the price is set per company. | helper |
 | Questions | Questions people ask before they trust this | h2 |
 | Questions | How do you decide a theme is strong? | h3 |
 | Questions | By counting. Each theme shows how many feedback items sit behind it and which sources they came from. When the count is low the theme is labelled low signal, and you can still open every item. | body |
@@ -224,6 +236,8 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 
 ## 2 Synthesis - `synthesis.html` (+ empty / loading / error)
 
+*Redesign, 2026-12-22: the rows of `synthesis.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
 The app header, tabs, bottom tabs and app footer on these four screens are section A. The header
@@ -245,14 +259,16 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Theme card | Onboarding is confusing / Slow export on large accounts / Confusing billing and invoices / Mobile app crashes on upload / Wants Salesforce integration / Dark mode requested | theme-label `[UGC]` |
 | Synthesis | Theme card | "I signed up and just stared at an empty dashboard. No idea what to do first." / "Exporting our account data takes minutes and sometimes just fails." / "I could not tell what I was being charged for on the invoice." / "The app closes itself every time I attach a file over a few megabytes." / "We keep our accounts in Salesforce, so right now I copy things across by hand." / "Reading this at night is rough. A dark theme would help." | quote `[UGC]` |
 | Synthesis | Theme card | CSV, Intercom · latest feedback 2 days ago / Intercom · latest feedback 5 days ago / CSV · latest feedback 3 days ago / Intercom · latest feedback 1 week ago / Intercom only · latest feedback 9 days ago / CSV only · latest feedback 12 days ago | meta `[DIV-1]` |
-| Synthesis | Theme card | n=42 / n=28 / n=19 / n=14 / n=6 / n=4 | confidence `[UGC]` |
-| Synthesis | Theme card | low signal (on n=6, n=4) | badge |
-| Synthesis | Theme card | › (the open-theme chevron, decorative) | nav |
+| Synthesis | Theme card | 42 / 28 / 19 / 14 / 6 / 4, each over "items" | confidence `[UGC]` |
+| Synthesis | Theme card | low signal (on 6 items, 4 items) | badge |
+| Synthesis | Source column | Intercom / 78 items / CSV / 35 items | label `[UGC]` (the sum of the six themes shown) |
 | Synthesis | Theme card | Select theme: Onboarding is confusing / Select theme: Slow export on large accounts / Select theme: Confusing billing and invoices / Select theme: Mobile app crashes on upload / Select theme: Wants Salesforce integration / Select theme: Dark mode requested | nav (aria-label of the checkbox) |
-| Synthesis | Theme card | Open theme: Onboarding is confusing / Open theme: Slow export on large accounts / Open theme: Confusing billing and invoices / Open theme: Mobile app crashes on upload / Open theme: Wants Salesforce integration / Open theme: Dark mode requested | nav (aria-label of the chevron link) |
 | Synthesis | List foot | Load 6 more themes | button |
-| Synthesis | Action bar | 1 theme selected | helper |
-| Synthesis | Action bar | Build brief | button `[DIV-5]` |
+| Synthesis | Source column | Sources of the themes shown | list label |
+| Synthesis | Brief panel | Your brief | h2 |
+| Synthesis | Brief panel | Select a theme and its evidence comes with it. | helper, nothing selected |
+| Synthesis | Brief panel | 1 theme, 42 items / 2 themes, 70 items | sum, a status |
+| Synthesis | Brief panel | Build brief | button `[DIV-5]` |
 | Empty (2.1) | Head | Synthesis | h1 |
 | Empty (2.1) | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
 | Empty (2.1) | Scope | 0 themes from 0 feedback items, across 0 sources. Nothing has come in yet, so there is nothing to count. | helper |
@@ -363,6 +379,8 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 
 ## 4 Theme detail - `theme.html` (+ low-signal / loading / error)
 
+*Redesign, 2026-12-22: the rows of `theme.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
 The app chrome is section A. All four screens carry the breadcrumb, whose aria-label is "Breadcrumb"
@@ -373,20 +391,27 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Theme | Breadcrumb | Synthesis › Onboarding is confusing | breadcrumb `[UGC]` |
 | Theme | Breadcrumb | Breadcrumb (aria-label of the trail, all four screens) | nav |
 | Theme | Head | Onboarding is confusing | h1 `[UGC]` |
-| Theme | Head meta | n=42 / latest feedback 2 days ago / rank 1 of 12 by signal | confidence / meta `[DIV-1]` `[UGC]` |
+| Theme | Head map | Intercom / 30 items / CSV / 12 items / 42 / items | label / confidence `[DIV-1]` `[UGC]` |
 | Theme | Head | Add to brief | button `[DIV-5]` |
-| Theme | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. First seen 5 weeks ago, latest 2 days ago. | helper `[UGC]` counts |
-| Theme | Summary | New users cannot tell what to do first Intercom +11, and the empty first-run screen is the most cited single point of friction Intercom +8. A second group describes the same problem from the import side: setup does not make it clear that feedback has to be brought in before anything appears CSV +6. Several accounts abandoned setup entirely Intercom +4. | body `[UGC]` synthesis output, the four chips read "Intercom +11 / Intercom +8 / CSV +6 / Intercom +4" |
+| Theme | Scope | 42 items in the last 30 days, from 2 sources: Intercom 30, CSV 12. First seen 5 weeks ago, latest 2 days ago. Rank 1 of 12 by signal. | helper `[UGC]` counts |
+| Theme | Section | What they say | h2 |
+| Theme | Claims | New users cannot tell what to do first. / 1 Intercom +11 / 4 CSV | claim + citation `[UGC]` |
+| Theme | Claims | The empty first-run screen is the most cited single point of friction. / 6 Intercom +8 | claim + citation `[UGC]` |
+| Theme | Claims | A second group describes the same problem from the import side: setup does not make it clear that feedback has to be brought in before anything appears. / 2 CSV +6 / 3 Intercom | claim + citation `[UGC]` |
+| Theme | Claims | Several accounts abandoned setup entirely. / 5 Intercom +4 | claim + citation `[UGC]` |
 | Theme | Reason | Why these items are one theme: all 42 describe not knowing the first action after sign-up, across both sources and both segments. Items about pricing confusion during sign-up were left out and sit under "Confusing billing and invoices" instead. | body `[UGC]` synthesis output |
-| Theme | Section | Evidence · 42 items | h2 `[DIV-1]` |
+| Theme | Section | Evidence, 42 items | h2 `[DIV-1]` |
 | Theme | Evidence controls | Group by source | chip |
 | Theme | Evidence controls | Intercom 30 / CSV 12 | chip `[UGC]` counts |
 | Theme | Evidence controls | Sort: most recent | sort-label |
-| Theme | Group heads | Intercom · 30 items / CSV · 12 items | h2 `[DIV-1]` |
+| Theme | Group heads | Intercom, 30 items / CSV, 12 items | h2 `[DIV-1]` |
 | Theme | Snippet | "I signed up and just stared at an empty dashboard. No idea what to do first, or where my data was supposed to come from." / "Took me three tries to understand I had to import feedback before anything would show up." / "My team gave up during setup because the first-run screen was blank with no guidance." / "Where do I even start? The empty state should just tell me to connect Intercom or upload a CSV." | quote `[UGC]` (Intercom group) |
-| Theme | Snippet meta | 1 · Intercom · 2 days ago · Customer, mid-market / 3 · Intercom · 5 days ago · Customer, SMB / 5 · Intercom · 9 days ago · Customer, enterprise / 6 · Intercom · 11 days ago · Customer, mid-market | meta `[UGC]` |
+| Theme | Snippet meta | Intercom, 2 days ago / Customer, mid-market / Intercom, 5 days ago / Customer, SMB / Intercom, 9 days ago / Customer, enterprise / Intercom, 11 days ago / Customer, mid-market | meta `[UGC]` |
 | Theme | Snippet | "The setup skipped right past connecting a source, so I landed on a blank screen with nothing to look at." / "Onboarding assumed I already knew the product. A short 'do this first' would have saved me an hour." | quote `[UGC]` (CSV group) |
-| Theme | Snippet meta | 2 · CSV import · 4 days ago · Support ticket / 4 · CSV import · 1 week ago · Survey response | meta `[UGC]` |
+| Theme | Snippet meta | CSV import, 4 days ago / Support ticket / CSV import, 1 week ago / Survey response | meta `[UGC]` |
+| Theme | Citation link | Evidence item 1, Intercom, and 11 more / Evidence item 4, CSV / Evidence item 6, Intercom, and 8 more / Evidence item 2, CSV, and 6 more / Evidence item 3, Intercom / Evidence item 5, Intercom, and 4 more | link label |
+| Theme | Citation number | 1 / 2 / 3 / 4 / 5 / 6 | mark on a claim and on its quote |
+| Theme | Citation link | Intercom +11 / CSV / Intercom +8 / CSV +6 / Intercom / Intercom +4 | link `[UGC]` |
 | Theme | List foot | Load 36 more items | button |
 | Low-signal (4.1) | Breadcrumb | Synthesis › Wants Salesforce integration | breadcrumb `[UGC]` |
 | Low-signal (4.1) | Head | Wants Salesforce integration | h1 `[UGC]` |
@@ -453,6 +478,8 @@ The app chrome is section A.
 
 ## 6 Decide and defend / Briefs - `briefs.html` (+ empty / build-brief / thin-warning / share-link / share-link-loading / shared-brief)
 
+*Redesign, 2026-12-22: the rows of `shared-brief.html` follow the new screen. A count reads "42 items"; the screens not yet redrawn still say `n=42`.*
+
 Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 12 Step 6).
 
 App chrome (bar, tabs, workspace footer) is section A. On the public Shared brief (6.4) the bar and the footer are section B. The rows below are the body of each screen. Theme names, brief titles, rationale text, customer quotes and counts such as n=42 are `[UGC]`: listed so each visible run is found, never rewritten.
@@ -509,12 +536,12 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Share-link loading | Dialog | Generating share link | h1 |
 | Share-link loading | Dialog | Publishing the brief and creating a public link. This takes a moment. | body |
 | Share-link loading | Action | Continue | button |
-| Shared brief (6.4) | Head | Evidence brief · no login required | eyebrow `[DIV-10]` |
+| Shared brief (6.4) | Head | Evidence brief, no login required | eyebrow `[DIV-10]` |
 | Shared brief (6.4) | Head | Q3 roadmap: what customers need most | h1 `[UGC]` |
 | Shared brief (6.4) | Head | Three themes carry 89 of the 3,750 feedback items in this workspace. Onboarding leads by a wide margin: 42 items across both sources, and it is the only theme that blocks new accounts before they reach any other problem. | lede `[UGC]` |
 | Shared brief (6.4) | Head meta | Prepared by Alex Rivera, Product / Published 4 August 2026 / Covers all feedback to 4 August 2026 / Sources CSV, Intercom / Reading time 3 min | meta |
 | Shared brief (6.4) | Section | Recommended priority | h2 `[DIV-12]` |
-| Shared brief (6.4) | Priority list | Onboarding is confusing / Slow export on large accounts / Confusing billing and invoices, with n=42 / n=28 / n=19 | list `[UGC]` |
+| Shared brief (6.4) | Priority list | Onboarding is confusing / Slow export on large accounts / Confusing billing and invoices, with 42 items / 28 items / 19 items | list `[UGC]` |
 | Shared brief (6.4) | Rationale | Why this order, from Alex: onboarding blocks activation for every new account, so it leads. Export and billing are high volume but affect users who are already working, so they follow. | label (interface) plus rationale `[UGC]` |
 | Shared brief (6.4) | Section | Themes and evidence | h2 |
 | Shared brief (6.4) | Theme blocks | 1 · Onboarding is confusing / 2 · Slow export on large accounts / 3 · Confusing billing and invoices | h3 `[UGC]` |
@@ -522,6 +549,8 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Shared brief (6.4) | Theme blocks | Exports time out or lag for accounts with large datasets, blocking reporting workflows 3. The complaint scales with workspace size 4. | summary with citation marks `[UGC]` |
 | Shared brief (6.4) | Theme blocks | Invoices are hard to read and the plan limits are unclear, which drives billing tickets 5. | summary with citation marks `[UGC]` |
 | Shared brief (6.4) | Theme blocks | "I signed up and just stared at an empty dashboard. No idea what to do first." / "My team gave up during setup because the first-run screen was blank with no guidance." / "Exporting our account data takes minutes and sometimes just fails." / "The bigger our workspace gets, the slower export becomes." / "I could not tell what I was being charged for on the invoice." / "The plan limits are not clear until you hit them." | quote `[UGC]` |
+| Shared brief (6.4) | Citation number | Citation 1 / Citation 2 / Citation 3 / Citation 4 / Citation 5 | link label |
+| Shared brief (6.4) | Citation number | 1 / 2 / 3 / 4 / 5 | mark in a summary and on its citation |
 | Shared brief (6.4) | Section | Citations | h2 |
 | Shared brief (6.4) | Citations | "I signed up and just stared at an empty dashboard. No idea what to do first, or where my data was supposed to come from." Intercom, 2 days ago, customer, mid-market. | citation `[UGC]` |
 | Shared brief (6.4) | Citations | "My team gave up during setup because the first-run screen was blank with no guidance." Intercom, 9 days ago, customer, enterprise. | citation `[UGC]` |
