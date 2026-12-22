@@ -2075,3 +2075,9 @@ picture is `handoff/handoff.html#unclear`. 12 rows: 6 fixed, 1 kept, 5 withdrawn
 **`CLAUDE.md` (2026-12-22, the owner's "yes").** Added: the Handoff section. Shortened: the
 empty-folder rule (every stage has its folder now) and the wireframes rule (`wireframes/_wf.css` is no
 longer a living contract, the grey is history).
+
+**The close (2026-12-22, the owner's "yes").** The stage checklist is `handoff/docs/onboarding-gaps.md`
+section 8: one condition was not met by the second exam and was met by the third, one is skipped for a
+file no exam may read. The backlog stands in full on `design/kit/why.html` (113 rows). `v1.0` moves from
+`b03fff0` to the closing commit, as Step 6 said it would: the first `v1.0` lacked the feature prompt and
+the 3.2 states. Rejected: a new tag `v1.1`, which would leave the unfinished package under the name of the release.

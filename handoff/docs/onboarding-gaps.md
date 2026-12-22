@@ -276,3 +276,35 @@ two reader sets are sections 2 and 4 to 6. Severity: none high.
 | K-10 | form | The U-29 row is a broken table row | Codex | medium | withdrawn on verification: seven cells, the last one empty; the same finding as K-1 |
 | K-11 | form | 877 em dashes on the page | impeccable | low | withdrawn on verification: the character is not in the file |
 | K-12 | form | Tables flush against their border | impeccable | low | withdrawn on verification: the inset is in the cells |
+
+## 8. The stage checklist (2026-12-22)
+
+The third instrument: the first two read what exists, this one asks whether each condition of the stage
+was met. Separate from section 7 on purpose.
+
+| Condition | Answer | Proof |
+|---|---|---|
+| The audit was made by a clean-context subagent, the chat forbidden | done | section 2 |
+| Every "deliberate, not written" is written down | done | U-4 and U-21 in `docs/decisions.md` |
+| The behaviour spec covers every flow, each row with a source | done | 5 of 5 flows; "Not decided" is empty, three `[?]` are the owner's |
+| No copy instead of a link: no hex, no pixel size, no css in the spec | done | search over `handoff/docs/`: 0 outside this log; labels in quotes are the rule of K-6 |
+| The map comes from the code and has the reverse list | done | `scripts/handoff/map.js`, rerun with no change; section 5 of `map.md` |
+| Idle control of the map | done | dead tokens 0, unworn files 0, screens outside the map 0 but 8.3 and 8.4 |
+| The map holds every control form of the third census | done | the 13 classes it names, checked against the map; `.wf-app` is the grey shell's name |
+| Every accessibility row has a check, every debt a backlog row | done | 18 confirmed; H13-8 to H13-13, R12-22 |
+| README leads, one status table, every link opens | done | 25 local links, 0 dead |
+| The page has the boundary, the theme, who decides, what is left out | done | `handoff/handoff.html` |
+| `one-shot.md` leads to all three documents and to the registration | done | the three exam readers opened all three |
+| The second exam gave a shorter list | **not met by run 2** (18 against 17); met by run 3 (14) | the owner chose a third run, sections 5 and 6 |
+| Every exam page has a decided fate | done | 8.3 and 8.4 deleted, the 3.2 error kept |
+| All reader runs isolated by path, the log checked | done | sections 2, 4, 5, 6 |
+| At most two clicks from the root to the page | done | one, from the roadmap |
+| The clean clone opens with no build | done | Step 6 on `b03fff0`; repeated on the final commit |
+| The product did not change outside the fork | done, base `57ff9e3` | the 3.2 pages of Step 7 with their "Import a file" links and kit counts, one rule in `design/system/CLAUDE.md`, the coverage map, and the backlog on `why.html` (H13-28), each on the owner's yes |
+| The critique by two instruments and the reader sets, a status on every row | done | section 7 |
+| Every file has a named reader and an exam that proves it | **skipped for one file** | the list below |
+
+**Who reads what.** The new developer: `handoff.html`, `behaviour.md`, `map.md`, `a11y.md`. Claude in a new
+session: `one-shot.md`, and from it the same three. All five were opened in each of the three exams. The
+owner a year later: this file. No exam proves it, and none can: the exams forbid it by path, because
+it holds the answers.
