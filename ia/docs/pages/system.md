@@ -51,9 +51,20 @@ Taken from the captions of the mockup in `ia/system.html`.
 
 ## 8.4 - Toast / notification
 
-- A transient message (success, error, info) with **aria-live** so it is announced to assistive tech.
-- No SEO impact; not a page. Auto-dismiss with a manual close; never carries the only copy of critical information.
-- A **global component** available across the app (for example after connecting a source or generating a share link).
+- A transient message that says an action has taken effect, with **aria-live** (`role="status"`, polite) so it is announced to assistive tech.
+- **Success only** (the owner, 2026-12-22). An error stays on the screen where it happened, as a notice or a state: a message that leaves cannot be the place to recover from. There is no information toast.
+- **Two events:** a source is connected (Intercom authorized on 3.3, shown over 2.2), and the share link is copied (6.3). The lines live in `voice/docs/microcopy.md` section 8.
+- **6 seconds, then it leaves.** The count stops while the pointer or the focus is on it. A close button takes it away at once.
+- **One at a time:** a new toast replaces the one on screen.
+- **It never takes focus.** When it is closed from the keyboard, focus goes back to where it was.
+- No SEO impact; not a page. Never carries the only copy of critical information.
+- A **global component** available across the app (the signed-in app only).
+
+### States (8.4)
+
+- **Source connected,** the base state, over 2.2.
+- **Link copied,** over 6.3.
+- Leaving after 6 seconds needs a script, so the prototype has no page for it; the build makes it.
 
 ## Adaptive
 

@@ -199,6 +199,15 @@ flow: no loading state (flow, States).
 | 8.3 | "Choose cookies" | the settings: Strictly necessary "Always on", Analytics off; "Reject all" or "Save choices" (`mc §8 Cookie consent (8.3) · Settings`) | screen `cookie-consent-manage.html` |
 | 8.3 | reopened by "Cookie settings" in the full site footer | the settings with the stored choice; focus moves in and returns on closing. **Not drawn:** it needs stored data | node `system.md` 8.3, States |
 
+## Outside the flows: 8.4 Toast
+
+| Screen | State or case | Behaviour | Source |
+|---|---|---|---|
+| 8.4 | an action took effect | one line, announced (`role="status"`), at the bottom right, above the bottom tabs on a phone; it never takes focus | node `system.md` 8.4 |
+| 8.4 | the events | a source is connected, over 2.2; the share link is copied, over 6.3 (`mc §8 Toast (8.4)`). An error is never a toast | the owner, 2026-12-22 |
+| 8.4 | leaving | after 6 seconds, or by "Close"; the count stops under the pointer and the focus. **Not drawn:** no script | the owner, 2026-12-22 |
+| 8.4 | a second toast | it replaces the first | the owner, 2026-12-22 |
+
 ## Roll call of the flows
 
 `ia/docs/flows.md` holds 5 flows.
@@ -225,7 +234,7 @@ their screen files; Step 2 covers the flows, as the pack asks.
 | D-2 | Which fields are required for an import? | "Feedback text" only | Flow 1, Validation |
 | D-3 | Accepted files; a file over the plan's monthly limit | `[?]`, open for the build | Flow 1, Validation |
 | D-4 | When does "nothing usable found" fire? | 0 items left after scrubbing | Flow 1, States |
-| D-5 | How the person learns that 2.2 finished, when they left | `[?]`, open: notifications (8.4 Toast) stay outside the product until after the handoff | Flow 1 |
+| D-5 | How the person learns that 2.2 finished, when they left | `[?]`, open: the toast 8.4 has two events (2026-12-22) and this is not one of them | Flow 1 |
 | D-6 | The threshold of "low signal" | n below 10, an MVP assumption read from the mock (badge on 6 and 4, none on 14); thresholds stay v2 (D2) | Flows 0 and 2 |
 | D-7 | The formula of "signal rank" | `[?]`, a product decision, not a design one | Flow 0 |
 | D-8 | 4.0 under the 30-day window | 4.0 inherits the window it was opened from and names it in its scope line; "first seen" stays a fact about the theme | Flow 2; drawn since 2026-12-22 |

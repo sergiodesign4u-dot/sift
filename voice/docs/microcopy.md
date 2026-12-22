@@ -501,7 +501,7 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Share-link (6.3) | Field | https://sift.app/b/7fq2-k9xa | value `[UGC]` |
 | Share-link (6.3) | Field | Public brief link | field-label (aria-label of the link field) |
 | Share-link (6.3) | Dialog | Copy | ghost-button |
-| Share-link (6.3) | Dialog, done | Link copied | button label after the copy, and the status region (Stage 09 Step 5; the prototype has no script, so the colour page does not draw it) |
+| Share-link (6.3) | Dialog, done | Link copied | button label after the copy, and the status region, which since 2026-12-22 is the toast 8.4 (Stage 09 Step 5; the prototype has no script, so the colour page does not draw it) |
 | Share-link (6.3) | Dialog | Created 2 minutes ago by Alex Rivera. Not opened yet. | meta |
 | Share-link (6.3) | Action | Disable link / Done / See what they see | ghost-button / ghost-button / button |
 | Share-link loading | Dialog | Generating share link | h1 |
@@ -601,6 +601,9 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Cookie consent (8.3) | Settings | Strictly necessary / Sign you in and keep your session. / Always on | row title / row body / row state |
 | Cookie consent (8.3) | Settings | Analytics / Usage data that shows us how Sift is used. | row title / row body, a checkbox, off |
 | Cookie consent (8.3) | Settings | Reject all / Save choices | ghost-button, both |
+| Toast (8.4) | Source connected | Source connected. Synthesis is updating. | toast |
+| Toast (8.4) | Link copied | Link copied | toast; the same line as §6 Share-link (6.3), Dialog, done |
+| Toast (8.4) | Close | Close | aria-label |
 
 The 8.3 rows were written on 2026-12-22 from the text of 9.0 (H13-17, H13-18). The full site footer carries "Cookie settings" too.
 

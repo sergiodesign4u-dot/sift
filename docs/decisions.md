@@ -2114,3 +2114,10 @@ no new token. 8.3 has two pages, the banner and the settings, both over 0.0. "Co
 the full site footer (0.0, 9.x). "Anonymised" left the Analytics line: 9.0 does not say it. 8.3 is 0.0 with the strip over it: the page behind is not counted a second time, only what the strip adds.
 Rejected: the dialog (it stops the page), a fixed strip (it covers the footer for good), a close button (it
 is not an answer). Open: the compact footer of 1.x has no such link.
+
+**8.4 Toast is decided (2026-12-22, the owner's "yes", H13-22, H13-23).** Success only, for two events: a
+source is connected, the share link is copied. 6 seconds, the count stops under the pointer and the focus,
+with a close button. One at a time, the new one replaces the old. The surface, edge and shadow of the
+dialog. On a phone it stands above the bottom tabs, whose height becomes a token. Rejected: an error toast
+(it would leave before the person has recovered) and a stack of toasts. On 6.3 the toast IS the status
+region of Stage 09 Step 5, so the copy is announced once. Still open: D-5.
