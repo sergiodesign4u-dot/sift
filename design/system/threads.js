@@ -10,6 +10,8 @@
      an element with data-from="id:30 id:12" and / or data-to="id:42" is tied to those ids,
      in the colour of its own .thread-1 to .thread-6
      a checkbox inside such an element holds its data-to: the lines go on only while it is checked
+     data-gather on an end pulls its lines into one tight bundle, at half the pitch
+     no end takes lines on its rounded corners: they close up until they fit the straight part of its edge
      [data-pick="id"] is shown while the checkbox in #id is checked, [data-pick-none] while none is,
      and [data-pick-sum] says how many are checked and how many items they hold
    <svg class="threadspine"> beside [data-spine] sections with data-n: every bundle runs down the
@@ -107,16 +109,21 @@
       });
     });
     all('[data-lines]', map).forEach(function (el) { if (!ends.has(el)) { el.removeAttribute('data-lines'); el.style.removeProperty('--lines'); } });
-    ends.forEach(function (v, el) { el.setAttribute('data-lines', ''); el.style.setProperty('--lines', Math.max(v.in, v.out)); });
+    ends.forEach(function (v, el) { el.setAttribute('data-lines', ''); el.style.setProperty('--lines', Math.max(v.in, v.out) * (el.hasAttribute('data-gather') ? 0.5 : 1)); });
     if (getComputedStyle(svg).display === 'none') { map.flow = 0; return; }
+    var tight = function (el, r, n, side) {   /* the pitch at one end */
+      var s = getComputedStyle(el), edge = r.height - parseFloat(s['borderTop' + side + 'Radius']) - parseFloat(s['borderBottom' + side + 'Radius']);
+      return Math.min(el.hasAttribute('data-gather') ? pitch / 2 : pitch, Math.max(edge, r.height / 3) / n);
+    };
     var box = map.getBoundingClientRect(), all_ = document.createDocumentFragment();
     jobs.forEach(function (j, nth) {
       var A = j.from.getBoundingClientRect(), Z = j.to.getBoundingClientRect(); if (!A.height || !Z.height) return;
       var low = j.own.hasAttribute('data-low'), colour = getComputedStyle(j.own).getPropertyValue('--thread');
-      var y0 = A.top - box.top + A.height / 2 - ends.get(j.from).out * pitch / 2;
-      var y1 = Z.top - box.top + Z.height / 2 - ends.get(j.to).in * pitch / 2;
+      var pa = tight(j.from, A, ends.get(j.from).out, 'Right'), pz = tight(j.to, Z, ends.get(j.to).in, 'Left');
+      var y0 = A.top - box.top + A.height / 2 - ends.get(j.from).out * pa / 2;
+      var y1 = Z.top - box.top + Z.height / 2 - ends.get(j.to).in * pz / 2;
       for (var i = 0; i < j.n; i++) {
-        var p = path('', low), was; p.x = [A.right - box.left, Z.left - box.left]; p.to = [y0 + (j.a + i + 0.5) * pitch, y1 + (j.b + i + 0.5) * pitch];
+        var p = path('', low), was; p.x = [A.right - box.left, Z.left - box.left]; p.to = [y0 + (j.a + i + 0.5) * pa, y1 + (j.b + i + 0.5) * pz];
         p.key = keyOf(j.from) + '>' + keyOf(j.to) + '/' + i; p.lag = map.grow ? (nth + i / j.n) / jobs.length : i / j.n; p.wave = map.grow ? 1 : 0.4; p.goal = 1; was = map.flow && old.get(p.key); old.delete(p.key);
         p.now = was ? was.now : [p.to[0], p.to[1], map.flow || map.grow === 'wait' ? 0 : 1]; place(p);
         if (colour) p.style.stroke = threadVar(j.own);

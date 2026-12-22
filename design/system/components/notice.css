@@ -31,12 +31,14 @@
   color: var(--text-primary); background: var(--bg-surface);
   border: 1px solid var(--line-control);
   border-radius: var(--radius-md);
-  padding: var(--space-6) var(--space-8); margin: var(--space-6) 0;
-  max-width: var(--container-text);
+  padding: var(--space-5) var(--space-7); margin: var(--space-6) 0;
+  padding-right: max(var(--space-7), 100% - 116ch);   /* the band takes the width of its place, the words keep a measure */
 }
 .notice b { color: var(--text-primary); font-weight: var(--weight-medium); }
 /* The two bands are built the same way and as kit.css drew them: a solid rule in the signal hue
    over its 10 percent wash. Step 6, owner's decision. */
+.notice > .notice-t { font-weight: var(--weight-strong); }   /* the first sentence: what happened */
 .notice--warn { border-color: var(--line-warning-strong); background: var(--bg-warning); }
 .notice--error { border-color: var(--line-danger); background: var(--bg-danger); }
+.threadmap + .section-note { margin-top: var(--space-9); }
 .notice + .threadmap, .notice + .brief-compose { margin-top: var(--space-12); }

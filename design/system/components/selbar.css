@@ -42,6 +42,9 @@
 }
 .selbar--static { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-6) calc(var(--frame-inset, 0px) + var(--gutter-page)); border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
 .selbar-note { font-size: var(--type-xs); color: var(--text-secondary); margin-right: auto; }
+@container (width >= 42rem) {
+  .selbar--static { position: sticky; bottom: 0; z-index: 1; }   /* on a phone three buttons and a note would take a third of the screen */
+}
 @container (width < 42rem) {
   .selbar--static > a { flex: 1; }
   .selbar--static > .btn { flex-basis: 100%; }

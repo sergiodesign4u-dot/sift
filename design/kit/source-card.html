@@ -84,7 +84,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Card</td><td>own class</td><td><code>.src-card</code>, a column</td><td>none: the class is required</td></tr>
-          <tr><td>Grid</td><td>own class</td><td><code>.src-avail</code> holds the cards: auto-fill columns of at least 240px</td><td>none: cards sit in this grid</td></tr>
+          <tr><td>Grid</td><td>own class</td><td><code>.src-avail</code> holds the cards: auto-fit columns of at least 240px</td><td>none: cards sit in this grid</td></tr>
           <tr><td>State</td><td>variant</td><td>connectable: a button as the last zone &middot; not yet available: <code>.src-card-note</code> as the last zone, no button</td><td>connectable</td></tr>
           <tr><td>Icon</td><td>slot</td><td><code>.iconslot--card</code>, 28px</td><td>required</td></tr>
           <tr><td>Name and description</td><td>slot</td><td><code>.src-card-name</code>, <code>.src-card-d</code> (grows to fill the card)</td><td>required</td></tr>
@@ -159,7 +159,7 @@
           <tr><td>the grid</td><td><code>.src-avail</code></td><td>Auto-fill, <code>--grid-col-min</code> (15rem, 240px) minimum, <code>--grid-gap</code> (10px) gap</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
-        <p class="kit-note"><b>Fluid, no threshold</b> (Stage 10 Step 4). <code class="kit-mono">.src-avail</code> counts its own columns with <code class="kit-mono">auto-fill</code> from <code class="kit-mono">--grid-col-min</code>, 15rem (240px), the literal it carried until Stage 10, and a gap of <code class="kit-mono">--grid-gap</code> (10px). The number of columns is never a token. In a narrow place the grid falls to one column on its own. The minimum is <code class="kit-mono">min(--grid-col-min, 100%)</code>, so in a place narrower than 15rem, like the 260px box here or a phone with a large reader font, the one column fills the place instead of spilling past it. The same grid, live, in two places:</p>
+        <p class="kit-note"><b>Fluid, no threshold</b> (Stage 10 Step 4). <code class="kit-mono">.src-avail</code> counts its own columns with <code class="kit-mono">auto-fit</code> from <code class="kit-mono">--grid-col-min</code>, 15rem (240px), the literal it carried until Stage 10, and a gap of <code class="kit-mono">--grid-gap</code> (10px). The number of columns is never a token. In a narrow place the grid falls to one column on its own. The minimum is <code class="kit-mono">min(--grid-col-min, 100%)</code>, so in a place narrower than 15rem, like the 260px box here or a phone with a large reader font, the one column fills the place instead of spilling past it. The same grid, live, in two places:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><div class="src-avail"><div class="src-card">
               <span class="iconslot iconslot--card" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span>
@@ -233,7 +233,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
         </div>
-        <p class="kit-note">File: <code class="kit-mono">design/system/components/source-card.css</code>, in the molecules group of <code class="kit-mono">design/system/index.css</code>. There is no width rule: the grid is <code class="kit-mono">auto-fill</code> from <code class="kit-mono">--grid-col-min</code> and collapses to one column on its own.</p>
+        <p class="kit-note">File: <code class="kit-mono">design/system/components/source-card.css</code>, in the molecules group of <code class="kit-mono">design/system/index.css</code>. There is no width rule: the grid is <code class="kit-mono">auto-fit</code> from <code class="kit-mono">--grid-col-min</code> and collapses to one column on its own.</p>
       </section>
     </div>
 
@@ -242,6 +242,9 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>Two cards carry Re-import and Disconnect on 3.6</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>
+          <tr><td>2026-12-22</td><td>Two cards fill the row (auto-fit). The card also asks for the authorization on 3.3 and carries the first brief on 6.5</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
+          <tr><td>2026-12-22</td><td>The form <code>.src-card--wide</code>: icon, text and button in a row from 34rem, for the choice of the first source on 3.4. Draft</td><td><code>docs/decisions.md</code>, "The first run starts on the first screen"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the counts and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the source card grid reads <code>--grid-col-min</code> (15rem, 240px) and <code>--grid-gap</code> in place of the literals. Fluid, no query. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>

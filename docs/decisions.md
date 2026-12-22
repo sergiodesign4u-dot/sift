@@ -2323,3 +2323,37 @@ The owner took all five that were proposed.
 ### Release v2.1 (2026-12-22)
 
 Everything under the headings of 2026-12-22 above, 49 pages, tag `v2.1`. Not checked: a real iPhone, touch, a screen reader.
+
+### The first run starts on the first screen (2026-12-22)
+
+- **2.1 and 3.4 are rebuilt** (the owner: the main action was not on the first screen). Measured at 1440 by 800: the button of
+  2.1 ended at 809 and led to 3.4, whose button ended at 1048. Now they end at 408 and 301. The audit that goes with it: `design/concept/audit.html`.
+- **2.1 leads straight to the import**, not to a second empty screen. It is the picture of 2.0 with outlined places, so a new
+  reader sees where the feedback goes. Rejected: example themes in the places (made-up data in a workspace that has none) and
+  skeleton bars (they mean loading).
+- **3.4 is the choice of a source.** "Connected, 0" and the block that said the same are gone.
+- **New: the component `slot`**, the form `src-card--wide`, the columns `threadmap-grid--start` and `--choice`. Kept by the owner the same day.
+
+### The six groups of the audit (2026-12-22)
+
+The owner took all six groups of `design/concept/audit.html`, the block `slot`, and the United States as the region of the example workspace.
+
+- **Numbers agree.** 2.0 says that the six themes shown hold 113 of 2,904 items and where the rest is. Intercom is "Synced" on 3.0 and 3.6.
+- **The main action is on the first screen** at 1440 by 800 on every page the audit named. On 3.2 and 6.1 the bar holds at the bottom
+  edge. On a phone the bar of 6.1 does not hold: its three buttons and the note would take a third of the screen.
+- **3.3 is rebuilt** (the owner): the source, the card that asks, the place for the first themes. The failure has its own page with the
+  same picture and a dashed line. **3.2 has its step 1.** The product is 51 pages.
+- **One build:** the h1 starts between 104 and 116 px on the app screens at 1440, and an error inside the app is one left-aligned block.
+  6.3 keeps the smaller title, because it is a dialog.
+- **Disconnect asks once more** in the browser's own modal dialog, which keeps the focus as the IA asks. Rejected: a second panel on the page, which showed the
+  question before anyone asked.
+- **The prototype panel keeps its place** from page to page and the current page is always in sight.
+
+### Lines that close up, messages that take less (2026-12-23)
+
+- **Lines never end on a rounded corner** (the owner, 6.5). The rule lives in `threads.js`, so every map keeps it: an end with less
+  straight edge than its lines need closes them up. `data-gather` makes the tight bundle on purpose. Rejected: a taller card, which is
+  what 6.5 had, with an empty strip above its button.
+- **The step of the lines stands under the lines** on 3.0, 3.5 and 3.6. Under the last source it read as a fact about that source.
+- **3.6 is one screen:** the facts are one band, Re-import and Disconnect are two cards. The rows with one short value each were as wide as the page.
+- **A message is as low as its words.** The first sentence is bold and runs on. On 3.3 the error is inside the card, by "Try again".

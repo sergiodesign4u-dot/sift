@@ -44,7 +44,7 @@
       <div class="kit-hero">
         <div class="notice">This is planned downtime. Nothing to do on your end, check back shortly.</div>
         <div class="notice notice--warn">"priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off.</div>
-        <div class="notice notice--error">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
+        <div class="notice notice--error"><b class="notice-t">Authorization failed.</b> Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
         <p class="kit-hero-note">Live. Three tones, and the tone is the claim</p>
       </div>
       <p class="kit-note">Text from the grey screens 2.4 Maintenance and 3.1 Connect Intercom, and from 3.2 Import a CSV. The colour screens carry the warning on 4 notices and the error on 3 (Stage 12 Step 5 census). Which grey notice is the error is not marked in the wireframes [?]; the Intercom one is used because it blocks.</p>
@@ -221,6 +221,8 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>Lower: the first sentence runs on in bold, the padding is smaller, the measure is 116ch. Inside a source card it stands by the action (3.3)</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>
+          <tr><td>2026-12-22</td><td>The band takes the width of its place and its words keep a measure of 76ch. New part <code>.notice-t</code>: the first sentence, in bold</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>Air between a notice and the thread map or the composer under it</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-15</td><td>Limits: a warning that answers the reader's own action carries <code>role="status"</code>; one that stands from the first paint keeps no role (Stage 12 Step 7 critique, D6, the owner). 3.2 carries it</td><td><code>connect-csv.html</code></td></tr>

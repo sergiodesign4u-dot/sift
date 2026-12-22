@@ -29,6 +29,7 @@
 
 .rawitem { padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem); background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); }
 .rawitem > .notice { margin-bottom: 0; }
+.rawitem-actions { margin-top: var(--space-8); }
 .rawitem-meta {
   display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; font-size: var(--type-2xs); color: var(--text-secondary);
   margin-bottom: var(--space-5);

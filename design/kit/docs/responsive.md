@@ -439,13 +439,13 @@ Corpus: `wireframes/*.html` with `screens.md`, read beside `jtbd.md` and `cjm-as
 | 1.0 Sign up | creates a workspace | same | same card; the value copy stays inside it (IA: "optional ... beside") | auth.md:41 |
 | 1.0 Reset | recovers the password | same | same card | auth.md:41 |
 | 2.0 Synthesis | reads the ranked themes (J2, J3) | wider: air | page container; the cards stay one column; filter row inline | synthesis.md:84 "not a grid: the eye compares ranks down one axis" |
-| 2.1 Synthesis empty | learns there is no signal yet | same | the state block keeps its width | state.css |
+| 2.1 Synthesis empty | connects the first source | wider: columns | the columns of the thread map side by side from 56rem, one under another below | thread-map.css |
 | 2.2 Synthesis loading | waits for the synthesis | wider: air | follows 2.0: same container | a state of 2.0 |
 | 2.3 Synthesis error | learns what failed and the next move | same | state block | state.css |
 | 3.0 Sources | sees what is connected, adds a source (Flow 1) | wider: grid | rows table-like; the available cards in an auto-fill grid | sources.md:70 |
 | 3.2 Import a CSV | maps columns to fields | wider: grid | the four-column map; two columns when narrow (component, `@container`) | sources.md:70 |
-| 3.3 Connect Intercom | authorises Intercom | same | a short form and an action bar; form measure | sources.md (no desktop note for 3.3) |
-| 3.4 Sources empty | connects the first source | wider: grid | available cards in the grid | sources.md:70 |
+| 3.3 Connect Intercom | authorises Intercom | wider: grid | three columns from 56rem of place: the source, the card, the place for the first themes; below it the card and the place, one under the other | sources.md, States (2026-12-22) |
+| 3.4 Sources empty | connects the first source | wider: columns | the button beside the text from 34rem, the place beside the rows from 56rem | source-card.css, thread-map.css |
 | 3.5 Sync error | sees a failed source and fixes it | wider: grid | as 3.0 | sources.md:70 |
 | 3.6 Manage a source | changes one source's settings | wider: air | page container, provenance list, action bar | sources.md (no desktop note for 3.6) |
 | 4.0 Theme | checks the evidence behind a theme (J3, E1) | wider: air | page container; one dense column of snippets; Add to brief in the head | theme.md:88 "a single dense column of snippets" |
@@ -460,7 +460,7 @@ Corpus: `wireframes/*.html` with `screens.md`, read beside `jtbd.md` and `cjm-as
 | 6.3 Share link | copies the public link | same | the dialog keeps its width | dialog.css |
 | 6.3 Share link loading | waits for the link | same | dialog | dialog.css |
 | 6.4 Shared brief | a stakeholder reads the call and its evidence (S1, E2) | wider: air | one centred readable column (already 720px) | briefs.md:93 "a centered readable column" |
-| 6.5 Briefs empty | learns there is no brief yet | same | state block | state.css |
+| 6.5 Briefs empty | builds the first brief | wider: grid | as 3.3: the three themes with their counts, the card, the place for the shared brief | briefs.md, States (2026-12-22) |
 | 7.0 Account | finds an account section | wider: grid | the section list as a left rail; Step 1 said a fluid wrap replaces the 821 query; built as `@container (width >= 35rem)` on the column, round 3 | account.md:53 "a left rail beside the content" |
 | 7.0 Profile | edits the profile | wider: grid | as 7.0 | account.md:53 |
 | 7.0 Data and privacy | sees and sets PII scrubbing (compliance, day one) | wider: grid | as 7.0 | account.md:53 |

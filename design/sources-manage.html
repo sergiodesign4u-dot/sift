@@ -79,33 +79,41 @@
                 <div class="threadmap-col">
                   <p class="threadmap-end" id="flow-intercom" data-to="flow-total:2910">Intercom</p>
                 </div>
+                <p class="thread-scale" hidden></p>
                 <p class="threadmap-total" id="flow-total"><span class="thread-num">2,910</span> items</p>
               </div>
-            </div>
-          <p class="thread-scale" hidden></p></div>
+            </div></div>
         </header>
 
-          <h2 class="group-t group-t--section">Source detail</h2>
-          <ul class="provlist">
-            <li><b>Type</b> Live connection, OAuth</li>
-            <li><b>Status</b> Synced</li>
-            <li><b>Items</b> 2,910</li>
-            <li><b>Last sync</b> 2 days ago</li>
-            <li><b>PII scrub</b> On, default</li>
-          </ul>
+          <h2 class="vh">Source detail</h2>
+          <dl class="src-stats src-stats--band">
+            <div class="src-stat"><dt class="src-stat-l">Type</dt><dd class="src-stat-v">Live, OAuth</dd></div>
+            <div class="src-stat"><dt class="src-stat-l">Status</dt><dd class="src-stat-v">Synced</dd></div>
+            <div class="src-stat"><dt class="src-stat-l">Items</dt><dd class="src-stat-v">2,910</dd></div>
+            <div class="src-stat"><dt class="src-stat-l">Last sync</dt><dd class="src-stat-v">2 days ago</dd></div>
+            <div class="src-stat"><dt class="src-stat-l">PII scrub</dt><dd class="src-stat-v">On, default</dd></div>
+          </dl>
 
-          <h2 class="group-t group-t--section">Re-import</h2>
-          <p class="section-note">Pull the history from Intercom again. Existing items are de-duplicated and PII is scrubbed on the way in.</p>
-          <button class="btn--ghost" type="button">Re-import from Intercom</button>
-
-          <h2 class="group-t group-t--section">Disconnect</h2>
-          <div class="panel">
-            <p class="section-note">Disconnecting stops the live sync and removes the connection. Imported feedback and existing citations stay, but no new feedback comes in.</p>
-            <div class="actionbar">
-              <a class="btn--ghost" href="sources.html">Cancel</a>
-              <button class="btn" type="button">Disconnect Intercom</button>
-            </div>
+          <div class="src-avail">
+            <section class="src-card" aria-labelledby="reimport-t">
+              <h2 class="src-card-name" id="reimport-t">Re-import</h2>
+              <p class="src-card-d">Pull the history from Intercom again. Existing items are de-duplicated and PII is scrubbed on the way in.</p>
+              <button class="btn--ghost" type="button">Re-import from Intercom</button>
+            </section>
+            <section class="src-card" aria-labelledby="off-t">
+              <h2 class="src-card-name" id="off-t">Disconnect</h2>
+              <p class="src-card-d">Disconnecting stops the live sync and removes the connection. Imported feedback and existing citations stay, but no new feedback comes in.</p>
+              <button class="btn--ghost btn--danger" type="button" data-dialog="disconnect" aria-haspopup="dialog">Disconnect Intercom</button>
+            </section>
           </div>
+          <dialog class="dialog" id="disconnect" closedby="any" aria-labelledby="disconnect-t">
+            <h2 id="disconnect-t">Disconnect Intercom?</h2>
+            <p>The live sync stops. The 2,910 items already in Sift stay, and so do the citations.</p>
+            <form class="dialog-actions" method="dialog">
+              <button class="btn--ghost" autofocus>Cancel</button>
+              <button class="btn--ghost btn--danger">Disconnect</button>
+            </form>
+          </dialog>
         </main>
 
         <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
@@ -123,6 +131,7 @@
 </div>
 
 <script src="system/threads.js"></script>
+<script src="_dialog.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

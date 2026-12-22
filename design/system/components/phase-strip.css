@@ -32,3 +32,9 @@
 /* The last thing inside the step it follows, so a wrapped line never starts with it (2026-12-22).
    With the gap of .step it stands at the 9px of the strip. */
 .step-sep { color: var(--text-secondary); margin-left: 0.125rem; }
+/* where there is room the strip shares the line of the breadcrumb and stands at its end */
+@container (width >= 48rem) {
+  .breadcrumb + .steps { width: fit-content; min-height: var(--size-target); margin: calc((var(--size-target) - var(--space-1)) * -1) 0 0 auto; padding-top: 0; padding-bottom: 0; }
+}
+/* above an app screen the two rows start where its text starts */
+:is(.breadcrumb, .steps):has(~ .appmain) { padding-inline: calc(var(--frame-inset, 0px) + var(--space-9)); }

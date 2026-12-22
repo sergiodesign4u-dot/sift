@@ -24,13 +24,14 @@ PM does the work.*
    anchor for everything below it: a ranking with no denominator cannot be checked. The recency
    facet narrows the ranking, not only the list: its default is the last 30 days, and the line names
    the window and the corpus it came from. It restates itself when a filter narrows the list
-   (the owner, 2026-12-15, closing the question left open in August 2026).
+   (the owner, 2026-12-15, closing the question left open in August 2026). It also says how many items stand in the themes shown
+   and that the rest are in smaller themes or make none, so the two numbers do not look like a mistake (2026-12-22).
 4. **Filter and sort bar** (canonical filter / sort control): facets carry counts, an active facet is
    visibly on, and a clear-all appears only while something is filtered. Sort names its default.
 5. **Ranked theme list:** the canonical theme card, one per theme, in signal-rank order. The card
    carries an explicit rank number, the theme label, one representative verbatim quote, the sources
    that fed it plus recency, the confidence indicator, a select control, and a drill affordance.
-6. **Load more, with the remaining count** (`Load 12 more`). The denominator stays visible as the
+6. **Load more, with the remaining count** (`Load 6 more themes`). The denominator stays visible as the
    list grows.
 7. **Brief panel:** what is selected, and one action, Build brief (to 6.1): a priority is kept only in the
    order of the brief. On desktop it is a panel to the right of the list, always there: the names and
@@ -49,16 +50,19 @@ denominator. Traced in `ia/docs/blocks.md` rows 4, 5, 6, 8, 10, 17, 19.
 
 ## States (each a node in the map)
 
-Every state keeps blocks 1 and 2 (app header, screen head) and keeps block 3, the scope line, in
+Every state keeps blocks 1 and 2 (app header, screen head) and, once a source is connected, keeps block 3, the scope line, in
 the form that state can honestly fill. The screen is always identifiable, and the denominator is
-always stated, including when it is zero. What the states drop is the filter toolbar: its facets
+always stated. 2.1 has none, because nothing has come in. What the states drop is the filter toolbar: its facets
 carry counts (block 4), and a control that cannot state its counts is a control that lies.
 
 - **Populated** (default): the ranked theme list.
-- **2.1 First-run empty (no sources):** scope line at zero ("0 themes from 0 feedback items"), a
-  three-step activation strip naming what will happen (connect, scrub and cluster, ranked themes),
-  one explanation and one CTA, Connect a source (to 3.0, which carries the available sources as its own group). This is the activation fork (Flow 1). The
-  step strip answers the As-Is barrier that ingestion is a black box, before the user commits to it.
+- **2.1 First-run empty (no sources):** the picture of 2.0 with nothing in it yet, and the first action in it, on the
+  first screen at every width (rebuilt 2026-12-22, `docs/decisions.md`). One line under the title. Then the three columns of 2.0:
+  a card "Start with one source" with one primary action, Import a CSV (to 3.2), and a second, Connect Intercom (to 3.3);
+  three outlined places that say what the themes will hold, the last one a low signal; an outlined place for the brief.
+  The columns say what the three-step strip said (the As-Is barrier that ingestion is a black box), so the strip is gone, and
+  so is the scope line: a count of zero of everything is not a denominator. The places carry words in the future tense, never
+  example data and never skeleton bars. This is the activation fork (Flow 1).
 - **2.2 Loading / synthesizing:** the scope line states what is already known (the item count and the
   source count) and what is not (the themes). The step strip carries the phase, ingest already
   ticked. Skeleton rows are shaped like the real theme card, label, quote, provenance, so the

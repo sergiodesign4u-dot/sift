@@ -655,3 +655,19 @@ Collected apart: Claude in a browser, by script and in the iPhone simulator; Cod
 | T-19 | On 1.x the lowest lines run past the rounded corner of the card and end in the air | the owner, screenshot | Fixed: the drawing no longer sticks on scroll, and a line starts only along the straight side of the first card |
 | T-20 | The track of the sliders on 0.0 has no edge of its own | Claude, `a11y.js` | Fixed: a line in `--line-control`, as every field |
 | T-21 | The product window on 0.0 shows no ring when the keyboard enters it | Claude, `a11y.js` | Fixed: `_frame.js` says it, because a browser does not match `:focus-visible` on a frame |
+| T-22 | 2.1 and 3.4: the main action under the first screen, two empty screens in a row | the owner, screenshot; Claude | Rebuilt 2026-12-22, kept by the owner |
+| T-23 | 2.0: 2,904 items in the head, 113 in the themes shown, the rest not explained | Claude, review | Fixed 2026-12-22: the scope line says how many items the themes shown hold and where the rest is |
+| T-24 | 3.0 and 3.6: "Syncing" against "Synced"; Intercom both connected and available | Claude, review; Codex | Fixed 2026-12-22: "Synced" on both; only what is not connected stands under "Available" |
+| T-25 | 7.0 promises EU data residency, 7.2 says the United States | Claude, review | Fixed 2026-12-22: the United States on both, the EU stays an option on 7.2 (the owner) |
+| T-26 | 3.2 (three states), 5.0, 6.1 with a thin theme, 7.1: the primary button under 800 px | Claude, measured | Fixed 2026-12-22: `actionbar--hold`, the brief bar holds on a wide screen, "Copy quote" in the quote card, "Add seats" under the plan |
+| T-27 | 3.3 has only its error, 3.2 has no step 1 | Claude, review | Fixed 2026-12-22: `connect-csv-upload.html`; `connect-intercom.html` is the normal state, the failure is `connect-intercom-error.html` |
+| T-28 | The h1 stands from 104 to 196 px, at 49 or 34 px; empty and error blocks have two builds; done steps not ticked on 6.3; notices stop at 52ch | Claude, measured | Fixed 2026-12-22: h1 at 104 to 112 px; errors inside the app in one left-aligned form; done steps ticked; a notice takes the width of its place. 6.3 keeps its dialog title |
+| T-29 | 3.6 Disconnect is the filled button; 6.3 loading has an active Continue | Claude, review | Fixed 2026-12-22: `btn--danger` and a dialog on 3.6; 6.3 loading opens 6.3 by itself |
+| T-30 | IA says "Load 12 more" and "Upgrade", the screens "Load 6 more themes" and "Add seats" | Codex | Fixed 2026-12-22 in the IA |
+| T-31 | 500: "Try again" opens Synthesis | Codex | Withdrawn on verification: a prototype has no request to repeat, and the exit is right |
+| T-32 | An empty email passes on 1.0 and 1.1, against microcopy | Codex | Withdrawn on verification: the row names 1.2 step 1 for the empty field |
+| T-33 | Black brand ink and a flat type scale, 75 findings | impeccable detector | Withdrawn on verification: the file scan reads no css (as W6) |
+| T-34 | 3.6: the disconnect dialog was a popover and did not keep the focus, against `sources.md` | Codex | Fixed 2026-12-22: a modal `dialog` |
+| T-35 | 3.3 failed: "Try again" goes to 2.2, not to the connect step | Codex | Withdrawn on verification: it stands for opening the window of Intercom again, as "Continue to Intercom" does, and the prototype has no such window |
+| T-36 | The code blocks of `design/overview.html` were dark on dark: `--grey-050` left the tokens at the redesign | Claude, measured | Fixed 2026-12-22: `--pf-text` |
+| T-37 | 6.5: lines on the rounded corners of the card; 3.6: the step under the source, a page of wide rows; 3.3: a tall error band | the owner, screenshots | Fixed 2026-12-23 |

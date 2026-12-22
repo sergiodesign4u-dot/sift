@@ -71,15 +71,14 @@ break the chain the whole product rests on (Design principle 5). What the PM add
   what the row's one action is, Open for a shared brief and Continue for a draft. The scope line says
   what the briefs were built from, because a list of documents with no denominator lets a brief from
   a month ago read as current.
-- **6.5 empty** is the only state where the head action moves. On 3.4 the available-sources group
-  carries the action, so the head can stay empty; here there is no second group, so the single action
-  sits in the empty block and the head does not repeat it. Two "Build brief" buttons on one screen
-  would be two primary actions in the same second.
+- **6.5 empty** has the picture of 2.1 and 3.4 (rebuilt 2026-12-22): the three strongest themes with their counts, the card
+  "Your first brief" with the one action, and an outlined place for what the stakeholders open. No group that says it is
+  empty, and no action in the head: two "Build brief" buttons on one screen would be two primary actions.
 - **6.1 building**; **6.2 thin-theme warning** is 6.1 with a notice and nothing removed, and the
   notice fires on the thing worth interrupting for: not that a thin theme is in the brief, but that
   it has been ranked above themes with several times its evidence. It is recoverable (label and
   continue) and the row keeps its `n` and its low-signal badge at whatever position it is dragged to,
-  so a thin theme cannot be quietly promoted. **6.3 generating link** (loading) then generated. An
+  so a thin theme cannot be quietly promoted. **6.3 generating link** (loading, with nothing to press) then generated: it opens by itself. An
   ignored public brief is not a dead-end (Flow 4 hands off to defend live).
 - **Changed decision: revoking a share link moves from fast-follow to MVP.** The first pass marked it
   `[?] fast-follow`. The block bank (Type 6, row 11) overturns that, and the reason is not a feature

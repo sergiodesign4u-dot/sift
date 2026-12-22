@@ -74,13 +74,25 @@
             </p>
           </header>
 
-          <div class="grouped-list">
-            <div class="group-t">Your briefs &middot; 0</div>
-            <div class="state state--inline">
-              <div class="thread-art" data-art="loose" aria-hidden="true"><svg></svg></div>
-              <h2 class="state-t">No briefs yet</h2>
-              <div class="state-d">Pick the themes that should drive the next roadmap conversation, put them in the order you would defend, and say why. Sift keeps every quote attached, so the people reading it can check the claim instead of taking your word for it.</div>
-              <div class="state-actions"><a class="btn" href="build-brief.html">Build your first brief</a></div>
+          <div class="threadmap" data-grow>
+            <svg class="threadmap-lines" aria-hidden="true"></svg>
+            <div class="threadmap-grid threadmap-grid--3">
+              <div class="threadmap-col threadmap-col--ends">
+                <p class="threadmap-end thread-1" id="from-1" data-to="first:42">Onboarding <span>42 items</span></p>
+                <p class="threadmap-end thread-2" id="from-2" data-to="first:28">Slow export <span>28 items</span></p>
+                <p class="threadmap-end thread-3" id="from-3" data-to="first:19">Billing <span>19 items</span></p>
+              </div>
+              <section class="src-card" id="first" data-gather data-to="slot-reader:30" aria-labelledby="first-t">
+                <h2 class="src-card-name" id="first-t">Your first brief</h2>
+                <p class="src-card-d">Pick the themes for your next roadmap conversation, put them in the order you would defend, and say why. Every quote stays attached.</p>
+                <a class="btn" href="build-brief.html">Build your first brief</a>
+              </section>
+              <div class="threadmap-col">
+                <section class="slot" id="slot-reader" aria-labelledby="slot-reader-t">
+                  <h2 class="slot-t" id="slot-reader-t">What your stakeholders open</h2>
+                  <p class="slot-d">One link, no login. They read your order and check it against the quotes instead of taking your word for it.</p>
+                </section>
+              </div>
             </div>
           </div>
         </main>

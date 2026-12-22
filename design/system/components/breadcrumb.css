@@ -43,6 +43,11 @@
 .breadcrumb a:hover { color: var(--text-primary); }
 .breadcrumb .bc-sep, .breadcrumb [aria-current] { color: var(--text-secondary); }
 
+/* The line takes the place of the space above the head, so the name of a screen stands at one height with it and without. */
+.breadcrumb { margin-bottom: calc(var(--space-1) * -1); }
+:is(.breadcrumb, .app > .steps) ~ .appmain { padding-top: 0; }
+:is(.breadcrumb, .app > .steps) ~ .appmain > :is(.screenhead, .main-head):first-child { padding-top: 0; }
+
 /* threshold 22.5rem, the 360 frame itself: below it the chain becomes a back chevron plus the parent */
 @container (width < 22.5rem) {
   .breadcrumb > :not(:nth-last-child(3)) { display: none; }

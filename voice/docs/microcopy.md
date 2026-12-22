@@ -277,7 +277,7 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Head | Synthesis | h1 |
 | Synthesis | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
 | Synthesis | Head | Build brief | button `[DIV-5]` |
-| Synthesis | Scope | 12 themes from 2,904 of 3,750 feedback items in the last 30 days, across 2 sources. Synthesized 2 hours ago. | helper `[UGC]` counts |
+| Synthesis | Scope | 12 themes from 2,904 of 3,750 feedback items in the last 30 days, across 2 sources. The six themes below hold 113 of them. The rest are in smaller themes or do not repeat enough to make one. Synthesized 2 hours ago. | helper `[UGC]` counts |
 | Synthesis | Toolbar | Source: all / Last 30 days / Confidence: all | filter-chip |
 | Synthesis | Toolbar | 2 / 2,904 / 12 (the chip counts: sources, items in range, themes) | chip-count `[UGC]` |
 | Synthesis | Toolbar | Clear filters | ghost-button |
@@ -298,14 +298,16 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Brief panel | 1 theme, 42 items / 2 themes, 70 items | sum, a status |
 | Synthesis | Brief panel | Build brief | button `[DIV-5]` |
 | Empty (2.1) | Head | Synthesis | h1 |
-| Empty (2.1) | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
-| Empty (2.1) | Scope | 0 themes from 0 feedback items, across 0 sources. Nothing has come in yet, so there is nothing to count. | helper |
-| Empty (2.1) | Steps | Getting to your first synthesis (aria-label of the steps) | nav |
-| Empty (2.1) | Steps | 1 / 2 / 3 (step numbers) | step |
-| Empty (2.1) | Steps | Connect a source / Scrub and cluster / Ranked themes with evidence | step `[DIV-3]` |
-| Empty (2.1) | State | Nothing to synthesize yet | state-title `[DIV-11]` |
-| Empty (2.1) | State | Connect a source to see your first synthesis. Sift reads your feedback, removes personal details, then clusters what is left into ranked themes. Every theme keeps the items behind it, so you can open any conclusion and read the words it came from. | state-body `[DIV-6]` |
-| Empty (2.1) | State | Connect a source | button `[DIV-3]` |
+| Empty (2.1) | Head | Connect one source and your ranked themes appear here. | subhead (2026-12-22) |
+| Empty (2.1) | Card | Start with one source / Sift removes personal details, then groups what people say into themes and ranks them. | card-name / card-body |
+| Empty (2.1) | Card | Import a CSV / Connect Intercom | button / ghost-button |
+| Empty (2.1) | Card note | A CSV is the quickest: nothing to authorize. | helper |
+| Empty (2.1) | Places | What will appear here (aria-label of the list) | list |
+| Empty (2.1) | Places | Your strongest theme / The problem most people raise, with the number of items behind it. | slot-title / slot-body |
+| Empty (2.1) | Places | The next one down / Ranked by how much feedback stands behind it. Open it and read the quotes. | slot-title / slot-body |
+| Empty (2.1) | Places | A theme with little behind it / Marked "low signal", so you know not to lean on it yet. | slot-title / slot-body |
+| Empty (2.1) | Places | Your brief / The themes you pick, with their quotes, in one link your stakeholders can check. | slot-title / slot-body |
+| Empty (2.1) | Footer | the line of Empty (3.4), Footer | footer |
 | Loading (2.2) | Head | Synthesis | h1 |
 | Loading (2.2) | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
 | Loading (2.2) | Scope | Reading 3,750 feedback items from 2 sources. Themes and their counts appear when clustering finishes. You can leave this screen, the work carries on. | helper `[UGC]` counts |
@@ -336,21 +338,19 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Sources (3.0), Sync-error (3.5) | Group | Connected · 2 | group-title `[UGC]` (the count) |
 | Sources (3.0), Empty (3.4), Sync-error (3.5) | Group | Available to connect | group-title |
 | Sources (3.0), Sync-error (3.5) | Row | CSV import Imported / Batch import | source-name + tag / type `[UGC]` `[DIV-2]` |
-| Sources (3.0) | Row | Intercom Syncing / Live connection | source-name + tag / type `[UGC]` `[DIV-2]` |
+| Sources (3.0) | Row | Intercom Synced / Live connection | source-name + tag / type `[UGC]` `[DIV-2]` |
 | Sources (3.0), Sync-error (3.5) | Row labels | Items / Imported / Last sync / PII scrub (Imported on the CSV row, Last sync on the Intercom row) | table-label `[DIV-1]` |
 | Sources (3.0), Sync-error (3.5) | Row values | CSV: 840 / 2 days ago / On. Intercom: 2,910 / 2 days ago / On | value `[UGC]` |
 | Sources (3.0), Sync-error (3.5) | Row | Manage | ghost-button |
-| Sources (3.0), Empty (3.4), Sync-error (3.5) | Card | CSV or spreadsheet / Sift reads the feedback text, its date and its channel. You choose which columns are read, and you can leave contact columns out entirely. / Import a file | card-name / card-body / ghost-button |
-| Sources (3.0) | Card | Intercom / Sift reads conversations, not contacts. New conversations arrive on their own once connected. / Connect | card-name / card-body / ghost-button `[DIV-2]` |
-| Sources (3.0), Empty (3.4), Sync-error (3.5) | Card | Zendesk / Sift will read tickets and their replies, the same way it reads Intercom conversations. | card-name / card-body |
-| Sources (3.0), Empty (3.4), Sync-error (3.5) | Card note | Not connectable yet. Import your tickets as a CSV in the meantime. | helper |
-| Empty (3.4) | Scope | 0 sources connected, 0 items in. Synthesis counts from this corpus, so it has nothing to show until one source is here. | meta `[UGC]` (the counts) |
-| Empty (3.4) | Group | Connected · 0 | group-title `[UGC]` (the count) |
-| Empty (3.4) | State | No sources connected | state-title `[DIV-11]` |
-| Empty (3.4) | State | Bring your feedback in and Sift normalizes it, scrubs personal details by default, then clusters it into ranked themes with the evidence behind each one. Pick a source below. You can add the second one later, and the themes recount when you do. | state-body `[DIV-6]` |
-| Empty (3.4) | Card | CSV or spreadsheet / Sift reads the feedback text, its date and its channel. You choose which columns are read, and you can leave contact columns out entirely. Nothing to authorize, so this is the quickest way to see your own data in the product. / Import a file (primary here) | card-name / card-body / button |
-| Empty (3.4) | Card | Intercom / Sift reads conversations, not contacts. New conversations arrive on their own once connected, so the themes stay current without you doing anything. / Connect | card-name / card-body / ghost-button `[DIV-2]` |
-| Empty (3.4) | Footer | Sift workspace · no sources connected yet, PII scrubbed by default | footer (replaces the section A footer on this screen; the grey keeps the section A line, which is false with no source connected; kept by the owner, Q-45, 2026-12-15) `[DIV-1]` `[DIV-6]` |
+| Sources (3.0), Sync-error (3.5) | Card | CSV or spreadsheet / Sift reads the feedback text, its date and its channel. You choose which columns are read, and you can leave contact columns out entirely. / Import a file | card-name / card-body / ghost-button |
+| Sources (3.0), Sync-error (3.5) | Card | Zendesk / Sift will read tickets and their replies, the same way it reads Intercom conversations. | card-name / card-body |
+| Sources (3.0), Sync-error (3.5) | Card note | Not connectable yet. Import your tickets as a CSV in the meantime. | helper |
+| Empty (3.4) | Head | Sources / Choose your first source. You can add another one later. | h1 / subhead (2026-12-22) |
+| Empty (3.4) | Card | CSV or spreadsheet / The quickest way in: nothing to authorize. You choose which columns are read, and you can leave contact columns out. / Import a file (primary here) | card-name / card-body / button |
+| Empty (3.4) | Card | Intercom / Stays current on its own: new conversations arrive as they happen. Sift reads conversations, not contacts. / Connect | card-name / card-body / ghost-button |
+| Empty (3.4) | Place | All your feedback in one place / Personal details are removed on the way in. Every theme on Synthesis is counted from here. | slot-title / slot-body |
+| Empty (3.4) | Note | Zendesk is not connectable yet. Import your tickets as a CSV in the meantime. | helper |
+| Empty (3.4) | Footer | Sift workspace · no sources connected yet, PII scrubbed by default | footer (replaces the section A footer on 3.4 and 2.1, where the section A line is false: no source is connected) |
 | Sync-error (3.5) | Scope | 2 sources connected, 3,750 items in. Intercom was last reached 2 days ago, so nothing new has been added since then and today's ranking is counted from the same corpus as two days ago. | meta `[UGC]` (the counts) |
 | Sync-error (3.5) | Notice | Intercom sync failed. 3 themes cite Intercom evidence, including "Onboarding is confusing" and "Slow export on large accounts". Those citations still open, because the items already ingested are stored in Sift. What is paused is new feedback arriving. | notice `[UGC]` (the theme names) |
 | Sync-error (3.5) | Row | Intercom Sync failed / Live connection | source-name + tag / type `[UGC]` `[DIV-2]` |
@@ -363,8 +363,10 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | CSV (3.2) | Steps | Import steps (aria-label of the step indicator) | nav |
 | CSV (3.2) | Head | Import a CSV | h1 |
 | CSV (3.2) | Head | Check each column against the sample from your file, then choose what to import. Personal details are scrubbed on the way in. | subhead `[DIV-6]` |
-| CSV (3.2) | Drop | Drop your CSV here / or choose a file from your computer / Choose a different file | drop-title / drop-sub / ghost-button |
-| CSV (3.2) | File | feedback-export.csv, 840 rows, 5 columns detected. | helper `[UGC]` |
+| CSV (3.2), step 1 | Head | One row for each piece of feedback. Personal details are scrubbed on the way in. | subhead `[DIV-6]`; screen: `connect-csv-upload.html` |
+| CSV (3.2), step 1 | Place | Next, your columns / You see each column with a sample from your file and choose which ones Sift reads. Nothing is imported before you confirm. | slot title / body |
+| CSV (3.2) | Drop | Drop your CSV here / or choose a file from your computer / Choose a file | drop-title / drop-sub / button; screen: `connect-csv-upload.html`, step 1 |
+| CSV (3.2) | File | feedback-export.csv, 840 rows, 5 columns detected. / Choose a different file | helper `[UGC]` / ghost-button |
 | CSV (3.2) | Section | Map columns | h2 |
 | CSV (3.2) | Map head | Your column / Sample from your file / Sift field / Import | table-label |
 | CSV (3.2) | Map rows | customer_message, created_at, channel, email, priority | source-column `[UGC]` |
@@ -388,22 +390,26 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Intercom (3.3), Manage (3.6) | Breadcrumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
 | Intercom (3.3) | Head | Connect Intercom | h1 |
 | Intercom (3.3) | Head | Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in. | subhead `[DIV-6]` |
-| Intercom (3.3) | Notice | Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again. | notice |
+| Intercom (3.3), auth failed | Notice | Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again. | notice |
 | Intercom (3.3) | Panel | Authorize Sift / When you continue, Intercom opens its approval window. Sift will be allowed to: | h2 / body |
 | Intercom (3.3) | Scopes | Read conversations and their tags / Sync new conversations as they arrive / Scrub names and email addresses before synthesis | list `[DIV-6]` |
-| Intercom (3.3) | Action | Try again | button `[DIV-4]` |
+| Intercom (3.3) | Action | Continue to Intercom | button |
+| Intercom (3.3), auth failed | Action | Try again | button `[DIV-4]`; screen: `connect-intercom-error.html` |
+| Intercom (3.3) | Line | Intercom / your conversations (auth failed: not connected) | source-name / meta |
+| Intercom (3.3) | Place | Your first themes / Sift reads the conversations you have, then new ones arrive on their own. The themes open on Synthesis. | slot title / body |
 | Intercom (3.3) | Action | Back to sources | ghost-button |
 | Manage (3.6) | Head | Manage Intercom | h1 |
 | Manage (3.6) | Head | Live connection, synced 2 days ago. PII is scrubbed by default. | subhead `[DIV-2]` `[DIV-6]` |
-| Manage (3.6) | Section | Source detail | h2 |
+| Manage (3.6) | Section | Source detail | h2, visually hidden |
 | Manage (3.6) | Detail labels | Type / Status / Items / Last sync / PII scrub | table-label `[DIV-1]` |
-| Manage (3.6) | Detail values | Live connection, OAuth / Synced / 2,910 / 2 days ago / On, default | value `[DIV-2]` |
+| Manage (3.6) | Detail values | Live, OAuth / Synced / 2,910 / 2 days ago / On, default | value `[DIV-2]` |
 | Manage (3.6) | Section | Re-import | h2 |
 | Manage (3.6) | Body | Pull the history from Intercom again. Existing items are de-duplicated and PII is scrubbed on the way in. | body `[DIV-6]` |
 | Manage (3.6) | Button | Re-import from Intercom | ghost-button |
 | Manage (3.6) | Section | Disconnect | h2 |
 | Manage (3.6) | Body | Disconnecting stops the live sync and removes the connection. Imported feedback and existing citations stay, but no new feedback comes in. | body `[DIV-2]` |
-| Manage (3.6) | Buttons | Cancel / Disconnect Intercom | ghost-button / button |
+| Manage (3.6) | Button | Disconnect Intercom | danger-button, outlined; opens the dialog |
+| Manage (3.6) | Dialog | Disconnect Intercom? / The live sync stops. The 2,910 items already in Sift stay, and so do the citations. / Cancel / Disconnect | dialog-title / body / ghost-button / danger-button `[UGC]` (the count) |
 
 ---
 
@@ -500,7 +506,7 @@ The app chrome is section A.
 | Evidence | Status | Quote copied with its citation | status region, read by a screen reader (added Stage 09 Step 5) |
 | Redacted (5.1) | Breadcrumb | Synthesis › Onboarding is confusing › Evidence | breadcrumb `[UGC]` |
 | Redacted (5.1) | Raw meta | Intercom · 9 days ago | meta |
-| Redacted (5.1) | Head | This item cannot be shown | state-title |
+| Redacted (5.1) | Head | This item cannot be shown / Citation 7 behind "Onboarding is confusing". | h1 / subhead `[UGC]` |
 | Redacted (5.1) | Body | The raw quote was scrubbed beyond display to protect personal data, so it is not available. Rather than show a broken or fabricated quote, Sift flags it. The theme still stands on its other evidence. | state-body `[DIV-6]` |
 | Redacted (5.1) | Section | Affected citation | h2 |
 | Redacted (5.1) | List | Theme: Onboarding is confusing 42 items · citation 7 is flagged as unresolved | list; "42 items" is the confidence atom, usage rule R7 (Stage 09 Step 5) |
@@ -533,10 +539,9 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Empty (6.5) | Head | Briefs | h1 |
 | Empty (6.5) | Head | A brief packages themes, their evidence, and your recommended order into a link a stakeholder can read and challenge without a Sift seat. | subhead |
 | Empty (6.5) | Scope | 0 briefs. There are 12 themes on Synthesis to build one from, and the top three carry 89 feedback items between them. | helper |
-| Empty (6.5) | Group head | Your briefs · 0 | h2 |
-| Empty (6.5) | State | No briefs yet | state-title |
-| Empty (6.5) | State | Pick the themes that should drive the next roadmap conversation, put them in the order you would defend, and say why. Sift keeps every quote attached, so the people reading it can check the claim instead of taking your word for it. | state-body |
-| Empty (6.5) | State | Build your first brief | button |
+| Empty (6.5) | Lines | Onboarding 42 items / Slow export 28 items / Billing 19 items | short theme names and counts `[UGC]`; not on a phone, where the scope line says it |
+| Empty (6.5) | Card | Your first brief / Pick the themes for your next roadmap conversation, put them in the order you would defend, and say why. Every quote stays attached. / Build your first brief | card-title / body / button |
+| Empty (6.5) | Place | What your stakeholders open / One link, no login. They read your order and check it against the quotes instead of taking your word for it. | slot title / body |
 | Build (6.1), Thin-warning (6.2), Share-link (6.3), Share-link loading | Phase strip | 1 Build / 2 Share / 3 What they see | step labels (current step marked; owner row here for all four screens) |
 | Build (6.1), Thin-warning (6.2), Share-link (6.3), Share-link loading | Phase strip | Brief steps | nav (aria-label); on the generating state too, though its grey draws no strip (kept by the owner, Q-46, 2026-12-15) |
 | Build (6.1), Thin-warning (6.2) | Head | Build a brief | h1 (visually hidden) |
@@ -569,7 +574,6 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Share-link (6.3) | Action | Disable link / Done / See what they see | ghost-button / ghost-button / button |
 | Share-link loading | Dialog | Generating share link | h1 |
 | Share-link loading | Dialog | Publishing the brief and creating a public link. This takes a moment. | body |
-| Share-link loading | Action | Continue | button |
 | Shared brief (6.4) | Head | Evidence brief, no login required | eyebrow `[DIV-10]` |
 | Shared brief (6.4) | Head | Q3 roadmap: what customers need most | h1 `[UGC]` |
 | Shared brief (6.4) | Head | Three themes carry 89 of the 3,750 feedback items in this workspace. Onboarding leads by a wide margin: 42 items across both sources, and it is the only theme that blocks new accounts before they reach any other problem. | lede `[UGC]` |
@@ -607,7 +611,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Account | Head | Your plan, your data controls, and your profile for the Northwind workspace. | subhead `[UGC]` |
 | Account | Identity | Alex Rivera / alex@northwind.io · Northwind workspace | id `[UGC]` |
 | Account | Card | Plan and limits / Growth plan. 3,750 feedback items this month, 2 of 3 sources. Review usage and seats. | card-title / body (the owner, Q-49, 2026-12-15: the grey's "Free plan. 3,750 of 5,000 items used this month. Review usage and upgrade." contradicted the canonical Growth plan of 7.1; the line is built from 7.1's own strings) |
-| Account | Card | Data and privacy / PII scrub on by default, EU data residency, export or delete your data. | card-title / body `[DIV-6]` |
+| Account | Card | Data and privacy / PII scrub on by default, data stored in the United States, export or delete your data. | card-title / body `[DIV-6]` |
 | Account | Card | Profile / Your name, email, and password. Log out of this workspace. | card-title / body |
 | Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) | Account nav | Account sections (aria-label of the account navigation) | nav |
 | Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) | Account nav | Account / Plan and limits / Data and privacy / Profile. No node numbers: the grey sets the prototype numbers 7.1, 7.2, 7.3 before the three names, the colour copies do not (the owner, Stage 12 Step 3; the number of a node is in the panel) | nav |

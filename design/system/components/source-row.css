@@ -58,3 +58,6 @@
   .src-rowactions { width: 100%; }
   .src-rowactions .btn--ghost, .src-rowactions .btn { flex: 1; }
 }
+/* the same facts as a band of their own (3.6): one row where there is room, so they take the width and not the height */
+.src-stats--band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr)); gap: var(--space-7) var(--space-9); padding: var(--space-8); margin-bottom: var(--space-7); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.src-stats--band + .src-avail { padding-top: 0; gap: var(--space-7); }

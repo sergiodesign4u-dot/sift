@@ -18,7 +18,7 @@
 */
 
 .dialog { width: 100%; max-width: 28.75rem; background: var(--bg-raised); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-sheet); padding: var(--space-12); }
-.dialog h1 { font-size: var(--type-xl); line-height: 1.1; font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.4375rem; }
+.dialog :is(h1, h2) { font-size: var(--type-xl); line-height: 1.1; font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); margin-bottom: 0.4375rem; }
 .dialog p { font-size: var(--type-sm); color: var(--text-secondary); line-height: var(--leading-body); margin-bottom: var(--space-7); }
 .dialog-brief { margin: calc(var(--space-12) * -1) calc(var(--space-12) * -1) var(--space-10); padding: var(--space-10) var(--space-12); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--bg-decision); color: var(--text-on-decision); }
 .dialog-actions { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-7); }
@@ -27,3 +27,6 @@
   .dialog-brief { padding-top: var(--space-6); padding-bottom: var(--space-6); margin-bottom: var(--space-8); }
   .dialog-brief .bundle { max-height: 1.25rem; }
 }
+/* asked before something is taken away (3.6). The browser's own modal dialog: it keeps the focus, and Escape closes it. */
+dialog.dialog { max-width: min(28.75rem, 100% - 2rem); height: fit-content; margin: auto; color: var(--text-primary); }
+dialog.dialog::backdrop { background: color-mix(in srgb, var(--bg-page) 75%, transparent); }

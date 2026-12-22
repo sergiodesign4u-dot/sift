@@ -15,16 +15,8 @@
 <script src="_theme.js"></script>
 </head>
 <!--
-  3.3 Intercom connect. COLOUR COPY of wireframes/connect-intercom.html. Stage 12, batch 1, rebuilt at Step 5.
-
-  The page is the state the grey draws: the authorization-failed notice above the authorize panel
-  (one grey page, so one colour page). Decided as the contract says: the notice is .notice--error
-  and carries role="alert" (backlog R12-4); the brand mark and the four bottom-tab glyphs carry
-  aria-hidden="true" (R12-5, the shell as it stands in kit/shell.html); the frame is the .panel
-  with its title inside; the scope list is .src-scopes with the i-check mark; "Try again" leads
-  where the grey leads, to synthesis-loading.html. The shell is the app shell with Sources current
-  in the header tabs and the bottom tabs. No step indicator: the grey does not draw one. Text from
-  microcopy.md, section 3 (Intercom 3.3) and section A. No em dash anywhere.
+  3.3 Intercom connect, authorize: the normal state, rebuilt 2026-12-22 (docs/decisions.md). The source, the card that
+  asks, the place for the first themes. "Continue to Intercom" stands for the window of Intercom and leads to 2.2.
 -->
 <body>
 
@@ -68,29 +60,37 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="sources.html">Sources</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Intercom</span></nav>
 
         <main class="appmain">
-          <header class="screenhead screenhead--split">
-          <div>
-            <h1 class="h1">Connect Intercom</h1>
-            <p class="sub">Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in.</p>
-          </div>
-          <div class="thread-art" data-art="cut" aria-hidden="true"><svg></svg></div>
-        </header>
+          <header class="screenhead">
+            <div class="screenhead-row">
+              <div class="head-text">
+                <h1 class="h1">Connect Intercom</h1>
+                <p class="sub">Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in.</p>
+              </div>
+            </div>
+          </header>
 
-          <div class="notice notice--error" role="alert">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
-
-          <section class="panel">
-            <h2 class="panel-t">Authorize Sift</h2>
-            <p class="section-note">When you continue, Intercom opens its approval window. Sift will be allowed to:</p>
-            <ul class="src-scopes">
-              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Read conversations and their tags</li>
-              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Sync new conversations as they arrive</li>
-              <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Scrub names and email addresses before synthesis</li>
-            </ul>
-            <a class="btn" href="synthesis-loading.html">Try again</a>
-          </section>
-
-          <div class="actionbar">
-            <a class="btn--ghost" href="sources.html">Back to sources</a>
+          <div class="threadmap" data-grow>
+            <svg class="threadmap-lines" aria-hidden="true"></svg>
+            <div class="threadmap-grid threadmap-grid--3">
+              <div class="threadmap-col threadmap-col--ends"><p class="threadmap-end" id="from" data-to="authorize:30">Intercom <span>your conversations</span></p></div>
+              <section class="src-card" id="authorize" data-to="slot-sync:30" aria-labelledby="authorize-t">
+                <h2 class="src-card-name" id="authorize-t">Authorize Sift</h2>
+                <p class="src-card-d">When you continue, Intercom opens its approval window. Sift will be allowed to:</p>
+                <ul class="src-scopes">
+                  <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Read conversations and their tags</li>
+                  <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Sync new conversations as they arrive</li>
+                  <li><svg viewBox="0 0 24 24" class="ic src-scope-ic" aria-hidden="true"><use href="#i-check"></use></svg>Scrub names and email addresses before synthesis</li>
+                </ul>
+                <a class="btn" href="synthesis-loading.html">Continue to Intercom</a>
+                <a class="btn--ghost" href="sources.html">Back to sources</a>
+              </section>
+              <div class="threadmap-col">
+                <section class="slot" id="slot-sync" aria-labelledby="slot-sync-t">
+                  <h2 class="slot-t" id="slot-sync-t">Your first themes</h2>
+                  <p class="slot-d">Sift reads the conversations you have, then new ones arrive on their own. The themes open on Synthesis.</p>
+                </section>
+              </div>
+            </div>
           </div>
         </main>
 

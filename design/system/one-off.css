@@ -80,11 +80,11 @@
 /* The drop zone. Dashed, because dashed is what the whole product uses for "nothing here yet, and
    something goes here". The icon slot inside is centred: layout on the block's own child, not a
    variant of the slot. kit.css:691 */
-.src-drop { display: grid; justify-items: center; border: 1px dashed var(--line-control); border-radius: var(--radius-lg); background: var(--bg-surface); padding: var(--space-8); text-align: center; margin: var(--space-2) 0 var(--space-5); }
+.src-drop { display: grid; justify-items: center; border: 1px dashed var(--line-control); border-radius: var(--radius-lg); background: var(--bg-surface); padding: clamp(1.75rem, 1rem + 4vw, 4rem) var(--space-8); text-align: center; }
 .src-drop .iconslot { margin: 0 auto var(--space-6); }
-.src-drop-t { font-size: var(--type-base); font-weight: var(--weight-medium); color: var(--text-primary); }
+.src-drop-t { font-size: var(--type-lg); font-weight: var(--weight-strong); color: var(--text-primary); }
 .src-drop-d { font-size: var(--type-xs); color: var(--text-secondary); margin: 0.3125rem 0 var(--space-7); }
-.src-file { font-size: var(--type-3xs); color: var(--text-secondary); margin-bottom: var(--space-7); }
+.src-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-7); font-size: var(--type-xs); color: var(--text-secondary); margin-bottom: var(--space-7); padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); }
 .src-file b { color: var(--text-primary); font-weight: var(--weight-medium); }
 
 /* The column mapping. The SAMPLE is the point: a mapping screen without the customer's own data on
@@ -316,12 +316,6 @@
 }
 /* 6.1, 6.2: the author's own words stand on the decision surface, apart from the evidence. */
 .brief-compose > .block { padding: var(--space-10); border-top: 0; border-radius: var(--radius-lg); background: var(--bg-decision); color: var(--text-on-decision); }
-@container (width >= 44rem) {   /* 3.2: a file is already chosen, so the drop zone is one line */
-  .src-drop { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; justify-items: start; align-items: center; column-gap: var(--space-7); text-align: left; }
-  .src-drop .iconslot, .src-drop > .btn--ghost { grid-row: 1 / span 2; margin: 0; }
-  .src-drop > .btn--ghost { grid-column: 3; }
-  .src-drop-t, .src-drop-d { grid-column: 2; margin: 0; }
-}
 /* 5.0, 5.1: the theme at the end of the trail. */
 .trace-theme { display: grid; gap: var(--space-6); justify-items: start; text-decoration: none; }
 .trace-theme .bundle { width: 100%; }

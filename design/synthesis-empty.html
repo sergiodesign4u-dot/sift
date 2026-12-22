@@ -68,30 +68,51 @@
         <div class="screenhead-row">
           <div class="head-text">
             <h1 class="h1">Synthesis</h1>
-            <p class="sub">Your feedback, clustered into ranked themes. Open one to trace the evidence behind it.</p>
+            <p class="sub">Connect one source and your ranked themes appear here.</p>
           </div>
         </div>
-        <p class="scope"><b>0</b> themes from <b>0</b> feedback items, across 0 sources. Nothing has come in
-          yet, so there is nothing to count.</p>
       </header>
 
-      <nav class="steps" aria-label="Getting to your first synthesis">
-        <span class="step is-current" aria-current="step"><span class="step-n">1</span> Connect a source <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
-        <span class="step"><span class="step-n">2</span> Scrub and cluster <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
-        <span class="step"><span class="step-n">3</span> Ranked themes with evidence</span>
-      </nav>
+      <div class="threadmap" data-grow>
+        <svg class="threadmap-lines" aria-hidden="true"></svg>
+        <div class="threadmap-grid threadmap-grid--start">
 
-      <div class="state">
-        <div class="thread-art" data-art="loose" aria-hidden="true"><svg></svg></div>
-        <h2 class="state-t">Nothing to synthesize yet</h2>
-        <div class="state-d">Connect a source to see your first synthesis. Sift reads your feedback, removes personal details, then clusters what is left into ranked themes. Every theme keeps the items behind it, so you can open any conclusion and read the words it came from.</div>
-        <div class="state-actions">
-          <a class="btn" href="sources-empty.html"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-source"/></svg> Connect a source</a>
+          <div class="threadmap-col">
+            <section class="src-card" id="start" aria-labelledby="start-t">
+              <h2 class="src-card-name" id="start-t">Start with one source</h2>
+              <p class="src-card-d">Sift removes personal details, then groups what people say into themes and ranks them.</p>
+              <a class="btn" href="connect-csv-upload.html"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-upload"/></svg> Import a CSV</a>
+              <a class="btn--ghost" href="connect-intercom.html">Connect Intercom</a>
+              <p class="src-card-note">A CSV is the quickest: nothing to authorize.</p>
+            </section>
+          </div>
+
+          <ul class="threadmap-col list" aria-label="What will appear here">
+            <li class="slot thread-1" id="slot-1" data-from="start:30" data-to="slot-brief:30">
+              <h2 class="slot-t">Your strongest theme</h2>
+              <p class="slot-d">The problem most people raise, with the number of items behind it.</p>
+            </li>
+            <li class="slot thread-2" id="slot-2" data-from="start:18" data-to="slot-brief:18">
+              <h2 class="slot-t">The next one down</h2>
+              <p class="slot-d">Ranked by how much feedback stands behind it. Open it and read the quotes.</p>
+            </li>
+            <li class="slot thread-5" id="slot-3" data-from="start:5" data-low>
+              <h2 class="slot-t">A theme with little behind it</h2>
+              <p class="slot-d">Marked "low signal", so you know not to lean on it yet.</p>
+            </li>
+          </ul>
+
+          <div class="threadmap-col">
+            <section class="slot" id="slot-brief" aria-labelledby="slot-brief-t">
+              <h2 class="slot-t" id="slot-brief-t">Your brief</h2>
+              <p class="slot-d">The themes you pick, with their quotes, in one link your stakeholders can check.</p>
+            </section>
+          </div>
         </div>
       </div>
     </main>
 
-    <footer class="appfoot">Sift workspace · feedback from CSV and Intercom, PII scrubbed by default</footer>
+    <footer class="appfoot">Sift workspace &middot; no sources connected yet, PII scrubbed by default</footer>
 
     <nav class="bottomtabs" aria-label="Sections">
       <a class="btab active" aria-current="page" href="synthesis.html"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></span>Synthesis</a>

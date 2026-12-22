@@ -46,7 +46,9 @@ The whole product, so that this file is the one place the link "page to IA node"
 | `synthesis-error.html` | 2.3 | `synthesis.md` | colour (07) | - |
 | `sources.html` | 3.0 Sources | `sources.md` | colour (07) | - |
 | `connect-csv.html` | 3.2 CSV upload | `sources.md` | colour (07) | - |
+| `connect-csv-upload.html` | 3.2, step 1: choose a file | `sources.md` (States) | none, new 2026-12-22 | - |
 | `connect-intercom.html` | 3.3 Intercom connect | `sources.md` | grey | 1 |
+| `connect-intercom-error.html` | 3.3, state: authorization failed | `sources.md` (States) | part of 3.3, own page 2026-12-22 | - |
 | `sources-empty.html` | 3.4 | `sources.md` | colour (07) | - |
 | `sources-sync-error.html` | 3.5 | `sources.md` | colour (07) | - |
 | `sources-manage.html` | 3.6 Source: manage | `sources.md` | grey | 1 |

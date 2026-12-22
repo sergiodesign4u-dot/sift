@@ -63,6 +63,10 @@
 }
 .btn--ghost:hover { border-color: var(--line-hover); background: var(--bg-hover); }
 
+/* the outline of an action that takes something away. Never filled: the loudest button is the next move, and this is not it. */
+.btn--danger { color: var(--text-danger); border-color: var(--line-danger); }
+.btn--danger:hover { border-color: var(--line-danger); background: var(--bg-danger); }
+
 /* ---- emphasis: bare. A control with no box of its own, inside a list or a bar that already
        has one. ---- */
 .btn--bare {

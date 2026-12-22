@@ -1,0 +1,13 @@
+/* design/system/components/slot.css - level 2, molecule. Kept by the owner on 2026-12-22.
+   Page:  design/kit/slot.html
+   Stands on: 2.1 and 3.4, the two first screens of a new workspace.
+
+   Slot: a place where something will stand once there is feedback. An outline and words in the future tense,
+   never example data and never grey bars: bars mean "loading", and nothing is loading here.
+   The lines of a thread map may run into it, so the reader sees the way from a source to a brief before the first import.
+   No em dash anywhere in this file.
+*/
+
+.slot { display: grid; align-content: center; gap: var(--space-2); padding: var(--space-8); border: 1px dashed var(--line-control); border-radius: var(--radius-lg); }
+.slot-t { font-size: var(--type-lg); font-weight: var(--weight-strong); line-height: 1.2; letter-spacing: var(--tracking-head); }
+.slot-d { font-size: var(--type-xs); line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }

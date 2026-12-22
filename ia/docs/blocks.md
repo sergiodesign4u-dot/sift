@@ -95,8 +95,8 @@ denominator.
 ### States, from the same sources (Type 2)
 
 - **2.1 first-run empty:** neither domain source has a true empty state (a public board is never empty).
-  Craft source R2 gives the pattern: say what is missing and name the one action. Ours routes to 3.0
-  Sources, which carries the available sources as a group of its own. Traces: the activation fork in Flow 1.
+  Craft source R2 gives the pattern: say what is missing and name the one action. Ours names it
+  in the empty picture of 2.0 itself and leads straight to 3.2 or 3.3 (2026-12-22; until then to 3.0). Traces: the activation fork in Flow 1.
 - **2.2 loading:** C1 and C2 have none; R1 has none. Ours is an honest wait, naming the two phases
   (ingest, cluster) rather than a spinner. Traces: Voice principle 4 and the As-Is barrier about
   black-box processing.
@@ -379,7 +379,7 @@ the chooser cost a screen there to show what the previous screen had just shown.
 
 ### States, from the same sources (Type 3)
 
-- **3.4 and 6.5** become the same screen with an empty first group, not separate designs. Their copy
+- **6.5** is the same screen with an empty first group, not a separate design (3.4 was too, until 2026-12-22: now it is the choice of the first source). Their copy
   still names the one action, and that copy is the whole point of the state.
 
 ---

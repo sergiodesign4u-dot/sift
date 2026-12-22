@@ -158,8 +158,8 @@ Theme + Feedback-item quotes ──> Evidence brief (public share link)
 
 #### 2.1 - Synthesis: first-run empty (no sources)
 - Type: state · Group: pages
-- INCLUDES: empty explanation, single CTA to connect a source.
-- TRANSITIONS: -> 3.0 Sources (Flow 1).
+- INCLUDES: the first source to connect (one primary action), and the outlined places of the themes and the brief to come.
+- TRANSITIONS: -> 3.2 CSV; -> 3.3 Intercom (Flow 1).
 - Serves: activation; routes the PM to the first source.
 
 #### 2.2 - Synthesis: loading / synthesizing
@@ -203,7 +203,7 @@ the source-type enum. Recorded in `docs/decisions.md` and in `blocks.md` Type 3.
 
 #### 3.4 - Sources: empty (none connected)
 - Type: state · Group: pages
-- INCLUDES: the same screen as 3.0 with the connected group empty; the explanation sits in the flow of the list and the available sources are already on screen.
+- INCLUDES: the sources that can be connected, as the choice of the first one.
 - TRANSITIONS: -> 3.2 CSV; -> 3.3 Intercom.
 - Serves: activation.
 

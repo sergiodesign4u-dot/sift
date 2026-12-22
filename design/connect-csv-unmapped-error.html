@@ -82,13 +82,7 @@
             <p class="sub">Check each column against the sample from your file, then choose what to import. Personal details are scrubbed on the way in.</p>
           </header>
 
-          <div class="src-drop">
-            <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg></span>
-            <div class="src-drop-t">Drop your CSV here</div>
-            <div class="src-drop-d">or choose a file from your computer</div>
-            <button class="btn--ghost" type="button">Choose a different file</button>
-          </div>
-          <p class="src-file"><b>feedback-export.csv</b>, 840 rows, 5 columns detected.</p>
+          <div class="src-file"><span><b>feedback-export.csv</b>, 840 rows, 5 columns detected.</span> <a class="btn--ghost" href="connect-csv-upload.html">Choose a different file</a></div>
 
           <h2 class="group-t group-t--section">Map columns</h2>
           <div class="src-map-head">
@@ -169,7 +163,7 @@
 
           </div>
 
-          <div class="notice notice--error" id="csv-map-err" role="alert">No column is set as "Feedback text", so there is nothing to import. Choose it for the column that holds your customers' words.</div>
+          <div class="notice notice--error" id="csv-map-err" role="alert"><b class="notice-t">No column is set as "Feedback text", so there is nothing to import.</b> Choose it for the column that holds your customers' words.</div>
 
           <div class="src-review">
             <h2>What will be imported</h2>
@@ -181,7 +175,7 @@
             </ul>
           </div>
 
-          <div class="actionbar">
+          <div class="actionbar actionbar--hold">
             <span class="actionbar-note">Feedback text needs a column</span>
             <a class="btn--ghost" href="sources.html">Back to sources</a>
             <button class="btn" type="button" disabled>Import 0 items</button>

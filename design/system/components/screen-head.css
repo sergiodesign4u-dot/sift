@@ -18,7 +18,7 @@
 .screenhead--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-9) var(--space-12); }
 .screenhead--split .btn { margin-top: var(--space-9); }
 @container (width >= 48rem) {
-  .screenhead--split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+  .screenhead--split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
 }
 @container (width < 26rem) {
   .head-action { width: 100%; justify-content: center; }

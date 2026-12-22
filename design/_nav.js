@@ -58,12 +58,14 @@ window.DESIGN_NAV = [
       { key: 'base', label: 'list', file: 'sources.html' },
       { key: 'empty', label: 'none connected (3.4)', file: 'sources-empty.html' },
       { key: 'sync-error', label: 'sync error (3.5)', file: 'sources-sync-error.html' } ] },
-    { key: '3.2', label: 'Connect CSV', file: 'connect-csv.html', state: 'colour', states: [
-      { key: 'base', label: 'upload and mapping', file: 'connect-csv.html' },
-      { key: 'unmapped-error', label: 'unmapped column', file: 'connect-csv-unmapped-error.html', grey: false },
-      { key: 'ready', label: 'ready to import', file: 'connect-csv-ready.html', grey: false } ] },
+    { key: '3.2', label: 'Connect CSV', file: 'connect-csv-upload.html', state: 'colour', states: [
+      { key: 'upload', label: '1, choose a file', file: 'connect-csv-upload.html', grey: false },
+      { key: 'base', label: '2, map the columns', file: 'connect-csv.html' },
+      { key: 'unmapped-error', label: '2, no feedback column', file: 'connect-csv-unmapped-error.html', grey: false },
+      { key: 'ready', label: '3, ready to import', file: 'connect-csv-ready.html', grey: false } ] },
     { key: '3.3', label: 'Connect Intercom', file: 'connect-intercom.html', state: 'colour', states: [
-      { key: 'base', label: 'authorize', file: 'connect-intercom.html' } ] },
+      { key: 'base', label: 'authorize', file: 'connect-intercom.html' },
+      { key: 'error', label: 'authorization failed', file: 'connect-intercom-error.html', grey: false } ] },
     { key: '3.6', label: 'Source manage', file: 'sources-manage.html', state: 'colour', states: [
       { key: 'base', label: 'detail and disconnect', file: 'sources-manage.html' } ] },
   ]},
@@ -344,8 +346,32 @@ window.DESIGN_FLOWS = [
     applyTheme(storedTheme());
   }
 
+  /* The tree opens where the reader left it, and the current page is always in sight. Without this every new screen
+     threw the list back to its top. */
+  function keepPlace() {
+    var box = document.querySelector('.ds-panel-tree'), list = document.querySelector('.ds-tree');
+    if (!box) return;
+    var KEY = 'sift-panel-top';
+    function scroller() { return window.matchMedia('(min-width: 901px)').matches ? box : list; }
+    function place() {
+      var el = scroller(), cur = box.querySelector('.ds-state.is-current') || box.querySelector('.ds-link.is-current');
+      if (!cur || !el.clientHeight) return;
+      var was = null; try { was = sessionStorage.getItem(KEY); } catch (e) {}
+      if (was !== null) el.scrollTop = +was;
+      var a = el.getBoundingClientRect(), b = cur.getBoundingClientRect();
+      if (was === null || b.top < a.top + 40 || b.bottom > a.bottom - 40) el.scrollTop += b.top - a.top - (a.height - b.height) / 2;
+    }
+    function keep() { var el = scroller(); if (el.clientHeight) try { sessionStorage.setItem(KEY, el.scrollTop); } catch (e) {} }
+    place();
+    window.addEventListener('pagehide', keep);
+    box.addEventListener('click', keep);
+    box.addEventListener('toggle', place);
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-fold=open]')) place(); });
+  }
+
   panel();
   disclosure();
+  keepPlace();
   themeSwitch();
   folding();
   index();
