@@ -193,10 +193,13 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | Zone (key) | Component |
 |---|---|
 | `mc §1 Sign up · Card` | `auth-card` |
+| `mc §1 Log in · Field` | `field-label` |
 | `mc §1 Sign up · Field` | `field-label` |
 | `mc §1 Sign up · Button` | `base`, `button` |
+| `mc §1 Log in · Button` | `base`, `button` |
 | `mc §1 Sign up · Switch` | `auth-card` |
-| `mc §1 Sign up · Switch` | `link` |
+| `mc §1 Log in · Card` | `link` |
+| `mc §1 Log in · Field` | `input` |
 | `mc §1 Sign up · Field` | `input` |
 | no text | `field`, `form`, `public-doc`, `screen-shell`, `fonts` |
 

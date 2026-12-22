@@ -239,7 +239,7 @@ their screen files; Step 2 covers the flows, as the pack asks.
 | D-7 | The formula of "signal rank" | `[?]`, a product decision, not a design one | Flow 0 |
 | D-8 | 4.0 under the 30-day window | 4.0 inherits the window it was opened from and names it in its scope line; "first seen" stays a fact about the theme | Flow 2; drawn since 2026-12-22 |
 | D-9 | What "Set priority" on the selection bar of 2.0 does, and where a priority is kept | The priority is kept in one place, the order of the themes in the brief (6.1); "Set priority" leaves the selection bar, so the bar carries one action, "Build brief" | Flow 0; the colour 2.0 still draws the button: backlog H13-6 |
-| D-10 | What the fields keep after a sign-in error (1.1) | The email stays in its field, the password is cleared | 1.x, outside the five flows; the colour 1.1 error and SSO error draw the email as a placeholder only, an empty field: backlog H13-7 |
+| D-10 | What the fields keep after a sign-in error (1.1) | The email stays in its field, the password is cleared | 1.x, outside the five flows; drawn on the 1.1 error and the SSO error since 2026-12-22 (H13-7) |
 | D-11 | When is a missing field on 3.2 a warning, and when an error? (the owner, 2026-12-22) | A warning when the column is optional: map it or turn its Import off. An error when no column is set as "Feedback text". "Import N items" is unavailable in both | Flow 1, Validation |
 
 ## Not decided

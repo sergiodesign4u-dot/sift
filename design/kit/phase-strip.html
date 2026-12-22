@@ -40,10 +40,8 @@
 
       <div class="kit-hero">
         <nav class="steps" aria-label="Import steps">
-          <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Upload</span>
-          <span class="step-sep" aria-hidden="true">&rsaquo;</span>
-          <span class="step is-current" aria-current="step"><span class="step-n">2</span> Map columns</span>
-          <span class="step-sep" aria-hidden="true">&rsaquo;</span>
+          <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Upload <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
+          <span class="step is-current" aria-current="step"><span class="step-n">2</span> Map columns <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
           <span class="step"><span class="step-n">3</span> Review and import</span>
         </nav>
         <p class="kit-hero-note">Live. Not interactive: a phase is information, not an action</p>
@@ -75,19 +73,15 @@
         <h2 class="kit-h2">Other forms</h2>
         <div class="kit-forms">
           <div><div class="kit-form-c"><nav class="steps" aria-label="Getting to your first synthesis">
-  <span class="step is-current" aria-current="step"><span class="step-n">1</span> Connect a source</span>
-  <span class="step-sep" aria-hidden="true">&rsaquo;</span>
-  <span class="step"><span class="step-n">2</span> Scrub and cluster</span>
-  <span class="step-sep" aria-hidden="true">&rsaquo;</span>
+  <span class="step is-current" aria-current="step"><span class="step-n">1</span> Connect a source <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
+  <span class="step"><span class="step-n">2</span> Scrub and cluster <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
   <span class="step"><span class="step-n">3</span> Ranked themes with evidence</span>
 </nav></div>
             <div class="kit-form-t">Current first</div>
             <div class="kit-form-d">2.1 Synthesis, first run. Nothing is done yet; the first phase is the one the person is on.</div></div>
           <div><div class="kit-form-c"><nav class="steps" aria-label="Synthesis progress">
-  <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Ingested, 3,750 items</span>
-  <span class="step-sep" aria-hidden="true">&rsaquo;</span>
-  <span class="step is-current" aria-current="step"><span class="step-n">2</span> Scrubbing and clustering</span>
-  <span class="step-sep" aria-hidden="true">&rsaquo;</span>
+  <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Ingested, 3,750 items <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
+  <span class="step is-current" aria-current="step"><span class="step-n">2</span> Scrubbing and clustering <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
   <span class="step"><span class="step-n">3</span> Ranking by signal</span>
 </nav></div>
             <div class="kit-form-t">A done phase carries its fact</div>
@@ -101,7 +95,7 @@
           <tr><td>Strip</td><td>own class</td><td><code>.steps</code> on a <code>nav</code> with an <code>aria-label</code></td><td>none: the class is required</td></tr>
           <tr><td>Step</td><td>element</td><td><code>.step</code> holding <code>.step-n</code> and the phase name</td><td>required, three in the product</td></tr>
           <tr><td>Marker</td><td>zone</td><td><code>.step-n</code>, a circle. The number, or a mark when the step is done</td><td>required</td></tr>
-          <tr><td>Separator</td><td>element</td><td><code>.step-sep</code>, a right angle quote, <code>aria-hidden</code></td><td>required between steps</td></tr>
+          <tr><td>Separator</td><td>element</td><td><code>.step-sep</code>, a right angle quote, <code>aria-hidden</code></td><td>required in every step but the last, as its last child</td></tr>
           <tr><td>Step state</td><td>variant</td><td>upcoming (the bare <code>.step</code>) &middot; current (<code>.is-current</code> with <code>aria-current="step"</code>) &middot; done (<code>.is-done</code>)</td><td>upcoming</td></tr>
         </tbody></table></div>
       </section>
@@ -133,10 +127,8 @@
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
               <nav class="steps" aria-label="Getting to your first synthesis">
-  <span class="step is-current" aria-current="step"><span class="step-n">1</span> Connect a source</span>
-  <span class="step-sep" aria-hidden="true">&rsaquo;</span>
-  <span class="step"><span class="step-n">2</span> Scrub and cluster</span>
-  <span class="step-sep" aria-hidden="true">&rsaquo;</span>
+  <span class="step is-current" aria-current="step"><span class="step-n">1</span> Connect a source <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
+  <span class="step"><span class="step-n">2</span> Scrub and cluster <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
   <span class="step"><span class="step-n">3</span> Ranked themes with evidence</span>
 </nav>
             </div>
@@ -179,23 +171,19 @@
 <tr><td>the step</td><td><code>.step</code></td><td>Marker and name, 7px apart</td></tr>
 <tr><td>the marker</td><td><code>.step-n</code></td><td>A 19px circle. The number is in the mono face</td></tr>
 <tr><td>the done mark</td><td><code>.step-n .ic</code></td><td>A finished phase carries a mark rather than its number: once the step is behind you the position stops being the useful fact</td></tr>
-<tr><td>the separator</td><td><code>.step-sep</code></td><td>Secondary ink at 70 percent</td></tr>
+<tr><td>the separator</td><td><code>.step-sep</code></td><td>Secondary ink. Inside the step it follows, so a wrapped line never starts with it</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>Fluid, no threshold</b> (Stage 10 Step 4). The strip is a flex row that wraps (<code class="kit-mono">flex-wrap: wrap</code>), so in a narrow place the phases run on to a second line and nothing is cut. No query, and the CSS did not change in Stage 10; it was already fluid. The same strip, live, in two places:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><nav class="steps" aria-label="Import steps">
-              <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Upload</span>
-              <span class="step-sep" aria-hidden="true">&rsaquo;</span>
-              <span class="step is-current" aria-current="step"><span class="step-n">2</span> Map columns</span>
-              <span class="step-sep" aria-hidden="true">&rsaquo;</span>
+              <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Upload <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
+              <span class="step is-current" aria-current="step"><span class="step-n">2</span> Map columns <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
               <span class="step"><span class="step-n">3</span> Review and import</span>
             </nav></div>
           <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: the wide form</div><nav class="steps" aria-label="Import steps">
-              <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Upload</span>
-              <span class="step-sep" aria-hidden="true">&rsaquo;</span>
-              <span class="step is-current" aria-current="step"><span class="step-n">2</span> Map columns</span>
-              <span class="step-sep" aria-hidden="true">&rsaquo;</span>
+              <span class="step is-done"><span class="step-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg></span> Upload <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
+              <span class="step is-current" aria-current="step"><span class="step-n">2</span> Map columns <span class="step-sep" aria-hidden="true">&rsaquo;</span></span>
               <span class="step"><span class="step-n">3</span> Review and import</span>
             </nav></div>
         </div>
@@ -230,10 +218,8 @@
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
           <pre class="kit-pre">&lt;nav class="steps" aria-label="Import steps"&gt;
-  &lt;span class="step is-done"&gt;&lt;span class="step-n"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-check"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt; Upload&lt;/span&gt;
-  &lt;span class="step-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt;
-  &lt;span class="step is-current" aria-current="step"&gt;&lt;span class="step-n"&gt;2&lt;/span&gt; Map columns&lt;/span&gt;
-  &lt;span class="step-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt;
+  &lt;span class="step is-done"&gt;&lt;span class="step-n"&gt;&lt;svg class="ic" aria-hidden="true"&gt;&lt;use href="#i-check"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt; Upload &lt;span class="step-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="step is-current" aria-current="step"&gt;&lt;span class="step-n"&gt;2&lt;/span&gt; Map columns &lt;span class="step-sep" aria-hidden="true"&gt;&amp;rsaquo;&lt;/span&gt;&lt;/span&gt;
   &lt;span class="step"&gt;&lt;span class="step-n"&gt;3&lt;/span&gt; Review and import&lt;/span&gt;
 &lt;/nav&gt;</pre>
         </div>
@@ -247,6 +233,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>The separator moved inside the step it follows: on a 402px iPhone a second line began with it. Nothing moves where the strip fits on one line</td><td><code>docs/decisions.md</code>, "The sign-in email and the phase separator"</td></tr>
           <tr><td>2026-12-22</td><td>The current step carries <code>aria-current="step"</code> (H13-12), and the done mark is <code>aria-hidden</code> (H13-8). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 7 pages, measured in a browser. Corrected: the inventory's 3.3, which carries no strip.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Stage 10 Step 4, round 2: the phase strip was checked against its place and is fluid by its flex-wrap. The CSS did not change. Drawn live on this page</td><td><code>design/kit/docs/responsive.md</code></td></tr>

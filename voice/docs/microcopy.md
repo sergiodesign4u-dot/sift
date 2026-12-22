@@ -187,6 +187,7 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Log in | Field | alex@northwind.io | placeholder `[UGC]` |
 | Log in | Field | Password / Forgot password | field-label / link |
 | Log in | Field | Your password | placeholder |
+| Log in | Field value (email, both error states) | alex@northwind.io | value `[UGC]`: the email the person typed stays, the password is cleared (D-10); screens: auth-error.html, auth-sso-error.html |
 | Log in | Field error (password field, tied by aria-describedby) | Email and password do not match. Check both, or reset your password. | field-error (new, Stage 12 Step 1); screen: 1.1 error state (auth-error.html) |
 | Log in | Form notice | Single sign-on did not complete, so you are not logged in. Try SSO again, or log in with your email and password. | notice (new, Stage 12 Step 1); screen: 1.1 SSO error state (auth-sso-error.html) |
 | Log in | Button | Log in | button `[DIV-7]` |

@@ -29,7 +29,7 @@
 
 ## States
 
-- 1.0 default, 1.1 default, 1.2 (request, sent, set-new). Errors are inline and recoverable (invalid email, wrong password, expired reset link). SSO failure returns to the form with a message. No dead-ends.
+- 1.0 default, 1.1 default, 1.2 (request, sent, set-new). Errors are inline and recoverable (invalid email, wrong password, expired reset link). SSO failure returns to the form with a message. After a sign-in error the email stays in its field and the password is cleared. No dead-ends.
 
 ## Primary CTA
 

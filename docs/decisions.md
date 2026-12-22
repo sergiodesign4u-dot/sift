@@ -2134,3 +2134,7 @@ corner of "See what they see" for its 6 seconds. All 22 screens of the product a
 ownership comments, the dead "Grey original" link, the map's keys on a page that stands on another screen,
 and the main region of the hub. The registry gained two optional fields, `grey: false` and `over`, because
 both facts were known only to the person who built the page.
+
+**The sign-in email and the phase separator (2026-12-22, the owner's "as you recommend", H13-7).** Both error
+states of 1.1 keep the typed email and clear the password, as D-10 says. In the phase strip the separator is
+now the last child of the step it follows, so a wrapped line does not start with it (seen on an iPhone, 2.2).

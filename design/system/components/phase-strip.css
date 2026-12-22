@@ -28,4 +28,6 @@
 .step-n .ic { width: 10px; height: 10px; }
 .step.is-current { color: var(--text-primary); }
 .step.is-current .step-n { color: var(--text-primary); border-color: var(--step-current-line); background: var(--bg-raised); }
-.step-sep { color: var(--text-secondary); }
+/* The last thing inside the step it follows, so a wrapped line never starts with it (2026-12-22).
+   With the gap of .step it stands at the 9px of the strip. */
+.step-sep { color: var(--text-secondary); margin-left: 0.125rem; }
