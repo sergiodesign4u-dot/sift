@@ -251,7 +251,6 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Theme card | Open theme: Onboarding is confusing / Open theme: Slow export on large accounts / Open theme: Confusing billing and invoices / Open theme: Mobile app crashes on upload / Open theme: Wants Salesforce integration / Open theme: Dark mode requested | nav (aria-label of the chevron link) |
 | Synthesis | List foot | Load 6 more themes | button |
 | Synthesis | Action bar | 1 theme selected | helper |
-| Synthesis | Action bar | Set priority | ghost-button `[DIV-12]` |
 | Synthesis | Action bar | Build brief | button `[DIV-5]` |
 | Empty (2.1) | Head | Synthesis | h1 |
 | Empty (2.1) | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
@@ -689,7 +688,8 @@ Where the separate screens say the same thing differently. Step 3 (Dictionary) a
   sources connected" (Sources empty). Near-duplicate; align or deliberately differentiate.
 - **DIV-12. Priority named two ways:** the Synthesis action is "Set priority" (a verb-action),
   the brief calls it "Recommended priority" (a noun-label). Decide the term and whether the
-  Synthesis button keeps the "Set priority" action name.
+  Synthesis button keeps the "Set priority" action name. *Closed 2026-12-22 (H13-6): the button left 2.0,
+  so "Recommended priority" is the one name left on screen.*
 
 ## User content and synthesis output (do not rewrite) `[UGC]`
 

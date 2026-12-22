@@ -33,7 +33,7 @@ PM does the work.*
 6. **Load more, with the remaining count** (`Load 12 more`). The denominator stays visible as the
    list grows.
 7. **Selection action bar:** appears only when at least one theme is selected, and carries the count
-   selected, Set priority, and Build brief (to 6.1). While it is up, the head action in block 2 is
+   selected and one action, Build brief (to 6.1): a priority is kept only in the order of the brief. While it is up, the head action in block 2 is
    hidden, so the screen never shows two primary actions. On mobile it sits above the bottom tabs.
 8. **App footer** (0.2, minimal).
 

@@ -109,7 +109,7 @@ repeating it.
 | 0.3 | Filters (component `chip`, in the `toolbar`): source, recency, confidence, each with its count (`mc §2 Synthesis · Toolbar`); they narrow the ranking in place and the scope line restates itself (`mc §2 Synthesis · Scope`). The recency default is the last 30 days | screen `synthesis.html`; node `synthesis.md` Filter / sort control, Scope line (the owner, 2026-12-15) |
 | 0.4 | "Load 6 more themes" (button, bare; `mc §2 Synthesis · List foot`): the rest of the ranking under the same denominator | screen `synthesis.html`; node `synthesis.md` block 6 |
 | 0.5 | Spot-check a theme: 4.0, then 5.0. Detailed in Flow 2 | flow (Drill, Raw, Trust) |
-| 0.6 | Select themes (component `checkbox` on each card): the selection bar (component `selbar`) rises with the count and "Build brief" (`mc §2 Synthesis · Action bar`; "Set priority" leaves it, D-9); while it is up, the head action "Build brief" stands down, so one primary action is on screen | screen `synthesis.html` (CSS, no script); node `synthesis.md` block 7 |
+| 0.6 | Select themes (component `checkbox` on each card): the selection bar (component `selbar`) rises with the count and "Build brief" (`mc §2 Synthesis · Action bar`; one action, D-9); while it is up, the head action "Build brief" stands down, so one primary action is on screen | screen `synthesis.html` (CSS, no script); node `synthesis.md` block 7 |
 | 0.7 | Build and share the brief: 6.1, 6.3, 6.4. Detailed in Flow 4 | flow (Prioritize, Brief, Share, Shared) |
 | 0.8 | In the session: the call stands, or it is pushed back and defended live. Detailed in Flow 3 | flow (Session, Challenge, Defend) |
 
@@ -122,7 +122,7 @@ repeating it.
 | 2.0 | theme strong enough to trust? | thin themes carry "low signal" (n below 10, D-6) and are still shown and still selectable | flow (Strong, Thin); screen `synthesis.html`; the owner (D-6) |
 | 2.0 | one theme fails the spot-check | discard it and pick another: back to the ranked list | flow (Discard, Themes) |
 | 2.0 | the trail is systematically broken | the dead end of the whole product: the synthesis is not trusted, the PM falls back to reading by hand | flow (Dead) |
-| 2.0 | where a priority is kept | in the order of the themes in the brief, nowhere else; "Set priority" leaves the selection bar (backlog H13-6) | the owner, 2026-12-15 (D-9) |
+| 2.0 | where a priority is kept | in the order of the themes in the brief, nowhere else; the selection bar has no action for it | the owner, 2026-12-15 (D-9) |
 
 ## Flow 2: Trust the synthesis (confidence and spot-check)
 
@@ -238,7 +238,7 @@ their screen files; Step 2 covers the flows, as the pack asks.
 | D-6 | The threshold of "low signal" | n below 10, an MVP assumption read from the mock (badge on 6 and 4, none on 14); thresholds stay v2 (D2) | Flows 0 and 2 |
 | D-7 | The formula of "signal rank" | `[?]`, a product decision, not a design one | Flow 0 |
 | D-8 | 4.0 under the 30-day window | 4.0 inherits the window it was opened from and names it in its scope line; "first seen" stays a fact about the theme | Flow 2; drawn since 2026-12-22 |
-| D-9 | What "Set priority" on the selection bar of 2.0 does, and where a priority is kept | The priority is kept in one place, the order of the themes in the brief (6.1); "Set priority" leaves the selection bar, so the bar carries one action, "Build brief" | Flow 0; the colour 2.0 still draws the button: backlog H13-6 |
+| D-9 | What "Set priority" on the selection bar of 2.0 does, and where a priority is kept | The priority is kept in one place, the order of the themes in the brief (6.1); "Set priority" leaves the selection bar, so the bar carries one action, "Build brief" | Flow 0; the button left the colour 2.0 on 2026-12-22 (H13-6) |
 | D-10 | What the fields keep after a sign-in error (1.1) | The email stays in its field, the password is cleared | 1.x, outside the five flows; drawn on the 1.1 error and the SSO error since 2026-12-22 (H13-7) |
 | D-11 | When is a missing field on 3.2 a warning, and when an error? (the owner, 2026-12-22) | A warning when the column is optional: map it or turn its Import off. An error when no column is set as "Feedback text". "Import N items" is unavailable in both | Flow 1, Validation |
 

@@ -2143,3 +2143,7 @@ now the last child of the step it follows, so a wrapped line does not start with
 row at fault carries the system's error line under its select, "Choose a field for this column." Rejected: a
 red border, because in this system an error is a line and not a border. A column that is off is not marked.
 The tick of the checkbox moved to the middle of its box, everywhere.
+
+**"Set priority" left 2.0, and the release `v1.1` (2026-12-22, the owner's "yes", H13-6).** The selection bar
+carries one action, "Build brief", as D-9 decided. The tag `v1.1` stands on this commit: the whole product in
+colour, 22 screens on 46 pages. `v1.0` does not move: it is the version the handoff closed on.

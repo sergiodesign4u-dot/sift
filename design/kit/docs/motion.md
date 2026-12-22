@@ -451,7 +451,7 @@ curve, amplitude, direction. The lines are the ones on the colour screens (`desi
 | Success | 6.3 "The link is live" | none | none | 0 | none | holds: name the fact, no celebration |
 | Success in a document | R3, "Copy quote" to "Quote copied" | at once | none | 0 | none | **a mismatch with the pack's orientation (success: base and soft), kept by the owner's decision**: a fade leaves the label unreadable for its length, and `voice.md` asks to name the fact, which an instant swap does |
 | Loading | 2.2 "Reading 3,750 feedback items from 2 sources ... the work carries on", 4.2 "Opening the items and their citations", the skeletons | a 1.4 s loop | `--ease-loop`, linear | the highlight across the bar | left to right | **a mismatch, fixed in the motion**: on `--ease-standard` the highlight ran fast, crawled, then jumped back, against "an even repeat". The text was right, so the motion changed |
-| Selection, C1 | 2.0 "1 theme selected", Set priority, Build brief | `--dur-base` | `--ease-enter` in, `--ease-exit` out | `--move-md` (12px) and the fade | up from the edge the bar lives on | **new**, a CONNECTION: the bar comes from where it stands; the head action leaves at once |
+| Selection, C1 | 2.0 "1 theme selected", Build brief | `--dur-base` | `--ease-enter` in, `--ease-exit` out | `--move-md` (12px) and the fade | up from the edge the bar lives on | **new**, a CONNECTION: the bar comes from where it stands; the head action leaves at once |
 
 Two mismatches, both decided by the owner on 2026-12-01 ("как рекомендуешь"): the loop's curve
 was fixed (a fourth curve, `--ease-loop`), and "Quote copied" stays instant. Neither changed a line

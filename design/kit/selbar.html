@@ -65,7 +65,7 @@
             <thead><tr><th>Trigger</th><th>Content</th><th>Bar</th></tr></thead>
             <tbody>
               <tr class="kit-group-end"><th>On selection<code>.selbar</code></th><td class="kit-st">2.0, 1 theme</td>
-                <td class="kit-cell-none">display:none until the screen shell shows it on a ticked checkbox. It cannot stand alone without faking the shell: see it on <a href="../synthesis.html">2.0 Synthesis</a>, where the note reads "1 theme selected" beside Set priority and Build brief.</td></tr>
+                <td class="kit-cell-none">display:none until the screen shell shows it on a ticked checkbox. It cannot stand alone without faking the shell: see it on <a href="../synthesis.html">2.0 Synthesis</a>, where the note reads "1 theme selected" beside Build brief.</td></tr>
               <tr><th rowspan="2">Always present<code>.selbar--static</code></th><td class="kit-st">6.1 Build brief</td>
                 <td><div class="selbar selbar--static"><span class="selbar-note">3 themes, 89 feedback items behind them</span><a class="btn--ghost" href="#">Save draft</a><a class="btn--ghost" href="#">Preview</a><a class="btn" href="#">Generate share link</a></div></td></tr>
               <tr><td class="kit-st">6.2 thin warning</td>
@@ -81,7 +81,7 @@
           <tr><td>the head action</td><td>leaves and returns at once: two primary actions never stand together</td><td>none</td><td>none</td><td>the same</td></tr>
           <tr><td>the static bar, 6.1 and 6.2</td><td>nothing: it is always there</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
-        <div class="scene"><div class="app"><header class="screenhead"><div class="screenhead-row"><div class="head-text"><p class="h1">Synthesis</p></div><a class="btn head-action" href="#motion">Build brief</a></div></header><ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#motion"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#motion" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul><div class="selbar"><span class="selbar-note">1 theme selected</span><a class="btn--ghost" href="#motion">Set priority</a><a class="btn" href="#motion">Build brief</a></div></div></div>
+        <div class="scene"><div class="app"><header class="screenhead"><div class="screenhead-row"><div class="head-text"><p class="h1">Synthesis</p></div><a class="btn head-action" href="#motion">Build brief</a></div></header><ul class="list"><li class="theme"><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><span class="rank" aria-hidden="true">1</span><a class="theme-main" href="#motion"><span class="theme-label">Onboarding is confusing</span><span class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</span><span class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</span></a><span class="conf"><span class="conf-n">n=42</span></span><a class="theme-drill" href="#motion" aria-label="Open theme: Onboarding is confusing">&rsaquo;</a></li></ul><div class="selbar"><span class="selbar-note">1 theme selected</span><a class="btn" href="#motion">Build brief</a></div></div></div>
         <p class="kit-note">Live: the real screen shell, theme card and bar. Tick the box and untick it. A browser without <code>@starting-style</code> shows the bar at once, as before. Slowed down on <a href="motion.html#states">Motion</a>.</p>
       </section>
 
@@ -214,7 +214,6 @@
           <pre class="kit-pre">&lt;!-- on a list: shown by the shell while a .check is checked --&gt;
 &lt;div class="selbar"&gt;
   &lt;span class="selbar-note"&gt;1 theme selected&lt;/span&gt;
-  &lt;button class="btn--ghost"&gt;Set priority&lt;/button&gt;
   &lt;a class="btn" href="build-brief.html"&gt;Build brief&lt;/a&gt;
 &lt;/div&gt;
 
@@ -235,6 +234,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-22</td><td>On 2.0 the bar carries one action, "Build brief": "Set priority" left it</td><td><code>design/kit/docs/backlog.md</code>, H13-6; <code>handoff/docs/behaviour.md</code>, D-9</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the grey/colour status sentence.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-01</td><td>Motion, Stage 11 Step 4, C1: the bar rises 12px and fades in over <code>--dur-base</code> on <code>--ease-enter</code>, and leaves on <code>--ease-exit</code>; a Motion sub-point with the live shell under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 4"</td></tr>
           <tr><td>2026-12-02</td><td>Stage 11 Step 6, found by the Stage 12 reader: when the selection is cleared the head action returns only after the bar has left, so the two primary actions never stand together while the bar fades. The rule lives in the shell, in <code>screen-shell.css</code></td><td><code>docs/decisions.md</code>, "Stage 11 Step 6"</td></tr>
