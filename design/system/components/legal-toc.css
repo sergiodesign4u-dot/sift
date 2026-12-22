@@ -1,8 +1,9 @@
 /* design/system/components/legal-toc.css - level 2, molecule.
-   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --radius-md, --size-target, --space-*, --type-*, --weight-medium, --tracking-caps, --dur-fast, --ease-standard
+   Reads: --type-xs, --type-3xs, --weight-medium, --radius-md, --space-2, --space-4, --space-6,
+          --space-7, --space-8, --size-target, --dur-fast, --ease-standard, --bg-surface,
+          --text-primary, --text-secondary, --line-hairline
    Page:  design/kit/legal-toc.html
-   Stands on: 3 pages (measured at Stage 12 Step 5): 9.0, 9.1, 9.2. 3 contents boxes (.legal-toc 3).
-          One form.
+   Stands on: 3 pages: 9.0, 9.1, 9.2
 
    A wrapping link list in a box, so a long document is navigable from its head without a rail.
    Each link keeps the 44px target (--size-target) and wraps, so the list survives 360px without a

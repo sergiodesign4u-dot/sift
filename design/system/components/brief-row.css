@@ -1,8 +1,9 @@
 /* design/system/components/brief-row.css - level 2, molecule.
-   Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary,
-          --weight-medium, --type-base, --space-*, --dur-fast, --ease-standard
+   Reads: --font-display, --type-lg, --type-xs, --weight-strong, --tracking-head, --radius-md,
+          --space-2, --space-3, --space-5, --space-7, --space-8, --dur-fast, --ease-standard,
+          --bg-surface, --text-primary, --text-secondary, --line-hairline, --bg-hover
    Page:  design/kit/brief-row.html
-   Stands on: 1 page (measured at Stage 12 Step 5): 6.0. 2 rows (.brief-row 2).
+   Stands on: 1 page: 6.0
    Contains: the status tag (.tag) and the outlined button (.btn--ghost).
 
    Saved brief row (6.0). A managed object: it has a status and one way in. Deliberately not

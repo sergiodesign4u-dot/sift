@@ -1,9 +1,8 @@
 /* design/system/components/public-bar.css - level 3, organism (shell).
-   Reads: --bg-surface, --text-primary, --text-secondary, --line-hairline, --size-bar, --space-5, --space-9, --type-2xs
+   Reads: --type-2xs, --space-1, --space-5, --space-6, --space-9, --size-target, --size-bar,
+          --container-page, --bg-page, --text-primary, --text-secondary
    Page:  design/kit/public-bar.html
-   Stands on: 13 pages (measured at Stage 12 Step 5): 0.0, 1.0, 1.1 with its mismatch and SSO
-          states, 1.2 with its expired state, 6.4, 8.1, 8.2, 9.0, 9.1, 9.2. 13 bars (.public-bar 13)
-          with their context line (.public-tag 13).
+   Stands on: 18 pages: 0.0, 1.1, 1.0, 1.2, 6.4, 8.1, 8.2, 8.3, 9.0, 9.1, 9.2
 
    The top bar of every screen read by somebody who is not signed in: the brand on the left and one
    line of context on the right. No app chrome, no navigation, no actions: a visitor has not decided

@@ -1,10 +1,8 @@
 /* design/system/components/rawitem.css - level 2, molecule.
-   Reads: --text-primary, --text-secondary, --line-strong, --type-md, --type-2xs,
-          --leading-loose, --container-text, --space-4, --space-5, --space-6
+   Reads: --type-lg, --type-2xs, --radius-lg, --space-4, --space-5, --space-8, --container-text,
+          --bg-surface, --text-primary, --text-secondary, --line-hairline
    Page:  design/kit/rawitem.html
-   Stands on: 2 pages (measured at Stage 12 Step 5): 5.0, 5.1. 5.0 carries meta and quote, 5.1 the
-          meta over the state's title (.rawitem-meta 2, .rawitem-quote 1). Grey source:
-          wireframes/evidence.html, evidence-redacted.html, class wf-raw.
+   Stands on: 2 pages: 5.0, 5.1
    Contains: .cite, the static citation index, an atom in components/citation.css.
 
    ONE FEEDBACK ITEM, IN FULL, STANDING ALONE. The end of the chain claim, evidence, raw source,
@@ -13,7 +11,7 @@
    assembled from the system had only the snippet's parts for it, and the snippet is a different
    thing, a link strip in a list with a hover, quote first.
 
-   Here the order is the other way: what the product knows about the item first, in mono, then
+   Here the order is the other way: what the product knows about the item first, small and quiet, then
    the customer's words at the document reading step, behind a rule one step heavier than the
    hairline, because a quote is where a block starts (--line-strong, the same role as the reason
    on 4.0). Not a link, so no hover and no focus: it is read, not clicked. Its links and its

@@ -122,12 +122,14 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">6 pages, measured in a browser on 2026-12-22: 2.0, 3.2 with its unmapped-column and ready states, 7.2, 8.3 settings. 23 <code class="kit-mono">.check</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">6 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../cookie-consent-manage.html">8.3 Cookie settings</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
       </section>
     </div>
@@ -164,14 +166,18 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td>the unchecked ground, a step above the row</td></tr>
-          <tr><td><code>--bg-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark</td><td>the checked fill</td></tr>
-          <tr><td><code>--text-on-action</code></td><td><code>--white</code> light, <code>--plum-950</code> dark</td><td>the mark itself</td></tr>
-          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td>the box boundary</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the fade of border and fill, and the tick, on hover and check; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.check</code></td></tr>
+          <tr><td><code>--bg-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark</td><td><code>.check:checked</code></td></tr>
+          <tr><td><code>--text-on-action</code></td><td><code>--white</code> light, <code>--plum-950</code> dark</td><td><code>.check::after</code></td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td><code>.check</code></td></tr>
+          <tr><td><code>--line-hover</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.check:hover</code></td></tr>
+          <tr><td><code>--opacity-disabled</code></td><td><code>0.50</code></td><td><code>.check[disabled]</code></td></tr>
+          <tr><td><code>--radius-sm</code></td><td><code>8px</code></td><td><code>.check</code></td></tr>
+          <tr><td><code>--size-check</code></td><td><code>24px</code></td><td><code>.check</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.check</code>, <code>.check::after</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.check</code>, <code>.check::after</code></td></tr>
         </tbody></table></div>
-        <p class="kit-note">The CSS also reads <code class="kit-mono">--line-hover</code>, <code class="kit-mono">--size-check</code>, <code class="kit-mono">--radius-sm</code> and <code class="kit-mono">--opacity-disabled</code>.</p>
       </section>
 
       <section class="kit-sec" id="shots">
@@ -200,6 +206,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>The tick stands in the middle of the box. It was placed for a smaller box and stood in the upper left corner of the 24px one</td><td><code>docs/decisions.md</code>, "The mark on the mapping row"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the screen list and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>

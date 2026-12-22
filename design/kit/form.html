@@ -108,12 +108,17 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">7 of the 40 pages, measured in a browser at Stage 12 Step 5: 4 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 9 <code class="kit-mono">.form</code> on these pages, the logged-out screens and 7.3.</p>
+        <p class="kit-note" data-sync="where">9 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
-          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
         </div>
       </section>
 
@@ -149,8 +154,9 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--space-8</code></td><td>tokens.css, 18px</td><td>the gap under the last field</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.form .field:last-of-type</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.form</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">No colour is read. Not interactive: no hover, focus or active token of its own.</p>
       </section>
@@ -181,6 +187,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 7 pages, measured in a browser. Corrected: no colour screen carries the class.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 3: behaviour at width. The form is a container with a measure, <code>max-width: var(--container-text)</code> (52ch); it had none before. Live pair under Behaviour at width</td><td><code>design/kit/docs/responsive.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/form.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The organisms entered the system"</td></tr>

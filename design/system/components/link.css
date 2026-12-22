@@ -1,9 +1,7 @@
 /* design/system/components/link.css - level 1, atom.
-   Reads: --text-primary, --text-secondary, --size-target, --dur-fast, --ease-standard
+   Reads: --type-3xs, --size-target, --dur-fast, --ease-standard, --text-primary, --text-secondary
    Page:  design/kit/link.html
-   Stands on: 8 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
-          with its expired state, 2.0, 7.2. 7 .link, 4 .link--action (2 of them on .link, Step 7). The unclassed anchors styled
-          by their containers are counted in design/kit/docs/census.md.
+   Stands on: 15 pages: 1.1, 1.0, 1.2, 2.0, 5.0, 5.1, 7.2, 8.3
 
    THE FAMILY THE PRODUCT DID NOT HAVE. The Stage 07 census counted 88 unclassed anchors across 18
    screens, in prose, footers, tables of contents and breadcrumbs, and not one of them had a
@@ -13,8 +11,7 @@
    underlined on hover only, and inside a sentence it was told from its words by ink alone: 2.81:1
    between the two inks in dark (3.21 in light), under the 3:1 WCAG 1.4.1 asks of a colour cue. The census over
    the whole product found the same job in two forms: .link without an underline on 1.x and 7.2,
-   and the browser's underline on every anchor in running text (.legal-prose a, .provlist a,
-   .scope a). The plain link takes that form, the one already worn: primary ink, underline, no
+   and the browser's underline on every anchor in running text (.legal-prose a, .scope a). The plain link takes that form, the one already worn: primary ink, underline, no
    hover change. The --action form gives a TEXT action a control's target without making it a
    button, which is what "Clear filters" needed.
    THE MUTED FORM, REMOVED (Stage 12 Step 5, census list 3, the owner). .link--muted was worn by

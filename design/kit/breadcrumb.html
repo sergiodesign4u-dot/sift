@@ -133,18 +133,24 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">14 of the 46 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 10 screens linked below, plus the unmapped-column and ready states of 3.2 and the loading and error states of 4.0. 14 <code class="kit-mono">.breadcrumb</code>. On the app screens it is a direct child of <code class="kit-mono">.app</code>, right after the header and before <code class="kit-mono">.appmain</code>: the slot the <a href="screen-shell.html">screen shell</a> names; on 9.0 to 9.2 it stands in the frame between the public bar and <code class="kit-mono">.public-main</code>.</p>
+        <p class="kit-note" data-sync="where">16 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../privacy.html">9.0 Privacy Policy</a>
-          <a href="../terms.html">9.1 Terms of Service</a>
-          <a href="../security.html">9.2 Security and GDPR</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../privacy.html">9.0 Privacy policy</a>
+          <a href="../terms.html">9.1 Terms of service</a>
+          <a href="../security.html">9.2 Security / GDPR</a>
         </div>
       </section>
 
@@ -181,20 +187,23 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-<tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the links, the separator <code>.bc-sep</code> and the current page <code>[aria-current]</code></td></tr>
-<tr><td><code>--text-primary</code></td><td>tokens.css</td><td>the hover</td></tr>
-<tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the bar</td></tr>
-<tr><td><code>--size-target</code></td><td>tokens.css</td><td>the 44px link</td></tr>
-<tr><td><code>--space-2</code></td><td>tokens.css</td><td>6px between items</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the link ink fade on hover; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.breadcrumb a:hover</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.breadcrumb</code>, <code>.breadcrumb a</code>, <code>.breadcrumb .bc-sep, .breadcrumb [aria-current]</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.breadcrumb</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.breadcrumb</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.breadcrumb</code>, <code>.breadcrumb &gt; :nth-last-child(3)::before (by width)</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.breadcrumb a</code></td></tr>
+          <tr><td><code>--gutter-page</code></td><td><code>clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)</code></td><td><code>.breadcrumb</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.breadcrumb a</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.breadcrumb a</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as a literal because no exact step exists: <code class="kit-mono">12px</code> for the type size.</p>
       </section>
 
       <section class="kit-sec" id="snapshots">
         <h2 class="kit-h2">Snapshots</h2>
-        <p class="kit-note">No new snapshots this round: the hover and focus states are shown live in the matrix. The hover moves the ink to <code class="kit-mono">--text-primary</code> and does not read <code class="kit-mono">--bg-hover</code>, so it is not the list row hover on <a href="cardrow.html">the list row page</a>.</p>
+        <p class="kit-note">No new snapshots this round: the hover and focus states are shown live in the matrix. The hover moves the ink to <code class="kit-mono">--text-primary</code> and does not read <code class="kit-mono">--bg-hover</code>, so it is not the list row hover on the list row page.</p>
       </section>
 
       <section class="kit-sec" id="markup">
@@ -212,6 +221,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>The line takes the place of the space above the head, so the h1 stands at one height with it and without</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-07</td><td>The ink rule names its two parts, <code>.bc-sep</code> and <code>[aria-current]</code>, instead of every span in the crumb; the census counted 26 spans in the 12 crumbs, all of them one of the two, so nothing moves. <code>.bc-sep</code> had been named only in a comment (census list 3, the owner)</td><td><code>design/kit/docs/census.md</code></td></tr>

@@ -1,18 +1,15 @@
 /* design/system/components/chip.css - level 1, atom.
-   Reads: --bg-surface, --bg-raised, --text-secondary, --text-primary, --line-control, --line-hover,
-          --opacity-disabled, --type-xs, --size-target, --space-2, --space-5, --radius-md, --dur-fast, --ease-standard
+   Reads: --type-xs, --type-3xs, --weight-strong, --radius-md, --space-2, --space-5, --size-target,
+          --dur-fast, --ease-standard, --bg-surface, --bg-action, --text-primary, --text-secondary,
+          --text-on-action, --line-control, --line-hover, --opacity-disabled
    Page:  design/kit/chip.html
-   Stands on: 3 pages (measured at Stage 12 Step 5): 2.0, 4.0, 4.1. 10 chips, 8 counts
-          (.chip-count).
+   Stands on: 3 pages: 2.0, 4.0, 4.1
 
    The filter facet, and the one control in this product that carries its own count. The count is
-   in the mono face because it is a value, and a value that shifts width between chips cannot be
-   compared along a row.
+   the strong weight, because it is a value and is found before the word is read.
 
-   THE ON STATE DOES NOT TAKE THE ACCENT, and that is a decision rather than an omission. Cyan
-   could be read as allowed here, since an active filter is an active state, but spending it on a
-   filter would put the one accent in two places at once and dilute the primary action. A1 says
-   weight comes from hierarchy, so the on-chip steps up a surface and its ink goes to primary.
+   The on state is filled with the ground of the action since Threads 2: it is found at a glance. It stays
+   a chip by its height and its count, so it does not read as the next move.
    No em dash anywhere in this file.
 */
 

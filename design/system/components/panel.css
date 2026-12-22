@@ -1,11 +1,8 @@
 /* design/system/components/panel.css - level 3, organism.
-   Reads: --line-control, --radius-md, --bg-surface, --space-7, --space-1, --type-base,
-          --weight-strong, --text-primary, --container-text, --type-xs
+   Reads: --font-display, --type-lg, --type-xs, --weight-strong, --tracking-head, --radius-lg,
+          --space-1, --space-10, --container-text, --bg-surface, --text-primary, --line-hairline
    Page:  design/kit/panel.html
-   Stands on: 2 pages (measured at Stage 12 Step 5): 3.3, 3.6. 2 panels (.panel 2), 1 with a title
-          zone (.panel-t 1). 3.6 Source manage (the disconnect confirm, holding a .section-note and
-          the closing .actionbar); 3.3 Intercom connect (the authorize step, holding a title, a
-          .section-note, the scope list and the retry button).
+   Stands on: 2 pages: 5.0, 5.1
 
    A bordered surface around one part of a screen that the person has to act on as a whole: the
    step they are about to take, with what it does and the button that does it. Added at Stage 12

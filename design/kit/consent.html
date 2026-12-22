@@ -141,7 +141,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <div class="kit-where"><a href="../cookie-consent.html">8.3 Cookie consent</a><a href="../cookie-consent-manage.html">8.3 Cookie settings</a></div>
+        <p class="kit-note" data-sync="where">2 pages of the 51, counted in the markup.</p>
+        <div class="kit-where">
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
+        </div>
       </section>
     </div>
 
@@ -158,10 +162,25 @@
       </section>
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-raised</code>, <code>--line-hairline</code></td><td>the ground and the edge, the dialog's pair</td></tr>
-          <tr><td><code>--type-lg</code>, <code>--type-xs</code></td><td>the title and the text, as in the dialog</td></tr>
-          <tr><td><code>--layer-shell</code></td><td>above the page, level with the sticky header</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td><code>.consent</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.consent-t</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.consent-d</code>, <code>.consent-on</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.consent</code></td></tr>
+          <tr><td><code>--shadow-sheet</code></td><td><code>--shadow-light</code> light, <code>--shadow-dark</code> dark</td><td><code>.consent</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.consent-t</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.consent-d</code>, <code>.consent-on</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.consent-t</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.consent-d</code></td></tr>
+          <tr><td><code>--tracking-title</code></td><td><code>-0.015em</code></td><td><code>.consent-t</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.consent</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.consent-t</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.consent-actions</code>, <code>.consent-actions &gt; *</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.consent</code>, <code>.consent-in</code>, <code>.consent-rows + .consent-actions</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.consent-in (by width)</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.consent-d</code></td></tr>
+          <tr><td><code>--gutter-page</code></td><td><code>clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)</code></td><td><code>.consent</code></td></tr>
+          <tr><td><code>--layer-shell</code></td><td><code>1</code></td><td><code>.consent:is(.app &gt; *)</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">No new token.</p>
       </section>
@@ -210,6 +229,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>The three buttons keep their words on one line</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>Kept by the owner. "Anonymised" left the Analytics line (H13-32)</td><td><code>docs/decisions.md</code>, "The consent strip is kept"</td></tr>

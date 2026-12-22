@@ -1,11 +1,9 @@
 /* design/system/components/bottom-tabs.css - level 3, organism (shell).
-   Reads: --text-secondary, --text-accent, --type-3xs, --space-3, --line-hairline, --bg-surface,
-          --size-tabs
+   Reads: --type-3xs, --weight-strong, --space-3, --size-tabs, --bg-surface, --text-secondary,
+          --text-accent, --line-hairline
    Page:  design/kit/bottom-tabs.html
-   Stands on: 27 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5,
-          3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its
-          generating state, 6.5, 7.0, 7.1, 7.2, 7.3, 8.0. 27 bars (.bottomtabs 27), 108 tabs (.btab
-          108), canonical global 0.1.
+   Stands on: 33 pages: 2.0, 2.1, 2.2, 2.3, 3.0, 3.4, 3.5, 3.2, 3.3, 3.6, 4.0, 4.1, 5.0, 5.1, 6.0, 6.5,
+          6.1, 6.2, 6.3, 7.0, 7.1, 7.2, 7.3, 8.0, 8.4
 
    Mobile navigation: the same destinations as the header, Synthesis, Sources and Briefs, plus
    Account, which on a wide screen is the avatar. BEHAVIOUR AT WIDTH (Stage 10 Step 3, shell form
@@ -22,8 +20,7 @@
    glyph is a real svg with display:block inside a 20px box, so the box holds, and the tab measured
    54px in the kit (inventory, "Finding 3 does not travel into the kit").
 
-   The glyph is an svg.ic in the shared sprite. The system has no .ic base rule yet (a Step 6 gap),
-   so on a system page the svg carries its own stroke inline.
+   The glyph is an svg.ic in the shared sprite; its stroke comes from base.css.
    Kept as literals, byte for byte, because no primitive equals them: the 3px gap between glyph
    and label, and the 20px glyph box.
    No em dash anywhere in this file.

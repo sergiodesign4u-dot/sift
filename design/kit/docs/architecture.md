@@ -91,8 +91,8 @@ it text. The type scale is therefore `--type-*` and not `--text-*`: one prefix, 
 checkable by grep.
 
 **Two roles get two tokens even when the value is identical today.** The test is not the colour,
-it is the question "can these two places ever part". `--bg-action` and `--text-evidence` are both
-the one cyan; the action is where you act and the citation is where the evidence is, attribute A2
+it is the question "can these two places ever part". `--bg-action` and `--text-evidence` were
+one cyan in v1.1 and are aubergine and coral now; the action is where you act and the citation is where the evidence is, attribute A2
 signed them separately, and a rebrand can move one without the other.
 
 **One single use is not yet a role.** A colour that stands in exactly one place stays a primitive

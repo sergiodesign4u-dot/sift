@@ -108,7 +108,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Line</td><td>block</td><td><code>.scope</code> on a <code>p</code>: secondary ink, capped at the product measure</td><td>none: the class is required</td></tr>
-          <tr><td>Number</td><td>inline</td><td><code>.scope b</code>: mono and primary ink</td><td>plain secondary ink</td></tr>
+          <tr><td>Number</td><td>inline</td><td><code>.scope b</code>: medium weight and primary ink</td><td>plain secondary ink</td></tr>
           <tr><td>Link</td><td>inline</td><td><code>.scope a</code>: primary ink, rare</td><td>none</td></tr>
           <tr><td>Content state</td><td>variant, in words</td><td>populated &middot; zero &middot; filtered &middot; stale</td><td>populated</td></tr>
           <tr><td>Emphasis</td><td>not an axis</td><td>one form</td><td>the one form</td></tr>
@@ -154,19 +154,20 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">13 pages, measured in a browser at Stage 12 Step 5: 2.0, 2.1, 2.2, 2.3, 3.0, 3.4, 3.5, 4.0 with its loading and error states, 4.1, 6.0, 6.5. 13 <code class="kit-mono">.scope</code>. Owned by 2.0. The screens:</p>
+        <p class="kit-note" data-sync="where">12 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
-          <a href="../synthesis-loading.html">2.2 Synthesis, loading</a>
-          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis view, synthesizing</a>
+          <a href="../synthesis-error.html">2.3 Synthesis view, error</a>
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../sources-empty.html">3.4 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../briefs.html">6.0 Briefs</a>
-          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
+          <a href="../briefs-empty.html">6.5 Briefs list, empty</a>
+          <a href="../toast.html">8.4 Toast / notification</a>
         </div>
       </section>
     </div>
@@ -179,7 +180,7 @@
         <p class="kit-note">The denominator of the ranking, and it exists because of one sentence: a ranking with no denominator cannot be checked. Attributes A2 and A4 both land here, and 2.0 owns it.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the line</td><td><code>.scope</code></td><td>Secondary ink, capped at the text measure, <code>--container-text</code>. It is prose, not a stat strip</td></tr>
-          <tr><td>the numbers</td><td><code>.scope b</code></td><td>Mono and primary ink. The number is what carries the weight, so it is the only thing that steps forward</td></tr>
+          <tr><td>the numbers</td><td><code>.scope b</code></td><td>Medium weight and primary ink. The number is what carries the weight, so it is the only thing that steps forward</td></tr>
           <tr><td>the link</td><td><code>.scope a</code></td><td>Where a number is worth opening. Rare</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
@@ -202,10 +203,15 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the prose</td></tr>
-          <tr><td><code>--text-primary</code> plus <code>--font-mono</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark; tokens.css</td><td>every number in it</td></tr>
-          <tr><td><code>--type-xs</code>, <code>--leading-body</code>, <code>--space-4</code>, <code>--container-text</code>, <code>--weight-medium</code></td><td><code>design/system/tokens.css</code></td><td>the size, the line height, the gap above, the measure and the weight of the numbers</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.scope b</code>, <code>.scope a</code>, <code>.scope-more &gt; summary:hover</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.scope</code>, <code>.scope-more</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.scope</code>, <code>.scope-more</code></td></tr>
+          <tr><td><code>--weight-medium</code></td><td><code>500</code></td><td><code>.scope b</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.scope</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.scope</code>, <code>.scope-more &gt; p</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.scope-more &gt; summary</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.scope</code>, <code>.scope-more</code></td></tr>
         </tbody></table></div>
       </section>
 
@@ -224,6 +230,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td><code>.scope-more</code>: what the line leaves out, one press away (2.0)</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 13 pages, measured in a browser. Corrected: the 'referenced by 3.0 and 6.1' claim (6.1 does not wear it) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>

@@ -100,7 +100,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Card</td><td>class</td><td><code>.mk-step</code></td><td>required</td></tr>
-          <tr><td>Number</td><td>zone</td><td><code>.mk-step-n</code>, a 26px circle with a visible edge, mono</td><td>required</td></tr>
+          <tr><td>Number</td><td>zone</td><td><code>.mk-step-n</code>, the number alone, 18px in the display face</td><td>required</td></tr>
           <tr><td>Title</td><td>zone</td><td><code>.mk-step-t</code></td><td>required</td></tr>
           <tr><td>Description</td><td>zone</td><td><code>.mk-step-d</code></td><td>required</td></tr>
           <tr><td>Proof</td><td>slot</td><td>a <code>.conf</code> confidence indicator</td><td>optional: on step 2 only</td></tr>
@@ -128,9 +128,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">1 of the 40 pages, measured in a browser at Stage 12 Step 5: 1 screen linked below. The "How Sift works" section holds 3 <code class="kit-mono">.mk-step</code>, three steps.</p>
+        <p class="kit-note" data-sync="where">3 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../index.html">0.0 Home</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
       </section>
 
@@ -144,7 +146,7 @@
         <p class="kit-note">The numbered circle, the promise, and a real confidence indicator as the proof. The product's own component is the evidence for the claim.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the card</td><td><code>.mk-step</code></td><td>Surface ground, hairline edge, medium radius</td></tr>
-          <tr><td>the number</td><td><code>.mk-step-n</code></td><td>A 26px circle (<code>--radius-pill</code>), edge in <code>--line-control</code>, mono</td></tr>
+          <tr><td>the number</td><td><code>.mk-step-n</code></td><td>18px, the display face, the strong weight</td></tr>
           <tr><td>the title</td><td><code>.mk-step-t</code></td><td>Primary ink, strong weight</td></tr>
           <tr><td>the description</td><td><code>.mk-step-d</code></td><td>Secondary ink</td></tr>
           <tr><td>the proof</td><td><code>.conf</code></td><td>The <a href="confidence.html">confidence indicator</a> atom, declared once and not here</td></tr>
@@ -161,13 +163,25 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code>, <code>--line-hairline</code></td><td><code>--white</code> light, <code>--plum-900</code> dark; <code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the card ground and edge</td></tr>
-          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td>the circle's edge. kit.css had <code>--line-2</code></td></tr>
-          <tr><td><code>--radius-pill</code>, <code>--radius-md</code></td><td>tokens.css</td><td>the circle (was <code>50%</code>); the card corner</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>the title; the number and the description</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--weight-strong</code>, <code>--tracking-title</code>, <code>--leading-body</code></td><td>tokens.css</td><td>the number's face, the title, the description</td></tr>
-          <tr><td><code>--space-2</code>, <code>--space-6</code>, <code>--space-8</code></td><td>tokens.css</td><td>padding and the title's margins</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.mk-step-card</code></td></tr>
+          <tr><td><code>--bg-decision</code></td><td><code>--pink-300</code></td><td><code>.mk-step-card.on-decision</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.mk-step-card</code>, <code>.mk-step-t</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.mk-step-card small</code>, <code>.mk-step-n</code>, <code>.mk-step-d</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.mk-step-card</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.mk-step-card b</code>, <code>.mk-step-n</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.mk-step-card b</code>, <code>.mk-step-t</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.mk-step-card</code>, <code>.mk-step-n</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.mk-step-d</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.mk-step-card small</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.mk-step-card b</code>, <code>.mk-step-n</code>, <code>.mk-step-t</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.mk-step-d</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.mk-step-card b</code>, <code>.mk-step-t</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.mk-step-card</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.mk-step-card b</code>, <code>.mk-step-t</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.mk-step-card small</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.mk-step-t</code></td></tr>
+          <tr><td><code>--space-10</code></td><td><code>1.625rem</code></td><td><code>.mk-step-card</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals because no primitive equals them: 26px circle, 12px number, 15px title, 13px description.</p>
         <h3 class="kit-h3">Snapshots</h3>
@@ -195,6 +209,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 1 pages, measured in a browser. Corrected: the grey/colour status sentence.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>Entered the system: <code>components/step-card.css</code>, on semantic roles, and this page in the card format</td><td><code>docs/decisions.md</code>, "The molecules entered the system"</td></tr>

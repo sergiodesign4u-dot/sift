@@ -109,14 +109,22 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">9 pages, measured in a browser at Stage 12 Step 5: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 6.1, 6.2, 7.3. 21 <code class="kit-mono">.field-label</code>, 3 <code class="kit-mono">.field-label-row</code>, 3 <code class="kit-mono">.field-label-link</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">14 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
       </section>
     </div>
@@ -150,11 +158,16 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the label ink, and the trailing link at rest</td></tr>
-          <tr><td><code>--text-primary</code></td><td>the ink role</td><td>the trailing link on hover</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.field-label-link:hover</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.field-label</code>, <code>.field-label-link</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.field-label</code>, <code>.field-label-link</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.field-label</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.field-label-row</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.field-label-link</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.field-label-link</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.field-label-link</code></td></tr>
         </tbody></table></div>
-        <p class="kit-note">The CSS also reads <code class="kit-mono">--space-2</code> and <code class="kit-mono">--space-5</code> for spacing, <code class="kit-mono">--size-target</code> for the link's height, and <code class="kit-mono">--dur-fast</code> with <code class="kit-mono">--ease-standard</code> for its hover. The size is the literal 12px of <code class="kit-mono">kit.css</code>: no type step is 12.</p>
       </section>
 
       <section class="kit-sec" id="markup">
@@ -176,6 +189,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 9 pages, measured in a browser. Corrected: the screen count, the label split and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>The trailing link got its own class, <code>.field-label-link</code>: the label's 12px and ink, a 44px target, as the grey <code>wf-auth-forgot</code>. Before, this page showed <code>.link--muted</code> and <code>field.html</code> showed <code>.link</code>; the 1.1 agent took <code>.link</code> and its target was 21px. The specimens now carry a real <code>label</code> with <code>for</code></td><td><code>docs/decisions.md</code>, "Step 4, batch 2"; backlog R12-6</td></tr>

@@ -81,7 +81,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <div class="kit-where"><a href="../toast.html">8.4 Source connected</a><a href="../toast-link-copied.html">8.4 Link copied</a></div>
+        <p class="kit-note" data-sync="where">2 pages of the 51, counted in the markup.</p>
+        <div class="kit-where">
+          <a href="../toast.html">8.4 Toast / notification</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
+        </div>
       </section>
     </div>
 
@@ -102,10 +106,26 @@
       </section>
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-raised</code>, <code>--line-hairline</code>, <code>--shadow-sheet</code></td><td>the surface, the dialog's three</td></tr>
-          <tr><td><code>--size-tabs</code></td><td>new: the height of the bottom tabs, 55px, read by the bar and by the dock</td></tr>
-          <tr><td><code>--dur-base</code>, <code>--ease-enter</code>, <code>--ease-exit</code>, <code>--move-md</code></td><td>the arrival and the exit</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td><code>.toast</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.toast</code>, <code>.toast-ic</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.toast</code></td></tr>
+          <tr><td><code>--shadow-sheet</code></td><td><code>--shadow-light</code> light, <code>--shadow-dark</code> dark</td><td><code>.toast</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.toast-dock</code>, <code>.toast-line</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.toast-dock (by width)</code></td></tr>
+          <tr><td><code>--size-tabs</code></td><td><code>calc(21px + 2.5rem)</code></td><td><code>.toast-dock</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--gutter-page</code></td><td><code>clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)</code></td><td><code>.toast-dock</code></td></tr>
+          <tr><td><code>--layer-shell</code></td><td><code>1</code></td><td><code>.toast-dock</code></td></tr>
+          <tr><td><code>--dur-base</code></td><td><code>240ms</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--ease-enter</code></td><td><code>cubic-bezier(0.16,1,0.3,1)</code></td><td><code>.toast</code></td></tr>
+          <tr><td><code>--ease-exit</code></td><td><code>cubic-bezier(0.7,0,0.84,0)</code></td><td><code>.toast[hidden]</code></td></tr>
+          <tr><td><code>--move-md</code></td><td><code>0.75rem</code></td><td><code>.toast[hidden]</code>, <code>.toast</code></td></tr>
         </tbody></table></div>
       </section>
       <section class="kit-sec" id="build">
@@ -128,6 +148,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>Built for 8.4 and kept by the owner</td><td><code>docs/decisions.md</code>, "The toast is kept"; <code>design/kit/docs/backlog.md</code>, H13-22, H13-23</td></tr>
         </tbody></table></div>

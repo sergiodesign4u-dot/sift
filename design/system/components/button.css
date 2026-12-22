@@ -1,13 +1,12 @@
 /* design/system/components/button.css - level 1, atom.
 
-   Reads: --bg-action, --bg-action-hover, --text-on-action, --text-primary, --text-secondary,
-          --line-control, --line-hover, --bg-hover, --opacity-disabled, --line-hairline,
-          --dur-fast, --ease-standard
+   Reads: --type-md, --type-base, --type-sm, --weight-strong, --radius-md, --space-3, --space-8,
+          --size-target, --dur-fast, --ease-standard, --bg-action, --bg-danger, --text-primary,
+          --text-secondary, --text-on-action, --text-danger, --line-control, --line-danger, --bg-hover,
+          --bg-action-hover, --line-hover, --opacity-disabled
    Page:  design/kit/button.html
-   Stands on: 34 pages (measured at Stage 12 Step 5): 0.0, 1.0, 1.1 with its mismatch and SSO
-          states, 1.2 with its expired state, 2.0, 2.1, 2.3, 3.0, 3.2, 3.3, 3.4, 3.5, 3.6, 4.0 with
-          its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its generating state,
-          6.5, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2. 37 filled, 42 outlined, 2 bare, 7 icon-only, 6 large.
+   Stands on: 44 pages: 0.0, 1.1, 1.0, 1.2, 2.0, 2.1, 2.3, 3.0, 3.4, 3.5, 3.2, 3.3, 3.6, 4.0, 4.1, 5.0,
+          5.1, 6.0, 6.5, 6.1, 6.2, 6.3, 7.0, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2, 8.3, 8.4
 
    THE CLOSED SET: three emphases by two sizes, plus one content variant. Six declared forms,
    against two declarations and four contextual overrides before the Stage 07 census. Width is

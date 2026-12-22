@@ -31,7 +31,7 @@
   /* Demo chrome of this stand page only (as kit.html and shell.html carry theirs). The product
      never sees it. The one media query below is the register's literal, shown working. */
   .rs-drag { resize: horizontal; overflow: auto; min-width: 180px; max-width: 100%; width: 100%; padding: 14px; border: 1px dashed var(--line-control); border-radius: var(--radius-md); }
-  .rs-cap { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: 8px; }
+  .rs-cap { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: 8px; }
   .rs-cap b { color: var(--text-primary); font-weight: var(--weight-medium); }
   .rs-wrap { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .rs-pill { padding: 6px 10px; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); font-size: var(--type-xs); }
@@ -198,7 +198,6 @@
       <tr><td>skeleton bar</td><td>2.2, 4.2</td><td><b>fluid</b>, already</td><td>percent lengths 64, 52, 30; nothing changed. <a href="skeleton.html#anatomy">Page</a></td></tr>
       <tr><td>inline link</td><td>18 screens</td><td>does not adapt</td><td>inline in text</td></tr>
       <tr><td>drag handle</td><td>6.1, 6.2</td><td>does not adapt</td><td>a fixed target</td></tr>
-      <tr><td>list row link</td><td>7.0</td><td>does not adapt</td><td>it fills the rail or the column it stands in</td></tr>
       <tr><td>group heading</td><td>12 screens</td><td><b>through its placer</b></td><td>its 820 rule lives in <code>patterns/grouped-list.css</code> and is the rows' inner padding, not the page gutter: it moved with the pattern in round 4, to <code>@container (width &lt; 20rem)</code>. Verdict of Step 1 ("gutter token") revised on verification</td></tr>
     </tbody></table></div>
     <p class="kit-note">One CSS change in the round: <code class="kit-mono">scope.css</code> reads <code class="kit-mono">--container-text</code>. No atom needs a container threshold: the atoms that could break do so as text, and text wraps. Held against Step 3: at 360, 24 of 24 screens at 0 pixels; at 1024 and 1440 exactly the 13 colour screens that carry a scope line changed, 26 frames (2.0 and its three states, 3.0 and its two, 4.0 and its three, 6.0 and its empty state), each from the scope line down, as the line now wraps at about 70 characters; every other screen 0. The pair, 2.0 Synthesis: <a href="screens/s10/r1-synthesis-360-before.png">360 before</a> and <a href="screens/s10/r1-synthesis-360-after.png">after</a> (identical files), <a href="screens/s10/r1-synthesis-1440-before.png">1440 before</a> and <a href="screens/s10/r1-synthesis-1440-after.png">after</a>.</p>
@@ -379,7 +378,7 @@
 <tr><td>6.2 Build, thin warning</td><td>as 6.1, warned about a thin theme</td><td>wider: grid</td><td>as 6.1</td><td>briefs.md:93</td></tr>
 <tr><td>6.3 Share link</td><td>copies the public link</td><td>same</td><td>the dialog keeps its width</td><td>dialog.css</td></tr>
 <tr><td>6.3 Share link loading</td><td>waits for the link</td><td>same</td><td>dialog</td><td>dialog.css</td></tr>
-<tr><td>6.4 Shared brief</td><td>a stakeholder reads the call and its evidence (S1, E2)</td><td>wider: air</td><td>one centred readable column (already 720px)</td><td>briefs.md:93 "a centered readable column"</td></tr>
+<tr><td>6.4 Shared brief</td><td>a stakeholder reads the call and its evidence (S1, E2)</td><td>wider: air</td><td>one centred document, 80rem at most; from a 48rem column the quotes stand beside the claim (<code>public-doc.css</code>, 2026-12-23)</td><td><code>briefs.md</code>, Adaptive</td></tr>
 <tr><td>6.5 Briefs empty</td><td>learns there is no brief yet</td><td>same</td><td>state block</td><td>state.css</td></tr>
 <tr><td>7.0 Account</td><td>finds an account section</td><td>wider: grid</td><td>the section list as a left rail; Step 1 said a fluid wrap replaces the 821 query; built as <code>@container (width &gt;= 35rem)</code>, round 3</td><td>account.md:53 "a left rail beside the content"</td></tr>
 <tr><td>7.0 Profile</td><td>edits the profile</td><td>wider: grid</td><td>as 7.0</td><td>account.md:53</td></tr>
@@ -423,7 +422,6 @@
 <tr><td>atom</td><td>skeleton bar</td><td>2.2, 4.2</td><td>air</td><td><b>fluid</b>, already (percent widths)</td></tr>
 <tr><td>atom</td><td>inline link</td><td>18 screens</td><td>grid</td><td>does not adapt</td></tr>
 <tr><td>atom</td><td>drag handle</td><td>6.1, 6.2</td><td>grid</td><td>does not adapt</td></tr>
-<tr><td>atom</td><td>list row link</td><td>7.0</td><td>grid</td><td>does not adapt: it fills the rail or the column it stands in</td></tr>
 <tr><td>atom</td><td>group heading</td><td>12 screens</td><td>grid</td><td><b>fluid</b>: its gutter (set by grouped-list) goes to the gutter token</td></tr>
 <tr><td>molecule</td><td>theme card</td><td>2.0, 6.1, 6.4</td><td>grid</td><td><b>point to container</b>: the reflow and the 2-line quote move to <code>@container</code></td></tr>
 <tr><td>molecule</td><td>evidence snippet</td><td>4.0, 4.1, 6.4</td><td>air</td><td><b>container</b>: measure, already on <code>--measure-prose</code></td></tr>

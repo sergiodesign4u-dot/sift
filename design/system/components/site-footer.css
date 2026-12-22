@@ -1,13 +1,9 @@
 /* design/system/components/site-footer.css - level 3, organism (shell).
-   Reads: --bg-surface, --line-hairline, --text-primary, --text-secondary, --font-ui,
-          --gutter-page, --size-target, --space-2, --space-4, --space-8, --space-9, --space-12,
-          --type-xs, --type-2xs, --type-3xs, --weight-medium
+   Reads: --font-ui, --type-xs, --type-2xs, --type-3xs, --weight-medium, --space-2, --space-4,
+          --space-8, --space-9, --space-12, --size-target, --gutter-page, --bg-surface, --text-primary,
+          --text-secondary, --line-hairline
    Page:  design/kit/site-footer.html
-   Stands on: 10 pages (measured at Stage 12 Step 5): 0.0, 1.0, 1.1 with its mismatch and SSO
-          states, 1.2 with its expired state, 9.0, 9.1, 9.2. Full form on 0.0 Home and on the Legal
-          pages 9.0, 9.1, 9.2 (by IA: ia/docs/pages/footer.md:10); compact form on the auth pages
-          (the grey's one line "Sift · Privacy · Terms", wireframes/auth.html:69). 10 footers
-          (.site-footer 10), 6 of them compact (.site-footer--compact 6).
+   Stands on: 15 pages: 0.0, 1.1, 1.0, 1.2, 8.3, 9.0, 9.1, 9.2
 
    The footer of the PUBLIC surface, the second plane of internal links (footer.md:8). Until
    Stage 12 Step 1 it was the one-off .mk-footer on 0.0, composed with .appfoot; its second and
@@ -18,7 +14,7 @@
    TWO FORMS, one axis (content):
    - full, .site-footer: the brand and its line, the link columns, the legal row under a rule.
    - compact, .site-footer--compact: one line, the brand word and the Privacy and Terms links,
-     in the app footer's mono 11px; for the auth pages, where IA asks for a minimal legal line
+     at the app footer's size; for the auth pages, where IA asks for a minimal legal line
      (ia/docs/pages/auth.md:28).
    THE TARGET (conventions.md section 5: every link that sits in a list of links is 44px, and
    where a target is EXTENDED rather than enlarged the stylesheet says so). Both forms extend the

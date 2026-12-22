@@ -86,7 +86,7 @@
           <tr><td>Card</td><td>own class</td><td><code>.src-card</code>, a column</td><td>none: the class is required</td></tr>
           <tr><td>Grid</td><td>own class</td><td><code>.src-avail</code> holds the cards: auto-fit columns of at least 240px</td><td>none: cards sit in this grid</td></tr>
           <tr><td>State</td><td>variant</td><td>connectable: a button as the last zone &middot; not yet available: <code>.src-card-note</code> as the last zone, no button</td><td>connectable</td></tr>
-          <tr><td>Icon</td><td>slot</td><td><code>.iconslot--card</code>, 28px</td><td>required</td></tr>
+          <tr><td>Icon</td><td>slot</td><td><code>.iconslot--card</code>, 36px</td><td>required</td></tr>
           <tr><td>Name and description</td><td>slot</td><td><code>.src-card-name</code>, <code>.src-card-d</code> (grows to fill the card)</td><td>required</td></tr>
         </tbody></table></div>
       </section>
@@ -97,12 +97,12 @@
           <div>
             <h3>When</h3>
             <p>Under "Available to connect" on 3.0, 3.4 and 3.5. An unavailable integration says so on its face rather than being hidden, because a missing integration the PM cannot see is a question to support.</p>
+            <p><b>Also for one subject with one action.</b> The three doors of the account (7.0), Authorize Sift (3.1), Re-import and Disconnect (3.6), and the first brief (6.5): a name, one line, facts if there are any (<code>.src-stats</code>), and one button.</p>
           </div>
           <div>
             <h3>When not</h3>
             <ul>
               <li>For a source that is already connected: take <a class="link" href="source-row.html">the source row</a>.</li>
-              <li>For a hub destination: take <a class="link" href="cardrow.html">the list row link</a>.</li>
             </ul>
           </div>
         </div>
@@ -135,11 +135,17 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">3 pages, measured in a browser at Stage 12 Step 5: 3.0, 3.4, 3.5. 8 <code class="kit-mono">.src-card</code>, 3 <code class="kit-mono">.src-avail</code>, 3 <code class="kit-mono">.src-card-note</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">9 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
+          <a href="../synthesis-empty.html">2.1 Synthesis view, first-run empty</a>
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../sources-empty.html">3.4 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../sources-empty.html">3.4 Sources, none connected</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
+          <a href="../briefs-empty.html">6.5 Briefs list, empty</a>
+          <a href="../account.html">7.0 Account</a>
         </div>
       </section>
     </div>
@@ -151,11 +157,11 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">Kept apart from the other row-shaped components: the inventory calls them seven components and not one with variants, because the zone sets differ and whole zones are gone (<code>design/kit/docs/inventory.md</code>, "Level 2, molecules").</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the card</td><td><code>.src-card</code></td><td>A bordered column on the surface ground, 6px radius</td></tr>
-          <tr><td>icon</td><td><code>.iconslot--card</code></td><td>28px, from the icon slot atom</td></tr>
-          <tr><td>name</td><td><code>.src-card-name</code></td><td>13.5px, medium weight, primary ink</td></tr>
+          <tr><td>the card</td><td><code>.src-card</code></td><td>A bordered column on the surface ground, the medium radius</td></tr>
+          <tr><td>icon</td><td><code>.iconslot--card</code></td><td>36px, from the icon slot atom</td></tr>
+          <tr><td>name</td><td><code>.src-card-name</code></td><td>the strong weight, primary ink</td></tr>
           <tr><td>description</td><td><code>.src-card-d</code></td><td>Secondary ink, takes the free height so the last zone lines up across cards</td></tr>
-          <tr><td>last zone</td><td><code>.btn--ghost</code> or <code>.src-card-note</code></td><td>The action when connectable; the reason in mono when not</td></tr>
+          <tr><td>last zone</td><td><code>.btn--ghost</code> or <code>.src-card-note</code></td><td>The action when connectable; the reason in one quiet line when not</td></tr>
           <tr><td>the grid</td><td><code>.src-avail</code></td><td>Auto-fill, <code>--grid-col-min</code> (15rem, 240px) minimum, <code>--grid-gap</code> (10px) gap</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
@@ -205,14 +211,26 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code></td><td>tokens.css</td><td>the ground of the card</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the card edge</td></tr>
-          <tr><td><code>--radius-md</code></td><td>tokens.css, 6px</td><td>the card corner</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>name, then description and note</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--type-sm</code>, <code>--type-xs</code>, <code>--type-2xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>type</td></tr>
-          <tr><td><code>--space-2</code>, <code>-3</code>, <code>-4</code>, <code>-7</code></td><td>tokens.css</td><td>the grid padding. Off-scale literals kept: 9px gap, 15px padding, 1.55 line height</td></tr>
-          <tr><td><code>--grid-col-min</code>, <code>--grid-gap</code></td><td>tokens.css, 15rem and <code>--space-4</code></td><td>the grid's minimum column and its gap</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.src-card</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.src-card-name</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.src-card-d</code>, <code>.src-card-note</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.src-card</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.src-card-name</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.src-card-name</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.src-card-d</code></td></tr>
+          <tr><td><code>--type-2xs</code></td><td><code>0.90625rem</code></td><td><code>.src-card-note</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.src-card-name</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.src-card-name</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.src-card</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.src-avail</code>, <code>.src-card--wide</code>, <code>.src-card &gt; .notice</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.src-card--wide &gt; :is(.btn, .btn--ghost)</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.src-avail</code>, <code>.src-card--wide</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.src-card</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.src-card--wide (by width)</code></td></tr>
+          <tr><td><code>--space-10</code></td><td><code>1.625rem</code></td><td><code>.src-card--wide (by width)</code></td></tr>
+          <tr><td><code>--grid-col-min</code></td><td><code>15rem</code></td><td><code>.src-avail</code></td></tr>
+          <tr><td><code>--grid-gap</code></td><td><code>--space-4</code></td><td><code>.src-avail</code></td></tr>
         </tbody></table></div>
       </section>
 
@@ -242,6 +260,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>Two cards carry Re-import and Disconnect on 3.6</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>
           <tr><td>2026-12-22</td><td>Two cards fill the row (auto-fit). The card also asks for the authorization on 3.3 and carries the first brief on 6.5</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>The form <code>.src-card--wide</code>: icon, text and button in a row from 34rem, for the choice of the first source on 3.4. Draft</td><td><code>docs/decisions.md</code>, "The first run starts on the first screen"</td></tr>

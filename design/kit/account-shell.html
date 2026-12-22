@@ -40,7 +40,7 @@
       <div class="kit-hero">
         <div class="u-full">
 <div class="acct-id">
-            <span class="acct-id-avatar" aria-hidden="true"></span>
+            <span class="acct-id-avatar" aria-hidden="true">AR</span>
             <div>
               <div class="acct-id-name">Alex Rivera</div>
               <div class="acct-id-meta">alex@northwind.io &middot; Northwind workspace</div>
@@ -83,9 +83,53 @@
         <p class="kit-hero-note">Live. 7.2 Data and privacy: hover a nav item, tab to it</p>
       </div>
 
+      <div class="kit-hero"><div class="u-full">
+          <div class="acct-id">
+            <span class="acct-id-avatar" aria-hidden="true">AR</span>
+            <div>
+              <div class="acct-id-name">Alex Rivera</div>
+              <div class="acct-id-meta">alex@northwind.io &middot; Northwind workspace</div>
+            </div>
+            <a class="btn--ghost" href="#">Log out</a>
+          </div>
+
+          <div class="src-avail">
+            <section class="src-card" aria-labelledby="go-plan">
+              <h3 class="src-card-name" id="go-plan">Plan and limits</h3>
+              <p class="src-card-d">All 5 seats are taken. Add one before you invite anyone else.</p>
+              <dl class="src-stats">
+                <div class="src-stat"><dt class="src-stat-l">Plan</dt><dd class="src-stat-v">Growth</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Sources</dt><dd class="src-stat-v">2 of 3</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Seats</dt><dd class="src-stat-v">5 of 5</dd></div>
+              </dl>
+              <a class="btn--ghost" href="#">See plan and limits</a>
+            </section>
+            <section class="src-card" aria-labelledby="go-data">
+              <h3 class="src-card-name" id="go-data">Data and privacy</h3>
+              <p class="src-card-d">Choose how personal details are handled. Export or delete your data.</p>
+              <dl class="src-stats">
+                <div class="src-stat"><dt class="src-stat-l">PII scrub</dt><dd class="src-stat-v">On</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Stored in</dt><dd class="src-stat-v">United States</dd></div>
+              </dl>
+              <a class="btn--ghost" href="#">Manage data</a>
+            </section>
+            <section class="src-card" aria-labelledby="go-profile">
+              <h3 class="src-card-name" id="go-profile">Profile</h3>
+              <p class="src-card-d">Your name, email, and password.</p>
+              <dl class="src-stats">
+                <div class="src-stat"><dt class="src-stat-l">Name</dt><dd class="src-stat-v">Alex Rivera</dd></div>
+                <div class="src-stat"><dt class="src-stat-l">Email</dt><dd class="src-stat-v">alex@northwind.io</dd></div>
+              </dl>
+              <a class="btn--ghost" href="#">Edit profile</a>
+            </section>
+          </div>
+        </div>
+        <p class="kit-hero-note">Live. 7.0 Account: the identity and three doors, each with its facts and one action</p>
+      </div>
+
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">One form, so the rows are the states of one nav item. Rest is secondary ink on the nav's own surface. Hover and current share one look, primary ink on the page ground, and current adds the 2px accent strip on the left edge: that strip is the only thing that says "you are here". The home link paints no hover, so it has Rest and Focus only. No pressed state: the css does not paint one. The current row reads the same with a pointer on it, which is the last row.</p>
+        <p class="kit-note">One form, so the rows are the states of one nav item. Rest is secondary ink on the nav's own surface. Hover and current share one look, a ground under the link; current is also the accent ink and the strong weight, so "you are here" does not rest on colour. The home link paints no hover, so it has Rest and Focus only. No pressed state: the css does not paint one. The current row reads the same with a pointer on it, which is the last row.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Part</th><th>State</th><th>Specimen</th></tr></thead>
@@ -104,7 +148,7 @@
         <p class="kit-note">RESPONSE. The ink and the ground fade together; they were 150 ms on the browser's curve and 120 ms on the <code>--ease</code> alias, two numbers and two curves on one link. This file was the alias's last reader.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
           <tr><td>R21 nav hover</td><td><code>color</code>, <code>background-color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
-          <tr><td>current</td><td>the ink, the ground and the accent rule on the left, at once: it arrives with its document</td><td>none</td><td>none</td><td>the same</td></tr>
+          <tr><td>current</td><td>the ink, the ground and the weight, at once: it arrives with its document</td><td>none</td><td>none</td><td>the same</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
         <div class="scene"><div class="kit-cell-fixed"><nav class="acct-nav" aria-label="Account sections, live example"><a class="acct-nav-link is-current" href="#motion" aria-current="page">Plan and limits</a><a class="acct-nav-link" href="#motion">Data and privacy</a><a class="acct-nav-link" href="#motion">Members</a></nav></div></div>
@@ -117,7 +161,7 @@
           <div>
             <div class="kit-form-c" inert>
               <div class="acct-id">
-                <span class="acct-id-avatar" aria-hidden="true"></span>
+                <span class="acct-id-avatar" aria-hidden="true">AR</span>
                 <div>
                   <div class="acct-id-name">Alex Rivera</div>
                   <div class="acct-id-meta">alex@northwind.io &middot; Northwind workspace</div>
@@ -125,14 +169,14 @@
               </div>
             </div>
             <div class="kit-form-t">Identity block</div>
-            <div class="kit-form-d"><code>.acct-id</code> above the layout, on 7.0: a monochrome disc, the name and one meta line. Its own disc, not the app bar's avatar atom, which is 28px.</div>
+            <div class="kit-form-d"><code>.acct-id</code> above the layout, on 7.0: a pink disc of 56px with the initials, the name and one meta line. Its own disc, not the app bar's avatar atom, which is 40px.</div>
           </div>
           <div>
             <div class="kit-form-c" inert>
               <div class="kit-cell-fixed"><h2 class="acct-section-t">Privacy</h2><h2 class="acct-section-t">Your data</h2></div>
             </div>
             <div class="kit-form-t">Section title</div>
-            <div class="kit-form-d"><code>.acct-section-t</code>, mono uppercase. The first one in the panel drops its top margin (<code>:first-child</code>).</div>
+            <div class="kit-form-d"><code>.acct-section-t</code>, the title step, 22px in the display face. The first one in the panel drops its top margin (<code>:first-child</code>).</div>
           </div>
           <div>
             <div class="kit-form-c" inert>
@@ -149,10 +193,10 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Layout</td><td>class</td><td><code>.acct-layout</code>: a column; a row from a 35rem place</td><td>required</td></tr>
           <tr><td>Nav</td><td>zone</td><td><code>.acct-nav</code> on a <code>nav</code> with <code>aria-label="Account sections"</code>; 13rem (208px) wide from a 35rem place</td><td>required</td></tr>
-          <tr><td>Home link</td><td>zone</td><td><code>.acct-nav-home</code>, uppercase, 12px; on 7.0 itself it carries <code>aria-current="page"</code></td><td>required</td></tr>
+          <tr><td>Home link</td><td>zone</td><td><code>.acct-nav-home</code>, the strong weight, 14px; on 7.0 itself it carries <code>aria-current="page"</code></td><td>required</td></tr>
           <tr><td>Nav link</td><td>zone</td><td><code>.acct-nav-link</code>, 44px target, a 2px transparent left edge</td><td>required</td></tr>
           <tr><td>Current</td><td>modifier</td><td><code>.is-current</code> on the link, with <code>aria-current="page"</code></td><td>off</td></tr>
-          <tr><td>Panel</td><td>zone</td><td><code>.acct-panel</code>, takes the remaining width. Holds the molecules <code>account-row</code>, <code>cardrow</code> and the three classes below</td><td>required</td></tr>
+          <tr><td>Panel</td><td>zone</td><td><code>.acct-panel</code>, takes the remaining width. Holds the molecules <code>account-row</code> and the three classes below</td><td>required</td></tr>
           <tr><td>Identity</td><td>zone</td><td><code>.acct-id</code> with <code>.acct-id-avatar</code>, <code>.acct-id-name</code>, <code>.acct-id-meta</code></td><td>optional, 7.0 only</td></tr>
           <tr><td>Section title</td><td>zone</td><td><code>.acct-section-t</code></td><td>optional</td></tr>
           <tr><td>Closing line</td><td>zone</td><td><code>.acct-seclink</code></td><td>optional</td></tr>
@@ -173,7 +217,6 @@
             <h3>When not</h3>
             <ul>
               <li>For the product's three destinations: those are Synthesis, Sources and Briefs in the app header. Account sits in a corner menu, not in a nav of its own.</li>
-              <li>For a list of links that go somewhere with a sentence each: take the row link, <a href="cardrow.html">cardrow.html</a>.</li>
               <li>For one setting with a switch: take <a href="account-row.html">the account row</a>.</li>
             </ul>
           </div>
@@ -182,12 +225,12 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">4 of the 40 pages, measured in a browser at Stage 12 Step 5: 4 screens linked below. 4 layouts (<code class="kit-mono">.acct-layout</code> 4), 4 side navs, <code class="kit-mono">.acct-nav-link</code> 12 links and <code class="kit-mono">.acct-nav-home</code> 4. The identity block stands above the layout on 7.0 only (1 <code class="kit-mono">.acct-id</code>), recounted after the Step 5 rebuild of 7.2.</p>
+        <p class="kit-note" data-sync="where">4 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
           <a href="../account.html">7.0 Account</a>
-          <a href="../account-plan.html">7.1 Plan and limits</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
         </div>
       </section>
     </div>
@@ -202,10 +245,12 @@
           <tr><td>identity</td><td><code>.acct-id</code></td><td>Disc, name, one meta line, a rule below</td></tr>
           <tr><td>the layout</td><td><code>.acct-layout</code></td><td>Column first; a row from a 35rem place</td></tr>
           <tr><td>the nav</td><td><code>.acct-nav</code></td><td>Surface ground, hairline edge, medium radius, 6px padding; 13rem (208px) from a 35rem place</td></tr>
-          <tr><td>home link</td><td><code>.acct-nav-home</code></td><td>Uppercase 12px, primary ink, a 44px target</td></tr>
-          <tr><td>nav link</td><td><code>.acct-nav-link</code></td><td>44px target, secondary ink. Hover and current go to primary ink on the page ground; current adds the accent strip</td></tr>
+          <tr><td>home link</td><td><code>.acct-nav-home</code></td><td>The strong weight, 14px, primary ink, a 44px target</td></tr>
+          <tr><td>nav link</td><td><code>.acct-nav-link</code></td><td>44px target, secondary ink. Hover goes to primary ink on the hover ground; current is the accent ink on the surface, the strong weight</td></tr>
           <tr><td>the panel</td><td><code>.acct-panel</code></td><td>Flexible, with <code>min-width: 0</code> so a long row cannot push the nav</td></tr>
           <tr><td>inside the panel</td><td><code>.acct-section-t</code>, <code>.acct-seclink</code>, molecules</td><td>A title for each group, a closing line, and the rows themselves</td></tr>
+          <tr><td>the plan</td><td><code>.acct-plan-t</code> <code>.acct-plan-d</code></td><td>7.1: the name of the plan in the headline step, and one sentence about it</td></tr>
+          <tr><td>the way out</td><td><code>.acct-id &gt; .btn--ghost</code></td><td>Log out, at the end of the identity line on 7.0</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A rail beside the panel from a 35rem place</b> (Stage 10 Step 4, round 3). The query reads the page column, <code class="kit-mono">@container (width &gt;= 35rem)</code>, and until Stage 10 it was an 821px viewport query. Below it the nav is a column above the panel; from it the nav is a rail of 13rem (208px) beside the panel. The threshold is measured: beside the rail the panel keeps at least the 316px the narrow form gives it at 360, down to a 542px column, plus a rem. A fluid wrap was the census idea and is not used: a wrapping rail grows by its share of the free space, so it could not be 13rem beside the panel and full width on its own row at once. The same layout, live, in two places:</p>
@@ -248,27 +293,49 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code>, <code>--line-hairline</code></td><td><code>--white</code> light, <code>--plum-900</code> dark; <code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the nav's box; the identity rule and the avatar edge</td></tr>
-          <tr><td><code>--bg-page</code></td><td><code>--plum-100</code> light, <code>--plum-950</code> dark</td><td>the hover and the current ground of a nav item. Accepted at Step 6: a hover that goes darker than its surface, kept as <code>kit.css</code> drew it</td></tr>
-          <tr><td><code>--bg-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark</td><td>the strip on the current item. A strip is a fill, as on the selected theme card</td></tr>
-          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td>the identity disc</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>current and hover; rest, meta and section title</td></tr>
-          <tr><td><code>--radius-md</code>, <code>--radius-sm</code>, <code>--radius-pill</code></td><td>tokens.css</td><td>the nav box; the nav link; the identity disc</td></tr>
-          <tr><td><code>--size-target</code></td><td>tokens.css</td><td>the 44px of the home link and each nav link</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--type-3xs</code>, <code>--type-sm</code>, <code>--type-xs</code>, <code>--weight-strong</code>, <code>--weight-medium</code>, <code>--tracking-caps</code></td><td>tokens.css</td><td>the section title, nav link, meta and closing line, the home link and identity name, the section title</td></tr>
-          <tr><td><code>--space-1</code>, <code>--space-2</code>, <code>--space-3</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--space-7</code>, <code>--space-8</code>, <code>--space-9</code></td><td>tokens.css</td><td>padding, gaps and margins</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the nav link's ink and ground fade on hover; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.acct-nav-link.is-current</code></td></tr>
+          <tr><td><code>--bg-decision</code></td><td><code>--pink-300</code></td><td><code>.acct-plan</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.acct-nav-home</code>, <code>.acct-nav-link:hover</code>, <code>.acct-id-name</code> and 1 more</td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.acct-nav-link</code>, <code>.acct-id-meta</code>, <code>.acct-seclink</code></td></tr>
+          <tr><td><code>--text-on-decision</code></td><td><code>--plum-950</code></td><td><code>.acct-plan</code></td></tr>
+          <tr><td><code>--text-accent</code></td><td><code>--pink-700</code> light, <code>--pink-300</code> dark</td><td><code>.acct-nav-link.is-current</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.acct-id</code></td></tr>
+          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td><code>.acct-nav-link:hover</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.acct-plan-t</code></td></tr>
+          <tr><td><code>--type-xl</code></td><td><code>clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)</code></td><td><code>.acct-plan-t</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.acct-section-t</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.acct-nav-link</code>, <code>.acct-id-name</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.acct-id-meta</code>, <code>.acct-seclink</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.acct-nav-home</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.acct-nav-home</code>, <code>.acct-nav-link.is-current</code>, <code>.acct-id-name</code> and 2 more</td></tr>
+          <tr><td><code>--tracking-display</code></td><td><code>-0.022em</code></td><td><code>.acct-plan-t</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.acct-section-t</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.acct-nav-link</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.acct-plan</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.acct-nav-home</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.acct-section-t</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.acct-nav-link</code>, <code>.acct-plan-d</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.acct-nav-home</code>, <code>.acct-nav-link</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.acct-id</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.acct-id</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.acct-layout</code>, <code>.acct-seclink</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.acct-section-t</code></td></tr>
+          <tr><td><code>--space-10</code></td><td><code>1.625rem</code></td><td><code>.acct-plan</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.acct-nav-home</code>, <code>.acct-nav-link</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.acct-plan-d</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.acct-nav-link</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.acct-nav-link</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--text-primary</code>, <code>--bg-page</code></td><td>Ink up, ground darker. The geometry stays: the 2px edge is already there, transparent</td></tr>
-          <tr><td>current</td><td>the same pair, plus <code>--bg-action</code></td><td>The strip fills with the accent</td></tr>
+          <tr><td>current</td><td><code>--text-accent</code>, <code>--bg-surface</code></td><td>The ink, the ground and the weight</td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The one ring from <code>base.css</code></td></tr>
           <tr><td>active, disabled</td><td><b>absent</b></td><td>The css paints neither</td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals because no primitive equals them: 2px (the nav gap and the strip), 12px with 0.04em tracking (the home link), 14.5px (the name), 40px (the disc), 3px (the meta margin), 208px (the nav width, written 13rem in the css).</p>
         <h3 class="kit-h3">Snapshots</h3>
-        <p class="kit-note">No new snapshots this round: the states are shown live in the matrix above. The hover here is a ground, but a darker one than the nav, so it is not the <code class="kit-mono">--bg-hover</code> of the list row link (<a href="cardrow.html">cardrow.html</a>).</p>
+        <p class="kit-note">No new snapshots this round: the states are shown live in the matrix above. The hover here is a ground, but a darker one than the nav.</p>
       </section>
 
       <section class="kit-sec" id="markup">
@@ -288,7 +355,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
         </div>
-        <p class="kit-note">File: <code class="kit-mono">design/system/components/account-shell.css</code>. The row link's title and line are not in it: they are the zones <code class="kit-mono">.cardrow-t</code> and <code class="kit-mono">.cardrow-d</code> of the list row link, since Step 6.</p>
+        <p class="kit-note">File: <code class="kit-mono">design/system/components/account-shell.css</code>.</p>
       </section>
     </div>
 
@@ -297,6 +364,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>7.0 has no rail: Log out stands beside the person, three cards follow</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-22</td><td>The section title at heading size; <code>.acct-plan</code>, the current plan on the decision surface</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

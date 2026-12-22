@@ -1,11 +1,7 @@
 /* design/system/components/actionbar.css - level 2, molecule.
-   Reads: --text-secondary, --space-4, --space-8, --type-xs
+   Reads: --type-xs, --space-4, --space-6, --space-8, --bg-page, --text-secondary, --line-hairline
    Page:  design/kit/actionbar.html
-   Stands on: 8 pages (measured at Stage 12 Step 5): 3.2, 3.3, 3.6, 5.0, 5.1, 7.1, 7.2, 7.3. 8 bars
-          (.actionbar 8), 1 with a note pushed left (.actionbar-note). Since Stage 12 Step 1
-          (backlog B-16) it is also the closing row of a panel or a block inside a screen: 7.1 Seats
-          ("Compare plans", "Add seats") and the 3.6 disconnect confirm ("Cancel", "Disconnect
-          Intercom").
+   Stands on: 9 pages: 3.2, 5.0, 5.1, 7.1, 7.2, 7.3
 
    The row where a screen's closing actions sit. Not interactive itself: the buttons inside it are
    the atom .btn and keep their own states. The note, where there is one, takes the left edge.

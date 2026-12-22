@@ -1,9 +1,10 @@
 /* design/system/components/auth-card.css - level 2, molecule.
-   Reads: --bg-surface, --bg-page, --line-hairline, --text-primary, --text-secondary, --shadow-lift, --radius-lg, --radius-md, --space-*, --type-*, --weight-*, --tracking-title, --leading-body
+   Reads: --type-xl, --type-xs, --type-3xs, --weight-medium, --weight-strong, --leading-body,
+          --tracking-title, --radius-md, --radius-lg, --space-1, --space-3, --space-4, --space-6,
+          --space-7, --space-8, --space-12, --container-page, --gutter-page, --bg-page, --bg-surface,
+          --text-primary, --text-secondary, --line-hairline, --shadow-lift
    Page:  design/kit/auth-card.html
-   Stands on: 6 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
-          with its expired state. Per class: auth-wrap 6, auth-card 10, auth-value 6, auth-or 4,
-          auth-switch 6, auth-sent 2.
+   Stands on: 9 pages: 1.1, 1.0, 1.2
 
    The sheet of the logged-out screens, and its two other content forms: the value line beside the
    form, and the confirmation after a reset was sent. One molecule with three contents and no other

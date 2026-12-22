@@ -1,7 +1,11 @@
 /* design/system/components/bundle.css - level 1, atom. Kept by the owner on 2026-12-22.
-   Reads: --line-thread-1..6, --text-thread-1..6, --thread-width, --font-display
+   Reads: --font-display, --type-xl, --type-xs, --weight-strong, --tracking-display, --thread-width,
+          --text-primary, --text-secondary, --text-thread-1, --text-thread-2, --text-thread-3,
+          --text-thread-4, --text-thread-5, --text-thread-6, --line-strong, --line-thread-1,
+          --line-thread-2, --line-thread-3, --line-thread-4, --line-thread-5, --line-thread-6
    Page:  design/kit/bundle.html
-   Stands on: every screen that names a theme or a corpus; .thread-art in the states with nothing to count.
+   Stands on: 23 pages: 0.0, 2.0, 2.2, 2.3, 4.0, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3, 6.4, 7.1, 8.0, 8.1,
+          8.2, 8.3, 8.4
 
    One theme's feedback as lines: one line is one item. design/system/threads.js draws it from
    data-n. Without the script the place stays empty and the page loses nothing, because the number

@@ -1,9 +1,9 @@
 /* design/system/components/consent.css - level 3, organism.
-   Reads: --bg-raised, --line-hairline, --text-primary, --text-secondary, --type-lg, --type-xs,
-          --weight-strong, --tracking-title, --leading-body, --space-3, --space-4,
-          --space-7, --space-9, --gutter-page, --container-text, --layer-shell
+   Reads: --type-lg, --type-xs, --weight-strong, --leading-body, --tracking-title, --radius-lg,
+          --space-3, --space-4, --space-7, --space-9, --container-text, --gutter-page, --layer-shell,
+          --bg-raised, --text-primary, --text-secondary, --line-hairline, --shadow-sheet
    Page:  design/kit/consent.html
-   Stands on: 2 pages: 8.3 Cookie consent, the banner and the settings.
+   Stands on: 2 pages: 8.3
    Contains: the button and link atoms, and in the settings the account row (molecule) with its
    checkbox.
 

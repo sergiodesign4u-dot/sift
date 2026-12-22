@@ -42,7 +42,7 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <div class="notice">This is planned downtime. Nothing to do on your end, check back shortly.</div>
+        <div class="notice"><b>Your password is changed.</b> Log in with the new one.</div>
         <div class="notice notice--warn">"priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off.</div>
         <div class="notice notice--error"><b class="notice-t">Authorization failed.</b> Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div>
         <p class="kit-hero-note">Live. Three tones, and the tone is the claim</p>
@@ -56,7 +56,7 @@
           <table class="kit-matrix" inert>
             <thead><tr><th>Emphasis</th><th>Notice</th></tr></thead>
             <tbody>
-              <tr><th>Information<code>.notice</code></th><td><div class="notice">This is planned downtime. Nothing to do on your end, check back shortly.</div></td></tr>
+              <tr><th>Information<code>.notice</code></th><td><div class="notice"><b>Your password is changed.</b> Log in with the new one.</div></td></tr>
               <tr><th>Warning<code>.notice--warn</code></th><td><div class="notice notice--warn">"priority" is set to import but has no Sift field yet. Choose a field, or turn its Import off.</div></td></tr>
               <tr><th>Error<code>.notice--error</code></th><td><div class="notice notice--error">Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again.</div></td></tr>
             </tbody>
@@ -139,15 +139,17 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">10 of the 41 pages, measured in a browser on 2026-12-22, after the unmapped-column state of 3.2 was added: 7 screens linked below, plus the unmapped-column state of 3.2, the SSO state of 1.1 and the expired state of 1.2. 10 notices: 4 <code class="kit-mono">.notice--warn</code> and 4 <code class="kit-mono">.notice--error</code>.</p>
+        <p class="kit-note" data-sync="where">9 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../maintenance.html">8.2 Maintenance</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
         </div>
       </section>
 
@@ -160,7 +162,7 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">Notice band. Three tones, and the tone is the claim. It is one component with one axis, the tone, and the shape does not change.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the band</td><td><code>.notice</code></td><td>Surface ground, hairline edge, a 2px rule on the left, 12.5px secondary ink</td></tr>
+          <tr><td>the band</td><td><code>.notice</code></td><td>Surface ground, hairline edge, 15px; the first phrase is strong and primary</td></tr>
           <tr><td>the rule</td><td><code>border-left</code></td><td>Control line for information, warning edge for warning, danger edge for error. The rule is what carries the tone at a glance</td></tr>
           <tr><td>the ground</td><td><code>background</code></td><td>Surface for information, the warning wash, the danger wash</td></tr>
           <tr><td>the emphasis</td><td><code>b</code> inside</td><td>Optional. Primary ink, medium weight</td></tr>
@@ -183,14 +185,24 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td>the information ground</td></tr>
-          <tr><td><code>--bg-warning</code>, <code>--bg-danger</code></td><td><code>--honey-100</code> light, <code>--honey-900</code> dark; <code>--red-100</code> light, <code>--red-900</code> dark</td><td>the two washes</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the edge of the band</td></tr>
-          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td>the left rule of the information tone. <code>--line-2</code> in the flat kit</td></tr>
-          <tr><td><code>--line-warning-strong</code>, <code>--line-danger</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark; <code>--red-700</code> light, <code>--red-300</code> dark</td><td>the left rule of the two other tones, solid in the signal hue</td></tr>
-          <tr><td><code>--text-secondary</code>, <code>--text-primary</code></td><td>tokens.css</td><td>the sentence, and the emphasis in it</td></tr>
-          <tr><td><code>--radius-md</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--type-xs</code>, <code>--leading-body</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the corner, the padding and margin, the size, the line height and the emphasis weight</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.notice</code></td></tr>
+          <tr><td><code>--bg-warning</code></td><td><code>--honey-100</code> light, <code>--honey-900</code> dark</td><td><code>.notice--warn</code></td></tr>
+          <tr><td><code>--bg-danger</code></td><td><code>--red-100</code> light, <code>--red-900</code> dark</td><td><code>.notice--error</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.notice</code>, <code>.notice b</code></td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td><code>.notice</code></td></tr>
+          <tr><td><code>--line-warning-strong</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark</td><td><code>.notice--warn</code></td></tr>
+          <tr><td><code>--line-danger</code></td><td><code>--red-700</code> light, <code>--red-300</code> dark</td><td><code>.notice--error</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.notice</code></td></tr>
+          <tr><td><code>--weight-medium</code></td><td><code>500</code></td><td><code>.notice b</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.notice &gt; .notice-t</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.notice</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.notice</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.notice</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.notice</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.notice</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.threadmap + .section-note</code></td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.notice + .threadmap, .notice + .brief-compose</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>information</td><td><code>--line-control</code></td><td>The left rule. Nothing else</td></tr>
@@ -221,6 +233,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>Lower: the first sentence runs on in bold, the padding is smaller, the measure is 116ch. Inside a source card it stands by the action (3.3)</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>
           <tr><td>2026-12-22</td><td>The band takes the width of its place and its words keep a measure of 76ch. New part <code>.notice-t</code>: the first sentence, in bold</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>Air between a notice and the thread map or the composer under it</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>

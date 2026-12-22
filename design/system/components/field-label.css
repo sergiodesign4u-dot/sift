@@ -1,10 +1,8 @@
 /* design/system/components/field-label.css - level 1, atom.
-   Reads: --text-secondary, --text-primary, --space-2, --space-5, --size-target, --dur-fast,
-          --ease-standard
+   Reads: --type-3xs, --space-2, --space-5, --size-target, --dur-fast, --ease-standard, --text-primary,
+          --text-secondary
    Page:  design/kit/field-label.html
-   Stands on: 9 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
-          with its expired state, 6.1, 6.2, 7.3. 21 labels, 3 label rows with the trailing link
-          (.field-label-link, 3), on 1.1 and its two error states.
+   Stands on: 14 pages: 0.0, 1.1, 1.0, 1.2, 6.1, 6.2, 7.3, 8.3
 
    Three content forms and no other axis. The trailing-link form stands EXACTLY ONCE in the whole
    product, on the login screen ("Forgot?"), and it is kept as a variant rather than moved to

@@ -10,7 +10,7 @@
 */
 
 .public-main { width: 100%; max-width: 45rem; margin: 0 auto; padding: clamp(1.375rem, 0.978rem + 1.7647vw, 2.125rem) var(--gutter-page) clamp(2.125rem, 1.7941rem + 1.4706vw, 2.75rem); container-type: inline-size; }
-.public-main--brief { --spine: 34px; position: relative; max-width: 72.5rem; padding-left: calc(var(--spine) + var(--space-8)); }
+.public-main--brief { --spine: 34px; position: relative; max-width: 80rem; padding-left: calc(var(--spine) + var(--space-8)); }
 .threadspine { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .public-main--brief > :not(.threadspine) { position: relative; }
 .public-eyebrow { font-size: var(--type-xs); color: var(--text-secondary); }
@@ -33,13 +33,11 @@
 .pub-theme h3 .rank { font-size: inherit; color: var(--thread-ink); margin-right: var(--space-2); }
 .pub-theme .thread-num { font-size: var(--type-2xl); }
 .pub-theme p { font-size: var(--type-md); line-height: 1.6; color: var(--text-primary); max-width: 38em; margin-top: var(--space-6); text-wrap: pretty; }
-.pub-quote { padding: var(--space-7) 0; border-top: 1px solid var(--line-hairline); font-family: var(--font-display); font-size: clamp(1.1875rem, 1.05rem + 0.6cqi, 1.5rem); font-weight: var(--weight-medium); line-height: 1.32; letter-spacing: -0.012em; color: var(--text-primary); text-wrap: pretty; }
-.pub-theme p + .pub-quote { margin-top: var(--space-9); }
-.pub-quote:last-child { padding-bottom: 0; }
-.pub-cites { list-style: none; }
-.pub-cites li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6) var(--space-5); margin: 0 calc(var(--space-5) * -1); font-size: var(--type-base); line-height: 1.5; border-radius: var(--radius-md); }
-.pub-cites li:target { background: var(--bg-selected); }
-.pub-cites small { display: block; font-size: var(--type-xs); color: var(--text-secondary); }
+/* the proof beside the claim: each quote with its number and where it came from, inside its theme */
+.pub-cites { list-style: none; margin-top: var(--space-9); padding-top: var(--space-8); border-top: 1px solid var(--line-hairline); display: grid; gap: var(--space-8); }
+.pub-cites li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5); font-family: var(--font-display); font-size: var(--type-md); font-weight: var(--weight-medium); line-height: 1.4; color: var(--text-primary); border-radius: var(--radius-sm); text-wrap: pretty; }
+.pub-cites li:target { background: var(--bg-selected); box-shadow: 0 0 0 var(--space-3) var(--bg-selected); }
+.pub-cites small { display: block; margin-top: var(--space-2); font-family: var(--font-ui); font-size: var(--type-xs); font-weight: var(--weight-regular); color: var(--text-secondary); }
 .pub-sources { list-style: none; }
 .pub-sources li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); padding: var(--space-5) 0; border-top: 1px solid var(--line-hairline); font-size: var(--type-base); }
 .pub-sources li:last-child { border-top: 2px solid var(--text-primary); font-weight: var(--weight-strong); }
@@ -52,6 +50,10 @@
 }
 @container (width >= 60rem) {
   .public-main--brief { --spine: 190px; padding-left: calc(var(--spine) + 3.75rem); padding-right: var(--space-12); padding-top: 4.375rem; }
+}
+@container (width >= 48rem) {   /* queried on the column, not on the page: under it the quotes follow the claim */
+  .pub-theme { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 3.5rem; align-content: start; align-items: start; grid-template-rows: auto 1fr; }
+  .pub-theme > .pub-cites { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding: 0 0 0 var(--space-12); border-top: 0; border-left: 1px solid var(--line-hairline); }
 }
 @media print {
   .threadspine { display: none; }

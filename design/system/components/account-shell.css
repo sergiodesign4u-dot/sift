@@ -1,10 +1,11 @@
 /* design/system/components/account-shell.css - level 3, organism.
-   Reads: --line-hairline, --bg-surface, --bg-page, --bg-action, --text-primary, --text-secondary, --radius-md, --radius-sm, --size-target, --space-*, --type-*, --weight-*, --tracking-caps, --dur-fast, --ease-standard
+   Reads: --font-display, --type-xl, --type-lg, --type-base, --type-xs, --type-3xs, --weight-strong,
+          --tracking-display, --tracking-head, --radius-md, --radius-lg, --space-1, --space-2,
+          --space-3, --space-4, --space-6, --space-7, --space-8, --space-9, --space-10, --size-target,
+          --container-text, --dur-fast, --ease-standard, --bg-surface, --bg-decision, --text-primary,
+          --text-secondary, --text-on-decision, --text-accent, --line-hairline, --bg-hover
    Page:  design/kit/account-shell.html
-   Stands on: 4 pages (measured at Stage 12 Step 5): 7.0, 7.1, 7.2, 7.3. 4 layouts (.acct-layout 4)
-          with 4 side navs (.acct-nav 4, 12 .acct-nav-link), 4 panels (.acct-panel), 1 identity
-          block (.acct-id 1, on 7.0; the Stage 07 7.2 carried a second, which its grey does not
-          draw, and the Step 5 rebuild dropped it).
+   Stands on: 4 pages: 7.0, 7.1, 7.2, 7.3
    One form: side nav plus panel. Per nav item: rest, hover, current.
    THE SECTION TITLE IS AN h2 (Stage 12 Step 5, the owner, backlog R12-3): <h2 class="acct-section-t">,
    under the panel's h1, as microcopy.md types the lines. It was a div, so the panel had no heading
@@ -17,13 +18,11 @@
    form gives it at 360 down to a 542px column (measured), plus a rem. Not a fluid wrap, which
    the census proposed: a wrapping rail grows by its share of the free space beside the panel,
    so it could not be 13rem there and the full width on its own row at once.
-   The panel's own contents are molecules and are not redeclared: account-row, cardrow.
-   NOT HERE: .cardrow-t and .cardrow-d, the list row link's zones (cardrow.css, since Step 6).
+   The panel's own contents are molecules and are not redeclared: account-row.
    MOTION (Stage 11 Step 3, round 3): RESPONSE, R21 nav hover. The ink and the ground fade together
    over --dur-fast on --ease-standard; they were 150 ms on the browser's curve and 120 ms on the
    --ease alias, two numbers and two curves on one element. This file was the alias's last
-   reader, and the alias left tokens.css with it. The current item's rule (border-left-color) is
-   not in the list: it arrives with its document.
+   reader, and the alias left tokens.css with it. The current item arrives with its document.
    No em dash anywhere in this file.
 */
 

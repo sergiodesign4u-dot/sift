@@ -157,8 +157,8 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Card</td><td>class</td><td><code>.tier</code>, a column on the surface</td><td>required</td></tr>
           <tr><td>Name</td><td>zone</td><td><code>.tier-name</code></td><td>required</td></tr>
-          <tr><td>Price</td><td>zone</td><td><code>.tier-price</code>, set in mono because the price is the number</td><td>required</td></tr>
-          <tr><td>Unit line</td><td>zone</td><td><code>.tier-unit</code>, mono, secondary ink</td><td>optional: absent on Free and Enterprise on 0.0</td></tr>
+          <tr><td>Price</td><td>zone</td><td><code>.tier-price</code>, 32px in the display face, because the price is the number</td><td>required</td></tr>
+          <tr><td>Unit line</td><td>zone</td><td><code>.tier-unit</code>, 15px, secondary ink</td><td>optional: absent on Free and Enterprise on 0.0</td></tr>
           <tr><td>Features</td><td>zone</td><td><code>.tier-feat</code>, a list; each <code>li</code> has a square bullet from <code>--tier-mark</code></td><td>required</td></tr>
           <tr><td>Value</td><td>content</td><td>one per plan</td><td>none</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
@@ -170,7 +170,7 @@
         <div class="kit-when">
           <div>
             <h3>When</h3>
-            <p>On the marketing home, one card per plan, with the price as the largest thing in it. The price is a number, so it is set in mono.</p>
+            <p>On the marketing home, one card per plan, with the price as the largest thing in it. The price is a number, so it is set in the display face.</p>
           </div>
           <div>
             <h3>When not</h3>
@@ -184,9 +184,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">1 of the 40 pages, measured in a browser at Stage 12 Step 5: 1 screen linked below. The Pricing section holds 4 <code class="kit-mono">.tier</code>, one per plan.</p>
+        <p class="kit-note" data-sync="where">3 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../index.html">0.0 Home</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
       </section>
 
@@ -197,12 +199,12 @@
 
       <section class="kit-sec" id="anatomy">
         <h2 class="kit-h2">Anatomy</h2>
-        <p class="kit-note">One card per plan, with the price set in mono. The bullet is a fill, so it reads a component token and not a line role.</p>
+        <p class="kit-note">One card per plan, with the price in the display face. The bullet is a fill, so it reads a component token and not a line role.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the card</td><td><code>.tier</code></td><td>A column on the surface, hairline edge, medium radius</td></tr>
           <tr><td>the name</td><td><code>.tier-name</code></td><td>Primary ink, strong weight</td></tr>
-          <tr><td>the price</td><td><code>.tier-price</code></td><td>Mono, the largest thing in the card</td></tr>
-          <tr><td>the unit</td><td><code>.tier-unit</code></td><td>Mono, secondary ink, optional</td></tr>
+          <tr><td>the price</td><td><code>.tier-price</code></td><td>The display face, the largest thing in the card</td></tr>
+          <tr><td>the unit</td><td><code>.tier-unit</code></td><td>15px, secondary ink, optional</td></tr>
           <tr><td>the features</td><td><code>.tier-feat</code></td><td>A grid list with a 5px square bullet before each item</td></tr>
         </tbody></table></div>
       </section>
@@ -217,13 +219,30 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code>, <code>--line-hairline</code></td><td><code>--white</code> light, <code>--plum-900</code> dark; <code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the card ground and edge</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>the name and the price; the unit and the features</td></tr>
-          <tr><td><code>--tier-mark</code></td><td><code>--plum-400</code> light, <code>--plum-450</code> dark</td><td>the bullet, a FILL. kit.css drew it in <code>--line-2</code>, which became <code>--line-control</code>, a line role, and a fill may not borrow a line role. Accepted at Step 6</td></tr>
-          <tr><td><code>--radius-md</code></td><td>tokens.css</td><td>the corner</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--type-base</code>, <code>--type-xl</code>, <code>--type-2xs</code>, <code>--type-xs</code>, <code>--weight-strong</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>type for each zone</td></tr>
-          <tr><td><code>--space-3</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--space-8</code></td><td>tokens.css</td><td>padding and rhythm</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.tier</code></td></tr>
+          <tr><td><code>--bg-decision</code></td><td><code>--pink-300</code></td><td><code>.tier.is-fit</code>, <code>.tier.is-fit .tier-tab (by width)</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.tier</code>, <code>.tier.is-fit .tier-unit</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.tier-unit</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.tier</code></td></tr>
+          <tr><td><code>--tier-mark</code></td><td><code>--plum-400</code> light, <code>--plum-450</code> dark</td><td><code>.tier-feat li::before</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.tier-price</code></td></tr>
+          <tr><td><code>--type-xl</code></td><td><code>clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)</code></td><td><code>.tier-name</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.tier-who</code>, <code>.tier-inc</code>, <code>.tier-feat li</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.tier-unit</code>, <code>.tier.is-fit .tier-tab</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.tier-name</code>, <code>.tier-price</code>, <code>.tier-inc</code> and 1 more</td></tr>
+          <tr><td><code>--tracking-display</code></td><td><code>-0.022em</code></td><td><code>.tier-name</code>, <code>.tier-price</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.tier</code>, <code>.tier-art</code>, <code>.tier:first-child, .tier:first-child .tier-art (by width)</code> and 5 more</td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.tier-price</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.tier-who</code>, <code>.tier.is-fit .tier-tab (by width)</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.tier-feat</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.tier-feat</code>, <code>.tier.is-fit .tier-tab (by width)</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.tier.is-fit .tier-tab</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.tier .btn, .tier .btn--ghost</code>, <code>.tier.is-fit (by width)</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.tier-art</code>, <code>.tier-price</code>, <code>.tier (by width)</code> and 1 more</td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.tiers</code>, <code>.tier</code>, <code>.tier-art</code> and 3 more</td></tr>
+          <tr><td><code>--space-10</code></td><td><code>1.625rem</code></td><td><code>.tier</code></td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.tiers</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals because no primitive equals them: 2px under the price, 15px bullet indent, 1.5 line height on the features, and the 5px bullet with its 7px offset and 1px corner.</p>
         <h3 class="kit-h3">Snapshots</h3>
@@ -257,6 +276,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 1 pages, measured in a browser. Corrected: the grey/colour status sentence.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>The component token <code>--tier-mark</code> is accepted, no longer pending</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

@@ -117,16 +117,17 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">10 of the 46 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 8 screens linked below, plus the unmapped-column and ready states of 3.2. 10 <code class="kit-mono">.actionbar</code>, 2 with a note (<code class="kit-mono">.actionbar-note</code>). 6.1, which the inventory lists, wears none.</p>
+        <p class="kit-note" data-sync="where">9 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../account-plan.html">7.1 Plan and limits</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
         </div>
       </section>
 
@@ -169,12 +170,14 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the note</td></tr>
-          <tr><td><code>--type-xs</code></td><td>tokens.css</td><td>the note, 12.5px</td></tr>
-          <tr><td><code>--space-4</code></td><td>tokens.css</td><td>the 10px between the children</td></tr>
-          <tr><td><code>--space-8</code></td><td>tokens.css</td><td>the 18px above the bar</td></tr>
-          <tr><td><code>2px</code></td><td>literal</td><td>the margin under the note in a narrow place. It has no step on the space scale</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-page</code></td><td><code>--plum-100</code> light, <code>--plum-950</code> dark</td><td><code>.actionbar--hold</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.actionbar-note</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.actionbar--hold</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.actionbar-note</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.actionbar</code>, <code>.actionbar &gt; a, .actionbar &gt; button (by width)</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.actionbar--hold</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.actionbar</code>, <code>.actionbar--hold</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover, focus, active, disabled</td><td><b>absent</b></td><td>The bar is not interactive. The buttons carry their own</td></tr>
@@ -205,6 +208,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>Under 29rem the buttons take the width of their words, so a label stays on one line</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>
           <tr><td>2026-12-22</td><td>New form <code>.actionbar--hold</code>: on a long screen (3.2) the bar holds at the bottom edge, above the tabs</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>While the note says what is missing, the filled action is a disabled button, not a link (the owner, D-1). The examples and Copy this showed it available</td><td><code>design/kit/docs/backlog.md</code>, H13-4</td></tr>

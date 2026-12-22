@@ -118,7 +118,6 @@
             <ul>
               <li>For the rows of the brief being composed: take <a class="link" href="composer-row.html">the composer row</a>. It has a handle and a remove and no status.</li>
               <li>For a connected source: take <a class="link" href="source-row.html">the source row</a>.</li>
-              <li>For a hub destination: take <a class="link" href="cardrow.html">the list row link</a>.</li>
             </ul>
           </div>
         </div>
@@ -156,9 +155,9 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">1 page, measured in a browser at Stage 12 Step 5: 6.0. 2 <code class="kit-mono">.brief-row</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">1 page of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
         </div>
       </section>
     </div>
@@ -207,20 +206,32 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td>the lift of the row under the pointer</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the row</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>title, then meta</td></tr>
-          <tr><td><code>--type-base</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the title</td></tr>
-          <tr><td><code>--space-1</code>, <code>-3</code>, <code>-5</code>, <code>-6</code></td><td>tokens.css</td><td>gaps and padding. Off-scale literals kept: 12px meta size, 1.5 line height, the -12px overlay</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground fade on hover of the row; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.brief-row</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.brief-title</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.brief-meta</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.brief-row</code></td></tr>
+          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td><code>.brief-row:hover</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.brief-title</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.brief-title</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.brief-meta</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.brief-title</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.brief-title</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.brief-row</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.brief-meta</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.brief-actions</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.brief-row</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.brief-row</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.brief-row</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.brief-row</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.brief-row</code></td></tr>
         </tbody></table></div>
-        <p class="kit-note">The row hover is <code>--bg-hover</code>, the same token as the list row link (<a class="link" href="cardrow.html">cardrow.html</a>).</p>
+        <p class="kit-note">The row hover is <code>--bg-hover</code>.</p>
       </section>
 
       <section class="kit-sec" id="shots">
         <h2 class="kit-h2">Snapshots</h2>
-        <p class="kit-note">None taken for this molecule. Its states are shown live in the matrix on Overview, drawn from the product's own rules. The row hover is <code>--bg-hover</code>, the same token as the list row link.</p>
+        <p class="kit-note">None taken for this molecule. Its states are shown live in the matrix on Overview, drawn from the product's own rules. The row hover is <code>--bg-hover</code>.</p>
       </section>
 
       <section class="kit-sec" id="markup">
@@ -245,6 +256,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>The row opens with the lines of its themes (<code>.brief-threads</code>)</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 1 page, measured in a browser. Corrected: the counts (shared 2, draft 1) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>

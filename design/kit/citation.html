@@ -126,13 +126,13 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">5 pages, measured in a browser at Stage 12 Step 5: 4.0, 4.1, 5.0, 5.1, 6.4. 25 <code class="kit-mono">.cite</code>, 6 <code class="kit-mono">.citechip</code>, 6 <code class="kit-mono">.cited</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">5 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../shared-brief.html">6.4 Shared brief</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../shared-brief.html">6.4 Shared brief (public)</a>
         </div>
       </section>
     </div>
@@ -159,19 +159,26 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-evidence</code></td><td><code>--coral-700</code> light, <code>--coral-300</code> dark</td><td>the mark. Its own role, not <code>--bg-action</code>: the action and the evidence are different claims and a rebrand can move one without the other</td></tr>
-          <tr><td><code>--bg-evidence</code>, <code>--line-evidence</code></td><td><code>--pink-100</code> light, <code>--plum-800</code> dark; <code>--pink-200</code> light, <code>--pink-500</code> dark</td><td>the wash and the edge</td></tr>
-          <tr><td><code>--bg-action</code>, <code>--text-on-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark; <code>--white</code> light, <code>--plum-950</code> dark</td><td>the ground and the ink of the hovered chip</td></tr>
-          <tr><td><code>--font-mono</code></td><td>the mono face</td><td>both forms</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the fade of ground and ink on hover of the linked chip; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.citechip</code></td></tr>
+          <tr><td><code>--text-on-action</code></td><td><code>--white</code> light, <code>--plum-950</code> dark</td><td><code>.cite</code></td></tr>
+          <tr><td><code>--text-evidence</code></td><td><code>--coral-700</code> light, <code>--coral-300</code> dark</td><td><code>.cite</code></td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td><code>.citechip</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.citechip</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.cite</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.cite</code>, <code>.citechip</code></td></tr>
+          <tr><td><code>--radius-sm</code></td><td><code>8px</code></td><td><code>.cite</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.cite</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.citechip</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.citechip</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.citechip</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover, linked only</td><td><code>--bg-action</code> becomes the ground, <code>--text-on-action</code> the ink (9.13 dark, 6.27 light)</td><td>The chip inverts. It is the one inversion in the product, and it is here because a citation inside prose has no room for a border change to be visible</td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The product ring</td></tr>
           <tr><td>static index</td><td><b>no states</b></td><td>It is a mark, not a control</td></tr>
         </tbody></table></div>
-        <p class="kit-note"><b>This is where the accent goes on a document.</b> Attribute A2 signs cyan as the evidence marker, and on a page with no action to spend it on, the citation IS the trust surface.</p>
+        <p class="kit-note"><b>This is where the accent goes on a document.</b> Attribute A2 keeps a colour for evidence, coral in Threads 2, and on a page with no action to spend it on, the citation IS the trust surface.</p>
       </section>
 
       <section class="kit-sec" id="shots">
@@ -195,6 +202,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 5 pages, measured in a browser. Corrected: the page list, the counts and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-29</td><td>Motion, Stage 11 Step 3 round 1: the transition reads <code>--dur-fast</code> and <code>--ease-standard</code>, properties by name, on the base selector; a Motion sub-point with a live example under Variants and states</td><td><code>docs/decisions.md</code>, "Stage 11 Step 3"</td></tr>

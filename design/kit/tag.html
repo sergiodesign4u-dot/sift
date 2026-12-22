@@ -46,7 +46,7 @@
 
       <div class="kit-hero">
         <span class="tag">connected</span>
-        <span class="tag">syncing</span>
+        <span class="tag">synced</span>
         <span class="tag">draft</span>
         <span class="tag">shared</span>
         <span class="tag tag--alert">sync failed</span>
@@ -63,7 +63,7 @@
             <thead><tr><th>Emphasis</th><th>Source status</th><th>Brief status</th><th>Draft marker</th></tr></thead>
             <tbody>
               <tr><th>Normal<code>.tag</code></th>
-                <td><span class="tag">connected</span> <span class="tag">syncing</span></td>
+                <td><span class="tag">connected</span> <span class="tag">synced</span></td>
                 <td><span class="tag">shared</span></td>
                 <td><span class="tag">draft</span></td></tr>
               <tr><th>Alert<code>.tag--alert</code></th>
@@ -91,7 +91,7 @@
           <div>
             <h3>When</h3>
             <p>On a managed object whose state the person did not choose and cannot press: a connected source, a shared brief, a draft. It answers "what is this thing doing" in one word, at the smallest size in the system.</p>
-            <p><b>Alert is for a state that needs a person, not for a state that is merely different.</b> "Syncing" is normal; "sync failed" is not.</p>
+            <p><b>Alert is for a state that needs a person, not for a state that is merely different.</b> "Synced" is normal; "sync failed" is not.</p>
             <p>It never carries the next move. On 3.5 the failed source has a tag, an alert line in words under its name, and its own retry button, and the tag is only the first of the three. A tag alone reports that something is wrong and nothing about what to do next, which the voice rules forbid.</p>
           </div>
           <div>
@@ -124,13 +124,13 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">5 pages, measured in a browser at Stage 12 Step 5: 3.0, 3.5, 6.0, 6.1, 6.2. 8 <code class="kit-mono">.tag</code>, 1 <code class="kit-mono">.tag--alert</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">5 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
         </div>
       </section>
     </div>
@@ -142,7 +142,7 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">One anatomy carrying one word of state, merged at Stage 07 from three classes that already had it: the source status, the brief status and the draft marker. Three names for one shape is what a census exists to find.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the tag</td><td><code>.tag</code></td><td>Micro, uppercase, mono, outlined. It is a label on an object, so it never fills</td></tr>
+          <tr><td>the tag</td><td><code>.tag</code></td><td>14px, the strong weight, outlined, in lower or sentence case. It is a label on an object, so it never fills</td></tr>
           <tr><td>the word</td><td>the text node</td><td>ONE word, or two at most. A tag that needs a sentence is a notice band</td></tr>
           <tr><td>the alert form</td><td><code>.tag--alert</code></td><td>Amber AND dashed. Shape carries it as well as hue</td></tr>
         </tbody></table></div>
@@ -151,7 +151,7 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td>emphasis</td><td>normal 7 &middot; alert 1</td><td><b>Alert is for a state that needs a person, not for a state that is merely different.</b> "Syncing" is normal; "sync failed" is not</td></tr>
+          <tr><td>emphasis</td><td>normal 7 &middot; alert 1</td><td><b>Alert is for a state that needs a person, not for a state that is merely different.</b> "Synced" is normal; "sync failed" is not</td></tr>
           <tr><td>value</td><td>source status 4 &middot; brief status 3 &middot; draft 2</td><td>Not an axis of appearance: the word changes, the component does not. This row is here because it was three components before the census</td></tr>
         </tbody></table></div>
         <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> A status tag is a label on an object. It cannot be hovered into a different state, focused or pressed, and a hover on it would promise an interaction that does not exist.</p>
@@ -160,10 +160,16 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code>, <code>--line-hairline</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark; <code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the normal form: a label, not an alarm</td></tr>
-          <tr><td><code>--text-warning</code>, <code>--line-warning</code>, <code>--bg-warning</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark; <code>--honey-200</code> light, <code>--honey-800</code> dark; <code>--honey-100</code> light, <code>--honey-900</code> dark</td><td>the alert form</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--type-3xs</code>, <code>--radius-sm</code>, <code>--space-2</code></td><td><code>design/system/tokens.css</code></td><td>the face, the size, the corner and the horizontal padding</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-warning</code></td><td><code>--honey-100</code> light, <code>--honey-900</code> dark</td><td><code>.tag--alert</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.tag</code></td></tr>
+          <tr><td><code>--text-warning</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark</td><td><code>.tag--alert</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.tag</code></td></tr>
+          <tr><td><code>--line-warning-strong</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark</td><td><code>.tag--alert</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.tag</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.tag</code></td></tr>
+          <tr><td><code>--radius-sm</code></td><td><code>8px</code></td><td><code>.tag</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.tag</code></td></tr>
         </tbody></table></div>
       </section>
 
@@ -183,6 +189,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 5 pages, measured in a browser. Corrected: the page list (3.4 and 3.6 carry no tag) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-26</td><td>Where it stands corrected: 3.4 and 3.6 carry no status tag on the grey. The count of 8 was right; the screen list was not</td><td><code>docs/decisions.md</code>, "Stage 09 Step 6"</td></tr>

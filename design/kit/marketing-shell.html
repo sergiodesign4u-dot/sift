@@ -110,9 +110,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">1 of the 40 pages, measured in a browser at Stage 12 Step 5: 1 screen linked below. 1 <code class="kit-mono">.mk-hero</code>, 7 <code class="kit-mono">.mk-section</code>, 3 <code class="kit-mono">.mk-cta</code>. On photography, the inventory row says "See Findings 4": 0.0 is the one place the concept allows a hero photo, the wireframe has no image block, and Step 4 has two options (add the block upstream, or record that the product carries none). The decision is the owner's and is not made here.</p>
+        <p class="kit-note" data-sync="where">3 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../index.html">0.0 Home</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
       </section>
 
@@ -141,13 +143,34 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark; <code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the headlines; the lead, the notes and the section line</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the edge under the hero and under each section</td></tr>
-          <tr><td><code>--type-3xl</code>, <code>--type-xl</code>, <code>--type-sm</code>, <code>--type-2xs</code></td><td>tokens.css</td><td>the first line (36), the section headline (22), the section line (13.5), the note (11)</td></tr>
-          <tr><td><code>--weight-strong</code>, <code>--tracking-head</code>, <code>--leading-body</code></td><td>tokens.css</td><td>both headlines; the section headline's tracking; the section line</td></tr>
-          <tr><td><code>--font-mono</code></td><td>tokens.css</td><td>the note</td></tr>
-          <tr><td><code>--space-4</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--space-7</code>, <code>--space-10</code>, <code>--space-12</code></td><td>tokens.css</td><td>the gaps and the section padding</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.mk-h1</code>, <code>.mk-h2</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.mk-lead</code>, <code>.mk-note</code>, <code>.mk-section-sub</code> and 1 more</td></tr>
+          <tr><td><code>--opacity-untraced</code></td><td><code>0.12</code></td><td><code>.weave.is-tracing .thread</code></td></tr>
+          <tr><td><code>--type-3xl</code></td><td><code>clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)</code></td><td><code>.mk-h1</code></td></tr>
+          <tr><td><code>--type-2xl</code></td><td><code>clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)</code></td><td><code>.mk-h2</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.mk-section-sub</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.weave.is-drawn (by width)</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.weave</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.mk-note</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.weave span</code></td></tr>
+          <tr><td><code>--type-lead</code></td><td><code>clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)</code></td><td><code>.mk-lead</code></td></tr>
+          <tr><td><code>--weight-regular</code></td><td><code>400</code></td><td><code>.weave span</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.mk-h1</code>, <code>.mk-h2</code>, <code>.weave a</code> and 1 more</td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.mk-cta</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.mk-note</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.mk-section-sub</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.mk-lead</code>, <code>.public-main--bands &gt; .mk-hero</code>, <code>.weave</code></td></tr>
+          <tr><td><code>--space-10</code></td><td><code>1.625rem</code></td><td><code>.mk-cta</code></td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.mk-hero</code>, <code>.mk-section</code>, <code>.public-main--bands &gt; .mk-hero (by width)</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.weave a</code></td></tr>
+          <tr><td><code>--container-page</code></td><td><code>85rem</code></td><td><code>.public-main--bands &gt; section</code>, <code>.public-main--wide</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.mk-note</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.weave .thread</code></td></tr>
+          <tr><td><code>--dur-base</code></td><td><code>240ms</code></td><td><code>.weave li</code></td></tr>
+          <tr><td><code>--dur-gather</code></td><td><code>1400ms</code></td><td><code>[data-draw]</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.weave .thread</code>, <code>[data-draw]</code></td></tr>
+          <tr><td><code>--ease-enter</code></td><td><code>cubic-bezier(0.16,1,0.3,1)</code></td><td><code>.weave li</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals because no primitive equals them: 30px hero top padding, 16px lead, line heights 1.15 and 1.65, tracking -0.025em on the first line, 7px and 20px margins, 27px and 14.5px at 360, and the widths 20ch, 58ch, 60ch. The grid minimum is 13.75rem (220px) and the wide column is <code class="kit-mono">--container-page</code>.</p>
         <h3 class="kit-h3">Snapshots</h3>
@@ -185,6 +208,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>The lines of <code>.weave</code> gather on first sight and can be pulled; <code>[data-draw]</code> uncovers a drawing along its length</td><td><code>docs/decisions.md</code>, "Threads that move"</td></tr>
           <tr><td>2026-12-22</td><td><code>.mk-grid</code> and the one-off <code>.mk-trust</code> dropped: the landing lays its steps in <code>.mk-steps</code> and its plans in <code>.tiers</code></td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

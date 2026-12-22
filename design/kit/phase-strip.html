@@ -115,7 +115,7 @@
             <ul>
               <li>To make a phase pressable: it is information, not an action. The one action of a screen is a button.</li>
               <li>To show the way back: that is the <a href="breadcrumb.html">breadcrumb</a>.</li>
-              <li>To mark the current phase with the accent: cyan is already spent on the one next move. The current phase steps up a surface and its text goes to primary ink.</li>
+              <li>To mark the current phase with the accent: the accent is already spent on the one next move. The current phase steps up a surface and its text goes to primary ink.</li>
             </ul>
           </div>
           <div class="kit-limits">
@@ -150,14 +150,19 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">9 of the 46 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 6 screens linked below, plus the unmapped-column and ready states of 3.2 and the generating state of 6.3. 9 strips (<code class="kit-mono">.steps</code>), 27 steps (<code class="kit-mono">.step</code>), 27 numbers (<code class="kit-mono">.step-n</code>), 18 separators (<code class="kit-mono">.step-sep</code>). 3.3, which the inventory lists, carries none.</p>
+        <p class="kit-note" data-sync="where">11 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
-          <a href="../synthesis-loading.html">2.2 Synthesis, loading</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis view, synthesizing</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../share-link.html">6.3 Share link</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../share-link.html">6.3 Share-link</a>
+          <a href="../share-link-loading.html">6.3 Share-link, generating</a>
+          <a href="../toast.html">8.4 Toast / notification</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
         </div>
       </section>
 
@@ -172,7 +177,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
 <tr><td>the strip</td><td><code>.steps</code></td><td>A wrapping flex row with a rule under it</td></tr>
 <tr><td>the step</td><td><code>.step</code></td><td>Marker and name, 7px apart</td></tr>
-<tr><td>the marker</td><td><code>.step-n</code></td><td>A 19px circle. The number is in the mono face</td></tr>
+<tr><td>the marker</td><td><code>.step-n</code></td><td>A 26px circle with the number, the strong weight</td></tr>
 <tr><td>the done mark</td><td><code>.step-n .ic</code></td><td>A finished phase carries a mark rather than its number: once the step is behind you the position stops being the useful fact</td></tr>
 <tr><td>the separator</td><td><code>.step-sep</code></td><td>Secondary ink. Inside the step it follows, so a wrapped line never starts with it</td></tr>
         </tbody></table></div>
@@ -202,12 +207,23 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-<tr><td><code>--step-current-line</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td>the ring of the current phase (component token: no line role carries that step; accepted at Step 6)</td></tr>
-<tr><td><code>--bg-raised</code></td><td>tokens.css</td><td>the ground of the current marker</td></tr>
-<tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>the current and done ink, and the upcoming ink</td></tr>
-<tr><td><code>--line-hairline</code>, <code>--line-control</code></td><td>tokens.css</td><td>the rule under the strip and the upcoming ring; the done ring</td></tr>
-<tr><td><code>--font-mono</code>, <code>--type-3xs</code>, <code>--radius-pill</code>, <code>--space-3</code></td><td>tokens.css</td><td>the number, its size, the circle and the side padding</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.step.is-done .step-n</code>, <code>.step.is-current</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.steps</code>, <code>.step-sep</code></td></tr>
+          <tr><td><code>--text-on-action</code></td><td><code>--white</code> light, <code>--plum-950</code> dark</td><td><code>.step.is-current .step-n</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.step-n</code></td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td><code>.step.is-done .step-n</code></td></tr>
+          <tr><td><code>--step-current-line</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.step.is-current .step-n</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.steps</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.step-n</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.step.is-current</code></td></tr>
+          <tr><td><code>--radius-pill</code></td><td><code>50%</code></td><td><code>.step-n</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.breadcrumb + .steps (by width)</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.steps</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.steps</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>:is(.breadcrumb, .steps):has(~ .appmain)</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.breadcrumb + .steps (by width)</code></td></tr>
+          <tr><td><code>--gutter-page</code></td><td><code>clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)</code></td><td><code>.app &gt; .steps</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals because no exact step exists: 9px, 11px and 7px spacing, 12px type, the 19px circle and the 10px icon.</p>
       </section>
@@ -236,6 +252,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Beside a breadcrumb the strip shares its line from 48rem. On 6.3 the finished step is ticked</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>2.1 no longer carries the strip: its columns say the same</td><td><code>docs/decisions.md</code>, "The first run starts on the first screen"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

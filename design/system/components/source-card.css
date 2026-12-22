@@ -1,9 +1,9 @@
 /* design/system/components/source-card.css - level 2, molecule.
-   Reads: --line-hairline, --bg-surface, --text-primary, --text-secondary, --radius-md,
-          --weight-medium, --type-sm, --type-xs, --type-2xs, --space-*, --grid-col-min, --grid-gap
+   Reads: --font-display, --type-lg, --type-xs, --type-2xs, --weight-strong, --tracking-head,
+          --radius-lg, --space-2, --space-4, --space-7, --space-8, --space-9, --space-10,
+          --grid-col-min, --grid-gap, --bg-surface, --text-primary, --text-secondary, --line-hairline
    Page:  design/kit/source-card.html
-   Stands on: 3 pages (measured at Stage 12 Step 5): 3.0, 3.4, 3.5. 8 cards (.src-card 8) in 3 grids
-          (.src-avail 3), 3 card notes (.src-card-note).
+   Stands on: 9 pages: 2.1, 3.0, 3.4, 3.5, 3.3, 3.6, 6.5, 7.0
    Contains: the icon slot (.iconslot--card) and the outlined button (.btn--ghost).
 
    Source card: what is available but not connected yet. An unavailable one says so on its

@@ -40,7 +40,6 @@
 @import url("components/skeleton.css");
 @import url("components/link.css");
 @import url("components/drag.css");
-@import url("components/cardrow.css");
 @import url("components/group-heading.css");
 @import url("components/section-note.css");   /* Stage 12 Step 1, backlog S6-1 */
 @import url("components/bundle.css");   /* the redesign, 2026-12-22 */
@@ -49,7 +48,6 @@
 @import url("components/theme-card.css");
 @import url("components/snippet.css");
 @import url("components/rawitem.css");   /* Stage 09 Step 5, backlog S5-1 */
-@import url("components/provlist.css");
 @import url("components/source-row.css");
 @import url("components/source-card.css");
 @import url("components/slot.css");

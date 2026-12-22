@@ -1,11 +1,8 @@
 /* design/system/components/breadcrumb.css - level 2, molecule.
-   Reads: --line-hairline, --text-primary, --text-secondary, --size-target, --space-2, --gutter-page,
-          --dur-fast, --ease-standard
+   Reads: --type-xs, --space-1, --space-2, --size-target, --gutter-page, --dur-fast, --ease-standard,
+          --text-primary, --text-secondary
    Page:  design/kit/breadcrumb.html
-   Stands on: 12 pages (measured at Stage 12 Step 5): 3.2, 3.3, 3.6, 4.0 with its loading and error
-          states, 4.1, 5.0, 5.1, 9.0, 9.1, 9.2. 12 breadcrumbs. 9.0, 9.1 and 9.2 wore a .legal-crumb
-          of their own until backlog B-10 removed it. The links inside are plain anchors styled by
-          this file, not the atom .link.
+   Stands on: 16 pages: 3.2, 3.3, 3.6, 4.0, 4.1, 5.0, 5.1, 9.0, 9.1, 9.2
    WHERE IT STANDS (Stage 12 Step 4, the owner, rollout Q-33): in the frame, right under the bar
    and before the main (.appmain on 3.2 and 4.0, .public-main on 9.x), never inside a column. Its
    gutter and its narrow form are both the frame's: in a 328px column at 360 the chain collapses

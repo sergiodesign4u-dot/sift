@@ -31,10 +31,10 @@
     <p class="kit-lead">Two faces, ten steps, three weights, and every specimen is a real line from the product rather than filler. What the scale looks like on a sentence somebody actually has to read is the only thing worth checking here.</p>
     <p class="kit-note"><b>Since Stage 10 the scale is in rem and three of its steps are fluid.</b> rem follows the reader's own font size. The three heading steps grow with the page through <code class="kit-mono">clamp()</code>, from exactly the Stage 08 value at 360 to their ceiling at 1040, where the page stops growing; the other seven stay fixed, because a body line is made readable by its measure, not by its size. A size never switches at a breakpoint. Drag the window edge: the numbers marked "now" are what the browser computes at this width. The rules and the curve are on <a href="responsive.html#type">Responsive</a>.</p>
     <section class="kit-sec" id="faces"><h2 class="kit-h2">Two faces</h2>
-    <p class="kit-lead">Funnel Display carries headings and the number of a theme. Funnel Sans carries everything else, numbers in a line of text included. The monospace face left with v1.1 (2026-12-22) and a number that changes width between rows cannot be compared down a column.</p>
+    <p class="kit-lead">Funnel Display carries headings and the number of a theme. Funnel Sans carries everything else, numbers in a line of text included. The monospace face left with v1.1 (2026-12-22) : a number stands out by its size and weight.</p>
     <div class="scene"><div style="font-family:var(--font-display);font-size:var(--type-xl);font-weight:var(--weight-strong);letter-spacing:-0.02em">Funnel Display &middot; Onboarding is confusing</div>
       <div style="font-family:var(--font-ui);font-size:22px;margin-top:12px">Funnel Sans &middot; 2,904 of 3,750 feedback items</div>
-      <p class="kit-note" style="margin-top:14px"><code class="kit-mono">--font-ui</code> taste, from Vercel Geist and Linear (A5). <code class="kit-mono">--font-mono</code> attribute A2.</p></div></section>
+      <p class="kit-note" style="margin-top:14px"><code class="kit-mono">--font-ui</code> and <code class="kit-mono">--font-display</code>: the pair of Threads 2, chosen by the owner on 2026-12-22.</p></div></section>
     <section class="kit-sec" id="scale"><h2 class="kit-h2">The scale</h2>
     <p class="kit-lead">Ten steps, and each one is here because the product renders it, not because a ratio produced it. Every specimen is real product text from <code class="kit-mono">voice/docs/microcopy.md</code>: a scale shown on lorem ipsum hides exactly the problem it should reveal, which is what a real line looks like at that size.</p>
     <p class="kit-lead">The scale is <code class="kit-mono">--type-*</code> and not <code class="kit-mono">--text-*</code>. That rename happened while the token file was being written: <code class="kit-mono">--text-</code> has to mean ink and nothing else, or the surface rule stops being greppable.</p>
@@ -56,8 +56,8 @@
       <div style="font-size:var(--type-xs);font-weight:var(--weight-regular);letter-spacing:var(--tracking-body);line-height:var(--leading-body);color:var(--text-primary)">Where your feedback comes from. Every source is scrubbed of personal details on the way in.</div></div>
     <div class="spec-row"><div class="spec-meta"><b style="color:var(--text-primary)">--type-2xs</b><br>0.90625rem, 14.5px<br>Provenance, the badge<br>weight regular</div>
       <div style="font-size:var(--type-2xs);font-weight:var(--weight-regular);letter-spacing:var(--tracking-body);line-height:var(--leading-body);color:var(--text-primary)">CSV, Intercom &middot; latest feedback 2 days ago</div></div>
-    <div class="spec-row"><div class="spec-meta"><b style="color:var(--text-primary)">--type-3xs</b><br>0.875rem, 14px<br>The micro uppercase label<br>weight medium</div>
-      <div style="font-size:var(--type-3xs);font-weight:var(--weight-medium);letter-spacing:var(--tracking-caps);line-height:var(--leading-body);color:var(--text-primary)">CONNECTED &middot; 2</div></div>
+    <div class="spec-row"><div class="spec-meta"><b style="color:var(--text-primary)">--type-3xs</b><br>0.875rem, 14px<br>The micro label: a tag, a stat, a badge<br>weight medium</div>
+      <div style="font-size:var(--type-3xs);font-weight:var(--weight-medium);line-height:var(--leading-body);color:var(--text-primary)">low signal</div></div>
     <p class="kit-note"><b>Two reading sizes outside the ten steps, born at Stage 10.</b> Until then they switched at 820, which the system now forbids, so each became a fluid token read once.</p>
     <div class="spec-row"><div class="spec-meta"><b style="color:var(--text-primary)">--type-lead</b><br>fluid, 18 to 20px<br>now <b data-fs="tlead">?</b><br>The marketing lead, 0.0<br>weight regular</div>
       <div id="tlead" style="font-size:var(--type-lead);font-weight:var(--weight-regular);line-height:1.65;color:var(--text-secondary)">Sift clusters feedback into ranked themes, and every theme opens onto the quotes behind it.</div></div>
@@ -65,11 +65,11 @@
       <div id="tlegal" style="font-size:var(--type-legal);font-weight:var(--weight-regular);line-height:var(--leading-loose);color:var(--text-secondary)">Customer feedback carries personal data, so it is scrubbed by default on the way in.</div></div>
     </section>
     <section class="kit-sec" id="weights"><h2 class="kit-h2">Weights, leading, measure</h2>
-    <p class="kit-lead">Three weights and no more. 600 was folded into 590 at Stage 07: at 11px the two are indistinguishable, so 600 bought nothing but a fourth weight, and 590 is a number somebody chose while 600 is the number a reflex reaches for.</p>
+    <p class="kit-lead">Three weights and no more. 400 for reading, 500 for a label, 650 for every heading and every number that carries a claim.</p>
     <div class="scene">
       <div style="font-size:17px;font-weight:var(--weight-regular)">400 regular &middot; body, quotes, prose</div>
       <div style="font-size:17px;font-weight:var(--weight-medium);margin-top:8px">500 medium &middot; a label, a name, a number that matters</div>
-      <div style="font-size:17px;font-weight:var(--weight-strong);margin-top:8px">590 strong &middot; every heading in the product</div>
+      <div style="font-size:17px;font-weight:var(--weight-strong);margin-top:8px">650 strong &middot; every heading in the product</div>
     </div>
     <div class="scene">
       <div class="scene-label">leading, on the same 15px paragraph</div>

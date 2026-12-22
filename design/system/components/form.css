@@ -1,8 +1,7 @@
 /* design/system/components/form.css - level 3, organism.
    Reads: --space-8, --container-text
    Page:  design/kit/form.html
-   Stands on: 7 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
-          with its expired state, 7.3. 9 forms (.form 9).
+   Stands on: 9 pages: 1.1, 1.0, 1.2, 7.3
 
    Form. Four purposes (auth, connect, settings, composer), one appearance. It declares nothing but
    rhythm: the fields, the labels and the buttons are already components, so the block holds the

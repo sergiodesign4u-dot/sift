@@ -126,12 +126,12 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">4 pages, measured in a browser at Stage 12 Step 5: 2.0, 6.1, 6.2, 6.4. 16 <code class="kit-mono">.rank</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">4 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../shared-brief.html">6.4 Shared brief</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../shared-brief.html">6.4 Shared brief (public)</a>
         </div>
       </section>
     </div>
@@ -143,7 +143,7 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">One zone. Attribute A4 in one line: a ranking claim is only quotable if the position is written down. The list is already in order, and the number is what lets somebody say "it is third" out loud in a meeting.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the number</td><td><code>.rank</code></td><td>Mono, right aligned, secondary ink. Right aligned so that 9 and 10 keep one edge</td></tr>
+          <tr><td>the number</td><td><code>.rank</code></td><td>The display face, right aligned, secondary ink. Right aligned so that 9 and 10 keep one edge</td></tr>
           <tr><td></td><td></td><td>It never takes the accent: rank is structure, not an action</td></tr>
         </tbody></table></div>
       </section>
@@ -159,10 +159,11 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the number</td></tr>
-          <tr><td><code>--font-mono</code></td><td>attribute A2</td><td>so a column of ranks lines up</td></tr>
-          <tr><td><code>12px</code>, a literal</td><td><code>kit.css</code>, byte for byte</td><td>the size of the number. No type step is 12 (<code>--type-xs</code> is 12.5px), so the value stays as the flat kit drew it</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.rank</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.rank</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.rank</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.rank</code></td></tr>
         </tbody></table></div>
       </section>
 
@@ -181,6 +182,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 4 pages, measured in a browser. Corrected: the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>The number is 12px again, as in <code>kit.css</code>. The August move to <code>--type-xs</code> (12.5px) was drift nobody approved</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

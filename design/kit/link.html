@@ -99,7 +99,6 @@
             <h3>When not</h3>
             <ul>
               <li>To make something happen on this screen: take <code>.btn--ghost</code>, or <code>.link--action</code> for a text action. A link that acts is a button in disguise.</li>
-              <li>To point at a row that is entirely a destination: take <code>.cardrow</code>. The whole row is the target there, not a word inside it.</li>
               <li>Alone on its line, outside a sentence: the plain form is a 15px target there and the 44px floor applies (<code>wireframes/docs/conventions.md:42</code> exempts only links inside running text). Take <code>&lt;a class="link link--action"&gt;</code>: the plain link with the form that carries the target.</li>
             </ul>
           </div>
@@ -130,19 +129,28 @@
         </div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>If you are about to</th><th>Take instead</th><th>Why</th></tr></thead><tbody>
           <tr><td>make something happen on this screen</td><td><code>.btn--ghost</code>, or <code>.link--action</code> for a text action</td><td>A link that acts is a button in disguise</td></tr>
-          <tr><td>point at a row that is entirely a destination</td><td><code>.cardrow</code></td><td>The whole row is the target there, not a word inside it</td></tr>
         </tbody></table></div>
       </section>
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">10 pages, measured in a browser on 2026-12-22: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 2.0, 7.2, 8.3 with its settings. 9 <code class="kit-mono">.link</code>, 4 <code class="kit-mono">.link--action</code>, The muted form was removed at Stage 12 Step 5: it was worn on no page (census list 3). Anchors that only their container styles carry no class and are counted in design/kit/docs/census.md, not here. The screens:</p>
+        <p class="kit-note" data-sync="where">15 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-sent.html">1.0 Auth, reset 2, link sent</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
         <p class="kit-note">The earlier page named 0.0 Home among the screens it stands on. The colour copy of Home carries its anchors without a class, so it is not chipped here [?].</p>
       </section>
@@ -171,11 +179,13 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td>the link ink</td></tr>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the text action at rest</td></tr>
-          <tr><td><code>--size-target</code></td><td>tokens.css</td><td>the 44px target. The text action is the literal 12px of <code>kit.css</code> with no side padding: no type step is 12</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ink fade of the text action; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.link</code>, <code>.link--action:hover</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.link--action</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.link--action</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.link--action</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.link--action</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.link--action</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td>none</td><td>Nothing changes: the plain link is underlined at rest, so hover has no rule. No colour token, because the ink is already at its role and a second ink would be a second link style</td></tr>
@@ -214,6 +224,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-15</td><td>A destination link alone on its line takes <code>a.link.link--action</code> for its 44px target: "Back to log in" on 1.2 and its expired state was a 78 by 15 target (Stage 12 Step 7 critique, D4). Properties and When not say it</td><td>this page; <code>auth-reset.html</code>, <code>auth-reset-expired.html</code></td></tr>
           <tr><td>2026-12-07</td><td>The plain link is underlined at rest, as the in-prose anchors are (R12-7); the muted form removed, worn by no page (census list 3). Both by the owner at Stage 12 Step 5</td><td><code>design/kit/docs/backlog.md</code>, R12-7; <code>design/kit/docs/census.md</code></td></tr>

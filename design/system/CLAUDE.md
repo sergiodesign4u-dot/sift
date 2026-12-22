@@ -9,3 +9,5 @@
 8. Motion lives in a token, a component or a pattern, on a state that exists and for one of three jobs; in a screen file `transition`, `animation`, `@keyframes` and motion by script are forbidden, and a new duration is the owner's decision.
 9. One script, `threads.js`: it draws threads from numbers already in the markup and moves them (motion.md section 9; still under less motion), and a page without it still shows every name, number and link. Colour names a theme and never carries the meaning alone.
 Details: `design/kit/docs/architecture.md`, "Contributing to the system". No em dash in any file here.
+- After a change of a component, a token or the set of screens run `python3 scripts/kit/sync.py`: it writes the
+  counts, the places and the token tables of the showcase. Never edit those by hand.

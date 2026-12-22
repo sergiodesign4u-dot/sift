@@ -1,9 +1,11 @@
 /* design/system/components/thread-map.css - level 3, organism. Kept by the owner on 2026-12-22.
-   Reads: --bg-selected, --thread-pitch, --dur-fast, --ease-standard
+   Reads: --font-display, --font-ui, --type-lg, --type-xs, --weight-regular, --weight-strong,
+          --tracking-head, --space-2, --space-3, --space-5, --space-6, --space-7, --space-12,
+          --size-bar, --dur-fast, --ease-standard, --thread-pitch, --bg-selected, --text-primary,
+          --text-secondary, --opacity-untraced
    Contains: columns of any components; the lines take .thread from bundle.css
    Page:  design/kit/thread-map.html
-   Stands on: 13 pages: 0.0, 2.0, 3.0, 3.5, 3.6, 4.0 with 4.1, loading and error, 5.0, 5.1, and
-          the two pages of 8.3 over the landing.
+   Stands on: 19 pages: 0.0, 2.0, 2.1, 3.0, 3.4, 3.5, 3.2, 3.3, 3.6, 4.0, 4.1, 5.0, 5.1, 6.5, 8.3
 
    Lines between columns: where each item came from and where it went. The map holds no data of
    its own. A theme or a claim says its ties in the markup, data-from="id:30 id:12" and
@@ -23,7 +25,7 @@
 .threadmap-node.is-traced { background: var(--bg-selected); }
 
 /* Tracing: the pointer or the focus on one element leaves its own lines and dims the rest. */
-.threadmap.is-tracing .threadmap-lines .thread { opacity: 0.12; }
+.threadmap.is-tracing .threadmap-lines .thread { opacity: var(--opacity-untraced); }
 .threadmap.is-tracing .threadmap-lines .thread.is-traced { opacity: 1; }
 
 /* a named end: a source, a total */

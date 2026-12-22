@@ -61,7 +61,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Bar</td><td>class</td><td><code>.public-bar</code></td><td>required</td></tr>
           <tr><td>Brand</td><td>slot</td><td><code>.brand</code> with <code>.mark</code>, from the app header</td><td>required</td></tr>
-          <tr><td>Context</td><td>zone</td><td><code>.public-tag</code>, one line of mono text on the right</td><td>one per bar</td></tr>
+          <tr><td>Context</td><td>zone</td><td><code>.public-tag</code>, one line of text on the right</td><td>one per bar</td></tr>
           <tr><td>Gap</td><td>layout</td><td><code>.spacer</code> between the brand and the tag</td><td>required</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
         </tbody></table></div>
@@ -94,18 +94,26 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">13 of the 40 pages, measured in a browser at Stage 12 Step 5: 10 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 13 <code class="kit-mono">.public-bar</code>, each with its tag (<code class="kit-mono">.public-tag</code> 13).</p>
+        <p class="kit-note" data-sync="where">18 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../index.html">0.0 Home</a>
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
-          <a href="../shared-brief.html">6.4 Shared brief</a>
-          <a href="../500.html">8.1 Server error</a>
-          <a href="../maintenance.html">8.2 Maintenance</a>
-          <a href="../privacy.html">9.0 Privacy Policy</a>
-          <a href="../terms.html">9.1 Terms of Service</a>
-          <a href="../security.html">9.2 Security and GDPR</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-sent.html">1.0 Auth, reset 2, link sent</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
+          <a href="../shared-brief.html">6.4 Shared brief (public)</a>
+          <a href="../500.html">8.1 500 server error</a>
+          <a href="../maintenance.html">8.2 Maintenance (503)</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
+          <a href="../privacy.html">9.0 Privacy policy</a>
+          <a href="../terms.html">9.1 Terms of service</a>
+          <a href="../security.html">9.2 Security / GDPR</a>
         </div>
       </section>
 
@@ -120,7 +128,9 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the bar</td><td><code>.public-bar</code></td><td>Flex row, 52px tall (<code>--size-bar</code>, the app bar's own step), surface ground, hairline edge below</td></tr>
           <tr><td>the brand</td><td><code>.brand</code>, <code>.mark</code></td><td>Declared by the app header. This bar sets only its ink to primary</td></tr>
-          <tr><td>the context</td><td><code>.public-tag</code></td><td>Mono, 11px, secondary ink. Pushed right by <code>.spacer</code></td></tr>
+          <tr><td>the context</td><td><code>.public-tag</code></td><td>14.5px, secondary ink. Pushed right by <code>.spacer</code></td></tr>
+          <tr><td>the bar of the landing</td><td><code>.public-bar--bands</code></td><td>The same bar over full-width bands: its content keeps the page column, and it may wrap</td></tr>
+          <tr><td>the links</td><td><code>.public-nav</code></td><td>Links to the sections and the way in; each is a 44px target</td></tr>
         </tbody></table></div>
       </section>
 
@@ -134,13 +144,18 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code>, <code>--line-hairline</code></td><td><code>--white</code> light, <code>--plum-900</code> dark; <code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the ground and the edge below</td></tr>
-          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td>the brand's ink</td></tr>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the tag's ink</td></tr>
-          <tr><td><code>--size-bar</code></td><td>52px</td><td>the height: the app bar and the public bar</td></tr>
-          <tr><td><code>--space-5</code>, <code>--space-9</code></td><td>tokens.css</td><td>the 12px gap, the 22px side padding</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--type-2xs</code></td><td>tokens.css</td><td>the tag's face and size</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-page</code></td><td><code>--plum-100</code> light, <code>--plum-950</code> dark</td><td><code>.public-bar</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.public-bar .brand</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.public-tag</code></td></tr>
+          <tr><td><code>--type-2xs</code></td><td><code>0.90625rem</code></td><td><code>.public-tag</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.public-nav</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.public-bar</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.public-nav a:not(.btn)</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.public-bar</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.public-nav a:not(.btn)</code></td></tr>
+          <tr><td><code>--size-bar</code></td><td><code>68px</code></td><td><code>.public-bar</code>, <code>.public-bar--bands</code></td></tr>
+          <tr><td><code>--container-page</code></td><td><code>85rem</code></td><td><code>.public-bar--bands</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">No literals kept: every value equals a primitive.</p>
         <h3 class="kit-h3">Snapshots</h3>
@@ -167,6 +182,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>The mark stands before the name: <code>.brand::before</code>, from <code>system/brand/</code></td><td><code>docs/decisions.md</code>, "The logo"</td></tr>
           <tr><td>2026-12-22</td><td>The brand is a link to 0.0. The bar keeps to the page column on a wide screen</td><td><code>docs/decisions.md</code>, "Threads that move"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

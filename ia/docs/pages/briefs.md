@@ -47,7 +47,9 @@
    logging in, and it contains scrubbed customer feedback), the link shown in full, Copy, and
    **Disable link**.
 5. **6.4 public view:** brief title, recommended priority, each theme with its confidence and a few evidence quotes, a light Sift mark, no app nav. The themes run down the
-   page as bundles, as thick as their counts, and each turns into its own section (redesign, 2026-12-22).
+   page as bundles, as thick as their counts, and each turns into its own section (redesign, 2026-12-22). Every quote stands in its theme, beside the claim,
+   with its citation number, source, date and who said it or the kind of record (a support ticket); there is no citations section at the end, and a quote
+   with no source is not shown (owner, 2026-12-23).
 6. **App footer** (0.2) on the private pages; 6.4 has only a minimal public line.
 
 **Deliberately not built: an editor for the content of a brief item.** Every composer source has one.
@@ -93,7 +95,7 @@ break the chain the whole product rests on (Design principle 5). What the PM add
 ## Adaptive
 
 - **Mobile (360px):** the build screen stacks selection over priority; the public brief 6.4 is a single readable column, which matters because stakeholders often open the link on a phone.
-- **Desktop:** build is selection plus a priority panel; 6.4 is a centered readable column.
+- **Desktop:** build is selection plus a priority panel; 6.4 is a centered document: inside a theme the claim stands on the left and its quotes on the right.
 
 ## SEO and accessibility
 

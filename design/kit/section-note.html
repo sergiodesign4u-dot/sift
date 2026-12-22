@@ -94,7 +94,7 @@
             <p>Decided at Stage 12 Step 1 with the component (backlog S6-1); this is the short copy.</p>
             <ul>
               <li>Not the screen head's <code>.sub</code>, and not <code>.actionbar-note</code>: each of those belongs to its own molecule.</li>
-              <li>One paragraph, not a list. A section that needs several facts takes a list component, such as <a href="provlist.html">the provenance list</a>.</li>
+              <li>One paragraph, not a list. A section that needs several facts takes a list component, such as <a href="source-row.html">the band of facts</a>.</li>
             </ul>
           </div>
         </div>
@@ -115,11 +115,10 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">3 pages, measured in a browser at Stage 12 Step 5: 3.3, 3.6, 7.1. 4 <code class="kit-mono">.section-note</code>. On 3.6 it stands twice (under "Re-import", and inside the disconnect confirm), on 7.1 as the "Free plan, for reference" paragraph, and on 3.3 under the title of the panel. The screens:</p>
+        <p class="kit-note" data-sync="where">2 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
-          <a href="../account-plan.html">7.1 Plan and limits</a>
+          <a href="../sources-empty.html">3.4 Sources, none connected</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
         </div>
       </section>
     </div>
@@ -130,7 +129,7 @@
       <section class="kit-sec" id="anatomy">
         <h2 class="kit-h2">Anatomy</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the note</td><td><code>.section-note</code> on a <code>p</code></td><td>12.5px, secondary ink, a 1.55 line, 10px below, stops at 52ch. Mapped from the grey <code>.src-note</code> (12px, 1.55, 10px below)</td></tr>
+          <tr><td>the note</td><td><code>.section-note</code> on a <code>p</code></td><td>15px, secondary ink, a 1.55 line, stops at 52ch</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>Does not adapt.</b> One paragraph of continuous text wraps in the column it stands in, and the measure stops it at <code class="kit-mono">--container-text</code>. Nothing in it switches at a width.</p>
@@ -150,11 +149,11 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the ink</td></tr>
-          <tr><td><code>--type-xs</code></td><td>tokens.css</td><td>12.5px, the secondary line of the scale</td></tr>
-          <tr><td><code>--space-4</code></td><td>tokens.css</td><td>the 10px below</td></tr>
-          <tr><td><code>--container-text</code></td><td>tokens.css</td><td>the 52ch measure</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.section-note</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.section-note</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.section-note</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.section-note</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as a literal: the line height 1.55, the grey's value and the one <code class="kit-mono">.acct-row-d</code> already reads. <code class="kit-mono">--leading-body</code> is 1.6 and belongs to the rules that drew 1.6.</p>
         <h3 class="kit-h3">Snapshots</h3>
@@ -176,6 +175,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the 'still in grey' status line (CSS) and 'one form on two grey screens' (Technical tab).</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-03</td><td>A third screen: 3.3, under the title of the panel (<code>.panel-t</code>), from the grey <code>.src-panel p</code> (12px, 1.55)</td><td><code>design/kit/docs/rollout.md</code>, A-11</td></tr>
           <tr><td>2026-12-02</td><td>Entered the system: <code>components/section-note.css</code>, level 1, and this page, from the grey <code>.src-note</code> of 3.6 and the reference paragraph of 7.1</td><td><code>design/kit/docs/backlog.md</code>, S6-1, closed at Stage 12 Step 1</td></tr>

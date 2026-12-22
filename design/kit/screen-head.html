@@ -174,31 +174,37 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">27 of the 46 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 23 screens linked below, plus the unmapped-column and ready states of 3.2 and the loading and error states of 4.0. 15 <code class="kit-mono">.screenhead</code> (13 <code class="kit-mono">.screenhead-row</code>, 13 <code class="kit-mono">.head-text</code>, 5 <code class="kit-mono">.head-action</code>) and 10 plain <code class="kit-mono">.main-head</code>; <code class="kit-mono">.h1</code> on 24 and <code class="kit-mono">.sub</code> on 22 elements.</p>
+        <p class="kit-note" data-sync="where">29 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
-          <a href="../synthesis-loading.html">2.2 Synthesis, loading</a>
-          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis view, first-run empty</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis view, synthesizing</a>
+          <a href="../synthesis-error.html">2.3 Synthesis view, error</a>
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../sources-empty.html">3.4 Sources, none connected</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-empty.html">3.4 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
+          <a href="../briefs-empty.html">6.5 Briefs list, empty</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../share-link.html">6.3 Share link</a>
-          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
           <a href="../account.html">7.0 Account</a>
-          <a href="../account-plan.html">7.1 Plan and limits</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
+          <a href="../toast.html">8.4 Toast / notification</a>
         </div>
       </section>
 
@@ -211,13 +217,14 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">Identity, the one action at rest, and the denominator, in reading order. The head action and the selection bar are mutually exclusive, so the screen never carries two primary actions (Design Principle 4).</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-<tr><td>the head</td><td><code>.screenhead</code></td><td>A bordered block with 16px above and 14px below</td></tr>
+<tr><td>the head</td><td><code>.screenhead</code></td><td>No rule under it: space and the size of the name do the work</td></tr>
 <tr><td>the row</td><td><code>.screenhead-row</code></td><td>Wrapping flex row, top-aligned, 14px gap</td></tr>
 <tr><td>the text</td><td><code>.head-text</code></td><td>Takes the free width and may shrink to nothing: <code>min-width:0</code></td></tr>
-<tr><td>the title</td><td><code>.h1</code></td><td>22px, the strong weight, the head tracking</td></tr>
-<tr><td>the line</td><td><code>.sub</code></td><td>Secondary ink, 13.5px, capped at 70ch</td></tr>
+<tr><td>the title</td><td><code>.h1</code></td><td>The headline step in the display face (28 to 36px), the strong weight</td></tr>
+<tr><td>the line</td><td><code>.sub</code></td><td>Secondary ink, 17px, capped at 70ch</td></tr>
 <tr><td>the action</td><td><code>.head-action</code></td><td>Does not grow. In a place under 26rem it takes the full width and centres its label</td></tr>
 <tr><td>the denominator</td><td><code>.scope</code> (atom)</td><td>Under the row, inside the head</td></tr>
+          <tr><td>the split form</td><td><code>.screenhead--split</code></td><td>Two columns from a wide place: the text with its action, and the drawing of the theme beside it. 4.0 and its states; one column on a phone</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A container query, threshold 26rem</b> (416px). Below it the one head action takes the full width. The measured reason: beside the action a detail title breaks in two under 395px of place. The place is declared by its placer, the page column <code class="kit-mono">.appmain</code> declares it, in <code class="kit-mono">screen-shell.css</code>. Until Stage 10 this was a viewport query at 820. The sub keeps its 70ch. The same head, live, in two places:</p>
@@ -252,12 +259,15 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-<tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the head</td></tr>
-<tr><td><code>--text-secondary</code></td><td>tokens.css</td><td>the sub and the meta row</td></tr>
-<tr><td><code>--type-xl</code>, <code>--weight-strong</code>, <code>--tracking-head</code></td><td>tokens.css</td><td>the H1: 22px</td></tr>
-<tr><td><code>--type-sm</code>, <code>--type-xs</code></td><td>tokens.css</td><td>the sub (13.5px) and the meta row (12.5px)</td></tr>
-<tr><td><code>--space-1</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--space-7</code></td><td>tokens.css</td><td>4px above the sub, a 10px meta gap in a place under 26rem, 14px and 16px for the padding and the row gap</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.sub</code></td></tr>
+          <tr><td><code>--type-2xl</code></td><td><code>clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)</code></td><td><code>.h1</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.sub</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.h1</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.sub</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.screenhead</code>, <code>.screenhead-row</code>, <code>.main-head</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.screenhead</code>, <code>.main-head</code>, <code>.screenhead--split</code> and 1 more</td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.screenhead-row</code>, <code>.screenhead--split</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals because no exact step exists: <code class="kit-mono">9px</code> above the meta row, <code class="kit-mono">70ch</code> on the sub.</p>
       </section>
@@ -291,6 +301,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>The split form starts at the top, so its h1 stands where the others do</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td><code>.head-meta</code> dropped: the scope line carries the count, the sources and the rank</td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

@@ -234,11 +234,9 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">3 of the 40 pages, measured in a browser at Stage 12 Step 5: 3 screens linked below. On 2.0 the bar shows on selection; on 6.1 and 6.2 it is always present. 3 <code class="kit-mono">.selbar</code>, 2 of them <code class="kit-mono">.selbar--static</code>, and 3 <code class="kit-mono">.selbar-note</code>.</p>
+        <p class="kit-note" data-sync="where">1 page of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
         </div>
       </section>
     </div>
@@ -283,13 +281,35 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule on top of the static form</td></tr>
-          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td>the ground of the static form</td></tr>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the note</td></tr>
-          <tr><td><code>--type-xs</code></td><td>tokens.css</td><td>the note</td></tr>
-          <tr><td><code>--space-3</code>, <code>--space-4</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--gutter-page</code></td><td>tokens.css</td><td>the gap and the padding of both forms; the static bar's side gutter is <code>--gutter-page</code>, 16px at a 360 window growing to 22px at 1040 and up</td></tr>
-          <tr><td><code>--dur-base</code>, <code>--ease-exit</code>, <code>--move-md</code></td><td>tokens.css, Stage 11</td><td>the hidden pose and the transition of C1; 1ms and 0px under less motion. The enter curve is read by the trigger in screen-shell.css</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.brieftray-page</code>, <code>.selbar--static</code></td></tr>
+          <tr><td><code>--bg-decision</code></td><td><code>--pink-300</code></td><td><code>.brieftray</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.selbar-note</code></td></tr>
+          <tr><td><code>--text-on-decision</code></td><td><code>--plum-950</code></td><td><code>.brieftray</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.selbar--static</code></td></tr>
+          <tr><td><code>--shadow-sheet</code></td><td><code>--shadow-light</code> light, <code>--shadow-dark</code> dark</td><td><code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--type-xl</code></td><td><code>clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)</code></td><td><code>.brieftray-t</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.brieftray-hint</code>, <code>.brieftray-picks &gt; li</code>, <code>.brieftray-sum</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.selbar-note</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.brieftray-t</code>, <code>.brieftray-picks &gt; li</code>, <code>.brieftray-sum</code></td></tr>
+          <tr><td><code>--tracking-display</code></td><td><code>-0.022em</code></td><td><code>.brieftray-t</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.brieftray-page</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.brieftray-picks &gt; li</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.brieftray-hint</code>, <code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.brieftray (by width)</code>, <code>.selbar--static</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.brieftray-picks &gt; li</code>, <code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.brieftray-picks</code>, <code>.brieftray-page + .brieftray-sum</code>, <code>.selbar--static</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.brieftray-page</code>, <code>.brieftray-sum (by width)</code>, <code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--space-10</code></td><td><code>1.625rem</code></td><td><code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--size-bar</code></td><td><code>68px</code></td><td><code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--gutter-page</code></td><td><code>clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)</code></td><td><code>.selbar--static</code></td></tr>
+          <tr><td><code>--dur-base</code></td><td><code>240ms</code></td><td><code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--dur-flow</code></td><td><code>700ms</code></td><td><code>.brieftray-picks .bundle</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.brieftray-picks .bundle</code></td></tr>
+          <tr><td><code>--ease-enter</code></td><td><code>cubic-bezier(0.16,1,0.3,1)</code></td><td><code>.threadmap:has(.theme .check:checked) .brieftray (by width)</code></td></tr>
+          <tr><td><code>--ease-exit</code></td><td><code>cubic-bezier(0.7,0,0.84,0)</code></td><td><code>.brieftray (by width)</code></td></tr>
+          <tr><td><code>--move-md</code></td><td><code>0.75rem</code></td><td><code>.brieftray (by width)</code>, <code>.threadmap:has(.theme .check:checked) .brieftray (by width)</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Every value in selbar.css lands on a primitive; nothing is kept off the scale.</p>
       </section>
@@ -325,6 +345,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td><code>.selbar--static</code> holds at the bottom edge from 42rem, so "Generate share link" is in sight on 6.1 and 6.2</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>The lines in the panel run on once they have crossed (<code>--dur-flow</code>)</td><td><code>docs/decisions.md</code>, "The five ideas"</td></tr>
           <tr><td>2026-12-22</td><td>On a narrow place the primary action of 6.1 takes its own row</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>

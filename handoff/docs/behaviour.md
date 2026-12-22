@@ -180,7 +180,7 @@ flow: no loading state (flow, States).
 | 4.3 | The action bar (component `selbar`, variant `static`): the count of themes and items behind them, "Save draft" (to 6.0), "Preview" (6.4 as the stakeholder will see it), "Generate share link" (button, primary) | screen `build-brief.html` (`mc §6 Build (6.1), Thin-warning (6.2) · Action bar`); node `briefs.md` 6.1 f |
 | 4.4 | Generating: 6.3 loading (`share-link-loading.html`), announced (`mc §6 Share-link loading · Dialog`), with nothing to press; when the link is ready 6.3 opens by itself. In the prototype that runs after 6.1 and 6.2 (`design/_loading.js`) | screen `share-link-loading.html`; flow (Gen) |
 | 4.5 | 6.3 The link is live (`share-link.html`, component `dialog`): the link in a read-only field, "Copy", who made it and whether it was opened; "Disable link", "Done" (to 6.0), "See what they see" (button, primary, to 6.4) | screen `share-link.html` |
-| 4.6 | 6.4 Shared brief (`shared-brief.html`), public, no login, noindex: the priority list, the PM's rationale, each theme with its evidence and citations, the sources and the method | screen `shared-brief.html`; node `briefs.md` 6.4 |
+| 4.6 | 6.4 Shared brief (`shared-brief.html`), public, no login, noindex: the priority list, the PM's rationale, each theme with its quotes and their sources beside the claim, the sources and the method | screen `shared-brief.html`; node `briefs.md` 6.4 |
 
 ### States, edge cases
 

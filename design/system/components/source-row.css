@@ -1,9 +1,11 @@
 /* design/system/components/source-row.css - level 2, molecule.
-   Reads: --line-hairline, --bg-hover, --text-primary, --text-secondary, --line-warning-strong,
-          --weight-medium, --type-base, --type-xs, --type-2xs, --type-3xs, --space-*, --dur-fast, --ease-standard
+   Reads: --font-display, --type-lg, --type-base, --type-2xs, --type-3xs, --weight-strong,
+          --tracking-head, --radius-sm, --radius-md, --radius-lg, --space-1, --space-2, --space-3,
+          --space-4, --space-5, --space-7, --space-8, --space-9, --dur-fast, --ease-standard,
+          --bg-surface, --bg-warning, --text-primary, --text-secondary, --line-hairline,
+          --line-warning-strong, --bg-hover
    Page:  design/kit/source-row.html
-   Stands on: 2 pages (measured at Stage 12 Step 5): 3.0, 3.5. 4 rows (.src-row 4), 1 of them failed
-          with the alert line (.rowalert 1).
+   Stands on: 7 pages: 3.0, 3.5, 3.6, 5.0, 5.1, 7.0, 7.1
    Contains: the icon slot (.iconslot--row), the status tag (.tag, .tag--alert), the buttons (.btn--ghost, .btn).
 
    The source row, and the failed edition of it. The alert line under the row explains the state

@@ -108,7 +108,7 @@ blush gradients), generic corporate SaaS (default blue, hero illustrations of sm
 - **Action:** `--bg-action`, aubergine on light and pink on dark. One filled action in a view.
 - **Decision:** `--bg-decision`, the same pink in both themes: the brief and what is in it. Never a
   button's ground on light, never a hover.
-- **Evidence:** `--text-evidence` on `--bg-evidence`, the citation and nothing else.
+- **Evidence:** `--text-evidence`, the citation and nothing else.
 - **Threads 1 to 6:** `--line-thread-*` for lines, `--text-thread-*` for the number of the theme.
 - **Signals:** `--text-warning` for low signal, `--text-danger` for a failure that blocks.
 
@@ -187,7 +187,7 @@ spacing literal are rem at the same values, so the air grows with the reader's f
 
 **Target floor: 44px.** Every interactive control has a 44px minimum hit height, with three named
 exceptions, each written down rather than tolerated: the row checkbox is 24px (the AA floor, because
-a 44px checkbox would double the height of every row in a ranked list), the avatar reads at 28px and
+a 44px checkbox would double the height of every row in a ranked list), the avatar reads at 40px and
 is hit at 44px through a transparent `::after` overlay, and the inline citation marker at 17px is a
 typographic mark inside prose, not a target.
 
@@ -469,7 +469,6 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 |---|---|---|
 | `--font-display` | `"Funnel Display"`, system fallback | headings, the number of a theme |
 | `--font-ui` | `"Funnel Sans"`, system fallback | everything else |
-| `--font-mono` | `var(--font-ui)` | a name kept for the v1.1 components, gone with its last reader |
 | `--type-3xl` | `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)` | 38 to 72px. The marketing first line, 0.0 |
 | `--type-2xl` | `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)` | 34 to 54px. Display: the shared brief, the name of a theme |
 | `--type-xl` | `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)` | 28 to 36px. Headline: a screen H1 |
@@ -490,7 +489,6 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--tracking-head` | -0.02em | not stated |
 | `--tracking-title` | -0.015em | not stated |
 | `--tracking-body` | -0.011em | not stated |
-| `--tracking-caps` | 0.07em | the micro uppercase label |
 
 **Geometry.** No semantic level.
 
@@ -558,7 +556,6 @@ A role paints one surface and the prefix says which. The ratio is the lowest on 
 | `--bg-action` | fill | `--plum-950` | `--pink-300` | the one filled action | none of its own |
 | `--bg-decision` | fill | `--pink-300` | `--pink-300` | the brief: what was chosen. The same in both themes, and its ink is --text-on-decision | none of its own |
 | `--bg-selected` | fill | `--pink-100` | `--plum-800` | a row that is chosen or traced | none of its own |
-| `--bg-evidence` | fill | `--pink-100` | `--plum-800` | under a citation | none of its own |
 | `--bg-warning` | fill | `--honey-100` | `--honey-900` | low signal, a recoverable failure | none of its own |
 | `--bg-danger` | fill | `--red-100` | `--red-900` | a failure that blocks | none of its own |
 | `--text-primary` | ink | `--plum-950` | `--plum-050` | every heading, label and name | 16.04 / 13.07 |
@@ -580,7 +577,6 @@ A role paints one surface and the prefix says which. The ratio is the lowest on 
 | `--line-focus` | line | `--sky-700` | `--honey-300` | IDENTIFYING. The keyboard ring | 5.22 / 9.23 |
 | `--line-strong` | line | `--plum-400` | `--plum-450` | DECORATIVE. Where a block starts | 2.56 / 3.83 |
 | `--line-evidence` | line | `--pink-200` | `--pink-500` | DECORATIVE. The edge of a citation | 1.50 / 2.55 |
-| `--line-warning` | line | `--honey-200` | `--honey-800` | DECORATIVE. The edge of the low-signal badge | 1.48 / 2.24 |
 | `--line-warning-strong` | line | `--honey-700` | `--honey-300` | IDENTIFYING. The rule of a warning band | 4.83 / 9.23 |
 | `--line-danger` | line | `--red-700` | `--red-300` | IDENTIFYING. The rule of an error band | 5.83 / 6.90 |
 | `--line-thread-1` | line | `--coral-500` | `--coral-300` | the lines of theme 1. A drawing: the name and the number beside it carry the meaning | 2.88 / 5.62 |
@@ -653,7 +649,7 @@ Anything a screen needs that none of the five covers is not drawn in by hand: it
 
 2026-12-15, Stage 12 (Rollout) closed. What the rollout added to `design/system/`, from `docs/decisions.md`
 ("Stage 12 - Rollout") and `design/kit/docs/rollout.md` (section 5, the additions log):
-`design/system/fonts.css` with the self-hosted faces in `design/system/fonts/` (Inter, IBM Plex Mono,
+`design/system/fonts.css` with the self-hosted faces in `design/system/fonts/` (Funnel Display, Funnel Sans,
 OFL licences), imported first by `index.css`, so no page makes a third-party font request (D10);
 three components, the section note (atom), the site footer (organism, moved out of `one-off.css`)
 and the panel (organism), which brought the register to 54; the trailing link of the field label,

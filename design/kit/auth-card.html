@@ -103,7 +103,7 @@
           <tr><td>Stack</td><td>class</td><td><code>.auth-card + .auth-card</code> puts 16px between sheets on one screen (1.2 stacks three)</td><td>none</td></tr>
           <tr><td>Column</td><td>class</td><td><code>.auth-wrap</code>, 25rem at most (400px at the default size) and centered</td><td>optional</td></tr>
           <tr><td>Title</td><td>zone</td><td><code>.auth-title</code> on the page <code>h1</code> inside the card (R6: one <code>h1</code>, and it names the screen; the grey 1.x draws an <code>h1</code> there). A step card stacked under it on 1.2 carries an <code>h2</code> with the same class. The specimens on this page are <code>h2</code> because the page has its own <code>h1</code></td><td>required</td></tr>
-          <tr><td>Step marker</td><td>zone</td><td><code>.auth-step</code>, mono uppercase, on the multi-step reset only</td><td>none</td></tr>
+          <tr><td>Step marker</td><td>zone</td><td><code>.auth-step</code>, 14px, medium weight, on the three steps of the reset only</td><td>none</td></tr>
           <tr><td>Value line</td><td>zone</td><td><code>.auth-value</code></td><td>none</td></tr>
           <tr><td>Divider</td><td>zone</td><td><code>.auth-or</code>, a rule on each side of the word</td><td>none</td></tr>
           <tr><td>Switch line</td><td>zone</td><td><code>.auth-switch</code>, centered, under the form. A link inside its sentence ("New to Sift? Sign up") is <code>a.link</code>; a link alone on it ("Back to log in") is <code>a.link.link--action</code>, for the 44px target</td><td>none</td></tr>
@@ -157,11 +157,17 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">6 of the 40 pages, measured in a browser at Stage 12 Step 5: 3 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 6 <code class="kit-mono">.auth-wrap</code> holding 10 <code class="kit-mono">.auth-card</code>, 6 <code class="kit-mono">.auth-value</code>, 2 <code class="kit-mono">.auth-sent</code>.</p>
+        <p class="kit-note" data-sync="where">9 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-sent.html">1.0 Auth, reset 2, link sent</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
         </div>
       </section>
 
@@ -175,7 +181,7 @@
         <p class="kit-note">The sheet of the logged-out screens, with the value line beside the form and the confirmation after a reset was sent. One molecule, three contents.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the sheet</td><td><code>.auth-card</code></td><td>Surface ground, hairline edge, large radius: it reads as a sheet, like the dialog and the frame</td></tr>
-          <tr><td>the step marker</td><td><code>.auth-step</code></td><td>Mono, uppercase, secondary ink. Only on the multi-step reset</td></tr>
+          <tr><td>the step marker</td><td><code>.auth-step</code></td><td>14px, medium weight, secondary ink. Only on the three steps of the reset</td></tr>
           <tr><td>the heading</td><td><code>.auth-title</code></td><td>One line, primary ink</td></tr>
           <tr><td>the value line</td><td><code>.auth-value</code></td><td>What the product does, secondary ink</td></tr>
           <tr><td>the fields and buttons</td><td><code>.field-label</code>, <code>.input</code>, <code>.btn</code></td><td>Atoms, declared once and not here</td></tr>
@@ -222,13 +228,31 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code>, <code>--bg-page</code></td><td><code>--white</code> light, <code>--plum-900</code> dark; <code>--plum-100</code> light, <code>--plum-950</code> dark</td><td>the sheet; the confirmation inset</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the sheet edge, the divider rules, the inset edge</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>the heading; every other line</td></tr>
-          <tr><td><code>--radius-lg</code>, <code>--radius-md</code></td><td>tokens.css</td><td>the sheet; the inset</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--type-3xs</code>, <code>--type-xs</code>, <code>--type-lg</code>, <code>--weight-strong</code>, <code>--weight-medium</code>, <code>--tracking-title</code>, <code>--leading-body</code></td><td>tokens.css</td><td>type for each zone</td></tr>
-          <tr><td><code>--space-1</code>, <code>--space-3</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--space-7</code>, <code>--space-8</code>, <code>--space-10</code></td><td>tokens.css</td><td>padding and rhythm inside the sheet</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-page</code></td><td><code>--plum-100</code> light, <code>--plum-950</code> dark</td><td><code>.auth-sent</code></td></tr>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.auth-card</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.auth-title</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.auth-step</code>, <code>.auth-value</code>, <code>.auth-or</code> and 3 more</td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.auth-card</code>, <code>.auth-or::before, .auth-or::after</code>, <code>.auth-sent</code></td></tr>
+          <tr><td><code>--shadow-lift</code></td><td><code>--shadow-lift-light</code> light, <code>--shadow-lift-dark</code> dark</td><td><code>.auth-scene .auth-card</code></td></tr>
+          <tr><td><code>--type-xl</code></td><td><code>clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)</code></td><td><code>.auth-title</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.auth-value</code>, <code>.weave-note</code>, <code>.auth-switch</code> and 1 more</td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.auth-step</code>, <code>.auth-or</code></td></tr>
+          <tr><td><code>--weight-medium</code></td><td><code>500</code></td><td><code>.auth-step</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.auth-title</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.auth-value</code>, <code>.auth-sent</code></td></tr>
+          <tr><td><code>--tracking-title</code></td><td><code>-0.015em</code></td><td><code>.auth-title</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.auth-sent</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.auth-card</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.auth-value</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.auth-step</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.auth-or</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.weave-note</code>, <code>.auth-switch .link + .link</code>, <code>.auth-sent</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.auth-card + .auth-card</code>, <code>.auth-or</code>, <code>.auth-title + :is(.form, .auth-sent, .notice), .auth-sent + .btn--ghost, .auth-card &gt; .notice + .form</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.auth-value</code></td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.auth-scene</code></td></tr>
+          <tr><td><code>--container-page</code></td><td><code>85rem</code></td><td><code>.public-main:has(&gt; .auth-scene)</code></td></tr>
+          <tr><td><code>--gutter-page</code></td><td><code>clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)</code></td><td><code>.auth-scene &gt; .weave.is-drawn (by width)</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals because no primitive equals them: 400px column, 34px column margin, 5px under the heading, 0.06em tracking on the step marker, 11.5px on the divider, 20px above the switch line.</p>
                 <h3 class="kit-h3">Snapshots</h3>
@@ -264,6 +288,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>One card on a page: the three steps of 1.2 are three pages. Air between the title and what stands under it</td><td>the owner, screenshot</td></tr>
           <tr><td>2026-12-22</td><td>The lines leave the card only along its straight side, and the drawing no longer sticks on scroll</td><td>the owner, screenshot</td></tr>
           <tr><td>2026-12-22</td><td>On a phone the drawing is a band above the card, from the top edge into it</td><td><code>docs/decisions.md</code>, "The five ideas"</td></tr>

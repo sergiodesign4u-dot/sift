@@ -35,7 +35,9 @@
 .theme > .conf { grid-column: 4; }
 @container (width < 29rem) {
   .theme { column-gap: var(--space-5); padding: var(--space-5); }
-  .theme > .bundle--strip { margin-left: calc(var(--space-5) * -1); }
+  /* one slot for every strip, as in the composer row, so the boxes and the names stand on one line */
+  .theme:has(> .bundle--strip) { padding-left: min(4.5rem - var(--space-5), 18cqi); }
+  .theme > .bundle--strip { position: absolute; inset: 0 auto 0 0; margin: 0; }
   .theme-label { font-size: var(--type-md); }
   .theme-quote { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }

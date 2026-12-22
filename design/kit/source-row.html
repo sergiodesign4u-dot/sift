@@ -59,7 +59,7 @@
 <div class="src-row">
   <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span>
   <div class="src-main">
-    <span class="src-name">Intercom <span class="tag">Syncing</span></span>
+    <span class="src-name">Intercom <span class="tag">Synced</span></span>
     <span class="src-sub">Live connection</span>
   </div>
   <div class="src-stats">
@@ -106,7 +106,7 @@
           <tr><td>Row</td><td>own class</td><td><code>.src-row</code>, a flex row that wraps</td><td>none: the class is required</td></tr>
           <tr><td>Emphasis</td><td>variant</td><td>healthy: nothing added &middot; failed: <code>.tag--alert</code> in the name, plus <code>.rowalert</code> under the name</td><td>healthy</td></tr>
           <tr><td>Icon</td><td>slot</td><td><code>.iconslot--row</code>, 34px</td><td>required</td></tr>
-          <tr><td>Name and line</td><td>slot</td><td><code>.src-main</code> holding <code>.src-name</code> (the tag sits inside it), <code>.src-sub</code> in mono, and on a failed row <code>.rowalert</code></td><td>required</td></tr>
+          <tr><td>Name and line</td><td>slot</td><td><code>.src-main</code> holding <code>.src-name</code> (the tag sits inside it), <code>.src-sub</code>, and on a failed row <code>.rowalert</code></td><td>required</td></tr>
           <tr><td>Stats</td><td>slot</td><td><code>.src-stats</code> of <code>.src-stat</code>, each a <code>.src-stat-l</code> label over a <code>.src-stat-v</code> value</td><td>3 stats: Items, the date, PII scrub</td></tr>
           <tr><td>Actions</td><td>slot</td><td><code>.src-rowactions</code>: <code>.btn--ghost</code> Manage; on a failed row <code>.btn</code> Try again beside it</td><td>one outlined action</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible (on the buttons). Connected, syncing and failed are content, not CSS states</td><td>rest</td></tr>
@@ -126,7 +126,6 @@
             <ul>
               <li>For a source that is not connected yet: take <a class="link" href="source-card.html">the source card</a>.</li>
               <li>For a saved brief or a composer row: take <a class="link" href="brief-row.html">the saved brief row</a> or <a class="link" href="composer-row.html">the composer row</a>. The inventory keeps seven row-shaped components apart because their zones differ.</li>
-              <li>For a destination in a hub: take <a class="link" href="cardrow.html">the list row link</a>.</li>
             </ul>
           </div>
         </div>
@@ -181,10 +180,15 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">2 pages, measured in a browser at Stage 12 Step 5: 3.0, 3.5. 4 <code class="kit-mono">.src-row</code> (12 <code class="kit-mono">.src-stat</code>), 1 <code class="kit-mono">.rowalert</code>. 3.6 shows its one source as a provenance list, not as a row. The screens:</p>
+        <p class="kit-note" data-sync="where">7 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../account.html">7.0 Account</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
         </div>
       </section>
     </div>
@@ -198,9 +202,9 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>icon</td><td><code>.iconslot--row</code></td><td>34px rounded square from the icon slot atom</td></tr>
           <tr><td>name</td><td><code>.src-name</code> with a <code>.tag</code> inside</td><td>14px, medium weight, primary ink. The status word is the tag atom</td></tr>
-          <tr><td>line</td><td><code>.src-sub</code></td><td>Mono, secondary ink: what kind of source it is</td></tr>
+          <tr><td>line</td><td><code>.src-sub</code></td><td>14.5px, secondary ink: what kind of source it is</td></tr>
           <tr><td>alert line, failed only</td><td><code>.rowalert</code></td><td>Explains the failure in words. Left rule in <code>--line-warning-strong</code>, solid amber</td></tr>
-          <tr><td>stats</td><td><code>.src-stats</code> &gt; <code>.src-stat</code></td><td>A mono uppercase label over a mono value. Wraps</td></tr>
+          <tr><td>stats</td><td><code>.src-stats</code> &gt; <code>.src-stat</code></td><td>A 14px label over a strong 17px value. Wraps</td></tr>
           <tr><td>actions</td><td><code>.src-rowactions</code></td><td>The outlined button, and the filled retry on a failed row</td></tr>
           <tr><td>the rule</td><td><code>border-bottom</code></td><td>Belongs to the row, so a row can stand alone</td></tr>
         </tbody></table></div>
@@ -241,22 +245,41 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td>the lift of the row under the pointer</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the row</td></tr>
-          <tr><td><code>--line-warning-strong</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark</td><td>the left rule of the alert line, solid as <code>kit.css</code> drew it</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>the name and values, then the line, labels and alert text</td></tr>
-          <tr><td><code>--font-mono</code></td><td>tokens.css</td><td>the line, the stat labels and values</td></tr>
-          <tr><td><code>--type-base</code>, <code>--type-xs</code>, <code>--type-2xs</code>, <code>--type-3xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>name, stat value, line, stat label</td></tr>
-          <tr><td><code>--space-1</code>, <code>-3</code>, <code>-4</code>, <code>-5</code>, <code>-6</code>, <code>-7</code>, <code>-9</code></td><td>tokens.css</td><td>gaps and padding. Off-scale literals kept: 3px stat gap, 0.05em tracking, 12px alert type, 150px basis</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground fade on hover; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.src-row</code>, <code>.src-stats--band</code></td></tr>
+          <tr><td><code>--bg-warning</code></td><td><code>--honey-100</code> light, <code>--honey-900</code> dark</td><td><code>.rowalert</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.src-name</code>, <code>.src-stat-v</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.src-sub</code>, <code>.src-stat-l</code>, <code>.rowalert</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.src-row</code>, <code>.src-stats--band</code></td></tr>
+          <tr><td><code>--line-warning-strong</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark</td><td><code>.rowalert</code></td></tr>
+          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td><code>.src-row:hover</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.src-name</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.src-name</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.src-stat-v</code></td></tr>
+          <tr><td><code>--type-2xs</code></td><td><code>0.90625rem</code></td><td><code>.src-sub</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.src-stat-l</code>, <code>.rowalert</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.src-name</code>, <code>.src-stat-v</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.src-name</code></td></tr>
+          <tr><td><code>--radius-sm</code></td><td><code>8px</code></td><td><code>.rowalert</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.src-row</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.src-stats--band</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.src-sub</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.rowalert</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.src-rowactions</code>, <code>.rowalert</code>, <code>.src-card &gt; .src-stats</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.rowalert</code>, <code>.src-card &gt; .src-stats</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.src-row (by width)</code>, <code>.src-stat-v &gt; a</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.src-row</code>, <code>.src-stats (by width)</code>, <code>.src-stats--band</code> and 1 more</td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.src-row</code>, <code>.src-stats--band</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.src-stats</code>, <code>.src-stats--band</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.src-row</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.src-row</code></td></tr>
         </tbody></table></div>
-        <p class="kit-note">The hover is <code>--bg-hover</code>, the same token as the list row link (<a class="link" href="cardrow.html">cardrow.html</a>).</p>
+        <p class="kit-note">The hover is <code>--bg-hover</code>.</p>
       </section>
 
       <section class="kit-sec" id="shots">
         <h2 class="kit-h2">Snapshots</h2>
-        <p class="kit-note">None taken for this molecule. Its states are shown live in the matrix on Overview, drawn from the product's own rules. The hover is <code>--bg-hover</code>, the same token as the list row link.</p>
+        <p class="kit-note">None taken for this molecule. Its states are shown live in the matrix on Overview, drawn from the product's own rules. The hover is <code>--bg-hover</code>.</p>
       </section>
 
       <section class="kit-sec" id="markup">
@@ -287,6 +310,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>The band is worn by 5.0, 5.1 and 7.1 too, and the facts stand inside a card on 7.0</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-23</td><td>New <code>.src-stats--band</code>: the facts of one source as a row of their own (3.6)</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

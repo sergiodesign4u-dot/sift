@@ -60,7 +60,12 @@
       </section>
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">No screen yet. First: 4.0 of the redesign.</p>
+        <p class="kit-note" data-sync="where">3 pages of the 51, counted in the markup.</p>
+        <div class="kit-where">
+          <a href="../theme.html">4.0 Theme detail</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+        </div>
       </section>
     </div>
 
@@ -71,6 +76,7 @@
           <tr><td>the card</td><td><code>.claim</code></td><td>14px corner, hairline; the selected ground under the pointer, with focus inside, and while traced</td></tr>
           <tr><td>the strip</td><td><code>.bundle--strip</code></td><td>leaves when the wide thread map draws the same lines to the quote</td></tr>
           <tr><td>the text</td><td><code>.claim-text</code></td><td>18px, one sentence</td></tr>
+          <tr><td>the citations</td><td><code>.claim-cites</code></td><td>The index chips after the sentence, on one wrapping line. Each opens its quote</td></tr>
         </tbody></table></div><h3 class="kit-h3">Behaviour at width</h3><p class="kit-note">Fills its place. The strip shows in any place that is not a thread map of 60rem or more.</p>
       </section>
       <section class="kit-sec" id="motion">
@@ -79,9 +85,21 @@
       </section>
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code>, <code>--bg-selected</code>, <code>--line-hairline</code></td><td>the card, traced or not, its edge</td></tr>
-          <tr><td><code>--radius-md</code>, <code>--type-md</code></td><td>the corner, the sentence</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.claim</code></td></tr>
+          <tr><td><code>--bg-selected</code></td><td><code>--pink-100</code> light, <code>--plum-800</code> dark</td><td><code>.claim:hover, .claim:focus-within, .claim.is-traced</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.claim-text</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.claim</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.claim-text</code></td></tr>
+          <tr><td><code>--weight-medium</code></td><td><code>500</code></td><td><code>.claim-text</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.claim</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.claim-cites</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.claims</code>, <code>.claim-body</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.claim</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.claim</code>, <code>.claim-cites</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.claim</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.claim</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.claim</code></td></tr>
         </tbody></table></div>
       </section>
       <section class="kit-sec" id="build">
@@ -106,6 +124,7 @@
       <section class="kit-sec" id="changes">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Drafted for the redesign and kept by the owner the same day</td><td><code>docs/decisions.md</code>, "The redesign: Threads 2"</td></tr>
         </tbody></table></div>
       </section>

@@ -74,7 +74,7 @@
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">One form. The variant is the confidence the row carries: a strong theme shows its count, a low-signal theme shows its count and the badge. The states are the row's own: hover lifts the ground and steps the drill to primary ink, selected draws the accent strip, focus is the ring from base.css on the link inside. There is no pressed row and no disabled row, because theme-card.css paints neither. The checkbox, the rank and the confidence indicator keep their own states on their own pages: <a href="checkbox.html">Checkbox</a>, <a href="rank.html">Rank number</a>, <a href="confidence.html">Confidence indicator</a>.</p>
+        <p class="kit-note">One form. The variant is the confidence the row carries: a strong theme shows its count, a low-signal theme shows its count and the badge. The states are the row's own: hover changes the ground, selected takes the selected ground and a coral edge, focus is the ring from base.css on the link inside. There is no pressed row and no disabled row, because theme-card.css paints neither. The checkbox, the rank and the confidence indicator keep their own states on their own pages: <a href="checkbox.html">Checkbox</a>, <a href="rank.html">Rank number</a>, <a href="confidence.html">Confidence indicator</a>.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Confidence</th><th>State</th><th>Row</th></tr></thead>
@@ -100,9 +100,9 @@
           </table>
         </div>
         <h3 class="kit-h3" id="motion">Motion</h3>
-        <p class="kit-note">RESPONSE. The row answers the pointer with its ground and the drill with its ink. The selected strip fades in together with the checkbox it belongs to: at rest it is drawn transparent, so only its colour changes and nothing grows. The strip is a <code>box-shadow</code>, a paint property; the owner approved it by name, because one row repaints per click and the product has no select-all. Showing the selection bar on the first check is C1, a connection, and comes at Step 4.</p>
+        <p class="kit-note">RESPONSE. The card answers the pointer with its ground. Selected fades to its ground and its edge together with the checkbox it belongs to; nothing grows. The bar that appears on the first check is C1, a connection, and belongs to the selection bar.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
-          <tr><td>R13 hover</td><td>the row <code>background-color</code>; the drill <code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
+          <tr><td>R13 hover</td><td>the card <code>background-color</code>, <code>border-color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
           <tr><td>R14 select</td><td>the strip <code>box-shadow</code>, transparent to <code>--bg-action</code>; the checkbox inside fades by its own rule</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
@@ -112,7 +112,7 @@
 
       <section class="kit-sec" id="forms">
         <h2 class="kit-h2">Other forms</h2>
-        <p class="kit-note"><b>The 360 form, clamped quote.</b> Below a 29rem place the row becomes a grid with named areas: checkbox, rank, body and drill on the first line, the confidence indicator on its own line under the body, and the quote clamped to two lines. Reading order is unchanged. It is a container query, so a narrow box forces it: the live pair is under Technical, Behaviour at width, and <a href="../synthesis.html">2.0 Synthesis</a> shows it in the product at 360.</p>
+        <p class="kit-note"><b>The 360 form, clamped quote.</b> Below a 29rem place the card gets tighter paddings and one slot for the strip, so the names stand on one line whatever the count, and the quote is clamped to three lines. Reading order is unchanged. It is a container query, so a narrow box forces it: the live pair is under Technical, Behaviour at width, and <a href="../synthesis.html">2.0 Synthesis</a> shows it in the product at 360.</p>
       </section>
 
       <section class="kit-sec" id="props">
@@ -123,7 +123,7 @@
           <tr><td>Rank</td><td>atom, zone</td><td><code>.rank</code>, <code>aria-hidden</code></td><td>required</td></tr>
           <tr><td>Body</td><td>zone</td><td><code>a.theme-main</code> holding <code>.theme-label</code>, <code>.theme-quote</code>, <code>.theme-prov</code>; links to 4.0</td><td>all three required</td></tr>
           <tr><td>Confidence</td><td>atom, variant</td><td><code>.conf</code> with <code>.conf-n</code> &middot; plus <code>.badge-low</code> for low signal</td><td>count only</td></tr>
-          <tr><td>Drill</td><td>zone</td><td><code>a.theme-drill</code>, 44px target, <code>aria-label</code> "Open theme: ..."</td><td>required</td></tr>
+          <tr><td>Link</td><td>zone</td><td><code>.theme-label a</code>, stretched over the whole card</td><td>required</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible on a link inside &middot; selected, by <code>.check:checked</code></td><td>rest</td></tr>
         </tbody></table></div>
       </section>
@@ -136,14 +136,13 @@
             <p>One theme in the ranked list of 2.0, in signal-rank order. The whole card links to 4.0 Theme detail; the select control adds the theme to a brief.</p>
             <p><b>The trust chain starts before the click.</b> The quote stands for the cluster, which is what separates a list of labels from evidence at a glance.</p>
             <p>The rank is written down so the ranking claim is quotable and re-checkable (A4).</p>
-            <p><b>The list sits on the page ground, <code>--bg-page</code>, never inside a card.</b> The hover lifts the row to <code>--bg-hover</code>, which carries the same value as <code>--bg-surface</code> in both themes (1.00 against a card), so a row placed on a card would have no visible hover at all.</p>
+            <p><b>The list sits on the page ground, never inside another card.</p>
           </div>
           <div>
             <h3>When not</h3>
             <ul>
-              <li>For a theme inside the brief composer: take <a href="composer-row.html">the composer brief row</a>. Handle and remove instead of checkbox and drill; a zone that is gone is a different component.</li>
+              <li>For a theme inside the brief composer: take <a href="composer-row.html">the composer brief row</a>. Handle and remove instead of the checkbox; a zone that is gone is a different component.</li>
               <li>For one feedback item under a theme: take <a href="snippet.html">the evidence snippet</a>.</li>
-              <li>For a destination with no data on it: take <a href="cardrow.html">the list row link</a>.</li>
             </ul>
           </div>
           <div class="kit-limits">
@@ -176,9 +175,9 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">1 page, measured in a browser at Stage 12 Step 5: 2.0. 6 <code class="kit-mono">.theme</code> rows, with 6 each of <code class="kit-mono">.theme-main</code>, <code class="kit-mono">.theme-label</code>, <code class="kit-mono">.theme-quote</code>, <code class="kit-mono">.theme-prov</code>, <code class="kit-mono">.theme-drill</code>. It stands on 2.0 and nowhere else: the declared exception. The screens:</p>
+        <p class="kit-note" data-sync="where">1 page of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
         </div>
       </section>
     </div>
@@ -191,15 +190,14 @@
         <p class="kit-note">Seven zones in reading order. Three of them are atoms with their own pages; the other four belong to this row.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>checkbox</td><td><code>input.check</code></td><td>The atom, 24px by a named exception: a 44px box would double the height of every ranked row</td></tr>
-          <tr><td>rank</td><td><code>.rank</code></td><td>The atom. Mono and quiet: rank is structure, not an action, so it never takes the accent</td></tr>
+          <tr><td>rank</td><td><code>.rank</code></td><td>The atom. Quiet: rank is structure, not an action, so it never takes the accent</td></tr>
           <tr><td>label</td><td><code>.theme-label</code> inside <code>a.theme-main</code></td><td>The theme in the customer's language, primary ink, medium weight</td></tr>
-          <tr><td>representative quote</td><td><code>.theme-quote</code></td><td>Recessed, behind a hairline rather than in a card. 78ch at most; two lines in a place under 29rem</td></tr>
-          <tr><td>provenance</td><td><code>.theme-prov</code></td><td>Mono. Which sources fed it, plus the latest feedback date</td></tr>
+          <tr><td>representative quote</td><td><code>.theme-quote</code></td><td>16px, primary ink. 62ch at most; three lines in a place under 29rem</td></tr>
+          <tr><td>provenance</td><td><code>.theme-prov</code></td><td>14.5px. Which sources fed it, plus the latest feedback date</td></tr>
           <tr><td>confidence</td><td><code>.conf</code></td><td>The atom: <code>n=X</code>, plus the low-signal badge. Its own line in a place under 29rem</td></tr>
-          <tr><td>drill</td><td><code>a.theme-drill</code></td><td>The 44px target, a glyph in secondary ink that steps to primary on the row's hover</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
-        <p class="kit-note"><b>A container query, threshold 29rem</b> (464px). Below it the confidence pill moves under the body and the quote clamps to two lines; the checkbox, rank, body and drill stay on the first line, and the quote keeps its 78ch. The measured reason: beside the pill the theme label breaks in two under 435px of place. The place is declared by its placer, the page column <code class="kit-mono">.appmain</code> declares it, in <code class="kit-mono">screen-shell.css</code>; on this stand the section and the box declare it. Until Stage 10 this was a viewport query at 820. The same row, live, in two places:</p>
+        <p class="kit-note"><b>A container query, threshold 29rem</b> (464px). Below it the paddings tighten, every strip takes one slot (at most 4.5rem) and the quote stops at three lines. The number stays at the right. The place is declared by its placer, the page column <code class="kit-mono">.appmain</code> declares it, in <code class="kit-mono">screen-shell.css</code>; on this stand the section and the box declare it. Until Stage 10 this was a viewport query at 820. The same row, live, in two places:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><ul class="list"><li class="theme thread-1"><span class="bundle bundle--strip" data-n="42" aria-hidden="true"></span><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><div class="theme-main"><h4 class="theme-label"><span class="rank">1</span> <a href="#">Onboarding is confusing</a></h4><p class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</p><p class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</p></div><span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span></li></ul></div>
           <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: the wide form</div><ul class="list"><li class="theme thread-1"><span class="bundle bundle--strip" data-n="42" aria-hidden="true"></span><input type="checkbox" class="check" aria-label="Select theme: Onboarding is confusing"><div class="theme-main"><h4 class="theme-label"><span class="rank">1</span> <a href="#">Onboarding is confusing</a></h4><p class="theme-quote">"I signed up and just stared at an empty dashboard. No idea what to do first."</p><p class="theme-prov">CSV, Intercom &middot; latest feedback 2 days ago</p></div><span class="conf"><span class="thread-num">42</span> <span class="conf-u">items</span></span></li></ul></div>
@@ -218,27 +216,41 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the row and the hairline in front of the quote</td></tr>
-          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td>the row under the pointer</td></tr>
-          <tr><td><code>--bg-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark</td><td>the 2px strip of the selected row. A strip is a fill by the surface rule, the same claim as the checked checkbox</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark; <code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the label and the drill on hover; the quote, the provenance and the drill at rest</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--type-base</code>, <code>--type-xs</code>, <code>--type-2xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the provenance face, and the sizes of label, quote and provenance</td></tr>
-          <tr><td><code>--space-2</code>, <code>--space-3</code>, <code>--space-4</code>, <code>--space-6</code>, <code>--size-target</code></td><td>tokens.css</td><td>the gaps and side padding, the drill target</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the ground and drill fade on hover, the selected strip fade; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.theme</code></td></tr>
+          <tr><td><code>--bg-selected</code></td><td><code>--pink-100</code> light, <code>--plum-800</code> dark</td><td><code>.theme:has(.check:checked), .theme.is-traced</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.theme-label</code>, <code>.theme-quote</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.theme-prov</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.theme</code></td></tr>
+          <tr><td><code>--line-evidence</code></td><td><code>--pink-200</code> light, <code>--pink-500</code> dark</td><td><code>.theme:has(.check:checked), .theme.is-traced</code></td></tr>
+          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td><code>.theme:hover</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.theme-label</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.theme-label (by width)</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.theme-quote</code></td></tr>
+          <tr><td><code>--type-2xs</code></td><td><code>0.90625rem</code></td><td><code>.theme-prov</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.theme-label</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.theme-label</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.theme</code>, <code>.theme-label a::after</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.theme</code>, <code>.theme-label .rank</code>, <code>.theme-quote</code> and 1 more</td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.theme &gt; .bundle--strip</code>, <code>.theme-label .badge-low</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.theme &gt; .bundle--strip</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.theme</code>, <code>.theme &gt; .bundle--strip</code>, <code>.theme (by width)</code> and 1 more</td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.theme</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.theme</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.theme</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.theme</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
-          <tr><td>hover</td><td><code>--bg-hover</code>, <code>--text-primary</code> on the drill</td><td>The ground lifts one step and the drill steps to primary ink. Nothing moves: the 2px nudge it carried from kit.css was removed at Stage 08 Step 9, against the rule that a state does not move the element</td></tr>
-          <tr><td>selected</td><td><code>--bg-action</code></td><td>An inset strip on the left edge, drawn by <code>box-shadow</code>, so no geometry moves</td></tr>
+          <tr><td>hover</td><td><code>--bg-hover</code></td><td>The ground only. Nothing moves</td></tr>
+          <tr><td>selected</td><td><code>--bg-selected</code>, <code>--line-evidence</code></td><td>The ground and the edge. No geometry moves</td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The ring from base.css, on whichever of the three focusable zones has focus</td></tr>
           <tr><td>active, disabled</td><td><b>absent</b></td><td>theme-card.css paints neither</td></tr>
         </tbody></table></div>
-        <p class="kit-note">Kept off the scale, byte for byte, because no primitive equals them: the grid tracks 22px, 20px, 18px, the 13px vertical padding, the quote's 7px top margin, 11px left padding, 1.55 line height and 78ch measure, the drill glyph at 18px, and the 2px strip.</p>
       </section>
 
       <section class="kit-sec" id="shots">
         <h2 class="kit-h2">Snapshots</h2>
-        <p class="kit-note">Molecules get no new snapshots this round: the states are shown live in the matrix on Overview. The hover reads <code class="kit-mono">--bg-hover</code>, the same token as <a href="cardrow.html">the list row link</a>.</p>
+        <p class="kit-note">Molecules get no new snapshots this round: the states are shown live in the matrix on Overview. The hover reads <code class="kit-mono">--bg-hover</code>.</p>
       </section>
 
       <section class="kit-sec" id="markup">
@@ -264,6 +276,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>A row is its own stack (<code>isolation</code>): its checkbox came out over the sticky header</td><td>the owner, screenshot</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 1 page, measured in a browser. Corrected: the grey wording and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>

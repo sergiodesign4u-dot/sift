@@ -1,9 +1,9 @@
 /* design/system/components/toast.css - level 2, molecule.
-   Reads: --bg-raised, --line-hairline, --radius-md, --shadow-sheet, --text-primary, --text-secondary,
-          --type-sm, --leading-body, --space-4, --space-5, --space-6, --space-9, --gutter-page, --size-tabs,
-          --container-text, --layer-shell, --dur-base, --ease-enter, --ease-exit, --move-md
+   Reads: --type-sm, --leading-body, --radius-md, --space-4, --space-5, --space-6, --space-9,
+          --size-tabs, --container-text, --gutter-page, --layer-shell, --dur-base, --ease-enter,
+          --ease-exit, --move-md, --bg-raised, --text-primary, --line-hairline, --shadow-sheet
    Page:  design/kit/toast.html
-   Stands on: 2 pages: 8.4 Toast, over 2.2 and over 6.3.
+   Stands on: 2 pages: 8.4
    Contains: the button atom, icon only.
 
    The toast. One line that says an action has taken effect, over a screen that goes on working.

@@ -62,7 +62,32 @@
       </section>
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">Bundles: 0.0, 2.0, 4.0 and its states, 5.0, 5.1, 6.0 to 6.4, 7.1, 8.4 over 6.3. State drawings: 2.1, 2.2, 2.3, 3.3, 3.4, 4.0 error, 6.5, 8.0, 8.1, 8.2, 8.4 over 2.2.</p>
+        <p class="kit-note" data-sync="where">23 pages of the 51, counted in the markup.</p>
+        <div class="kit-where">
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis view, synthesizing</a>
+          <a href="../synthesis-error.html">2.3 Synthesis view, error</a>
+          <a href="../theme.html">4.0 Theme detail</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
+          <a href="../build-brief.html">6.1 Build brief</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../share-link.html">6.3 Share-link</a>
+          <a href="../share-link-loading.html">6.3 Share-link, generating</a>
+          <a href="../shared-brief.html">6.4 Shared brief (public)</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
+          <a href="../404.html">8.0 404 not found</a>
+          <a href="../500.html">8.1 500 server error</a>
+          <a href="../maintenance.html">8.2 Maintenance (503)</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
+          <a href="../toast.html">8.4 Toast / notification</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
+        </div>
         <div class="kit-forms"><div class="thread-art" data-art="loose" aria-hidden="true"><svg></svg></div><div class="thread-art" data-art="gather" aria-hidden="true"><svg></svg></div><div class="thread-art" data-art="cut" aria-hidden="true"><svg></svg></div><div class="thread-art" data-art="ball" data-done="0.6" aria-hidden="true"><svg></svg></div></div>
       </section>
     </div>
@@ -75,6 +100,8 @@
           <tr><td>one line</td><td><code>.thread</code></td><td>1.7px, round cap; <code>.thread--low</code> is dashed</td></tr>
           <tr><td>the number</td><td><code>.thread-num</code></td><td>text, in the ink of the theme</td></tr>
           <tr><td>the step</td><td><code>.thread-scale</code></td><td>one line of text, hidden while a line is an item</td></tr>
+          <tr><td>the slim form</td><td><code>.bundle--slim</code></td><td>Half the pitch and half the line, for a bundle inside a text or a small card</td></tr>
+          <tr><td>the strip</td><td><code>.bundle--strip</code></td><td>The bundle on the edge of a card. Its place is one width in every row, so the names stand on one line</td></tr>
         </tbody></table></div><h3 class="kit-h3">Behaviour at width</h3><p class="kit-note">The height comes from the count (2.6px a line, so 60 items make 156px); the width is the place it is given.</p>
       </section>
       <section class="kit-sec" id="motion">
@@ -83,10 +110,28 @@
       </section>
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--line-thread-1</code> to <code>6</code></td><td>the lines</td></tr>
-          <tr><td><code>--text-thread-1</code> to <code>6</code></td><td>the number, 4.5:1 on page and card in both themes</td></tr>
-          <tr><td><code>--thread-width</code>, <code>--thread-pitch</code>, <code>--thread-max</code></td><td>the geometry; the script reads the last two</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.thread-num</code>, <code>.thread-ball .thread</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.thread-scale</code></td></tr>
+          <tr><td><code>--text-thread-1</code></td><td><code>--coral-700</code> light, <code>--coral-300</code> dark</td><td><code>.thread-1</code></td></tr>
+          <tr><td><code>--text-thread-2</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark</td><td><code>.thread-2</code></td></tr>
+          <tr><td><code>--text-thread-3</code></td><td><code>--jade-700</code> light, <code>--jade-300</code> dark</td><td><code>.thread-3</code></td></tr>
+          <tr><td><code>--text-thread-4</code></td><td><code>--sky-700</code> light, <code>--sky-300</code> dark</td><td><code>.thread-4</code></td></tr>
+          <tr><td><code>--text-thread-5</code></td><td><code>--magenta-700</code> light, <code>--magenta-300</code> dark</td><td><code>.thread-5</code></td></tr>
+          <tr><td><code>--text-thread-6</code></td><td><code>--clay-700</code> light, <code>--clay-300</code> dark</td><td><code>.thread-6</code></td></tr>
+          <tr><td><code>--line-strong</code></td><td><code>--plum-400</code> light, <code>--plum-450</code> dark</td><td><code>.thread</code></td></tr>
+          <tr><td><code>--line-thread-1</code></td><td><code>--coral-500</code> light, <code>--coral-300</code> dark</td><td><code>.thread-1</code></td></tr>
+          <tr><td><code>--line-thread-2</code></td><td><code>--honey-500</code> light, <code>--honey-300</code> dark</td><td><code>.thread-2</code></td></tr>
+          <tr><td><code>--line-thread-3</code></td><td><code>--jade-500</code> light, <code>--jade-300</code> dark</td><td><code>.thread-3</code></td></tr>
+          <tr><td><code>--line-thread-4</code></td><td><code>--sky-500</code> light, <code>--sky-300</code> dark</td><td><code>.thread-4</code></td></tr>
+          <tr><td><code>--line-thread-5</code></td><td><code>--magenta-500</code> light, <code>--magenta-300</code> dark</td><td><code>.thread-5</code></td></tr>
+          <tr><td><code>--line-thread-6</code></td><td><code>--clay-500</code> light, <code>--clay-300</code> dark</td><td><code>.thread-6</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.thread-num</code></td></tr>
+          <tr><td><code>--type-xl</code></td><td><code>clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)</code></td><td><code>.thread-num</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.thread-scale</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.thread-num</code></td></tr>
+          <tr><td><code>--tracking-display</code></td><td><code>-0.022em</code></td><td><code>.thread-num</code></td></tr>
+          <tr><td><code>--thread-width</code></td><td><code>1.7px</code></td><td><code>.thread</code></td></tr>
         </tbody></table></div>
       </section>
       <section class="kit-sec" id="build">
@@ -106,6 +151,7 @@
       <section class="kit-sec" id="changes">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td><code>data-art="ball"</code>: yarn that unwinds by <code>data-done</code>, for work in progress (2.2)</td><td><code>docs/decisions.md</code>, "The five ideas"</td></tr>
           <tr><td>2026-12-22</td><td>A line under the pointer can be pulled, on every drawing except a bundle</td><td><code>docs/decisions.md</code>, "Threads that move"</td></tr>
           <tr><td>2026-12-22</td><td><code>.thread-art</code>, the drawing of a state, and <code>.brief-threads</code>, the themes of one brief as a stack. With no theme class the lines are neutral</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>

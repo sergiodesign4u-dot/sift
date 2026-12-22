@@ -105,7 +105,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Chip</td><td>own class</td><td><code>.chip</code> on a <code>button</code>, never a link</td><td>none: the class is required</td></tr>
           <tr><td>State, on</td><td>modifier</td><td><code>.is-on</code> with <code>aria-pressed="true"</code>; off is <code>aria-pressed="false"</code>. The on chip reads its value instead of the word "all"</td><td>off</td></tr>
-          <tr><td>Count</td><td>slot</td><td><code>.chip-count</code> after the label, mono</td><td>empty</td></tr>
+          <tr><td>Count</td><td>slot</td><td><code>.chip-count</code> after the label, the strong weight</td><td>empty</td></tr>
           <tr><td>Leading icon</td><td>slot</td><td><code>svg.ic</code>, 14px. A facet over a source type or a confidence level takes the glyph of that category (<code>#i-source</code>, <code>#i-signal</code>); a facet over time or a grouping takes none. The compact Filter chip takes <code>#i-filter</code></td><td>empty</td></tr>
           <tr><td>Disabled</td><td>attribute</td><td><code>disabled</code>, dimmed by <code>--opacity-disabled</code></td><td>enabled</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; on &middot; focus-visible &middot; disabled</td><td>rest</td></tr>
@@ -145,19 +145,19 @@
               <button class="btn">Intercom</button>
               <button class="chip" aria-pressed="false">CSV</button>
             </div>
-            <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">The accent spent on a filter, and no counts</div>
-              <div class="kit-dd-d">Now two things on the screen claim to be the next move, and neither facet says how much it holds. The on chip steps up a surface instead.</div></div>
+            <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">Every filter filled, and no counts</div>
+              <div class="kit-dd-d">Two filled chips read as two choices made, and neither facet says how much it holds. Only the filter that is on is filled.</div></div>
           </div>
         </div>
       </section>
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">3 pages, measured in a browser at Stage 12 Step 5: 2.0, 4.0, 4.1. 10 <code class="kit-mono">.chip</code>, 8 <code class="kit-mono">.chip-count</code>. The grey draws "Add themes" on 6.1 and 6.2 as a chip, but in colour it is a ghost button (a Stage 08 decision), so those two pages are not counted. The screens:</p>
+        <p class="kit-note" data-sync="where">3 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
         </div>
       </section>
     </div>
@@ -169,7 +169,7 @@
         <h2 class="kit-h2">Anatomy</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the pill</td><td><code>.chip</code></td><td>44px floor, 6px radius. It is a button, not a link: it changes the view rather than travelling</td></tr>
-          <tr><td>the count</td><td><code>.chip-count</code></td><td>Mono, because it is a value. A count that shifts width between chips cannot be compared along a row</td></tr>
+          <tr><td>the count</td><td><code>.chip-count</code></td><td>The strong weight, because it is a value: the count is found before the word is read</td></tr>
           <tr><td>the icon</td><td><code>svg.ic</code>, 14px</td><td>The rule that chooses: a facet over a source type or a confidence takes its category glyph; time ("Last 30 days") and grouping ("Group by source") take none. On 2.0 that is Source and Confidence with a glyph, Last 30 days without</td></tr>
         </tbody></table></div>
       </section>
@@ -179,23 +179,34 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
           <tr><td>state</td><td>off 6 &middot; on 4, on the colour sample</td><td><b>An on chip reads its value instead of the word "all".</b> "Source: all 2" becomes "Intercom 30": the filter says what it is doing, not that it is doing something</td></tr>
           <tr><td>content</td><td>with a count 8 &middot; label only 2, on the colour sample</td><td><b>A facet that can be counted is counted.</b> "Group by source" has nothing to count</td></tr>
-          <tr><td>emphasis</td><td><b>not an axis</b></td><td><b>The on state does NOT take the accent, and that is the decision.</b> Cyan could be read as allowed here, but spending it on a filter puts the one accent in two places at once and dilutes the primary action. The on chip steps up a surface instead</td></tr>
+          <tr><td>emphasis</td><td><b>not an axis</b></td><td>The on chip is filled like the action, because only one filter is on at a time and it must be found at a glance. It stays a chip by its height and its count, so it does not read as the next move</td></tr>
         </tbody></table></div>
       </section>
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code> / <code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-900</code> dark; <code>--white</code> light, <code>--plum-850</code> dark</td><td>off, and on</td></tr>
-          <tr><td><code>--line-control</code> / <code>--line-hover</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark; <code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the boundary, and hover</td></tr>
-          <tr><td><code>--text-secondary</code> / <code>--text-primary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark; <code>--plum-950</code> light, <code>--plum-050</code> dark</td><td>off ink, and on ink</td></tr>
-          <tr><td><code>--line-focus</code></td><td>drawn once in base.css</td><td>the one focus ring the whole product uses</td></tr>
-          <tr><td><code>--opacity-disabled</code></td><td>0.45 dark, 0.50 light</td><td>disabled</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the fade of ink, ground and line on hover and on, and the count with them; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.chip</code></td></tr>
+          <tr><td><code>--bg-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark</td><td><code>.chip.is-on</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.chip:hover</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.chip</code>, <code>.chip-count</code></td></tr>
+          <tr><td><code>--text-on-action</code></td><td><code>--white</code> light, <code>--plum-950</code> dark</td><td><code>.chip.is-on</code>, <code>.chip.is-on .chip-count</code></td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td><code>.chip</code></td></tr>
+          <tr><td><code>--line-hover</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.chip:hover</code></td></tr>
+          <tr><td><code>--opacity-disabled</code></td><td><code>0.50</code></td><td><code>.chip[disabled]</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.chip</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.chip-count</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.chip</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.chip</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.chip</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.chip</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.chip</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.chip</code>, <code>.chip-count</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.chip</code>, <code>.chip-count</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--line-hover</code>, <code>--text-primary</code></td><td>The border and the ink. The ground does not move, so hover cannot be mistaken for on</td></tr>
-          <tr><td>on</td><td><code>--bg-raised</code>, <code>--line-hover</code></td><td>A step up in surface, and the ink goes primary. Not the accent, by decision</td></tr>
+          <tr><td>on</td><td><code>--bg-action</code>, <code>--text-on-action</code></td><td>The ground and the ink of the action. Nothing moves</td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The product ring</td></tr>
           <tr><td>disabled</td><td><code>--opacity-disabled</code></td><td>A facet with nothing behind it. Rare, and it stays legible</td></tr>
         </tbody></table></div>
@@ -230,6 +241,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>On and off are said with <code>aria-pressed</code>, not by tone alone; the glyph is <code>aria-hidden</code> (H13-8). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 3 pages, measured in a browser. Corrected: the grey counts (12 on 5 screens) and the grey link; the Stage 08 fact about 6.1 and 6.2 is kept.</td><td><code>design/kit/docs/census.md</code></td></tr>

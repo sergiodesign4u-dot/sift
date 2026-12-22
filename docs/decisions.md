@@ -2372,3 +2372,37 @@ The owner took points 1 to 8 of the review of all screens. The ninth, 6.4 on a w
 ### Release v2.2 (2026-12-23)
 
 The audit of v2.1 with its six groups, the lines that close up, and the eight smaller fixes: 22 screens on 51 pages, tag `v2.2`. Open: 6.4 on a wide screen, and whether `provlist` and `cardrow`, worn by no screen now, leave the system. Not checked: a real iPhone, Safari, touch, a screen reader.
+
+### The proof beside the claim: 6.4 (2026-12-23)
+
+Three drafts for the empty right side of the shared brief (`design/concept/brief-wide.html`); the owner took C.
+In a theme the claim stands on the left, its quotes with number and source on the right; on a phone they follow
+the claim. The Citations section at the end left: it said the same quotes a second time. The quote "The plan
+limits are not clear until you hit them" left with it, because it had no source (principle 5). Rejected: A, quotes
+beside the finding with the section kept (the repetition stays); B, contents at the side (three themes do not need it).
+
+## The showcase says what the system is (2026-12-23)
+
+The audit (`design/concept/audit-system.html`) found the code in order and its pages behind it. The owner's
+word: fix all six groups, keep the Stage 07 kit as history.
+
+- **What can be measured is written by a script.** `scripts/kit/sync.py` fills "Where it stands", "Tokens it
+  reads" with the values of both themes, the css headers, the register in `inventory.md` and `overview.html`,
+  and the token totals. `--check` says what is out of date. Rejected: counting by hand once more; 32 of 37
+  counts had drifted since Stage 12. The price: the hand-written "For" column of the token tables is replaced
+  by the selectors that read the token.
+- **Four dead tokens left:** `--font-mono`, `--bg-evidence`, `--line-warning`, `--tracking-caps`. One joined:
+  `--opacity-untraced` 0.12, written by hand in two files before.
+- **The strip on a phone has one slot** in the theme card, as in the composer row, so names stand on one line.
+- **The grip of the composer is six visible dots** (20px, stroke 2.6): at the common stroke it was almost not seen.
+- **Codex, second reader:** 22 findings, 21 fixed, one withdrawn on verification (the script does cover both
+  patterns: they have their lines in `WEARS`).
+- **`design/kit/kit.html` is history,** its frame colours read the roles of the system, so its text is readable.
+
+## Two components leave the system (2026-12-23)
+
+`provlist` and `cardrow` were worn by no screen after v2.2, and the owner said to remove them: the css, the page, the import, the registry entry and the inventory row of each. 58 components remain. For facts about one thing take `.src-stats--band` (source-row), for a way into a section a `.src-card`. The records of Stages 08 to 13 still name them, as history; the last version that holds them is `v2.2`.
+
+### Release v2.3 (2026-12-23)
+
+The design system in line with the product, 6.4 with the proof beside the claim, one slot for the strip on a phone, two unused components out: 22 screens on 51 pages, 58 components, tag `v2.3`. The iPhone simulator walk was done on v2.2; the changes of v2.3 were seen in Chromium only. Not checked: a real iPhone, pulling threads by finger, a screen reader.

@@ -61,16 +61,16 @@ Both ends of every `clamp()` in `rem`; the middle term carries a `rem` addend, n
 grows from 22.5rem (360px) to 65rem (1040px) and stops with the page. A font size never switches at
 a point. Body sizes stay fixed: readability of body text is the measure's job.
 
-| Token | Was | Now | At 360 / 820 / 1040 and up |
+| Token | Was, v1.1 | Now, Threads 2 (2026-12-22) | At 360 / 820 / 1040 |
 |---|---|---|---|
-| `--type-3xl` | 36px, and 27px below 820 (marketing-shell.css) | `clamp(1.6875rem, 1.3897rem + 1.3235vw, 2.25rem)` | 27 / 33.09 / 36 |
-| `--type-2xl` | 29px, and 24px below 820 (public-doc.css) | `clamp(1.5rem, 1.3345rem + 0.7352vw, 1.8125rem)` | 24 / 27.38 / 29 |
-| `--type-xl` | 22px | `clamp(1.375rem, 1.3088rem + 0.2941vw, 1.5rem)` | 22 / 23.35 / 24 |
-| `--type-lead` | new; `.mk-lead` was 16px, and 14.5px below 820 | `clamp(0.90625rem, 0.8566rem + 0.2205vw, 1rem)` | 14.5 / 15.51 / 16 |
-| `--type-legal` | new; `.legal-prose` was 14.5px, and 14px below 820 | `clamp(0.875rem, 0.8584rem + 0.0735vw, 0.90625rem)` | 14 / 14.33 / 14.5 |
+| `--type-3xl` | 36px, and 27px below 820 (marketing-shell.css) | `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)` | 38 / 47.62 / 52.24 |
+| `--type-2xl` | 29px, and 24px below 820 (public-doc.css) | `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)` | 34 / 40.28 / 43.36 |
+| `--type-xl` | 22px | `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)` | 28 / 30.52 / 31.84 |
+| `--type-lead` | new; `.mk-lead` was 16px, and 14.5px below 820 | `clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)` | 18 / 18.92 / 19.36 |
+| `--type-legal` | new; `.legal-prose` was 14.5px, and 14px below 820 | `1.0625rem` | 17 |
 | the seven fixed steps | px | the same values in `rem` | unchanged |
 
-Measured at Step 2: computed sizes at 360 equal the Stage 08 values exactly, and 24 of 24 screens
+Measured at Step 2 on the v1.1 values: computed sizes at 360 equal the Stage 08 values exactly, and 24 of 24 screens
 at 360 differ from the commit before by 0 pixels.
 
 ## Container thresholds (local, not tokens)
@@ -172,7 +172,7 @@ level from Part C and closes with N = M + K.
 | scope line | container | `scope.css` reads `--container-text` (52ch) instead of `--measure-prose` (92ch) |
 | skeleton bar | fluid, already | none: percent lengths 64, 52, 30 |
 | group heading | through its placer | none here: its 820 rule is in `patterns/grouped-list.css` and is the rows' inner padding (8 to 16), not the page gutter; it moves with the pattern in round 4. The Step 1 verdict "gutter token" is revised on verification |
-| button, input, checkbox, field label, filter chip, confidence, citation, status tag, rank, avatar, icon slot, inline link, drag handle, list row link | does not adapt | reasons in the inventory's Width column |
+| button, input, checkbox, field label, filter chip, confidence, citation, status tag, rank, avatar, icon slot, inline link, drag handle | does not adapt | reasons in the inventory's Width column |
 
 No container threshold among the atoms. Held against Step 3: 360 at 0 pixels on 24 of 24 screens;
 at 1024 and 1440 exactly the 13 screens with a scope line changed (26 frames), each from the scope
@@ -459,7 +459,7 @@ Corpus: `wireframes/*.html` with `screens.md`, read beside `jtbd.md` and `cjm-as
 | 6.2 Build, thin warning | as 6.1, warned about a thin theme | wider: grid | as 6.1 | briefs.md:93 |
 | 6.3 Share link | copies the public link | same | the dialog keeps its width | dialog.css |
 | 6.3 Share link loading | waits for the link | same | dialog | dialog.css |
-| 6.4 Shared brief | a stakeholder reads the call and its evidence (S1, E2) | wider: air | one centred readable column (already 720px) | briefs.md:93 "a centered readable column" |
+| 6.4 Shared brief | a stakeholder reads the call and its evidence (S1, E2) | wider: air | one centred document, 80rem at most; from a 48rem column the quotes stand beside the claim (`public-doc.css`, 2026-12-23) | `briefs.md`, Adaptive |
 | 6.5 Briefs empty | builds the first brief | wider: grid | as 3.3: the three themes with their counts, the card, the place for the shared brief | briefs.md, States (2026-12-22) |
 | 7.0 Account | finds an account section | wider: grid | the section list as a left rail; Step 1 said a fluid wrap replaces the 821 query; built as `@container (width >= 35rem)` on the column, round 3 | account.md:53 "a left rail beside the content" |
 | 7.0 Profile | edits the profile | wider: grid | as 7.0 | account.md:53 |
@@ -506,7 +506,6 @@ Corpus: `inventory.md` and the 51 files. The category is the widest among the sc
 | atom | skeleton bar | 2.2, 4.2 | air | **fluid**, already (percent widths) |
 | atom | inline link | 18 screens | grid | does not adapt |
 | atom | drag handle | 6.1, 6.2 | grid | does not adapt |
-| atom | list row link | 7.0 | grid | does not adapt: it fills the rail or the column it stands in |
 | atom | group heading | 12 screens | grid | **fluid**: its gutter (set by grouped-list) goes to the gutter token |
 | molecule | theme card | 2.0, 6.1, 6.4 | grid | **point to container**: the reflow and the 2-line quote move to `@container` |
 | molecule | evidence snippet | 4.0, 4.1, 6.4 | air | **container**: measure, already on `--measure-prose` |

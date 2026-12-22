@@ -42,18 +42,18 @@
 .kit-panel-out { display: inline-flex; align-items: center; gap: 6px; min-height: var(--size-target); font-size: var(--type-xs); color: var(--text-secondary); text-decoration: none; }
 .kit-panel-out:hover { color: var(--text-primary); }
 .kit-panel-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); color: var(--text-primary); }
-.kit-panel-count { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); }
+.kit-panel-count { font-family: var(--font-ui); font-size: var(--type-3xs); font-weight: var(--weight-medium); color: var(--text-secondary); }
 .kit-panel-tools { display: flex; gap: 8px; }
 .kit-q { flex: 1; min-width: 0; min-height: var(--size-target); padding: 0 11px; font: inherit; font-size: var(--type-xs); color: var(--text-primary); background: var(--bg-page); border: 1px solid var(--line-control); border-radius: var(--radius-md); }
 .kit-q::placeholder { color: var(--text-secondary); }
-.kit-theme { flex: none; min-height: var(--size-target); padding: 0 12px; font-family: var(--font-mono); font-size: var(--type-2xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); background: none; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); cursor: pointer; }
+.kit-theme { flex: none; min-height: var(--size-target); padding: 0 12px; font-family: var(--font-ui); font-size: var(--type-2xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); background: none; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); cursor: pointer; }
 .kit-theme:hover { color: var(--text-primary); border-color: var(--line-control); }
 
 .kit-panel-tree { flex: 1; min-height: 0; overflow-y: auto; }
 .kit-panel-toggle { display: none; }
 .kit-tree { padding: 10px 8px 20px; }
 .kit-group { margin-bottom: 14px; }
-.kit-group-t { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); padding: 8px 8px 4px; }
+.kit-group-t { font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); padding: 8px 8px 4px; }
 .kit-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--size-target); font-size: var(--type-xs); color: var(--text-secondary); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-sm); border-left: 2px solid transparent; }
 a.kit-link:hover { color: var(--text-primary); background: var(--bg-raised); }
 .kit-link.is-current { color: var(--text-primary); background: var(--bg-raised); border-left-color: var(--kit-accent); }
@@ -67,33 +67,33 @@ a.kit-link:hover { color: var(--text-primary); background: var(--bg-raised); }
 .kit-cat[open] > .kit-cat-t::after { transform: rotate(45deg); }
 .kit-cat-t:hover { background: var(--bg-raised); }
 .kit-cat-t > span:first-child { flex: 1; }
-.kit-cat-n { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-secondary); }
-.kit-lvl { flex: none; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-secondary); border: 1px solid var(--line-hairline); border-radius: var(--radius-sm); }
+.kit-cat-n { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-secondary); }
+.kit-lvl { flex: none; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-secondary); border: 1px solid var(--line-hairline); border-radius: var(--radius-sm); }
 .kit-q-none { padding: 8px; font-size: var(--type-xs); color: var(--text-secondary); }
 
 .kit-panel-links { flex: none; border-top: 1px solid var(--line-hairline); padding: 12px; display: flex; flex-direction: column; }
-.kit-panel-links-t { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.kit-panel-links-t { font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
 .kit-panel-links a { display: flex; align-items: center; min-height: var(--size-target); font-size: var(--type-2xs); color: var(--text-secondary); text-decoration: none; }
 .kit-panel-links a:hover { color: var(--text-primary); }
 
 /* ---------- page furniture ---------- */
-.kit-eyebrow { font-family: var(--font-mono); font-size: var(--type-2xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--kit-accent); }
+.kit-eyebrow { font-family: var(--font-ui); font-size: var(--type-2xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--kit-accent); }
 .kit-h1 { font-size: var(--type-2xl); font-weight: var(--weight-strong); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); margin: 10px 0 12px; }
 .kit-lead { font-size: var(--type-base); line-height: var(--leading-loose); color: var(--text-secondary); max-width: 78ch; }
 .kit-lead + .kit-lead { margin-top: 10px; }
-.kit-h2 { font-family: var(--font-mono); font-size: var(--type-xs); font-weight: var(--weight-medium); letter-spacing: 0.1em; text-transform: uppercase; color: var(--kit-accent); padding-bottom: 10px; border-bottom: 1px solid var(--line-hairline); }
+.kit-h2 { font-family: var(--font-ui); font-size: var(--type-xs); font-weight: var(--weight-medium); letter-spacing: 0.1em; text-transform: uppercase; color: var(--kit-accent); padding-bottom: 10px; border-bottom: 1px solid var(--line-hairline); }
 .kit-sec { margin-top: 52px; scroll-margin-top: 24px; container-type: inline-size; }   /* Stage 10: a demo answers the section's width, as a component answers its place in the product */
 .kit-sec > .kit-lead { margin-top: 14px; }
 .kit-h3 { font-size: var(--type-lg); font-weight: var(--weight-strong); letter-spacing: var(--tracking-title); margin: 34px 0 6px; }
 .kit-note { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-loose); max-width: 78ch; margin-top: 10px; }
 .kit-note b { color: var(--text-primary); font-weight: var(--weight-medium); }
-.kit-mono { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-primary); }
+.kit-mono { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-primary); }
 
 /* ---------- the scene: where product material stands ---------- */
 .scene { background: var(--bg-page); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); padding: 22px; margin-top: 18px; }
 .scene--tight { padding: 0; overflow: hidden; }
 .scene > .app { min-height: 0; }   /* a real screen shell shown as a live example (Stage 11 Step 4, C1): the shell keeps its trigger, the stand drops its 100vh */
-.scene-label { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
+.scene-label { font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
 
 /* ---------- hub cards ---------- */
 .kit-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 18px; }
@@ -115,7 +115,7 @@ a.kit-link:hover { color: var(--text-primary); background: var(--bg-raised); }
 .kit-width--narrow { flex: 0 1 260px; }
 .kit-width--wide { flex: 1 1 420px; }
 .kit-width--full { flex: 1 1 100%; }   /* its own row: for a component whose wide form needs more than the 420px basis (toolbar 624px, selection bar 672px) */
-.kit-width-cap { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-bottom: 8px; }
+.kit-width-cap { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-secondary); margin-bottom: 8px; }
 .kit-mini--responsive { background: linear-gradient(90deg, var(--bg-raised) 0 34%, transparent 34% 38%, var(--bg-raised) 38% 64%, transparent 64% 68%, var(--bg-raised) 68% 100%); }   /* Stage 10: one row at three widths */
 
 /* ---------- token tiles (colour page) ---------- */
@@ -123,8 +123,8 @@ a.kit-link:hover { color: var(--text-primary); background: var(--bg-raised); }
 .tok { border: 1px solid var(--line-hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-surface); }
 .tok-swatch { height: 54px; border-bottom: 1px solid var(--line-hairline); }
 .tok-meta { padding: 9px 11px; }
-.tok-name { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-primary); }
-.tok-val { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-secondary); margin-top: 3px; }
+.tok-name { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-primary); }
+.tok-val { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-secondary); margin-top: 3px; }
 .tok-origin { font-size: var(--type-3xs); color: var(--text-secondary); margin-top: 6px; line-height: 1.45; /* stand only; --leading-snug left the system at Stage 08 Step 9 */ }
 
 /* a role shown in BOTH themes at once. The right half is forced light, whatever the switch says:
@@ -133,31 +133,31 @@ a.kit-link:hover { color: var(--text-primary); background: var(--bg-raised); }
 .pair-half { padding: 12px; min-height: 76px; }
 .pair-half.is-dark { background: #24101E; color: #FFF3F6; }
 .pair-half.is-light { background: #F3F1F7; color: #24101E; }
-.pair-t { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
-.pair-chip { display: inline-block; max-width: 100%; overflow-wrap: anywhere; margin-top: 8px; padding: 4px 9px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--type-3xs); }   /* Stage 10 Step 6, D16: an rgba() value breaks inside its half instead of being cut */
+.pair-t { font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+.pair-chip { display: inline-block; max-width: 100%; overflow-wrap: anywhere; margin-top: 8px; padding: 4px 9px; border-radius: var(--radius-sm); font-family: var(--font-ui); font-size: var(--type-3xs); }   /* Stage 10 Step 6, D16: an rgba() value breaks inside its half instead of being cut */
 
 /* ---------- tables ---------- */
 .tbl-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); margin-top: 16px; }
 table.kit-tbl { width: 100%; border-collapse: collapse; font-size: var(--type-xs); min-width: 700px; }
 table.kit-tbl th, table.kit-tbl td { text-align: left; vertical-align: top; padding: 10px 13px; border-bottom: 1px solid var(--line-hairline); }
-table.kit-tbl thead th { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); background: var(--bg-surface); }
+table.kit-tbl thead th { font-family: var(--font-ui); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); background: var(--bg-surface); }
 table.kit-tbl td { color: var(--text-secondary); line-height: var(--leading-body); }
-table.kit-tbl td:first-child { color: var(--text-primary); font-family: var(--font-mono); font-size: var(--type-3xs); white-space: nowrap; }
+table.kit-tbl td:first-child { color: var(--text-primary); font-family: var(--font-ui); font-size: var(--type-3xs); white-space: nowrap; }
 table.kit-tbl td b { color: var(--text-primary); font-weight: var(--weight-medium); }
-table.kit-tbl code { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-primary); }
+table.kit-tbl code { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-primary); }
 table.kit-tbl tbody tr:last-child td { border-bottom: none; }
 .pass { color: var(--text-evidence); }
 .fail { color: var(--text-danger); }
 
 /* ---------- type specimens ---------- */
 .spec-row { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-hairline); }
-.spec-meta { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-secondary); line-height: var(--leading-body); }
+.spec-meta { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-secondary); line-height: var(--leading-body); }
 
 /* ---------- geometry specimens ---------- */
 .geo-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin-top: 16px; }
 .geo { text-align: center; }
 .geo-box { background: var(--bg-raised); border: 1px solid var(--line-control); }
-.geo-cap { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-secondary); margin-top: 7px; }
+.geo-cap { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-secondary); margin-top: 7px; }
 .sp-row { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
 .sp-bar { height: 14px; background: var(--bg-action); border-radius: 2px; }
 
@@ -165,7 +165,7 @@ table.kit-tbl tbody tr:last-child td { border-bottom: none; }
 .ico-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 16px; }
 .ico-cell { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 16px 8px; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-surface); }
 .ico-cell svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--text-primary); }
-.ico-name { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-secondary); }
+.ico-name { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-secondary); }
 
 .kit-foot { border-top: 1px solid var(--line-hairline); margin-top: 60px; padding-top: 24px; font-size: var(--type-xs); color: var(--text-secondary); display: flex; gap: 22px; flex-wrap: wrap; }
 .kit-foot a { color: var(--text-secondary); }
@@ -177,14 +177,14 @@ table.kit-tbl tbody tr:last-child td { border-bottom: none; }
    when not, do and do not, where it stands. Technical and History are tabs, not lost.
    ===================================================================================== */
 
-.kit-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 18px; }
+.kit-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 18px; }
 .kit-crumbs a { color: var(--kit-accent); text-decoration: none; display: inline-flex; align-items: center; min-height: 24px; }
 .kit-crumbs a:hover { text-decoration: underline; }
 
 .kit-comp-head .kit-h1 { margin: 6px 0 8px; }
 .kit-purpose { font-size: var(--type-md); line-height: var(--leading-body); color: var(--text-secondary); max-width: 64ch; }
 .kit-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.kit-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-sm); }
+.kit-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-sm); }
 .kit-chip-k { color: var(--text-secondary); }
 .kit-chip--ok { color: var(--text-evidence); }
 
@@ -197,17 +197,17 @@ table.kit-tbl tbody tr:last-child td { border-bottom: none; }
 
 /* the specimen: the real set, alive, on the product's ground */
 .kit-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 28px 22px; margin-top: 28px; background: var(--bg-page); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); container-type: inline-size; }   /* Stage 10 round 3: the hero specimen answers its box (account rail, legal rail) */
-.kit-hero-note { width: 100%; font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+.kit-hero-note { width: 100%; font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
 
 /* the matrix: variant rows, state sub-rows, size columns. Inert: a specimen of thirty
    controls is looked at, not tabbed through. The live set stands in the specimen above it. */
 .kit-matrix-wrap { position: relative; overflow-x: auto; margin-top: 16px; border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); background: var(--bg-page); }
 table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
 .kit-matrix th, .kit-matrix td { text-align: left; vertical-align: middle; padding: 12px 14px; border-bottom: 1px solid var(--line-hairline); }
-.kit-matrix thead th { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); background: var(--bg-surface); }
+.kit-matrix thead th { font-family: var(--font-ui); font-size: var(--type-3xs); font-weight: var(--weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); background: var(--bg-surface); }
 .kit-matrix tbody th { vertical-align: top; font-size: var(--type-xs); font-weight: var(--weight-strong); color: var(--text-primary); width: 150px; }
-.kit-matrix tbody th code { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: 400; color: var(--text-secondary); }
-.kit-matrix .kit-st { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-secondary); width: 110px; }
+.kit-matrix tbody th code { display: block; margin-top: 4px; font-family: var(--font-ui); font-size: var(--type-3xs); font-weight: 400; color: var(--text-secondary); }
+.kit-matrix .kit-st { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-secondary); width: 110px; }
 .kit-matrix tr.kit-group-end > * { border-bottom-color: var(--line-control); }
 .kit-matrix tbody tr:last-child > * { border-bottom: none; }
 .kit-cell-fixed { width: 220px; }
@@ -219,14 +219,14 @@ table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
 .kit-form-c > * { max-width: 100%; min-width: 0; }   /* Stage 10 Step 6, D15: a specimen wider than its column (the three-level breadcrumb) wraps inside it, as on a screen, instead of pushing the page sideways */
 .kit-form-t { margin-top: 10px; font-size: var(--type-xs); font-weight: var(--weight-strong); color: var(--text-primary); }
 .kit-form-d { margin-top: 3px; font-size: var(--type-3xs); color: var(--text-secondary); line-height: var(--leading-body); }
-.kit-form-d code { font-family: var(--font-mono); color: var(--text-primary); }
+.kit-form-d code { font-family: var(--font-ui); color: var(--text-primary); }
 
 /* when, and when not */
 .kit-when { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 16px; }
 .kit-when h3 { font-size: var(--type-sm); font-weight: var(--weight-strong); color: var(--text-primary); }
 .kit-when p, .kit-when li { font-size: var(--type-xs); line-height: var(--leading-loose); color: var(--text-secondary); margin-top: 6px; }
 .kit-when ul { padding-left: 18px; }
-.kit-when code { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-primary); }
+.kit-when code { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-primary); }
 /* Limits: the third sub-point of the rule block (Stage 09 Step 1). The usage rules that name this
    component, copied short from architecture.html, which is their one author. Full width under the pair. */
 .kit-when > .kit-limits { grid-column: 1 / -1; border-top: 1px solid var(--line-hairline); padding-top: 16px; }
@@ -240,7 +240,7 @@ table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
 .kit-dd-b { padding: 12px 16px 16px; border-top: 3px solid var(--line-hairline); margin-top: -1px; }
 .kit-dd--do .kit-dd-b { border-top-color: var(--text-evidence); }
 .kit-dd--dont .kit-dd-b { border-top-color: var(--text-danger); }
-.kit-dd-k { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; }
+.kit-dd-k { font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; }
 .kit-dd--do .kit-dd-k { color: var(--text-evidence); }
 .kit-dd--dont .kit-dd-k { color: var(--text-danger); }
 .kit-dd-t { margin-top: 4px; font-size: var(--type-xs); font-weight: var(--weight-strong); color: var(--text-primary); }
@@ -249,12 +249,12 @@ table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
 
 /* where it stands: a chip per screen, linked to its colour copy where one exists */
 .kit-where { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.kit-where a, .kit-where span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; font-size: var(--type-3xs); font-family: var(--font-mono); color: var(--text-primary); text-decoration: none; background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-sm); }
+.kit-where a, .kit-where span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; font-size: var(--type-3xs); font-family: var(--font-ui); color: var(--text-primary); text-decoration: none; background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-sm); }
 .kit-where a:hover { border-color: var(--kit-accent); }
 .kit-where span { color: var(--text-secondary); }
 
 .kit-shot { display: block; width: 100%; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); }
-.kit-pre { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); line-height: 1.8; overflow-x: auto; }
+.kit-pre { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-secondary); line-height: 1.8; overflow-x: auto; }
 
 /* the history: one row per change, each with the record it came from */
 .kit-hist td:first-child { white-space: nowrap; }
@@ -263,11 +263,11 @@ table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
 .kit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; }
 .kit-pager a { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; text-decoration: none; font-size: var(--type-sm); font-weight: var(--weight-medium); color: var(--text-primary); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); }
 .kit-pager a:hover { border-color: var(--kit-accent); }
-.kit-pager a span { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.kit-pager a span { font-family: var(--font-ui); font-size: var(--type-3xs); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
 .kit-pager-next { text-align: right; align-items: flex-end; grid-column: 2; }
 
 /* hub and index additions */
-.kit-card-n { font-family: var(--font-mono); font-size: var(--type-3xs); font-weight: 400; color: var(--text-secondary); margin-left: 4px; }
+.kit-card-n { font-family: var(--font-ui); font-size: var(--type-3xs); font-weight: 400; color: var(--text-secondary); margin-left: 4px; }
 .kit-card-list { margin-top: 6px; font-size: var(--type-3xs); line-height: var(--leading-body); color: var(--text-secondary); }
 .kit-tbl--index td:first-child a { color: var(--text-primary); font-family: var(--font-ui); font-size: var(--type-xs); }
 .kit-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 24px; }
@@ -278,16 +278,16 @@ table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
 /* ---------- the pixel proof viewer (Stage 08 Step 8) ---------- */
 .kit-proof-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
 .kit-proof-pick { min-height: var(--size-target); max-width: 100%; padding: 0 12px; font-size: var(--type-xs); color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--line-control); border-radius: var(--radius-md); }
-.kit-proof-out { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); }
+.kit-proof-out { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-secondary); }
 .kit-proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; align-items: start; }
 .kit-proof-grid figure { margin: 0; min-width: 0; }
-.kit-proof-grid figcaption { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
+.kit-proof-grid figcaption { font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
 .kit-proof-grid img, .kit-proof-grid canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); }
 
 @media (max-width: 900px) {
   .kit-shell { flex-direction: column; align-items: stretch; }
   .kit-panel { width: 100%; height: auto; position: static; overflow: visible; border-right: none; border-bottom: 1px solid var(--line-hairline); }
-  .kit-panel-toggle { display: block; cursor: pointer; font-family: var(--font-mono); font-size: var(--type-2xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); padding: 10px 12px; border-top: 1px solid var(--line-hairline); }
+  .kit-panel-toggle { display: block; cursor: pointer; font-family: var(--font-ui); font-size: var(--type-2xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); padding: 10px 12px; border-top: 1px solid var(--line-hairline); }
   .kit-panel-tree { flex: none; overflow: visible; }
   .kit-tree { max-height: 60vh; overflow-y: auto; }
   .kit-panel-links { flex-direction: row; flex-wrap: wrap; gap: 14px; }
@@ -327,14 +327,14 @@ table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
    (group heading, list, toolbar, source grid, state), checked 2026-11-26. */
 .kit-anat [data-kit-n] { position: relative; outline: 1px dashed var(--kit-accent); outline-offset: 2px; }
 .kit-anat [data-kit-n]::before,
-.kit-legend-n { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; font-family: var(--font-mono); font-size: var(--type-3xs); line-height: 18px; text-align: center; color: var(--bg-page); background: var(--kit-accent); }
+.kit-legend-n { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; font-family: var(--font-ui); font-size: var(--type-3xs); line-height: 18px; text-align: center; color: var(--bg-page); background: var(--kit-accent); }
 .kit-anat [data-kit-n]::before { content: attr(data-kit-n); position: absolute; top: -9px; right: 6px; z-index: 1; }
 /* the wrapper, the pattern itself, takes its badge at the bottom left, clear of the first part and its controls */
 .kit-anat > [data-kit-n]::before { top: auto; bottom: -9px; right: auto; left: 6px; }
 .kit-legend { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
 .kit-legend li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: start; font-size: var(--type-xs); line-height: var(--leading-body); color: var(--text-secondary); }
 .kit-legend a { color: var(--text-primary); }
-.kit-legend code { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-primary); }
+.kit-legend code { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-primary); }
 /* the hub of the group: a card per pattern with a live miniature. The miniature lays the
    pattern out at twice the card's width and shows it at half size, inert: it is looked at. */
 .kit-pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 18px; }
@@ -360,16 +360,16 @@ table.kit-matrix { width: 100%; min-width: 620px; border-collapse: collapse; }
 .kit-chain { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
 .kit-chain li { position: relative; padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md); font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); min-width: 0; }
 .kit-chain li b { display: block; color: var(--text-primary); font-weight: var(--weight-medium); margin-bottom: 4px; overflow-wrap: anywhere; }
-.kit-chain li span { display: block; font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }   /* not the stand accent: on a card it reads 4.39 dark */
+.kit-chain li span { display: block; font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }   /* not the stand accent: on a card it reads 4.39 dark */
 .kit-chain li + li::before { content: "\2192"; position: absolute; left: -9px; top: 50%; transform: translate(-50%, -50%); color: var(--text-secondary); font-size: var(--type-xs); }
 @media (max-width: 900px) {
   .kit-chain { grid-template-columns: 1fr; }
   .kit-chain li + li::before { content: "\2193"; left: 24px; top: -9px; }
 }
 /* the four entries: numbered, the fourth one set apart by its own heading, not by a colour */
-.kit-card-k { font-family: var(--font-mono); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }   /* on a card the stand accent reads 4.39 dark, under 4.5 */
+.kit-card-k { font-family: var(--font-ui); font-size: var(--type-3xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }   /* on a card the stand accent reads 4.39 dark, under 4.5 */
 .kit-rules { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; max-width: 78ch; }
 .kit-rules li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line-hairline); font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); }
 .kit-rules li:last-child { border-bottom: none; }
-.kit-rules li b { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-primary); font-weight: var(--weight-medium); padding-top: 2px; }
-.kit-rules code { font-family: var(--font-mono); font-size: var(--type-3xs); color: var(--text-primary); }
+.kit-rules li b { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-primary); font-weight: var(--weight-medium); padding-top: 2px; }
+.kit-rules code { font-family: var(--font-ui); font-size: var(--type-3xs); color: var(--text-primary); }

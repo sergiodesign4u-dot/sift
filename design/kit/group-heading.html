@@ -141,21 +141,21 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">16 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 3.0, 3.2 with its unmapped-column and ready states, 3.4, 3.5, 3.6, 4.0 with its loading state, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.5. 28 <code class="kit-mono">.group-t</code>, 8 <code class="kit-mono">.group-t--section</code>, 5 <code class="kit-mono">.group-t--inline</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">13 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
-          <a href="../sources-empty.html">3.4 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
         </div>
       </section>
 
@@ -181,7 +181,7 @@
           </div>
         </div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the heading</td><td><code>.group-t</code></td><td>Micro, uppercase, mono, secondary ink. It labels; it does not announce</td></tr>
+          <tr><td>the heading</td><td><code>.group-t</code></td><td>17px, the strong weight, primary ink; the block form is quieter. It labels; it does not announce</td></tr>
           <tr><td>the count</td><td>part of the text</td><td>"Connected &middot; 2". A group that can be counted is counted, the same rule the chip follows</td></tr>
         </tbody></table></div>
       </section>
@@ -196,12 +196,12 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the ink</td></tr>
-          <tr><td><code>--font-mono</code>, <code>--tracking-caps</code></td><td>attribute A2, and a technical decision</td><td>the micro uppercase treatment the whole product uses for a label</td></tr>
-          <tr><td><code>--type-3xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the micro size and the medium weight of the label</td></tr>
-          <tr><td><code>--space-7</code>, <code>--space-3</code>, <code>--space-2</code></td><td>tokens.css, read by the <b>Grouped list</b> pattern, not by this atom</td><td>the list form padding: top, sides, bottom. Under a 20rem place (the one a 360 window gives) the top is 14px and the sides are <code>--space-7</code>; an 820 viewport query until Stage 10, a container query on the grouped list since. Since Stage 09 it lives in <code>design/system/patterns/grouped-list.css</code>: the space between groups is a composition, so a bare <code>.group-t</code> outside <code>.grouped-list</code> has no padding</td></tr>
-          <tr><td>24px, a literal, and <code>--space-4</code></td><td><code>kit.css</code>, byte for byte; tokens.css</td><td>the block form margin: above and below. No space step is 24 (<code>--space-10</code> is 26px)</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.group-t</code></td></tr>
+          <tr><td><code>--font-ui</code></td><td><code>"Funnel Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.group-t</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.group-t</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.group-t</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.group-t--section</code></td></tr>
         </tbody></table></div>
         <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> A group heading is a label. It is not focusable, not pressable, and giving it a hover would make a person try to click a word that leads nowhere.</p>
         <p class="kit-note">Four states are given to a component because it is interactive, not because a template has four cells. Faking one with a class the product does not carry (<code class="kit-mono">.is-hover</code>) would be the same defect as an invented role.</p>
@@ -232,6 +232,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 14 pages, measured in a browser. Corrected: the screen count (12 screens, 29 occurrences) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-27</td><td>Stage 10 Step 4, round 4: the list form's narrow padding (14 16 6) now holds under a 20rem place, by a container query in the grouped-list pattern, instead of under an 820 viewport</td><td><code>design/kit/docs/responsive.md</code>, "Round 4, patterns"</td></tr>

@@ -45,22 +45,22 @@
 
       <div class="kit-hero">
         <a class="avatar" href="#" aria-label="Account"><span aria-hidden="true">AR</span></a>
-        <span class="acct-id-avatar"></span>
+        <span class="acct-id-avatar" aria-hidden="true">AR</span>
         <p class="kit-hero-note">Live</p>
       </div>
-      <p class="kit-note">The 28px disc is a link: tab to it and the ring appears; hover it and nothing moves. The 40px disc is the identity block on 7.0.</p>
+      <p class="kit-note">The 40px disc is a link: tab to it and the ring appears; hover it and nothing moves. The 56px disc is the identity block on 7.0.</p>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">A monochrome disc, and it stays one. This product scrubs personal data by default, so a face here would be the same lie as a face on a piece of evidence. Size is given by the place: two sizes, and one content value, which is empty. Two states, and one of them is deliberately empty: hover paints nothing, and focus-visible is the product ring.</p>
+        <p class="kit-note">Two initials in a disc, never a face. This product scrubs personal data by default, so a face here would be the same lie as a face on a piece of evidence. Size is given by the place: two sizes, and one content value, the initials of the person who is logged in. Two states, and one of them is deliberately empty: hover paints nothing, and focus-visible is the product ring.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
-            <thead><tr><th>Disc</th><th>State</th><th>28px, app bar</th><th>40px, identity block</th></tr></thead>
+            <thead><tr><th>Disc</th><th>State</th><th>40px, app bar</th><th>56px, identity block</th></tr></thead>
             <tbody>
-              <tr><th rowspan="3">Empty<code>.avatar</code><code>.acct-id-avatar</code></th><td class="kit-st">Rest</td>
-                <td><a class="avatar" href="#" aria-label="Account"><span aria-hidden="true">AR</span></a></td><td><span class="acct-id-avatar"></span></td></tr>
+              <tr><th rowspan="3">Initials<code>.avatar</code><code>.acct-id-avatar</code></th><td class="kit-st">Rest</td>
+                <td><a class="avatar" href="#" aria-label="Account"><span aria-hidden="true">AR</span></a></td><td><span class="acct-id-avatar" aria-hidden="true">AR</span></td></tr>
               <tr><td class="kit-st">Hover</td>
-                <td colspan="2" class="kit-cell-none">Nothing moves, deliberately. A 28px disc that changes under the pointer draws the eye to a corner the product wants quiet</td></tr>
+                <td colspan="2" class="kit-cell-none">Nothing moves, deliberately. A 40px disc that changes under the pointer draws the eye to a corner the product wants quiet</td></tr>
               <tr><td class="kit-st">Focus</td>
                 <td><a class="avatar" href="#" aria-label="Account" data-kit-st="focus"><span aria-hidden="true">AR</span></a></td>
                 <td class="kit-cell-none">Not a control: the identity block is a span, not a link, so it takes no focus and has no ring</td></tr>
@@ -72,10 +72,10 @@
       <section class="kit-sec" id="props">
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
-          <tr><td>Size</td><td>variant</td><td>28px <code>.avatar</code>, 27 &middot; 40px <code>.acct-id-avatar</code>, 1</td><td>28px</td></tr>
-          <tr><td>Content</td><td>a prohibition, not a slot</td><td>empty: no image, no initials, no generated colour</td><td>empty</td></tr>
+          <tr><td>Size</td><td>variant</td><td>40px <code>.avatar</code>, the app bar &middot; 56px <code>.acct-id-avatar</code>, 7.0</td><td>40px</td></tr>
+          <tr><td>Content</td><td>the text node</td><td>two initials, hidden from a screen reader: the name of the link is "Account". No image, no generated colour</td><td>required</td></tr>
           <tr><td>Element</td><td>markup</td><td><code>a.avatar</code> with <code>href</code> and <code>aria-label</code> &middot; <code>span.acct-id-avatar</code></td><td>none: one is required</td></tr>
-          <tr><td>Hit area</td><td>fixed</td><td>44px, through <code>.avatar::after</code> at inset -9px</td><td>44px</td></tr>
+          <tr><td>Hit area</td><td>fixed</td><td>44px, through <code>.avatar::after</code> at inset -3px</td><td>44px</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; focus-visible. Hover is deliberately empty</td><td>rest</td></tr>
         </tbody></table></div>
       </section>
@@ -85,8 +85,8 @@
         <div class="kit-when">
           <div>
             <h3>When</h3>
-            <p>In the corner of the app bar, as the way into the account, and once at 40px on the account screen itself. The navigation of this product is three entries plus account, and the account lives in a corner precisely because account work is not the job the product is for.</p>
-            <p>The empty content cell is the interesting one. A product whose promise is that every claim traces to a real customer cannot decorate itself with invented people, and the same rule that keeps stock photography out of the interface keeps a generated face out of this disc. Where a SOURCE needs an identity, it is a channel token: the icon slot.</p>
+            <p>In the corner of the app bar, as the way into the account, and once at 56px on the account screen itself. The navigation of this product is three entries plus account, and the account lives in a corner precisely because account work is not the job the product is for.</p>
+            <p>No face, and that is a rule. A product whose promise is that every claim traces to a real customer cannot decorate itself with invented people, and the same rule that keeps stock photography out of the interface keeps a generated face out of this disc. Where a SOURCE needs an identity, it is a channel token: the icon slot.</p>
           </div>
           <div>
             <h3>When not</h3>
@@ -102,7 +102,7 @@
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
               <a class="avatar" href="#" aria-label="Account"><span aria-hidden="true">AR</span></a>
-              <span class="kit-dd-aside">28px, and the hand hits 44</span>
+              <span class="kit-dd-aside">40px, and the hand hits 44</span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Let the visual stay quiet and the target clear the floor</div>
               <div class="kit-dd-d">The visual stays quiet in a bar full of navigation, and the target still clears the floor.</div></div>
@@ -112,7 +112,7 @@
               <span class="kit-dd-aside">The accent spent on a corner. No live example: it would need a colour the component does not carry</span>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A coloured avatar</div>
-              <div class="kit-dd-d">The one accent of the product now sits in the corner of every screen, competing with the primary action it is supposed to mark.</div></div>
+              <div class="kit-dd-d">The colour of the action would sit in the corner of every screen, competing with the primary action it is supposed to mark.</div></div>
           </div>
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
@@ -127,32 +127,41 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">29 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 2.0, 2.1, 2.2, 2.3, 3.0, 3.2 with its unmapped-column and ready states, 3.3, 3.4, 3.5, 3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its generating state, 6.5, 7.0, 7.1, 7.2, 7.3, 8.0. 29 <code class="kit-mono">.avatar</code>, 1 <code class="kit-mono">.acct-id-avatar</code>. It sits in the app bar, and as the identity block on 7.0. The screens:</p>
+        <p class="kit-note" data-sync="where">33 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
-          <a href="../synthesis-loading.html">2.2 Synthesis, loading</a>
-          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis view, first-run empty</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis view, synthesizing</a>
+          <a href="../synthesis-error.html">2.3 Synthesis view, error</a>
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../sources-empty.html">3.4 Sources, none connected</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-empty.html">3.4 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
+          <a href="../briefs-empty.html">6.5 Briefs list, empty</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../share-link.html">6.3 Share link</a>
-          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../share-link.html">6.3 Share-link</a>
+          <a href="../share-link-loading.html">6.3 Share-link, generating</a>
           <a href="../account.html">7.0 Account</a>
-          <a href="../account-plan.html">7.1 Plan and limits</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../account-profile.html">7.3 Profile</a>
-          <a href="../404.html">8.0 Not found</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
+          <a href="../404.html">8.0 404 not found</a>
+          <a href="../toast.html">8.4 Toast / notification</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
         </div>
       </section>
 
@@ -165,43 +174,46 @@
         <h2 class="kit-h2">Anatomy</h2>
         <div class="kit-forms">
           <div>
-            <div class="kit-form-c" inert><span class="avatar"></span></div>
-            <div class="kit-form-t">28px in the app bar, hit at 44</div>
+            <div class="kit-form-c" inert><span class="avatar" aria-hidden="true">AR</span></div>
+            <div class="kit-form-t">40px in the app bar, hit at 44</div>
             <div class="kit-form-d"><code>.avatar</code>, with the 44px target drawn by <code>::after</code>.</div>
           </div>
           <div>
-            <div class="kit-form-c" inert><span class="acct-id-avatar"></span></div>
-            <div class="kit-form-t">40px on the identity block</div>
+            <div class="kit-form-c" inert><span class="acct-id-avatar" aria-hidden="true">AR</span></div>
+            <div class="kit-form-t">56px on the identity block</div>
             <div class="kit-form-d"><code>.acct-id-avatar</code>, on the one screen that is about the person.</div>
           </div>
         </div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the disc</td><td><code>.avatar</code></td><td>28px, raised ground, control border (<code>--line-control</code>, 3.55 dark, 3.30 light: it is a control)</td></tr>
-          <tr><td>the target</td><td><code>.avatar::after</code></td><td>A transparent overlay at inset -9px, which makes the hit area 44. THE VISUAL AND THE TARGET MAY DIFFER, and where they do the component says so instead of leaving a 28px target</td></tr>
-          <tr><td>the large form</td><td><code>.acct-id-avatar</code></td><td>40px, on the one screen that is about the person rather than about the work</td></tr>
+          <tr><td>the disc</td><td><code>.avatar</code></td><td>40px, surface ground, hairline edge. The control is known by its initials, in primary ink, so the edge carries nothing alone</td></tr>
+          <tr><td>the target</td><td><code>.avatar::after</code></td><td>A transparent overlay at inset -3px, which makes the hit area 44. THE VISUAL AND THE TARGET MAY DIFFER, and where they do the component says so instead of leaving a 40px target</td></tr>
+          <tr><td>the large form</td><td><code>.acct-id-avatar</code></td><td>56px, on the one screen that is about the person rather than about the work</td></tr>
         </tbody></table></div>
       </section>
 
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td>size</td><td>28px 27 &middot; 40px 1</td><td><b>Size is given by the place.</b> In a bar it is a corner marker; on the account screen it is the subject</td></tr>
-          <tr><td>content</td><td><b>empty, and it is a prohibition</b></td><td>No image, no initials, no generated colour. See When and When not</td></tr>
+          <tr><td>size</td><td>40px in the bar &middot; 56px on 7.0</td><td><b>Size is given by the place.</b> In a bar it is a corner marker; on the account screen it is the subject</td></tr>
+          <tr><td>content</td><td><b>two initials</b></td><td>Since Threads 2. No image and no generated colour. See When and When not</td></tr>
         </tbody></table></div>
       </section>
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td>the disc</td></tr>
-          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td>the edge of the 28px disc, a control boundary: 3.55 dark, 3.30 light in the app bar</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the edge of the 40px form, which is not a control</td></tr>
-          <tr><td><code>--radius-pill</code></td><td>tokens.css</td><td>the round shape, on the disc and on its 44px overlay</td></tr>
-          <tr><td><code>--line-focus</code></td><td>drawn once in base.css</td><td>the focus ring, through the one <code>:focus-visible</code> rule</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.avatar</code></td></tr>
+          <tr><td><code>--bg-selected</code></td><td><code>--pink-100</code> light, <code>--plum-800</code> dark</td><td><code>.acct-id-avatar</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.avatar</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.avatar</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.acct-id-avatar</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.avatar</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.avatar</code>, <code>.acct-id-avatar</code></td></tr>
+          <tr><td><code>--radius-pill</code></td><td><code>50%</code></td><td><code>.avatar</code>, <code>.avatar::after</code>, <code>.acct-id-avatar</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
-          <tr><td>hover</td><td><b>none</b></td><td>Nothing moves, deliberately. A 28px disc that changes under the pointer draws the eye to a corner the product wants quiet</td></tr>
-          <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The product ring, drawn on the 28px box. The 44px overlay is a target and not a shape, so the ring follows the visual</td></tr>
+          <tr><td>hover</td><td><b>none</b></td><td>Nothing moves, deliberately. A 40px disc that changes under the pointer draws the eye to a corner the product wants quiet</td></tr>
+          <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The product ring, drawn on the 40px box. The 44px overlay is a target and not a shape, so the ring follows the visual</td></tr>
         </tbody></table></div>
         <p class="kit-note">Two states, and one of them is deliberately empty. The snapshot pair lives on the button page: the focus ring is the same ring from the same token, and the difference here is its radius, which is named rather than photographed.</p>
       </section>
@@ -214,8 +226,8 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;a class="avatar" href="account.html" aria-label="Account"&gt;&lt;/a&gt;
-&lt;span class="acct-id-avatar"&gt;&lt;/span&gt;</pre>
+          <pre class="kit-pre">&lt;a class="avatar" href="account.html" aria-label="Account"&gt;&lt;span aria-hidden="true"&gt;AR&lt;/span&gt;&lt;/a&gt;
+&lt;span class="acct-id-avatar" aria-hidden="true"&gt;AR&lt;/span&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/avatar.css</code>, imported in the atoms group of <code class="kit-mono">design/system/index.css</code>. Stands on: <a href="../synthesis.html">2.0 Synthesis</a>, <a href="../account.html">7.0 Account</a></p>
       </section>
@@ -227,6 +239,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>The overlay is inset -9px: at -8 it was hit at 42, measured from inside the 1px border (H13-9). The disc does not move.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 27 pages, measured in a browser. Corrected: the screen count and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>

@@ -125,17 +125,24 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">11 pages, measured in a browser at Stage 12 Step 5: 0.0, 2.0, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.1, 6.2, 6.4. 26 <code class="kit-mono">.conf</code>, 26 <code class="kit-mono">.conf-n</code>, 4 <code class="kit-mono">.badge-low</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">16 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../index.html">0.0 Home</a>
-          <a href="../synthesis.html">2.0 Synthesis</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../sources.html">3.0 Sources</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../shared-brief.html">6.4 Shared brief</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../shared-brief.html">6.4 Shared brief (public)</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
       </section>
     </div>
@@ -147,7 +154,7 @@
         <h2 class="kit-h2">Anatomy</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the count</td><td><code>.conf-n</code></td><td>Primary ink, or <code>.thread-num</code> in the ink of its theme over <code>.conf-u</code>. It is the number the whole product is judged on</td></tr>
-          <tr><td>the badge</td><td><code>.badge-low</code></td><td>Amber, and it carries a WORD. The colour is the second signal, never the first</td></tr>
+          <tr><td>the badge</td><td><code>.badge-low</code></td><td>In the ink of its theme with a dashed edge, and it carries a WORD. The colour is the second signal, never the first</td></tr>
           <tr><td>the frame</td><td><code>.conf</code></td><td>No box, no border. The indicator is information, not a control, and a pill around it would make it look pressable</td></tr>
         </tbody></table></div>
       </section>
@@ -162,10 +169,17 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td>the count</td></tr>
-          <tr><td><code>--text-warning</code>, <code>--bg-warning</code>, <code>--line-warning</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark; <code>--honey-100</code> light, <code>--honey-900</code> dark; <code>--honey-200</code> light, <code>--honey-800</code> dark</td><td>the badge. Amber means information, never an alarm</td></tr>
-          <tr><td><code>--font-mono</code></td><td>the mono face</td><td>the count and the badge word</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.conf-n</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.conf-u</code></td></tr>
+          <tr><td><code>--text-warning</code></td><td><code>--honey-700</code> light, <code>--honey-300</code> dark</td><td><code>.badge-low</code></td></tr>
+          <tr><td><code>--font-ui</code></td><td><code>"Funnel Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.badge-low</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.conf-n</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.conf-u</code>, <code>.badge-low</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.conf-n</code>, <code>.badge-low</code></td></tr>
+          <tr><td><code>--radius-sm</code></td><td><code>8px</code></td><td><code>.badge-low</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.conf</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.conf</code>, <code>.badge-low</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Canonical, owned by 2.0. Mandatory in MVP by founder decision D2, and the transparency condition the riskiest assumption of this product depends on. It is not a feature that can be traded away: without it the synthesis is a claim, and with it the synthesis is a claim with its size attached.</p>
       </section>
@@ -185,6 +199,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>The indicator wraps under text at 200% on a 360 screen (H13-13). At the default size nothing moves.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 11 pages, measured in a browser. Corrected: the page count (9 to 11, now with 5.0 and 5.1), the occurrence count and the grey wording.</td><td><code>design/kit/docs/census.md</code></td></tr>

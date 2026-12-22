@@ -32,20 +32,20 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px">
       <div class="scene">
         <div class="scene-label">the ladder of tokens</div>
-        <div style="font-family:var(--font-mono);font-size:12.5px;line-height:2;color:var(--text-secondary)">
+        <div style="font-family:var(--font-ui);font-size:12.5px;line-height:2;color:var(--text-secondary)">
           <div><b style="color:var(--text-primary)">PRIMITIVE</b> &nbsp;a raw value, no role</div>
           <div style="padding-left:14px">--plum-950: #24101E</div>
-          <div style="padding-left:14px;color:var(--text-evidence)">118 of them, 48 colour</div>
+          <div style="padding-left:14px;color:var(--text-evidence)">122 of them, 51 colour</div>
           <div style="margin-top:8px">&darr;</div>
           <div><b style="color:var(--text-primary)">SEMANTIC</b> &nbsp;a role, through var()</div>
           <div style="padding-left:14px">--text-primary: var(--plum-950)</div>
-          <div style="padding-left:14px;color:var(--text-evidence)">47 of them, each with its pair in the dark theme where a theme changes it</div>
+          <div style="padding-left:14px;color:var(--text-evidence)">44 of them, each with its pair in the dark theme</div>
         </div>
         <p class="kit-note">Two levels, not three. A component token is a third layer of renaming that buys no flexibility, so it appears only where a colour lands on no role at all. Two have been needed: <code class="kit-mono">--step-current-line</code> and <code class="kit-mono">--tier-mark</code>, each in the semantic block with its light pair and a comment saying why no role fitted.</p>
       </div>
       <div class="scene">
         <div class="scene-label">the ladder of components</div>
-        <div style="font-family:var(--font-mono);font-size:12.5px;line-height:2;color:var(--text-secondary)">
+        <div style="font-family:var(--font-ui);font-size:12.5px;line-height:2;color:var(--text-secondary)">
           <div><b style="color:var(--text-primary)">atoms</b> &nbsp;contain nothing from the kit</div>
           <div style="margin-top:4px">&darr;</div>
           <div><b style="color:var(--text-primary)">molecules</b> &nbsp;contain atoms</div>
@@ -67,18 +67,18 @@
       <tr><td>--bg-*</td><td>fill: page, card, band, badge</td><td>3:1, WCAG 1.4.11</td><td><code>--bg-action</code></td></tr>
       <tr><td>--line-*</td><td>line: border, divider, focus ring</td><td>3:1 where the line identifies a control</td><td><code>--line-control</code></td></tr>
     </tbody></table></div>
-    <p class="kit-note">This is why the type scale is <code class="kit-mono">--type-*</code> and not <code class="kit-mono">--text-*</code>: one prefix, one meaning, checkable by grep. <b>Two roles get two tokens even when the value is identical today</b>, and the test is not the colour but the question "can these two places ever part": <code class="kit-mono">--bg-action</code> and <code class="kit-mono">--text-evidence</code> are both the one cyan, and attribute A2 signed the citation separately from the action.</p>
+    <p class="kit-note">This is why the type scale is <code class="kit-mono">--type-*</code> and not <code class="kit-mono">--text-*</code>: one prefix, one meaning, checkable by grep. <b>Two roles get two tokens even when the value is identical today</b>, and the test is not the colour but the question "can these two places ever part": <code class="kit-mono">--bg-action</code> and <code class="kit-mono">--text-evidence</code> were one cyan in v1.1. In Threads 2 the action is aubergine and the evidence is coral, and the change cost two lines because they were two tokens.</p>
     </section>
     <section class="kit-sec" id="folders"><h2 class="kit-h2">Two folders, and what may cross</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px">
       <div class="scene"><div class="scene-label">design/system/ &middot; the code the product imports</div>
-        <div style="font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--text-secondary)">
+        <div style="font-family:var(--font-ui);font-size:12px;line-height:1.9;color:var(--text-secondary)">
           tokens.css<br>base.css<br>fonts.css, fonts/<br>index.css<br>components/&lt;name&gt;.css
         </div>
         <p class="kit-note">A package that could be lifted whole into another repository and still work.</p>
       </div>
       <div class="scene"><div class="scene-label">design/kit/ &middot; what shows the system to a person</div>
-        <div style="font-family:var(--font-mono);font-size:12px;line-height:1.9;color:var(--text-secondary)">
+        <div style="font-family:var(--font-ui);font-size:12px;line-height:1.9;color:var(--text-secondary)">
           _nav.js  _page.css<br>overview.html<br>&lt;foundation&gt;.html<br>&lt;component&gt;.html<br>pixel-proof.html, the Verification group<br>docs/*.md
         </div>
         <p class="kit-note">A product class in the stand, or a stand style inside design/system/, is a defect.</p>
@@ -112,7 +112,7 @@
     <p class="kit-note">A row in <a href="#usage">the usage rules</a>, every column filled. "Where it was taken from" names one of three sources: the counter on the grey corpus (<code class="kit-mono">wireframes/*.html</code>, with the numbers), a decision already written (<code class="kit-mono">conventions.md</code>, <code class="kit-mono">CLAUDE.md</code>, <code class="kit-mono">docs/decisions.md</code>, with the line), or a defect a critique caught on two screens or more. Then the short copy goes into the "Limits" sub-point on the page of every component the rule names, with a link back here. A rule that lives only in somebody's head or in a chat does not fire the next time.</p>
 
     <h3 class="kit-h3">A composition</h3>
-    <p class="kit-note">Counted on the grey corpus, never on the colour sample. On three screens or more it becomes a pattern, with the same five things one rung up: <code class="kit-mono">design/system/patterns/&lt;name&gt;.css</code> holding only the space between its parts (no colour, no look, no new style; a style it needs is a missing component, built first), <code class="kit-mono">design/kit/&lt;name&gt;.html</code> with its anatomy, rule, anti-rule and screens, an entry in PATTERNS in <code class="kit-mono">_nav.js</code>, an <code class="kit-mono">@import</code> in <code class="kit-mono">index.css</code> AFTER the components, and a row in the pattern register of <code class="kit-mono">inventory.md</code>. A pattern with three grey screens and none in colour is still taken, and said out loud as waiting for Stage 12. On two screens a composition stays markup and is listed among the <a href="patterns.html#candidates">candidates</a>.</p>
+    <p class="kit-note">Counted on the screens of the colour product (on the grey corpus until Stage 12). On three screens or more it becomes a pattern, with the same five things one rung up: <code class="kit-mono">design/system/patterns/&lt;name&gt;.css</code> holding only the space between its parts (no colour, no look, no new style; a style it needs is a missing component, built first), <code class="kit-mono">design/kit/&lt;name&gt;.html</code> with its anatomy, rule, anti-rule and screens, an entry in PATTERNS in <code class="kit-mono">_nav.js</code>, an <code class="kit-mono">@import</code> in <code class="kit-mono">index.css</code> AFTER the components, and a row in the pattern register of <code class="kit-mono">inventory.md</code>. A pattern with three grey screens and none in colour is still taken, and said out loud as waiting for Stage 12. On two screens a composition stays markup and is listed among the <a href="patterns.html#candidates">candidates</a>.</p>
 
     <h3 class="kit-h3">A value</h3>
     <p class="kit-note"><code class="kit-mono">tokens.css</code>, at its level. A raw value is a primitive and carries its origin comment; a colour role is semantic, reads a primitive through <code class="kit-mono">var()</code>, and arrives with its pair in <code class="kit-mono">[data-theme="dark"]</code> and its contrast measured in both themes. A state token arrives in both themes in the same edit. Geometry has no semantic level. Nothing changes without "variable, value, why".</p>
@@ -186,7 +186,7 @@
       <tr><td>R4</td><td>At most one <code>.notice</code> on a screen</td><td>composition</td><td>the counter: notice on 7 grey pages, never two</td><td><a href="notice.html">notice band</a></td><td>Count <code>.notice</code>: 1 or 0</td></tr>
       <tr><td>R5</td><td>A <code>.notice--warn</code> or <code>.notice--error</code> never sits on a raised surface (<code>.dialog</code>, or anything on <code>--bg-raised</code>)</td><td>composition</td><td><code>design/kit/docs/backlog.md</code>, the Stage 08 Step 7 measurement: the ink on its own wash over <code>--bg-raised</code> is 4.44 (warning, light), 4.36 and 4.30 (danger, dark and light), under 4.5; the counter: a notice inside a dialog on 0 pages</td><td><a href="notice.html">notice band</a>, <a href="dialog.html">dialog</a></td><td>No <code>.notice--warn</code> or <code>.notice--error</code> inside <code>.dialog</code></td></tr>
       <tr><td>R6</td><td>Exactly one <code>h1</code> on a screen, and it names the screen. A state title is an <code>h2</code> (<code>.state-t</code>), except where the state is the whole screen and its title is the <code>h1</code>: 8.0, 8.1, 8.2, and 5.1 (the redacted item)</td><td>composition</td><td><code>wireframes/docs/conventions.md:41</code>; the counter: 37 of 37 grey pages; widened at Stage 09 Step 5, when the first screen built from the system met 5.1, whose grey titles the page with the state</td><td><a href="screen-head.html">screen head</a>, <a href="state.html">empty and error state</a></td><td>Count <code>h1</code>: exactly 1</td></tr>
-      <tr><td>R7</td><td>A theme never shows without its confidence: every theme row, every theme head, and every provenance line that names the theme an item supports carries <code>.conf</code> (<code>n=X</code>, and <code>.badge-low</code> when the signal is thin)</td><td>composition</td><td>decision D2 in <code>CLAUDE.md</code> (confidence display is mandatory in MVP); the counter: <code>.conf</code> on all 9 grey pages that show a theme; widened at Stage 09 Step 5 by the owner, from <code>ia/docs/pages/evidence.md:50</code> ("n=X plus the verbatim quote") and the critique of 5.0: a theme named in provenance on 5.0 and 5.1, neither with its count</td><td><a href="theme-card.html">theme card</a>, <a href="confidence.html">confidence indicator</a>, <a href="provlist.html">provenance list</a></td><td>Every <code>.theme</code>, and every provenance line naming a theme, has a <code>.conf</code> inside</td></tr>
+      <tr><td>R7</td><td>A theme never shows without its confidence: every theme row, every theme head, and every provenance line that names the theme an item supports carries <code>.conf</code> (<code>n=X</code>, and <code>.badge-low</code> when the signal is thin)</td><td>composition</td><td>decision D2 in <code>CLAUDE.md</code> (confidence display is mandatory in MVP); the counter: <code>.conf</code> on all 9 grey pages that show a theme; widened at Stage 09 Step 5 by the owner, from <code>ia/docs/pages/evidence.md:50</code> ("n=X plus the verbatim quote") and the critique of 5.0: a theme named in provenance on 5.0 and 5.1, neither with its count</td><td><a href="theme-card.html">theme card</a>, <a href="confidence.html">confidence indicator</a></td><td>Every <code>.theme</code>, and every provenance line naming a theme, has a <code>.conf</code> inside</td></tr>
       <tr><td>R8</td><td><code>.appbar</code> and <code>.bottomtabs</code> only inside the signed-in app, and always together; <code>.public-bar</code> only on the public pages (0.0, 1.0, 6.4, 8.1, 8.2, 9.x). The two never meet. 8.3 stands over a public page, so the public bar is behind it; the app inherits the stored answer and never shows the strip</td><td>context</td><td>the counter: app bar and bottom tabs on the same 27 grey pages, the public bar on the other 10, both on 0; <code>CLAUDE.md</code> (three entries plus account; the public and indexed pages)</td><td><a href="app-header.html">app header</a>, <a href="bottom-tabs.html">bottom tabs</a>, <a href="public-bar.html">public bar</a></td><td>The screen is on the app list or on the public list, never on both</td></tr>
       <tr><td>R9</td><td>At most one <code>.steps</code> (phase strip) on a screen. Where it stands on the screen is not settled and is not part of the rule: it is a backlog row</td><td>composition</td><td>the counter: 6 grey pages, never two</td><td><a href="phase-strip.html">phase strip</a></td><td>Count <code>.steps</code>: 1 or 0</td></tr>
     </tbody></table></div>

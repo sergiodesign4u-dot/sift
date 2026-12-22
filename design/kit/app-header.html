@@ -56,7 +56,7 @@
               <a href="#">Briefs</a>
             </nav>
             <span class="spacer"></span>
-            <a href="#" class="avatar" aria-label="Account"></a>
+            <a href="#" class="avatar" aria-label="Account"><span aria-hidden="true">AR</span></a>
           </header>
         </div>
         <p class="kit-hero-note">Live. Hover a tab, tab to it, narrow the window below 600px</p>
@@ -65,7 +65,7 @@
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">The states belong to each tab: rest, hover, focus and current. Hover moves the ink only; current is primary ink on a raised ground, marked by tone and never by the accent. There is no pressed tab and no disabled tab, because app-header.css paints neither. The bar itself is not interactive: its content changes with the screen, and on an account screen no tab is current, because the account is the avatar in the corner. The avatar keeps its own states on <a href="avatar.html">Avatar</a>.</p>
+        <p class="kit-note">The states belong to each tab: rest, hover, focus and current. Hover moves the ink only; current is the accent ink, a heavier weight and a line under the word, so it does not rest on colour. There is no pressed tab and no disabled tab, because app-header.css paints neither. The bar itself is not interactive: its content changes with the screen, and on an account screen no tab is current, because the account is the avatar in the corner. The avatar keeps its own states on <a href="avatar.html">Avatar</a>.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Part</th><th>State or content</th><th>Header</th></tr></thead>
@@ -80,9 +80,9 @@
                 <td><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Sources</a></nav></td></tr>
 
               <tr><th rowspan="3">Bar<code>.appbar</code></th><td class="kit-st">Section screen, from 37.5rem</td>
-                <td><header class="appbar"><a class="brand" href="#">Sift</a><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#" class="active" aria-current="page">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></td></tr>
+                <td><header class="appbar"><a class="brand" href="#">Sift</a><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#" class="active" aria-current="page">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"><span aria-hidden="true">AR</span></a></header></td></tr>
               <tr><td class="kit-st">Account screen, 7.x</td>
-                <td><header class="appbar"><a class="brand" href="#">Sift</a><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></td></tr>
+                <td><header class="appbar"><a class="brand" href="#">Sift</a><nav class="navtabs" aria-label="Sections"><a href="#">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"><span aria-hidden="true">AR</span></a></header></td></tr>
               <tr><td class="kit-st">Below 37.5rem</td>
                 <td><p class="kit-cell-none">Not drawn here. It is a viewport rule, not a state: the page is wider than 600 and the rule cannot be forced in a cell without a class the product does not carry. Narrow the window and the specimen at the top keeps the brand and the avatar only.</p></td></tr>
             </tbody>
@@ -92,7 +92,7 @@
         <p class="kit-note">RESPONSE, from 37.5rem, where the tabs are drawn. The tab's ink fades; it was 150 ms on the browser's default curve, beside the token. Below 37.5rem the bottom tabs carry the sections, and they have no hover.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Moment</th><th>What moves</th><th>Duration</th><th>Curve</th><th>Under less motion</th></tr></thead><tbody>
           <tr><td>R20 tab hover</td><td><code>color</code></td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td><td>1ms: the state arrives at once</td></tr>
-          <tr><td>current</td><td>primary ink on the raised ground, at once: it arrives with its document</td><td>none</td><td>none</td><td>the same</td></tr>
+          <tr><td>current</td><td>the accent ink, the weight and the line, at once: it arrives with its document</td><td>none</td><td>none</td><td>the same</td></tr>
           <tr><td>focus</td><td>the ring from <code>base.css</code>, at once: <code>outline</code> is not in the transition list</td><td>none</td><td>none</td><td>the same</td></tr>
         </tbody></table></div>
         <div class="scene"><nav class="navtabs" aria-label="Sections, live example"><a href="#motion">Synthesis</a><a href="#motion" class="active" aria-current="page">Sources</a><a href="#motion">Briefs</a></nav></div>
@@ -146,7 +146,7 @@
         <div class="kit-dodont kit-dodont--stack">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <div class="u-full"><header class="appbar"><a class="brand" href="#">Sift</a><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"></a></header></div>
+              <div class="u-full"><header class="appbar"><a class="brand" href="#">Sift</a><nav class="navtabs" aria-label="Sections"><a href="#" class="active" aria-current="page">Synthesis</a><a href="#">Sources</a><a href="#">Briefs</a></nav><span class="spacer"></span><a href="#" class="avatar" aria-label="Account"><span aria-hidden="true">AR</span></a></header></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">Three sections, and the account in the corner</div>
               <div class="kit-dd-d">The avatar is the way to 7.0. On an account screen no tab is current, because the header has no tab for it.</div></div>
@@ -164,32 +164,41 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">29 of the 46 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 24 screens linked below, plus the unmapped-column and ready states of 3.2, the loading and error states of 4.0 and the generating state of 6.3. 29 <code class="kit-mono">.appbar</code> with 29 <code class="kit-mono">.navtabs</code>, canonical global 0.1. In the grey wireframes it was injected by <code class="kit-mono">wireframes/_nav.js</code> and typed into no page.</p>
+        <p class="kit-note" data-sync="where">33 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
-          <a href="../synthesis-loading.html">2.2 Synthesis, loading</a>
-          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis view, first-run empty</a>
+          <a href="../synthesis-loading.html">2.2 Synthesis view, synthesizing</a>
+          <a href="../synthesis-error.html">2.3 Synthesis view, error</a>
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../sources-empty.html">3.4 Sources, none connected</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-empty.html">3.4 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
+          <a href="../briefs-empty.html">6.5 Briefs list, empty</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../share-link.html">6.3 Share link</a>
-          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../share-link.html">6.3 Share-link</a>
+          <a href="../share-link-loading.html">6.3 Share-link, generating</a>
           <a href="../account.html">7.0 Account</a>
-          <a href="../account-plan.html">7.1 Plan and limits</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../account-profile.html">7.3 Profile</a>
-          <a href="../404.html">8.0 Not found</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
+          <a href="../404.html">8.0 404 not found</a>
+          <a href="../toast.html">8.4 Toast / notification</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
         </div>
       </section>
     </div>
@@ -201,10 +210,10 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">Four zones in reading order. One of them is an atom with its own page; the other three belong to this bar.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>brand</td><td><code>.brand</code>, <code>svg.ic.mark</code></td><td>Uppercase, strong weight, 13px with 0.06em tracking. The mark is the accent as ink: the one place on the bar that says "this is the product"</td></tr>
-          <tr><td>sections</td><td><code>nav.navtabs</code>, <code>a</code>, <code>a.active</code></td><td>Three tabs, each a 44px target. The current one is primary ink on a raised ground</td></tr>
+          <tr><td>brand</td><td><code>.brand</code>, the mark before it</td><td>The word in the display face, 26px, the strong weight; the ball of threads stands before it, drawn by the rule itself from <code>design/system/brand/</code></td></tr>
+          <tr><td>sections</td><td><code>nav.navtabs</code>, <code>a</code>, <code>a.active</code></td><td>Three tabs, each a 44px target. The current one is heavier, in the accent, with a line under the word</td></tr>
           <tr><td>spacer</td><td><code>.spacer</code></td><td><code>flex: 1</code>, so the account lands in the corner. The public bar uses the same spacer</td></tr>
-          <tr><td>account</td><td><code>a.avatar</code></td><td>The atom. Reads at 28px and is hit at 44 through an overlay</td></tr>
+          <tr><td>account</td><td><code>a.avatar</code></td><td>The atom. Reads at 40px, holds the initials, and is hit at 44 through an overlay</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>Shell form A, Stage 10 Step 3.</b> Mobile first: below <code class="kit-mono">--bp-shell-wide</code> (37.5rem, 600px) the bar holds the brand and the avatar, and <a href="bottom-tabs.html">the bottom tabs</a> carry the sections. From 37.5rem the three text tabs appear and the bar becomes <b>sticky</b>, because there it is the navigation carrier and the IA's state "Scrolled: navigation is sticky and persists" (<code class="kit-mono">ia/docs/pages/navigation.md:35</code>) belongs to the carrier; <code class="kit-mono">--layer-shell</code> keeps it above the page. Why this form: three entries and no persistent second level, so the entries go into the header, not a rail. The hidden tabs are <code class="kit-mono">display: none</code>, out of the accessibility tree too: exactly one carrier at every width, checked by computed style on 410 frames from 320 to 1600 and by a Tab walk. The ground runs the full width; the brand and the avatar stand over the page column (<code class="kit-mono">--frame-inset</code>, <a href="screen-shell.html">Screen shell</a>). This is one of the two legal <code class="kit-mono">@media</code> of a component, and its number is the register's literal: a media query cannot read <code class="kit-mono">var()</code>. Both forms live on <a href="responsive.html#shell">Responsive</a>.</p>
@@ -222,24 +231,28 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td>the ground of the bar</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the bar</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark; <code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the brand word, a tab on hover and the current tab; a tab at rest</td></tr>
-          <tr><td><code>--text-accent</code></td><td><code>--pink-700</code> light, <code>--pink-300</code> dark</td><td>the brand mark. Accepted at Step 6 as a role: born at round 3, the accent as ink where it marks "this is the product"</td></tr>
-          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td>the ground of the current tab</td></tr>
-          <tr><td><code>--size-bar</code>, <code>--size-target</code></td><td>tokens.css</td><td>the 52px bar, shared with the public bar; the 44px tab</td></tr>
-          <tr><td><code>--type-sm</code>, <code>--weight-strong</code>, <code>--radius-md</code></td><td>tokens.css</td><td>the tab label; the brand weight; the tab corners</td></tr>
-          <tr><td><code>--space-3</code>, <code>--space-5</code>, <code>--space-6</code>, <code>--space-8</code></td><td>tokens.css</td><td>the brand gap; the tab side padding; the gap between zones; the bar's side padding</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the tab's ink fade on hover; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-page</code></td><td><code>--plum-100</code> light, <code>--plum-950</code> dark</td><td><code>.appbar</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.brand</code>, <code>.navtabs a</code></td></tr>
+          <tr><td><code>--text-accent</code></td><td><code>--pink-700</code> light, <code>--pink-300</code> dark</td><td><code>.navtabs a.active</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.navtabs a:hover</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.brand</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.navtabs a</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.brand</code>, <code>.navtabs a.active</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.navtabs a</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.appbar</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>a.brand</code>, <code>.navtabs a</code></td></tr>
+          <tr><td><code>--size-bar</code></td><td><code>68px</code></td><td><code>.appbar</code></td></tr>
+          <tr><td><code>--layer-shell</code></td><td><code>1</code></td><td><code>.appbar (by width)</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.navtabs a</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.navtabs a</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--text-primary</code></td><td>The ink only, over <code>--dur-fast</code> (Stage 11; it was .15s). No ground and no geometry</td></tr>
-          <tr><td>current</td><td><code>--text-primary</code>, <code>--bg-raised</code></td><td>Primary ink on a raised ground, by <code>.active</code></td></tr>
+          <tr><td>current</td><td><code>--text-accent</code>, <code>--weight-strong</code></td><td>The accent ink, the strong weight and the line under the word, by <code>.active</code></td></tr>
           <tr><td>focus-visible</td><td><code>--line-focus</code></td><td>The ring from base.css</td></tr>
           <tr><td>active, disabled</td><td><b>absent</b></td><td>app-header.css paints neither</td></tr>
         </tbody></table></div>
-        <p class="kit-note">Kept off the scale, byte for byte, because no primitive equals them: the brand at 13px with 0.06em tracking, and the 2px gap between tabs. The transition had no easing in kit.css; since Stage 11 it reads <code class="kit-mono">--ease-standard</code>.</p>
       </section>
 
       <section class="kit-sec" id="shots">
@@ -258,7 +271,7 @@
     &lt;a href="briefs.html"&gt;Briefs&lt;/a&gt;
   &lt;/nav&gt;
   &lt;span class="spacer"&gt;&lt;/span&gt;
-  &lt;a href="account.html" class="avatar" aria-label="Account"&gt;&lt;/a&gt;
+  &lt;a href="account.html" class="avatar" aria-label="Account"&gt;&lt;span aria-hidden="true"&gt;AR&lt;/span&gt;&lt;/a&gt;
 &lt;/header&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/app-header.css</code>, imported in the organisms group of <code class="kit-mono">design/system/index.css</code>. The <code class="kit-mono">.ic</code> base rule (stroke, no fill) now lives in <code class="kit-mono">design/system/base.css</code>, and the mark on this page draws from it with no inline style. The nav is labelled "Sections" in <code class="kit-mono">shell.html</code> and on 16 colour screens, "Primary" on the four 2.0 screens and in the grey layer [?].</p>
@@ -270,6 +283,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>The mark stands before the name: <code>.brand::before</code>, from <code>system/brand/</code></td><td><code>docs/decisions.md</code>, "The logo"</td></tr>
           <tr><td>2026-12-22</td><td>The brand is a link: to 2.0 in the app, to 0.0 on a public page, as <code>navigation.md</code> says</td><td><code>docs/decisions.md</code>, "Threads that move"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

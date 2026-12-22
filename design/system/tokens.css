@@ -99,8 +99,6 @@
          tabular figures. --- */
   --font-display: "Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   --font-ui:      "Funnel Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-  --font-mono:    var(--font-ui);  /* until the components step: v1.1 components ask for the mono face by this
-                                      name. It leaves with its last reader */
 
   /* Stage 10 Step 2: the scale is in rem, so it follows the reader's own font size, and the
      three heading steps are FLUID. Each clamp() has both ends in rem, and its middle term carries
@@ -134,7 +132,6 @@
   --tracking-head:    -0.02em;
   --tracking-title:   -0.015em;
   --tracking-body:    -0.011em;
-  --tracking-caps:    0.07em;   /* the micro uppercase label */
 
   /* --- geometry. No semantic level, by rule: there is nothing for a theme to override. --- */
   --radius-sm: 8px;  /* a mark or a control inside text */
@@ -192,8 +189,8 @@
   /* Containers: a limit, not a breakpoint. They never switch, they stop. */
   --container-page: 85rem;   /* 1360px. The widest the page frame grows: three columns, sources, themes and the brief,
                                 with the threads between them. Was 65rem until the redesign */
-  --container-text: 52ch;    /* the measure of continuous text. In Inter 1ch is about 1.35 characters: 52ch holds
-                                70 characters a line on real product text, measured at Step 2, inside the 65 to 75
+  --container-text: 52ch;    /* the measure of continuous text. 52ch holds about 70 characters
+                                a line of product text, inside the 65 to 75
                                 that backlog S5-1 asked for. 92ch held 98 to 122. Read by the scope line, the snippet, the raw
                                 item and the notice (Step 4); it replaced --measure-prose, deleted there.
                                 Round 3: the theme summary and reason (88ch until then), the legal prose
@@ -317,7 +314,6 @@
   --bg-action: var(--plum-950);  /* the one filled action */
   --bg-decision: var(--pink-300);  /* the brief: what was chosen. The same in both themes, and its ink is --text-on-decision */
   --bg-selected: var(--pink-100);  /* a row that is chosen or traced */
-  --bg-evidence: var(--pink-100);  /* under a citation */
   --bg-warning: var(--honey-100);  /* low signal, a recoverable failure */
   --bg-danger: var(--red-100);  /* a failure that blocks */
 
@@ -343,7 +339,6 @@
   --line-focus: var(--sky-700);  /* IDENTIFYING. The keyboard ring. 5.22 light / 9.23 dark */
   --line-strong: var(--plum-400);  /* DECORATIVE. Where a block starts. 2.56 light / 3.83 dark */
   --line-evidence: var(--pink-200);  /* DECORATIVE. The edge of a citation. 1.50 light / 2.55 dark */
-  --line-warning: var(--honey-200);  /* DECORATIVE. The edge of the low-signal badge. 1.48 light / 2.24 dark */
   --line-warning-strong: var(--honey-700);  /* IDENTIFYING. The rule of a warning band. 4.83 light / 9.23 dark */
   --line-danger: var(--red-700);  /* IDENTIFYING. The rule of an error band. 5.83 light / 6.90 dark */
   --line-thread-1: var(--coral-500);  /* the lines of theme 1. A drawing: the name and the number beside it carry the meaning. 2.88 light / 5.62 dark */
@@ -361,6 +356,7 @@
   /* --- COMPONENT. A colour that landed on no role above. --- */
   --step-current-line: var(--plum-950);  /* LINE. The ring of the current phase. 16.04 light / 13.07 dark */
   --tier-mark: var(--plum-400);  /* FILL. The bullet of a plan feature */
+  --opacity-untraced: 0.12;  /* the other threads while one is traced */
   --opacity-disabled: 0.50;  /* not a colour: a control that cannot act is dimmed, never repainted */
 
   /* --- DEPTH --- */
@@ -413,7 +409,6 @@
   --bg-action: var(--pink-300);
   --bg-decision: var(--pink-300);
   --bg-selected: var(--plum-800);
-  --bg-evidence: var(--plum-800);
   --bg-warning: var(--honey-900);
   --bg-danger: var(--red-900);
   /* INK */
@@ -437,7 +432,6 @@
   --line-focus: var(--honey-300);
   --line-strong: var(--plum-450);
   --line-evidence: var(--pink-500);
-  --line-warning: var(--honey-800);
   --line-warning-strong: var(--honey-300);
   --line-danger: var(--red-300);
   --line-thread-1: var(--coral-300);
@@ -453,6 +447,7 @@
   /* COMPONENT */
   --step-current-line: var(--plum-050);
   --tier-mark: var(--plum-450);
+  --opacity-untraced: 0.12;
   --opacity-disabled: 0.50;
   /* DEPTH */
   --shadow-sheet: var(--shadow-dark);

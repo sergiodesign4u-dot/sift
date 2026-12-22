@@ -92,7 +92,7 @@
           <tr><td>Content</td><td>variant</td><td>full 1 (0.0; 9.x by IA) &middot; compact <code>.site-footer--compact</code> (1.x by the grey)</td><td>full</td></tr>
           <tr><td>Brand</td><td>zone</td><td><code>.site-footer-brand</code> holding <code>.brand</code> and <code>.site-footer-tag</code></td><td>full form only</td></tr>
           <tr><td>Link columns</td><td>zone</td><td><code>.site-footer-cols</code> on a <code>nav</code>, each <code>.site-footer-col</code> a <code>.site-footer-h</code> and its links</td><td>full form only</td></tr>
-          <tr><td>Legal row</td><td>zone</td><td><code>.site-footer-legal</code>, a rule above, mono 11px</td><td>full form only</td></tr>
+          <tr><td>Legal row</td><td>zone</td><td><code>.site-footer-legal</code>, a rule above, 14.5px</td><td>full form only</td></tr>
           <tr><td>Target</td><td>fixed</td><td>44px, extended: a full-form link is a flex box of 44px height; a compact link a 44 by 44 inline box</td><td>44px</td></tr>
           <tr><td>State</td><td>variant</td><td>per link: rest &middot; hover &middot; focus-visible</td><td>rest</td></tr>
         </tbody></table></div>
@@ -129,15 +129,23 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">10 of the 40 pages, measured in a browser at Stage 12 Step 5: 7 screens linked below, plus the mismatch and SSO states of 1.1 and the expired state of 1.2. 10 <code class="kit-mono">.site-footer</code>, 6 of them compact (<code class="kit-mono">.site-footer--compact</code>): the full form on 0.0 and 9.0 to 9.2, the compact form on 1.0 to 1.2 with their states.</p>
+        <p class="kit-note" data-sync="where">15 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../index.html">0.0 Home</a>
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
-          <a href="../privacy.html">9.0 Privacy Policy</a>
-          <a href="../terms.html">9.1 Terms of Service</a>
-          <a href="../security.html">9.2 Security and GDPR</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-sent.html">1.0 Auth, reset 2, link sent</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
+          <a href="../privacy.html">9.0 Privacy policy</a>
+          <a href="../terms.html">9.1 Terms of service</a>
+          <a href="../security.html">9.2 Security / GDPR</a>
         </div>
       </section>
 
@@ -150,11 +158,11 @@
         <h2 class="kit-h2">Anatomy</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the box</td><td><code>.site-footer</code></td><td>Surface ground, a hairline edge on top, 28px above and 32px below, the page gutter at the sides. A wrapping row</td></tr>
-          <tr><td>the brand</td><td><code>.site-footer-brand</code>, <code>.site-footer-tag</code></td><td>The brand mark and one line, 12.5px secondary ink, 30ch measure</td></tr>
-          <tr><td>the columns</td><td><code>.site-footer-cols</code>, <code>.site-footer-col</code>, <code>.site-footer-h</code></td><td>A mono micro heading over a column of links, 48px between columns</td></tr>
-          <tr><td>a column link</td><td><code>.site-footer-col a</code></td><td>12.5px secondary ink, no underline, a 44px flex box; hover steps the ink to primary</td></tr>
-          <tr><td>the legal row</td><td><code>.site-footer-legal</code></td><td>Full width under a hairline, mono 11px</td></tr>
-          <tr><td>the compact line</td><td><code>.site-footer--compact</code></td><td>One line, mono 11px, no vertical padding: the 44px link boxes are the band's height. Side gutter: the frame inset plus 22px, the app footer's</td></tr>
+          <tr><td>the brand</td><td><code>.site-footer-brand</code>, <code>.site-footer-tag</code></td><td>The brand mark and one line, 15px secondary ink, 30ch measure</td></tr>
+          <tr><td>the columns</td><td><code>.site-footer-cols</code>, <code>.site-footer-col</code>, <code>.site-footer-h</code></td><td>A 14px medium heading over a column of links, 48px between columns</td></tr>
+          <tr><td>a column link</td><td><code>.site-footer-col a</code></td><td>15px secondary ink, no underline, a 44px flex box; hover steps the ink to primary</td></tr>
+          <tr><td>the legal row</td><td><code>.site-footer-legal</code></td><td>Full width under a hairline, 14.5px</td></tr>
+          <tr><td>the compact line</td><td><code>.site-footer--compact</code></td><td>One line, 14.5px, no vertical padding: the 44px link boxes are the band's height. Side gutter: the frame inset plus 22px, the app footer's</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>Container, on the frame.</b> Under a 34rem frame (<code class="kit-mono">.app</code>, declared by the screen shell) the full form's gaps tighten: 24px top, 28px bottom, 20px and 24px between the blocks, 28px between the columns. The columns stand beside the brand down to a 520px frame. The compact form wraps and has no threshold.</p>
@@ -169,13 +177,23 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td>the ground</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the edge above, the rule over the legal row</td></tr>
-          <tr><td><code>--text-secondary</code>, <code>--text-primary</code></td><td>tokens.css</td><td>every line at rest; a link on hover</td></tr>
-          <tr><td><code>--font-ui</code>, <code>--font-mono</code>, <code>--type-xs</code>, <code>--type-2xs</code>, <code>--type-3xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the faces and steps of each zone</td></tr>
-          <tr><td><code>--gutter-page</code>, <code>--space-2</code>, <code>--space-4</code>, <code>--space-8</code>, <code>--space-9</code>, <code>--space-12</code></td><td>tokens.css</td><td>sides, gaps and padding</td></tr>
-          <tr><td><code>--size-target</code></td><td>tokens.css</td><td>the 44px target of every link</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.site-footer</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.site-footer-col a:hover</code>, <code>.site-footer--compact a:hover</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.site-footer</code>, <code>.site-footer-tag</code>, <code>.site-footer-h</code> and 3 more</td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.site-footer</code>, <code>.site-footer-legal</code></td></tr>
+          <tr><td><code>--font-ui</code></td><td><code>"Funnel Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.site-footer</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.site-footer</code>, <code>.site-footer-tag</code>, <code>.site-footer-col a</code></td></tr>
+          <tr><td><code>--type-2xs</code></td><td><code>0.90625rem</code></td><td><code>.site-footer-legal</code>, <code>.site-footer--compact</code></td></tr>
+          <tr><td><code>--type-3xs</code></td><td><code>0.875rem</code></td><td><code>.site-footer-h</code></td></tr>
+          <tr><td><code>--weight-medium</code></td><td><code>500</code></td><td><code>.site-footer-h</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.site-footer--compact</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.site-footer-brand</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.site-footer-legal</code></td></tr>
+          <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.site-footer--compact</code></td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.site-footer</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.site-footer-col a</code>, <code>.site-footer--compact a</code></td></tr>
+          <tr><td><code>--gutter-page</code></td><td><code>clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)</code></td><td><code>.site-footer</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Kept as literals, carried from <code class="kit-mono">kit.css</code> by way of the one-off: 13px the footer's own size, 28px top padding, 24px and 48px gaps, 12.5rem the brand's minimum width, 30ch the tag's measure, 1.55 its line, 0.08em the heading's tracking; under the threshold 24px, 28px, 20px and 24px.</p>
         <h3 class="kit-h3">Snapshots</h3>
@@ -221,6 +239,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>The mark stands before the name: <code>.brand::before</code>, from <code>system/brand/</code></td><td><code>docs/decisions.md</code>, "The logo"</td></tr>
           <tr><td>2026-12-22</td><td>The brand of the full form is a link to 0.0</td><td><code>docs/decisions.md</code>, "Threads that move"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

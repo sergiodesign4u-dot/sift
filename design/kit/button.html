@@ -243,38 +243,52 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">40 pages, measured in a browser on 2026-12-22, after 8.4 was added: 0.0, 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 2.0, 2.1, 2.3, 3.0, 3.2 with its unmapped-column and ready states, 3.3, 3.4, 3.5, 3.6, 4.0 with its loading and error states, 4.1, 5.0, 5.1, 6.0, 6.1, 6.2, 6.3 with its generating state, 6.5, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2, 8.3 with its settings, 8.4 with its link-copied state. 39 filled (<code class="kit-mono">.btn</code>), 50 outlined (<code class="kit-mono">.btn--ghost</code>), 2 bare (<code class="kit-mono">.btn--bare</code>), 9 icon-only (<code class="kit-mono">.btn--icon</code>), 6 large (<code class="kit-mono">.btn--lg</code>). The screens:</p>
+        <p class="kit-note" data-sync="where">44 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../index.html">0.0 Home</a>
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
-          <a href="../synthesis.html">2.0 Synthesis</a>
-          <a href="../synthesis-empty.html">2.1 Synthesis, first run</a>
-          <a href="../synthesis-error.html">2.3 Synthesis, error</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-sent.html">1.0 Auth, reset 2, link sent</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis view, first-run empty</a>
+          <a href="../synthesis-error.html">2.3 Synthesis view, error</a>
           <a href="../sources.html">3.0 Sources</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../sources-empty.html">3.4 Sources, none connected</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../connect-intercom.html">3.3 Connect Intercom</a>
-          <a href="../sources-empty.html">3.4 Sources, empty</a>
-          <a href="../sources-sync-error.html">3.5 Sources, sync failed</a>
-          <a href="../sources-manage.html">3.6 Source: manage</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
           <a href="../theme.html">4.0 Theme detail</a>
-          <a href="../theme-low-signal.html">4.1 Theme, low signal</a>
-          <a href="../evidence.html">5.0 Evidence</a>
-          <a href="../evidence-redacted.html">5.1 Evidence, redacted</a>
-          <a href="../briefs.html">6.0 Briefs</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../briefs.html">6.0 Briefs list</a>
+          <a href="../briefs-empty.html">6.5 Briefs list, empty</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../share-link.html">6.3 Share link</a>
-          <a href="../briefs-empty.html">6.5 Briefs, empty</a>
-          <a href="../account-plan.html">7.1 Plan and limits</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../account-profile.html">7.3 Profile</a>
-          <a href="../404.html">8.0 Not found</a>
-          <a href="../500.html">8.1 Server error</a>
-          <a href="../maintenance.html">8.2 Maintenance</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../share-link.html">6.3 Share-link</a>
+          <a href="../account.html">7.0 Account</a>
+          <a href="../account-plan.html">7.1 Account, plan and limits</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
+          <a href="../404.html">8.0 404 not found</a>
+          <a href="../500.html">8.1 500 server error</a>
+          <a href="../maintenance.html">8.2 Maintenance (503)</a>
           <a href="../cookie-consent.html">8.3 Cookie consent</a>
-          <a href="../toast.html">8.4 Toast</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
         </div>
       </section>
     </div>
@@ -308,15 +322,29 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark</td><td>the ground of the filled button</td></tr>
-          <tr><td><code>--text-on-action</code></td><td><code>--white</code> light, <code>--plum-950</code> dark</td><td>the ink ON it. Its own role, not the page colour: a theme that lightens the page must not lighten this</td></tr>
-          <tr><td><code>--bg-action-hover</code></td><td><code>--plum-750</code> light, <code>--white</code> dark</td><td>the hover of the filled button. The pair moves in opposite directions</td></tr>
-          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td>the boundary of the outlined button. Raised at the Step 4 review to clear 3:1</td></tr>
-          <tr><td><code>--line-hover</code>, <code>--bg-hover</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark; <code>--plum-075</code> light, <code>--plum-850</code> dark</td><td>outline and bare, under the pointer</td></tr>
-          <tr><td><code>--line-focus</code></td><td>drawn once in base.css</td><td>the one focus ring the whole product uses. A component that redraws it is a second focus style</td></tr>
-          <tr><td><code>--opacity-disabled</code></td><td>0.45 dark, 0.50 light</td><td>disabled. Not a colour</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the fade of ground, line and ink on hover and press; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-action</code></td><td><code>--plum-950</code> light, <code>--pink-300</code> dark</td><td><code>.btn</code>, <code>.btn:active</code></td></tr>
+          <tr><td><code>--bg-danger</code></td><td><code>--red-100</code> light, <code>--red-900</code> dark</td><td><code>.btn--danger:hover</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.btn--ghost</code>, <code>.btn--bare</code>, <code>.btn--bare:hover</code> and 1 more</td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.btn--icon</code></td></tr>
+          <tr><td><code>--text-on-action</code></td><td><code>--white</code> light, <code>--plum-950</code> dark</td><td><code>.btn</code></td></tr>
+          <tr><td><code>--text-danger</code></td><td><code>--red-700</code> light, <code>--red-300</code> dark</td><td><code>.btn--danger</code></td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td><code>.btn--ghost</code></td></tr>
+          <tr><td><code>--line-danger</code></td><td><code>--red-700</code> light, <code>--red-300</code> dark</td><td><code>.btn--danger</code>, <code>.btn--danger:hover</code></td></tr>
+          <tr><td><code>--bg-hover</code></td><td><code>--plum-075</code> light, <code>--plum-850</code> dark</td><td><code>.btn--ghost:hover</code>, <code>.btn--bare:hover</code>, <code>.btn--ghost:active, .btn--bare:active</code></td></tr>
+          <tr><td><code>--bg-action-hover</code></td><td><code>--plum-750</code> light, <code>--white</code> dark</td><td><code>.btn:hover</code></td></tr>
+          <tr><td><code>--line-hover</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.btn--ghost:hover</code></td></tr>
+          <tr><td><code>--opacity-disabled</code></td><td><code>0.50</code></td><td><code>.btn[disabled], .btn--ghost[disabled], .btn--bare[disabled], .btn--icon[disabled]</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.btn--icon</code></td></tr>
+          <tr><td><code>--type-base</code></td><td><code>1.0625rem</code></td><td><code>.btn--lg</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.btn, .btn--ghost, .btn--bare</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.btn, .btn--ghost, .btn--bare</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.btn, .btn--ghost, .btn--bare</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.list-foot</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.btn, .btn--ghost, .btn--bare</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.btn, .btn--ghost, .btn--bare</code>, <code>.btn--icon</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.btn, .btn--ghost, .btn--bare</code>, <code>.btn--icon</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.btn, .btn--ghost, .btn--bare</code>, <code>.btn--icon</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token it reads</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><code>--bg-action-hover</code> (fill), <code>--line-hover</code> and <code>--bg-hover</code> (outline, bare)</td><td>The ground and the line. Never the geometry: a border appearing on hover moves the neighbours by a pixel, and that is the jump</td></tr>
@@ -366,6 +394,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>New: <code>.btn--danger</code> on the outline, for an action that takes something away (3.6)</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>Limits, R1: on 8.3 Cookie consent no button is filled (the owner, H13-16)</td><td><code>docs/decisions.md</code>, "8.3: buttons, titles, strings"</td></tr>

@@ -1,8 +1,7 @@
 /* design/system/components/iconslot.css - level 1, atom.
-   Reads: --bg-selected, --text-evidence, --radius-md, --radius-sm
+   Reads: --radius-sm, --radius-md, --bg-selected, --text-evidence
    Page:  design/kit/iconslot.html
-   Stands on: 6 pages: 3.0, 3.2 (+ unmapped, ready), 3.4, 3.5. 19 slots (.iconslot--row 9,
-          .iconslot--card 10). Sizes: 44px source row, 36px source card, plus the numbered circles.
+   Stands on: 4 pages: 3.0, 3.4, 3.5, 3.2
 
    One shape at several sizes, and EVERY SIZE SIZES ITS OWN GLYPH. That rule is not tidiness: an
    svg with no width is 300x150 by specification, and the one slot in this system that forgot it

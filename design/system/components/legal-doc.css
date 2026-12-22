@@ -1,9 +1,10 @@
 /* design/system/components/legal-doc.css - level 3, organism.
-   Reads: --line-hairline, --text-primary, --text-secondary, --size-target, --space-*, --type-*, --weight-strong, --leading-loose, --leading-tight,
-          --tracking-title, --tracking-display, --container-text
+   Reads: --type-2xl, --type-lg, --type-xs, --type-2xs, --type-legal, --weight-strong, --leading-tight,
+          --leading-loose, --tracking-display, --tracking-title, --space-2, --space-3, --space-4,
+          --space-5, --space-6, --space-7, --space-8, --space-9, --space-12, --size-target,
+          --container-text, --text-primary, --text-secondary, --line-hairline
    Page:  design/kit/legal-doc.html
-   Stands on: 3 pages (measured at Stage 12 Step 5): 9.0, 9.1, 9.2. Per class: legal-title 3,
-          legal-meta 3, legal-body 3, legal-prose 6, legal-related 3.
+   Stands on: 3 pages: 9.0, 9.1, 9.2
    One form: title (the H1), meta, the TOC (molecule legal-toc), prose, related.
    NO CRUMB ZONE since Stage 12 Step 1 (backlog B-10): .legal-crumb did the breadcrumb's job in a
    second class, so it was removed and 9.x wears the breadcrumb molecule (.breadcrumb), one class

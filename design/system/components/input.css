@@ -1,10 +1,10 @@
 /* design/system/components/input.css - level 1, atom.
-   Reads: --bg-surface, --text-primary, --text-secondary, --line-control, --line-hover, --opacity-disabled, --ring-offset-wide,
-          --dur-fast, --ease-standard
+   Reads: --font-display, --type-2xl, --type-sm, --type-xs, --weight-strong, --tracking-head,
+          --radius-md, --ring-offset-wide, --space-2, --space-4, --space-5, --space-7, --size-target,
+          --dur-fast, --ease-standard, --bg-surface, --text-primary, --text-secondary, --line-control,
+          --line-hover, --opacity-disabled
    Page:  design/kit/input.html
-   Stands on: 11 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
-          with its expired state, 3.2, 6.1, 6.2, 6.3, 7.3. Per class: input 27, select 5,
-          input--mono 1, input--dense 5, input--title 2.
+   Stands on: 19 pages: 0.0, 1.1, 1.0, 1.2, 3.2, 6.1, 6.2, 6.3, 7.3, 8.3, 8.4
 
    ONE component, three elements. input, textarea and select share one zone set, a field, so they
    are one component and not three: the select adds a chevron, which is an affordance and not a
@@ -46,7 +46,7 @@ select.input { appearance: none; -webkit-appearance: none; cursor: pointer; padd
   transform: rotate(45deg); pointer-events: none;
 }
 
-/* content: a value read character by character takes the mono face, which is the face this
+/* content: a value read character by character is one step smaller; the name is from v1.1, whose face this
    product already gives every value. */
 .input--mono { font-size: var(--type-xs); }
 

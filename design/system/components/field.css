@@ -1,8 +1,7 @@
 /* design/system/components/field.css - level 2, molecule.
-   Reads: --text-danger, --space-2, --space-6
+   Reads: --type-3xs, --space-2, --space-6, --text-danger
    Page:  design/kit/field.html
-   Stands on: 7 pages (measured at Stage 12 Step 5): 1.0, 1.1 with its mismatch and SSO states, 1.2
-          with its expired state, 7.3. 17 fields (.field 17), 1 with an error line (.field-err 1).
+   Stands on: 13 pages: 0.0, 1.1, 1.0, 1.2, 3.2, 7.3, 8.3
 
    A form field: the label (atom field-label), the control (atom input), an optional trailing
    link in the label row, and an optional error line under the control. The wrapper owns only the

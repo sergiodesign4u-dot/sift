@@ -118,10 +118,10 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">2 pages, measured in a browser at Stage 12 Step 5: 6.1, 6.2. 7 <code class="kit-mono">.drag</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">2 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
         </div>
       </section>
 
@@ -149,9 +149,11 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the glyph</td></tr>
-          <tr><td><code>--size-check</code>, <code>--size-target</code></td><td>tokens.css</td><td>the 24px width and the 44px height</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.drag</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.drag</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.drag</code></td></tr>
+          <tr><td><code>--size-check</code></td><td><code>24px</code></td><td><code>.drag</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>hover</td><td><b>the cursor only</b></td><td>grab. No colour change: the cursor is the affordance, and repainting the glyph would compete with the row hover already underneath it</td></tr>
@@ -175,6 +177,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 2 pages, measured in a browser. Corrected: the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-11-21</td><td>The handle carries <code>font-size: 13px</code> again, as in <code>kit.css</code>. It had been dropped in the August split, and was drift nobody approved</td><td><code>docs/decisions.md</code>, "Step 6: the system reconciled with the product"</td></tr>

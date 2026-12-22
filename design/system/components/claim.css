@@ -1,9 +1,10 @@
 /* design/system/components/claim.css - level 2, molecule. Kept by the owner on 2026-12-22.
-   Reads: --bg-surface, --bg-selected, --line-hairline, --text-primary, --radius-md, --dur-fast,
-          --ease-standard
+   Reads: --type-md, --weight-medium, --radius-md, --space-1, --space-2, --space-4, --space-6,
+          --space-8, --dur-fast, --ease-standard, --bg-surface, --bg-selected, --text-primary,
+          --line-hairline
    Contains: .bundle--strip, .citechip
    Page:  design/kit/claim.html
-   Stands on: 2 pages: 4.0 and its low signal state (4.1).
+   Stands on: 3 pages: 4.0, 4.1
 
    One sentence of the synthesis and the citation it rests on. The citation is a link to the
    quote, so the tie works with no script and no drawing. In a wide thread map the lines run from

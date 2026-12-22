@@ -585,15 +585,13 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Shared brief (6.4) | Theme blocks | New users cannot tell what to do first 1. The blank first-run screen is the most cited single point of friction, and several accounts abandoned setup entirely 2. | summary with citation marks `[UGC]` |
 | Shared brief (6.4) | Theme blocks | Exports time out or lag for accounts with large datasets, blocking reporting workflows 3. The complaint scales with workspace size 4. | summary with citation marks `[UGC]` |
 | Shared brief (6.4) | Theme blocks | Invoices are hard to read and the plan limits are unclear, which drives billing tickets 5. | summary with citation marks `[UGC]` |
-| Shared brief (6.4) | Theme blocks | "I signed up and just stared at an empty dashboard. No idea what to do first." / "My team gave up during setup because the first-run screen was blank with no guidance." / "Exporting our account data takes minutes and sometimes just fails." / "The bigger our workspace gets, the slower export becomes." / "I could not tell what I was being charged for on the invoice." / "The plan limits are not clear until you hit them." | quote `[UGC]` |
 | Shared brief (6.4) | Citation number | Citation 1 / Citation 2 / Citation 3 / Citation 4 / Citation 5 | link label |
 | Shared brief (6.4) | Citation number | 1 / 2 / 3 / 4 / 5 | mark in a summary and on its citation |
-| Shared brief (6.4) | Section | Citations | h2 |
-| Shared brief (6.4) | Citations | "I signed up and just stared at an empty dashboard. No idea what to do first, or where my data was supposed to come from." Intercom, 2 days ago, customer, mid-market. | citation `[UGC]` |
-| Shared brief (6.4) | Citations | "My team gave up during setup because the first-run screen was blank with no guidance." Intercom, 9 days ago, customer, enterprise. | citation `[UGC]` |
-| Shared brief (6.4) | Citations | "Exporting our account data takes minutes and sometimes just fails." Intercom, 5 days ago, customer, mid-market. | citation `[UGC]` |
-| Shared brief (6.4) | Citations | "The bigger our workspace gets, the slower export becomes." Intercom, 8 days ago, customer, enterprise. | citation `[UGC]` |
-| Shared brief (6.4) | Citations | "I could not tell what I was being charged for on the invoice." CSV import, 3 days ago, support ticket. | citation `[UGC]` |
+| Shared brief (6.4) | Theme, its citations | "I signed up and just stared at an empty dashboard. No idea what to do first, or where my data was supposed to come from." Intercom, 2 days ago, customer, mid-market. | citation `[UGC]` |
+| Shared brief (6.4) | Theme, its citations | "My team gave up during setup because the first-run screen was blank with no guidance." Intercom, 9 days ago, customer, enterprise. | citation `[UGC]` |
+| Shared brief (6.4) | Theme, its citations | "Exporting our account data takes minutes and sometimes just fails." Intercom, 5 days ago, customer, mid-market. | citation `[UGC]` |
+| Shared brief (6.4) | Theme, its citations | "The bigger our workspace gets, the slower export becomes." Intercom, 8 days ago, customer, enterprise. | citation `[UGC]` |
+| Shared brief (6.4) | Theme, its citations | "I could not tell what I was being charged for on the invoice." CSV import, 3 days ago, support ticket. | citation `[UGC]` |
 | Shared brief (6.4) | Section | Sources | h2 |
 | Shared brief (6.4) | Sources | Intercom conversations / 2,910 / CSV import, support tickets and survey responses / 840 / Total in the workspace / 3,750 | table-label / count |
 | Shared brief (6.4) | Method | How this was made: the 3,750 items above were clustered into themes, personal details were scrubbed before anything was read, and any theme with thin evidence is labelled rather than dropped. Nothing in this brief was written by hand except the paragraph marked as Alex's. | meta |

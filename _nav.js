@@ -52,7 +52,7 @@ window.NAV = [
   /* wip marks a stage that has deployed pages and is not finished; without it the roadmap calls
      a stage done the moment its last page exists. Cleared here: Step 7 closed UI + Visual. */
   { id: 'ui-visual', label: 'UI + Visual', pages: [
-    { label: 'Component kit',  page: 'design/kit/kit.html',  done: true },
+    { label: 'Component kit, Stage 07 (history)',  page: 'design/kit/kit.html',  done: true },
     { label: 'Sample screens', page: 'design/overview.html', done: true } ] },
 
   /* A group collects several stages that open into ONE room. Stages 08 to 11 all work on the

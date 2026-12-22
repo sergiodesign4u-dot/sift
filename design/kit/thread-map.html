@@ -67,7 +67,28 @@
       </section>
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">No screen yet. First: 2.0 and 4.0 of the redesign.</p>
+        <p class="kit-note" data-sync="where">19 pages of the 51, counted in the markup.</p>
+        <div class="kit-where">
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../synthesis.html">2.0 Synthesis view</a>
+          <a href="../synthesis-empty.html">2.1 Synthesis view, first-run empty</a>
+          <a href="../sources.html">3.0 Sources</a>
+          <a href="../sources-empty.html">3.4 Sources, none connected</a>
+          <a href="../sources-sync-error.html">3.5 Sources, sync error</a>
+          <a href="../connect-csv-upload.html">3.2 Connect CSV</a>
+          <a href="../connect-intercom.html">3.3 Connect Intercom</a>
+          <a href="../connect-intercom-error.html">3.3 Connect Intercom, authorization failed</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
+          <a href="../theme.html">4.0 Theme detail</a>
+          <a href="../theme-low-signal.html">4.1 Theme detail, low signal</a>
+          <a href="../theme-loading.html">4.0 Theme detail, loading</a>
+          <a href="../theme-error.html">4.0 Theme detail, error</a>
+          <a href="../evidence.html">5.0 Evidence source</a>
+          <a href="../evidence-redacted.html">5.1 Evidence source, redacted</a>
+          <a href="../briefs-empty.html">6.5 Briefs list, empty</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
+        </div>
       </section>
     </div>
 
@@ -78,6 +99,13 @@
           <tr><td>the lines</td><td><code>.threadmap-lines</code></td><td>behind the columns, take no pointer</td></tr>
           <tr><td>the columns</td><td><code>.threadmap-grid</code></td><td>centred on each other; the gap between them is where the lines run</td></tr>
           <tr><td>an end</td><td><code>[data-lines]</code></td><td>written by the script: never shorter than its lines</td></tr>
+          <tr><td>a place at the edge</td><td><code>.threadmap-end</code></td><td>The name of a source or of what comes next: a name, and one quiet line under it</td></tr>
+          <tr><td>the column of places</td><td><code>.threadmap-col--ends</code></td><td>Hidden while the map is one column, because the same fact is in the text</td></tr>
+          <tr><td>the total</td><td><code>.threadmap-total</code></td><td>The large number the lines run into, on 4.0. It counts up on the first sight of the page</td></tr>
+          <tr><td>the step</td><td><code>.thread-scale</code></td><td>"1 line = 50 items", under the lines and in their middle. Hidden while one line is one item</td></tr>
+          <tr><td>the small map</td><td><code>.threadmap--flow</code></td><td>Keeps its lines at every width: 4.0, 3.0, 3.5, 3.6</td></tr>
+          <tr><td>three equal columns</td><td><code>.threadmap-grid--even</code></td><td>When all three places are cards: 2.1, 3.1</td></tr>
+          <tr><td>no lines at the rounding</td><td><code>data-from</code>, <code>data-to</code></td><td>The script starts every line from the straight part of an edge and gathers it there, so no line leaves a corner</td></tr>
         </tbody></table></div><h3 class="kit-h3">Behaviour at width</h3><p class="kit-note">From 60rem of its OWN width the columns stand side by side and the lines show. Narrower, the columns stack, the lines leave, and each claim shows its strip.</p>
       </section>
       <section class="kit-sec" id="motion">
@@ -86,10 +114,28 @@
       </section>
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--line-thread-1</code> to <code>6</code></td><td>each line, from the element that states the tie</td></tr>
-          <tr><td><code>--bg-selected</code></td><td>the end that is traced</td></tr>
-          <tr><td><code>--thread-pitch</code></td><td>how tall an end has to be</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-selected</code></td><td><code>--pink-100</code> light, <code>--plum-800</code> dark</td><td><code>.threadmap-node.is-traced</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.threadmap--flow .thread-num</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.threadmap-end &gt; span</code></td></tr>
+          <tr><td><code>--opacity-untraced</code></td><td><code>0.12</code></td><td><code>.threadmap.is-tracing .threadmap-lines .thread</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.threadmap-end</code>, <code>.threadmap--flow .thread-num</code></td></tr>
+          <tr><td><code>--font-ui</code></td><td><code>"Funnel Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.threadmap-end &gt; span</code></td></tr>
+          <tr><td><code>--type-lg</code></td><td><code>1.375rem</code></td><td><code>.threadmap-end</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.threadmap-end &gt; span</code></td></tr>
+          <tr><td><code>--weight-regular</code></td><td><code>400</code></td><td><code>.threadmap-end &gt; span</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.threadmap-end</code>, <code>.threadmap--flow .thread-num</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.threadmap-end</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.threadmap-col</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.threadmap--flow .threadmap-grid:has(&gt; .thread-scale:not([hidden]))</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.threadmap-col--ends &gt; .threadmap-end (by width)</code>, <code>.threadmap-col--hold (by width)</code>, <code>.threadmap--flow .threadmap-end</code> and 1 more</td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.threadmap-grid</code>, <code>.threadmap:not(.threadmap--flow) .src-card + .threadmap-col (by width)</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.threadmap--flow .threadmap-grid</code>, <code>.threadmap--flow .threadmap-col</code></td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.threadmap:not(.threadmap--flow) .threadmap-col + .threadmap-col (by width)</code></td></tr>
+          <tr><td><code>--size-bar</code></td><td><code>68px</code></td><td><code>.threadmap-col--hold (by width)</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.threadmap-lines .thread</code>, <code>.threadmap-node</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.threadmap-lines .thread</code>, <code>.threadmap-node</code></td></tr>
+          <tr><td><code>--thread-pitch</code></td><td><code>2.6</code></td><td><code>.threadmap [data-lines] (by width)</code>, <code>.threadmap--flow [data-lines]</code></td></tr>
         </tbody></table></div>
       </section>
       <section class="kit-sec" id="build">
@@ -115,6 +161,7 @@
       <section class="kit-sec" id="changes">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>No line ends on a rounded corner: an end closes its lines up to the straight part of its edge. New <code>data-gather</code>: one tight bundle, at half the pitch (6.5). The step of the lines stands under the lines</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>
           <tr><td>2026-12-22</td><td>Two sets of columns, <code>.threadmap-grid--start</code> (2.1) and <code>.threadmap-grid--choice</code> (3.4). Draft</td><td><code>docs/decisions.md</code>, "The first run starts on the first screen"</td></tr>
           <tr><td>2026-12-22</td><td><code>data-grow</code>: the lines run out the first time the map is seen, and its total counts them (4.0)</td><td>the owner, screenshot</td></tr>

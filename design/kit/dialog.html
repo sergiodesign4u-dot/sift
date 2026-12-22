@@ -67,7 +67,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Sheet</td><td>own class</td><td><code>.dialog</code>: 28.75rem (460px) at most, raised ground, hairline edge, the large radius, the sheet shadow</td><td>none: the class is required</td></tr>
           <tr><td>Title</td><td>zone</td><td><code>h1</code> inside, 17px, strong weight</td><td>required</td></tr>
-          <tr><td>Text</td><td>zone</td><td><code>p</code> inside, 12.5px, secondary ink</td><td>one or more</td></tr>
+          <tr><td>Text</td><td>zone</td><td><code>p</code> inside, 16px, secondary ink</td><td>one or more</td></tr>
           <tr><td>Actions</td><td>zone</td><td><code>.dialog-actions</code>, a wrapping row. The destructive action takes <code>.u-apart</code> and sits at the left edge</td><td>required</td></tr>
           <tr><td>Name</td><td>attribute</td><td><code>role="dialog"</code> and <code>aria-labelledby</code> to the title</td><td>required</td></tr>
           <tr><td>Behaviour</td><td>the build's</td><td>The prototype has no script and draws the sheet as a page, so the build adds four things: <code>aria-modal="true"</code>, focus moved in and kept inside, Escape closes, focus returns to the control that opened it</td><td>required in the build</td></tr>
@@ -124,9 +124,13 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">2 of the 40 pages, measured in a browser at Stage 12 Step 5: 1 screen linked below, plus the generating state of 6.3. 2 <code class="kit-mono">.dialog</code> with their actions (<code class="kit-mono">.dialog-actions</code> 2). The 3.6 confirm is a <code class="kit-mono">.panel</code>, not a dialog; its backlog row is <a href="why.html#backlog-08">B-08</a>.</p>
+        <p class="kit-note" data-sync="where">5 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../share-link.html">6.3 Share link</a>
+          <a href="../sources-manage.html">3.6 Source manage</a>
+          <a href="../share-link.html">6.3 Share-link</a>
+          <a href="../share-link-loading.html">6.3 Share-link, generating</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
         </div>
       </section>
 
@@ -141,7 +145,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
           <tr><td>the sheet</td><td><code>.dialog</code></td><td>Raised ground, hairline edge, large radius, sheet shadow, 24px padding, 28.75rem (460px) at most</td></tr>
           <tr><td>the title</td><td><code>h1</code></td><td>17px, strong weight, primary ink</td></tr>
-          <tr><td>the text</td><td><code>p</code></td><td>12.5px, secondary ink, 1.6 line height</td></tr>
+          <tr><td>the text</td><td><code>p</code></td><td>16px, secondary ink, 1.6 line height</td></tr>
           <tr><td>the link row</td><td><code>.linkrow</code></td><td>A one-off block, not in the system yet [?]</td></tr>
           <tr><td>the actions</td><td><code>.dialog-actions</code></td><td>A wrapping row, 10px apart, 16px above</td></tr>
         </tbody></table></div>
@@ -164,13 +168,27 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td>the sheet ground, one step above the page</td></tr>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the edge of the sheet</td></tr>
-          <tr><td><code>--radius-lg</code></td><td>12px</td><td>the sheet corner, the same as the frame</td></tr>
-          <tr><td><code>--shadow-sheet</code></td><td><code>--shadow-dark</code> / <code>--shadow-light</code></td><td>the one shadow besides the frame's. <code>--shadow</code> in the flat kit</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>the title, and the text</td></tr>
-          <tr><td><code>--space-4</code>, <code>--space-7</code>, <code>--type-lg</code>, <code>--type-xs</code>, <code>--weight-strong</code>, <code>--tracking-title</code>, <code>--leading-body</code></td><td>tokens.css</td><td>the gaps and the type</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-page</code></td><td><code>--plum-100</code> light, <code>--plum-950</code> dark</td><td><code>dialog.dialog::backdrop</code></td></tr>
+          <tr><td><code>--bg-raised</code></td><td><code>--white</code> light, <code>--plum-850</code> dark</td><td><code>.dialog</code></td></tr>
+          <tr><td><code>--bg-decision</code></td><td><code>--pink-300</code></td><td><code>.dialog-brief</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.dialog :is(h1, h2)</code>, <code>dialog.dialog</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.dialog p</code></td></tr>
+          <tr><td><code>--text-on-decision</code></td><td><code>--plum-950</code></td><td><code>.dialog-brief</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.dialog</code></td></tr>
+          <tr><td><code>--shadow-sheet</code></td><td><code>--shadow-light</code> light, <code>--shadow-dark</code> dark</td><td><code>.dialog</code></td></tr>
+          <tr><td><code>--type-xl</code></td><td><code>clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)</code></td><td><code>.dialog :is(h1, h2)</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.dialog p</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.dialog :is(h1, h2)</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.dialog p</code></td></tr>
+          <tr><td><code>--tracking-title</code></td><td><code>-0.015em</code></td><td><code>.dialog :is(h1, h2)</code></td></tr>
+          <tr><td><code>--radius-lg</code></td><td><code>22px</code></td><td><code>.dialog</code>, <code>.dialog-brief</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.dialog-actions</code></td></tr>
+          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.dialog-brief (by width)</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.dialog p</code>, <code>.dialog-actions</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.dialog-brief (by width)</code></td></tr>
+          <tr><td><code>--space-10</code></td><td><code>1.625rem</code></td><td><code>.dialog-brief</code></td></tr>
+          <tr><td><code>--space-12</code></td><td><code>2rem</code></td><td><code>.dialog</code>, <code>.dialog-brief</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">Literals kept: 24px (the padding), 7px under the title. The 28.75rem cap is a rem. Not interactive: no hover, focus or active token.</p>
       </section>
@@ -203,6 +221,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>Asked before an account is deleted (7.2)</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-22</td><td>New: the dialog as a modal <code>dialog</code>, asked before Intercom is disconnected (3.6)</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>In a place under 28.75rem the brief drawing is a band, so the link stays above the toast</td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>

@@ -1,13 +1,13 @@
 /* design/system/components/scope.css - level 1, atom.
-   Reads: --text-secondary, --text-primary, --type-xs, --leading-body, --space-4, --container-text
+   Reads: --type-xs, --weight-medium, --leading-body, --space-4, --size-target, --container-text,
+          --text-primary, --text-secondary
    Page:  design/kit/scope.html
-   Stands on: 13 pages (measured at Stage 12 Step 5): 2.0, 2.1, 2.2, 2.3, 3.0, 3.4, 3.5, 4.0 with
-          its loading and error states, 4.1, 6.0, 6.5. 13 occurrences. Owned by 2.0.
+   Stands on: 12 pages: 2.0, 2.2, 2.3, 3.0, 3.5, 4.0, 4.1, 6.0, 6.5, 8.4
 
    The denominator of the ranking, and the reason it exists is one sentence: A RANKING WITH NO
    DENOMINATOR CANNOT BE CHECKED. Attributes A2 and A4 both land here.
 
-   Its numbers are set in the mono face because the number is what carries the weight, and it
+   Its numbers are heavier because the number is what carries the weight, and it
    restates itself under a filter rather than going stale. Not interactive.
    BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 1): a CONTAINER. The line stops at --container-text
    (52ch, about 70 characters) and wraps; until Stage 10 it ran to --measure-prose, 92ch, and held

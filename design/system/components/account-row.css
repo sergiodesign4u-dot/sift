@@ -1,18 +1,15 @@
 /* design/system/components/account-row.css - level 2, molecule.
-   Reads: --line-hairline, --text-primary, --text-secondary, --space-1, --space-5, --space-6,
-          --type-sm, --type-xs, --weight-medium
+   Reads: --type-md, --type-xs, --weight-strong, --radius-md, --space-1, --space-2, --space-5,
+          --space-7, --space-8, --bg-surface, --text-primary, --text-secondary, --line-hairline
    Page:  design/kit/account-row.html
-   Stands on: 2 pages (measured at Stage 12 Step 5): 7.1, 7.2. 5 rows (.acct-row 5). On 7.1 the
-          text-only form carries the plan summary: the plan name as the title, the plan sentence as
-          the description (backlog B-13, Stage 12 Step 1).
+   Stands on: 3 pages: 7.2, 7.3, 8.3
    description (backlog B-13, Stage 12 Step 1).
 
    A row of the account panel: a title and the sentence that says what it does. Its second form
    carries a checkbox (atom .check), and there the whole row is the label, which is correct and
    worth keeping: the target is the strip, not a 24px box.
 
-   NOT HERE: .cardrow-t and .cardrow-d (the list row link's zones since Step 6) and .acct-seclink
-   belong to the list row link and the account hub, not to this row.
+   NOT HERE: .acct-seclink belongs to the account shell, not to this row.
    No em dash anywhere in this file.
 */
 

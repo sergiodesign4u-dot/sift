@@ -83,8 +83,8 @@
         <div class="kit-forms">
           <div>
             <div class="kit-form-c" inert><input class="input input--mono" value="https://sift.app/b/7fq2-k9xa" readonly></div>
-            <div class="kit-form-t">Content: mono</div>
-            <div class="kit-form-d"><code>.input--mono</code>. A value read character by character takes the mono face. A URL is read character by character; a sentence is not. 1 in the product.</div>
+            <div class="kit-form-t">Content: an address</div>
+            <div class="kit-form-d"><code>.input--mono</code>. A value read character by character is one step smaller, so more of a link is seen. The name is from v1.1, which set it in a mono face. 1 in the product.</div>
           </div>
           <div>
             <div class="kit-form-c" inert><textarea class="input input--title" rows="2">Q3 roadmap: what customers need most</textarea></div>
@@ -103,7 +103,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Element</td><td>element</td><td>text <code>input.input</code> &middot; textarea <code>textarea.input</code> &middot; select <code>select.input</code> inside <code>.select</code></td><td>text</td></tr>
-          <tr><td>Content</td><td>variant</td><td>default &middot; mono <code>.input--mono</code> &middot; title-inline <code>.input--title</code></td><td>default</td></tr>
+          <tr><td>Content</td><td>variant</td><td>default &middot; address <code>.input--mono</code> &middot; title-inline <code>.input--title</code></td><td>default</td></tr>
           <tr><td>Density</td><td>variant</td><td>base &middot; dense <code>.input--dense</code></td><td>base</td></tr>
           <tr><td>Width</td><td>layout, not a property</td><td>100% of the container, always</td><td>100%</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible &middot; disabled <code>[disabled]</code></td><td>rest</td></tr>
@@ -121,7 +121,7 @@
           <div>
             <h3>When not</h3>
             <ul>
-              <li>To show a value nobody edits: take a mono line of text, or <code>.tag</code>. A field promises editability. The share link is a real readonly field because it is copied; a source status is not.</li>
+              <li>To show a value nobody edits: take a line of text, or <code>.tag</code>. A field promises editability. The share link is a real readonly field because it is copied; a source status is not.</li>
               <li>For help text: take the label, or a line under the field. A placeholder is not help, it is an example. It vanishes on the first keystroke.</li>
               <li>To shrink the field below 44px for density: take <code>.input--dense</code>. It brings the type and the padding down and leaves the target where it is.</li>
             </ul>
@@ -144,16 +144,27 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">13 pages, measured in a browser on 2026-12-22, after the ready state of 3.2 was added: 1.0, 1.1 with its mismatch and SSO states, 1.2 with its expired state, 3.2 with its unmapped-column and ready states, 6.1, 6.2, 6.3, 7.3. 37 <code class="kit-mono">.input</code>, 15 <code class="kit-mono">.select</code>, 1 <code class="kit-mono">.input--mono</code>, 15 <code class="kit-mono">.input--dense</code>, 2 <code class="kit-mono">.input--title</code>. The screens:</p>
+        <p class="kit-note" data-sync="where">19 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../auth-signup.html">1.0 Sign up</a>
-          <a href="../auth.html">1.1 Log in</a>
-          <a href="../auth-reset.html">1.2 Reset password</a>
-          <a href="../connect-csv.html">3.2 Import a CSV</a>
+          <a href="../index.html">0.0 Home (marketing)</a>
+          <a href="../auth.html">1.1 Auth, log in</a>
+          <a href="../auth-error.html">1.0 Auth, log in, no match</a>
+          <a href="../auth-sso-error.html">1.0 Auth, log in, SSO failed</a>
+          <a href="../auth-signup.html">1.0 Auth, sign up</a>
+          <a href="../auth-reset.html">1.2 Auth, reset 1, the email</a>
+          <a href="../auth-reset-new.html">1.0 Auth, reset 3, new password</a>
+          <a href="../auth-reset-done.html">1.0 Auth, log in, password changed</a>
+          <a href="../auth-reset-expired.html">1.0 Auth, reset, link expired</a>
+          <a href="../connect-csv.html">3.2 Connect CSV, 2, map the columns</a>
+          <a href="../connect-csv-unmapped-error.html">3.2 Connect CSV, 2, no feedback column</a>
+          <a href="../connect-csv-ready.html">3.2 Connect CSV, 3, ready to import</a>
           <a href="../build-brief.html">6.1 Build brief</a>
-          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin theme</a>
-          <a href="../share-link.html">6.3 Share link</a>
-          <a href="../account-profile.html">7.3 Profile</a>
+          <a href="../build-brief-thin-warning.html">6.2 Build brief, thin-theme warning</a>
+          <a href="../share-link.html">6.3 Share-link</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
+          <a href="../cookie-consent.html">8.3 Cookie consent</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
+          <a href="../toast-link-copied.html">8.4 Toast / notification, link copied</a>
         </div>
       </section>
     </div>
@@ -175,7 +186,7 @@
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
           <tr><td>element</td><td>text 18 &middot; textarea 6 &middot; select 1</td><td><b>The shape of the answer chooses.</b> One line, several lines, or one of a closed set</td></tr>
-          <tr><td>content</td><td>default &middot; mono 1 &middot; title-inline 2</td><td><b>A value read character by character takes the mono face.</b> A URL is read character by character; a sentence is not</td></tr>
+          <tr><td>content</td><td>default &middot; address 1 &middot; title-inline 2</td><td><b>A value read character by character is one step smaller.</b> A URL is read character by character; a sentence is not</td></tr>
           <tr><td>density</td><td>base 16 &middot; dense 5</td><td><b>Density is given by the place.</b> A mapping grid puts five fields in a column. The 44px floor does not come down with the type</td></tr>
           <tr><td>width</td><td><b>not an axis</b></td><td>A field is 100% of its container by definition. Where the container is narrow, the field is narrow</td></tr>
         </tbody></table></div>
@@ -194,14 +205,29 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td>the ground of the field</td></tr>
-          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td>its boundary. Raised at the Step 4 review to clear 3:1</td></tr>
-          <tr><td><code>--line-hover</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>hover</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark; <code>--plum-600</code> light, <code>--plum-300</code> dark</td><td>the value, and the placeholder</td></tr>
-          <tr><td><code>--dur-fast</code>, <code>--ease-standard</code></td><td>tokens.css, Stage 11</td><td>the border fade on hover; 1ms under less motion</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.input</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.input</code>, <code>.input-peek button:hover</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.input::placeholder</code>, <code>.select::after</code>, <code>.input-peek button</code></td></tr>
+          <tr><td><code>--line-control</code></td><td><code>--plum-500</code> light, <code>--plum-450</code> dark</td><td><code>.input</code>, <code>.input--title</code></td></tr>
+          <tr><td><code>--line-hover</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.input:hover</code></td></tr>
+          <tr><td><code>--opacity-disabled</code></td><td><code>0.50</code></td><td><code>.input[disabled]</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.input--title</code></td></tr>
+          <tr><td><code>--type-2xl</code></td><td><code>clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)</code></td><td><code>.input--title</code></td></tr>
+          <tr><td><code>--type-sm</code></td><td><code>1rem</code></td><td><code>.input</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.input--mono</code>, <code>.input--dense</code>, <code>.input-peek button</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.input--title</code>, <code>.input-peek button</code></td></tr>
+          <tr><td><code>--tracking-head</code></td><td><code>-0.02em</code></td><td><code>.input--title</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.input</code>, <code>.input-peek button</code></td></tr>
+          <tr><td><code>--ring-offset-wide</code></td><td><code>4px</code></td><td><code>.input--title:focus-visible</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.input--title</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.input--dense</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.input</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.input-peek button</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.input</code>, <code>textarea.input--title</code>, <code>.input-peek button</code></td></tr>
+          <tr><td><code>--dur-fast</code></td><td><code>120ms</code></td><td><code>.input</code>, <code>.input-peek button</code></td></tr>
+          <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.22,1,0.36,1)</code></td><td><code>.input</code>, <code>.input-peek button</code></td></tr>
         </tbody></table></div>
-        <p class="kit-note">The CSS also reads, beyond the four above: <code class="kit-mono">--size-target</code>, <code class="kit-mono">--radius-md</code>, <code class="kit-mono">--space-2</code>, <code class="kit-mono">--space-4</code>, <code class="kit-mono">--space-5</code>, <code class="kit-mono">--type-sm</code>, <code class="kit-mono">--type-xs</code>, <code class="kit-mono">--type-xl</code>, <code class="kit-mono">--weight-strong</code>, <code class="kit-mono">--tracking-head</code>, <code class="kit-mono">--font-mono</code>, <code class="kit-mono">--opacity-disabled</code>. The textarea line height is the literal 1.55 of <code class="kit-mono">kit.css</code>, kept off the leading ramp.</p>
       </section>
 
       <section class="kit-sec" id="shots">
@@ -232,6 +258,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td><code>.input-peek</code>: a password that can be read. The button is added by <code>design/_auth.js</code></td><td><code>docs/decisions.md</code>, "Threads that move"</td></tr>
           <tr><td>2026-12-22</td><td>The title-inline form is a <code>textarea</code>: at 360 a long brief title was cut, now it wraps</td><td><code>docs/decisions.md</code>, the critique of the redesign</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>

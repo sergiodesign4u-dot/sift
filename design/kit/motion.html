@@ -48,7 +48,7 @@
   html.mo-slow .mo-comp { --dur-fast: calc(var(--dur-base) * 3); }
 
   .mo-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: 12px; }
-  .mo-cap { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: 10px; line-height: 1.6; }
+  .mo-cap { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-secondary); margin-top: 10px; line-height: 1.6; }
   .mo-cap b { color: var(--text-primary); font-weight: var(--weight-medium); white-space: nowrap; }
   .mo-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 18px; margin-top: 14px; }
   .mo-opts--flush { margin-top: 0; }
@@ -72,7 +72,7 @@
      product distance: it is long so the difference in time can be seen */
   .mo-lanes { display: grid; gap: 10px; margin-top: 12px; }
   .mo-lane { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: 12px; align-items: center; }
-  .mo-lane-name { font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-primary); }
+  .mo-lane-name { font-family: var(--font-ui); font-size: var(--type-2xs); color: var(--text-primary); }
   .mo-lane-name span { display: block; color: var(--text-secondary); }
   .mo-track { container-type: inline-size; position: relative; height: 1.5rem; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--line-hairline); }
   .mo-dot { position: absolute; top: 50%; left: 0.25rem; width: 0.875rem; height: 0.875rem; margin-top: -0.4375rem; border-radius: 50%; background: var(--bg-action); transform: translateX(0); }
@@ -251,7 +251,6 @@
     </tbody></table></div>
     <div class="scene mo-comp">
       <div class="mo-row"><button class="btn" type="button">Build brief</button> <button class="btn--ghost" type="button">Save draft</button> <button class="chip" type="button" id="mo-comp-chip" aria-pressed="false">Intercom <span class="chip-count">30</span></button> <input class="check" type="checkbox" aria-label="Select a theme"> <a class="citechip" href="#components">Intercom +11</a></div>
-      <div class="mo-row"><a class="cardrow" href="#components"><strong class="cardrow-t">Plan and limits</strong><span class="cardrow-d">Free plan. 3,750 of 5,000 items used this month.</span></a></div>
     </div>
     <p class="mo-cap">The real components from <b>index.css</b>, not demo copies. Hover them, click the chip and the box. With <b>Slow every demo down 6x</b> on, their own token is redefined on this scene to <b>720ms</b>; with less motion on, it is <b>1ms</b>. Each one's page carries a <b>Motion</b> sub-point under Variants and states.</p>
     <h3 class="kit-h3">Round 2, molecules: 22 = 6 move + 16 do not</h3>

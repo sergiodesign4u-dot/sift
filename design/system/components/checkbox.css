@@ -1,8 +1,8 @@
 /* design/system/components/checkbox.css - level 1, atom.
-   Reads: --bg-raised, --line-control, --line-hover, --bg-action, --text-on-action, --opacity-disabled,
-          --dur-fast, --ease-standard
+   Reads: --radius-sm, --size-check, --dur-fast, --ease-standard, --bg-surface, --bg-action,
+          --text-on-action, --line-control, --line-hover, --opacity-disabled
    Page:  design/kit/checkbox.html
-   Stands on: 3 pages (measured at Stage 12 Step 5): 2.0, 3.2, 7.2. 12 occurrences.
+   Stands on: 6 pages: 2.0, 3.2, 7.2, 8.3
 
    24px, not 44, and it is one of the three named exceptions in wireframes/docs/conventions.md: a
    44px checkbox would double the height of every row in a ranked list. The AA floor for a control

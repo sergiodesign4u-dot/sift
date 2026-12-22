@@ -84,7 +84,7 @@
           <div>
             <h3>When not</h3>
             <ul>
-              <li>To link to a section of the account: take the list row link. This row holds a setting, not a destination.</li>
+            <li>To link to a section of the account: take <a class="link" href="source-card.html">the source card</a>, as 7.0 does. This row holds a setting, not a destination.</li>
               <li>To list data the person acts on: take a source row or a brief row.</li>
             </ul>
           </div>
@@ -116,11 +116,11 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note">3 pages, measured in a browser on 2026-12-22: 7.1, 7.2, 8.3 settings, where a fixed category ends in "Always on" and the checkbox stands after the text. 7 <code class="kit-mono">.acct-row</code>. On 7.1 the text-only form carries the plan summary: the plan name as the title, the plan sentence as the description (backlog B-13, Stage 12 Step 1). The screens:</p>
+        <p class="kit-note" data-sync="where">3 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
-          <a href="../account-plan.html">7.1 Plan and limits</a>
-          <a href="../account-data.html">7.2 Data and privacy</a>
-          <a href="../cookie-consent-manage.html">8.3 Cookie settings</a>
+          <a href="../account-data.html">7.2 Account, data and privacy</a>
+          <a href="../account-profile.html">7.3 Account, profile</a>
+          <a href="../cookie-consent-manage.html">8.3 Cookie consent, cookie settings</a>
         </div>
       </section>
 
@@ -137,7 +137,7 @@
           <tr><td>the checkbox</td><td>atom <code>.check</code></td><td>Optional. First in the row. The row is then a <code>label</code></td></tr>
           <tr><td>the body</td><td><code>.acct-row-main</code></td><td>Takes the rest of the width and can shrink below its content</td></tr>
           <tr><td>the title</td><td><code>.acct-row-t</code></td><td>Primary ink, medium weight, 13.5px</td></tr>
-          <tr><td>the line</td><td><code>.acct-row-d</code></td><td>Secondary ink, 12.5px, 4px under the title</td></tr>
+          <tr><td>the line</td><td><code>.acct-row-d</code></td><td>Secondary ink, <code>--type-xs</code> (15px), 4px under the title</td></tr>
         </tbody></table></div>
       </section>
 
@@ -150,12 +150,20 @@
 
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
-        <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Which grows from</th><th>For</th></tr></thead><tbody>
-          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td>the rule under the row</td></tr>
-          <tr><td><code>--text-primary</code>, <code>--text-secondary</code></td><td>tokens.css</td><td>the title, and the line under it</td></tr>
-          <tr><td><code>--type-sm</code>, <code>--type-xs</code>, <code>--weight-medium</code></td><td>tokens.css</td><td>the title and the line</td></tr>
-          <tr><td><code>--space-1</code>, <code>--space-5</code>, <code>--space-6</code></td><td>tokens.css</td><td>the 4px, 12px and 14px of the row</td></tr>
-          <tr><td><code>1.55</code></td><td>literal</td><td>the line height of the line. It has no step on the leading scale, which is 1.2, 1.45, 1.6, 1.75</td></tr>
+        <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td><code>--bg-surface</code></td><td><code>--white</code> light, <code>--plum-900</code> dark</td><td><code>.acct-row</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.acct-row-t</code></td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.acct-row-d</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.acct-row</code></td></tr>
+          <tr><td><code>--type-md</code></td><td><code>1.125rem</code></td><td><code>.acct-row-t</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.acct-row-d</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.acct-row-t</code></td></tr>
+          <tr><td><code>--radius-md</code></td><td><code>14px</code></td><td><code>.acct-row</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.acct-row-d</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.acct-row + .acct-row</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.acct-row</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.acct-row</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.acct-row</code></td></tr>
         </tbody></table></div>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>State</th><th>Token</th><th>What moves</th></tr></thead><tbody>
           <tr><td>checked</td><td>the checkbox's <code>--bg-action</code></td><td>Drawn by the atom. The row paints nothing for it</td></tr>
@@ -165,7 +173,7 @@
 
       <section class="kit-sec" id="snapshots">
         <h2 class="kit-h2">Snapshots</h2>
-        <p class="kit-note">Molecules get no new snapshots this round. The states are shown live in the matrix above. The row has no hover ground, so it does not share <code class="kit-mono">--bg-hover</code> with the list row link.</p>
+        <p class="kit-note">Molecules get no new snapshots this round. The states are shown live in the matrix above. The row has no hover ground, so it does not share <code class="kit-mono">--bg-hover</code>.</p>
       </section>
 
       <section class="kit-sec" id="markup">
@@ -179,7 +187,7 @@
   &lt;/span&gt;
 &lt;/label&gt;</pre>
         </div>
-        <p class="kit-note">File: <code class="kit-mono">design/system/components/account-row.css</code>. <code class="kit-mono">.cardrow-t</code>, <code class="kit-mono">.cardrow-d</code> (the list row link's zones since Step 6) and <code class="kit-mono">.acct-seclink</code> are not part of it.</p>
+        <p class="kit-note">File: <code class="kit-mono">design/system/components/account-row.css</code>. <code class="kit-mono">.acct-seclink</code> is not part of it.</p>
       </section>
 
     </div>
@@ -189,6 +197,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Each row is a card</td><td><code>docs/decisions.md</code>, "The other 42 pages"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 2 pages, measured in a browser. Corrected: the inventory-versus-screen count note (the census does not split text-only from checkbox rows) and the grey link.</td><td><code>design/kit/docs/census.md</code></td></tr>
           <tr><td>2026-12-02</td><td>The rule block gained its <b>Limits</b> sub-point: the text-only form carries the 7.1 plan summary (B-13, Stage 12 Step 1)</td><td><code>design/kit/docs/backlog.md</code>, B-13</td></tr>

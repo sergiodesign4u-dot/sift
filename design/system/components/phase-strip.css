@@ -1,14 +1,13 @@
 /* design/system/components/phase-strip.css - level 2, molecule.
-   Reads: --line-hairline, --line-control, --step-current-line, --bg-raised, --text-primary,
-          --text-secondary, --type-3xs, --space-3, --radius-pill
+   Reads: --type-xs, --type-3xs, --weight-strong, --radius-pill, --space-1, --space-3, --space-6,
+          --space-9, --size-target, --gutter-page, --text-primary, --text-secondary, --text-on-action,
+          --line-hairline, --line-control, --step-current-line
    Page:  design/kit/phase-strip.html
-   Stands on: 7 pages (measured at Stage 12 Step 5): 2.1, 2.2, 3.2, 6.1, 6.2, 6.3 with its
-          generating state. 7 strips (.steps 7), 21 steps (.step 21), 14 separators (.step-sep). 3.3
-          carries none. Not interactive.
+   Stands on: 11 pages: 2.2, 3.2, 6.1, 6.2, 6.3, 8.4
 
    The phases of a process, named before the user commits. The As-Is barrier is that ingestion is
    a black box, and this is the answer in visual form. It never takes the accent: a phase is
-   information about process, not an action, and cyan is already spent on the one next move. Same
+   information about process, not an action, and the accent is already spent on the one next move. Same
    rule as the active filter chip: the current phase steps up a surface and its text goes to
    primary ink.
 
