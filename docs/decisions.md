@@ -2414,3 +2414,14 @@ and the posts in the LinkedIn project, by their own rules, and both read this ba
 two places, and leaving each project to search 25 folders for its own facts. The angle of the case is A, the proof is the interface (the owner, the same day).
 
 Found on the way: `handoff/handoff.html` and `design/overview.html` had pale text on a light ground since light became the default. The hub pages carry their own dark ground now (`design/_panel.css`).
+
+## The scope is drawn: 2.0 (2026-12-23)
+
+The owner: the text under the title takes much room and leaves the right side empty. Five lines of small text became one line on the left and a drawing on
+the right. Every item of the workspace is on one strip; 113 stand in the themes shown, in their colours, 2,791 in smaller themes or alone, 846 are older than 30 days.
+The head is 162px high at 1440 (was 252). Build brief stands beside the name, so a tick no longer moves the page. `.scope-more` left: the key says what it hid.
+Rejected: a tooltip, a row of plain figures (it fills the space and explains nothing), and a wider picture of the 113, which would show a small share as a large one.
+The owner kept `.scope-draw` the same day.
+
+**6.0 and 6.5 say it in two lines.** Under the title stood five lines of small text; now one says what a brief is and one counts. That an old link stays readable follows
+from "keeps the evidence it was built from". No drawing: the briefs below carry their own lines.

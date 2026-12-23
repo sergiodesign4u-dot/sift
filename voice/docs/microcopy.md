@@ -275,10 +275,11 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Screen | Zone | Line | Type |
 |---|---|---|---|
 | Synthesis | Head | Synthesis | h1 |
-| Synthesis | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
+| Synthesis | Head | Open a theme to see its evidence. | subhead `[DIV-1]` |
 | Synthesis | Head | Build brief | button `[DIV-5]` |
-| Synthesis | Scope | 12 themes from 2,904 of 3,750 feedback items in the last 30 days, across 2 sources. Synthesized 2 hours ago. | helper `[UGC]` counts |
-| Synthesis | Scope, more | Where the 2,904 items are / The six themes below hold 113 of them. The rest are in smaller themes or do not repeat enough to make one. | disclosure / helper `[UGC]` counts |
+| Synthesis | Scope | Synthesized 2 hours ago from 2 sources. | helper `[UGC]` counts |
+| Synthesis | Scope, drawn | 12 themes / from 2,904 of 3,750 items | figures `[UGC]` counts |
+| Synthesis | Scope, key | 113 shown below / 2,791 in smaller themes or alone / 846 older than 30 days | key of the strip `[UGC]` counts |
 | Synthesis | Toolbar | Source: all / Last 30 days / Confidence: all | filter-chip |
 | Synthesis | Toolbar | 2 / 2,904 / 12 (the chip counts: sources, items in range, themes) | chip-count `[UGC]` |
 | Synthesis | Toolbar | Clear filters | ghost-button |
@@ -310,13 +311,13 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Empty (2.1) | Places | Your brief / The themes you pick, with their quotes, in one link your stakeholders can check. | slot-title / slot-body |
 | Empty (2.1) | Footer | the line of Empty (3.4), Footer | footer |
 | Loading (2.2) | Head | Synthesis | h1 |
-| Loading (2.2) | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
+| Loading (2.2) | Head | Open a theme to see its evidence. | subhead `[DIV-1]` |
 | Loading (2.2) | Scope | Reading 3,750 feedback items from 2 sources. Themes and their counts appear when clustering finishes. You can leave this screen, the work carries on. | helper `[UGC]` counts |
 | Loading (2.2) | Steps | Synthesis progress (aria-label of the steps) | nav |
 | Loading (2.2) | Steps | Ingested, 3,750 items / Scrubbing and clustering / Ranking by signal | step `[DIV-6]` |
 | Loading (2.2) | Steps | ✓ / 2 / 3 (step marks) | step |
 | Error (2.3) | Head | Synthesis | h1 |
-| Error (2.3) | Head | Your feedback, clustered into ranked themes. Open one to trace the evidence behind it. | subhead `[DIV-1]` |
+| Error (2.3) | Head | Open a theme to see its evidence. | subhead `[DIV-1]` |
 | Error (2.3) | Scope | The last complete synthesis is from 2 hours ago, over 12 themes and 3,750 feedback items. It is still readable: open the version from 2 hours ago. | helper / link |
 | Error (2.3) | State | Synthesis failed | state-title |
 | Error (2.3) | State | We could not build the picture this time. Your sources are still connected and no feedback was lost, so a new run starts from the same 3,750 items. | state-body |
@@ -526,9 +527,9 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Screen | Zone | Line | Type |
 |---|---|---|---|
 | Briefs (6.0) | Head | Briefs | h1 |
-| Briefs (6.0) | Head | A brief packages themes, their evidence, and your recommended order into a link a stakeholder can read and challenge without a Sift seat. | subhead |
+| Briefs (6.0) | Head | Your themes, their evidence and your order, in a link anyone can open. | subhead |
 | Briefs (6.0) | Head | Build brief | button |
-| Briefs (6.0) | Scope | 2 briefs, built from the 12 themes on Synthesis. A brief keeps the evidence it was built from, so an old link stays readable even after the themes move on. | helper |
+| Briefs (6.0) | Scope | 2 briefs. Each keeps the evidence it was built from. | helper |
 | Briefs (6.0) | Group heads | Shared · 1 / Drafts · 1 | h2 |
 | Briefs (6.0) | Row | Q3 roadmap: what customers need most / Onboarding deep-dive | brief-title `[UGC]` |
 | Briefs (6.0) | Row meta | 3 themes · 89 feedback items behind them · shared 2 days ago by Alex Rivera · link is live | meta |
@@ -536,8 +537,8 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Briefs (6.0) | Status | Shared / Draft | badge |
 | Briefs (6.0) | Row action | Open (shared) / Continue (draft), one way in per row | ghost-button |
 | Empty (6.5) | Head | Briefs | h1 |
-| Empty (6.5) | Head | A brief packages themes, their evidence, and your recommended order into a link a stakeholder can read and challenge without a Sift seat. | subhead |
-| Empty (6.5) | Scope | 0 briefs. There are 12 themes on Synthesis to build one from, and the top three carry 89 feedback items between them. | helper |
+| Empty (6.5) | Head | Your themes, their evidence and your order, in a link anyone can open. | subhead |
+| Empty (6.5) | Scope | 0 briefs. The top three themes hold 89 items to start from. | helper |
 | Empty (6.5) | Lines | Onboarding 42 items / Slow export 28 items / Billing 19 items | short theme names and counts `[UGC]`; not on a phone, where the scope line says it |
 | Empty (6.5) | Card | Your first brief / Pick the themes for your next roadmap conversation, put them in the order you would defend, and say why. Every quote stays attached. / Build your first brief | card-title / body / button |
 | Empty (6.5) | Place | What your stakeholders open / One link, no login. They read your order and check it against the quotes instead of taking your word for it. | slot title / body |
@@ -791,7 +792,7 @@ and were kept as is; those are not logged here, only the changes are.
 | 2.3 Synthesis error | Recovery button | Retry | Try again | DIV-4. One recovery label across the product. |
 
 Kept as already on voice (the etalon was written to the grey contract with a level voice): the
-subhead "Your feedback, clustered into ranked themes. Open one to trace the evidence behind it.";
+subhead "Open a theme to see its evidence.";
 the filter chips ("Source: all", "Last 30 days", "Confidence: all", "Sort: signal rank"); the
 action bar ("Set priority", "Build brief"); the empty-state body and CTA "Connect a source"; the
 whole loading line "Synthesizing your feedback. Ingesting, scrubbing PII, and clustering into
@@ -931,11 +932,11 @@ section is the delta, the same way Steps 6 to 8 recorded theirs.
 | 4.1 Low-signal | List note | All 6 items are on this screen. There is nothing further to load. | helper |
 | 4.0 Theme loading | Scope | 42 items from 2 sources: Intercom 30, CSV 12. Opening the items and their citations. | helper |
 | 4.0 Theme error | Scope | 42 items from 2 sources: Intercom 30, CSV 12. The count comes from the ranked list and still holds. What did not load is the items behind it. | helper |
-| 6.0 Briefs | Scope | 2 briefs, built from the 12 themes on Synthesis. A brief keeps the evidence it was built from, so an old link stays readable even after the themes move on. | helper |
+| 6.0 Briefs | Scope | 2 briefs. Each keeps the evidence it was built from. | helper |
 | 6.0 Briefs | Group heads | Shared · 1 / Drafts · 1 | h2 |
 | 6.0 Briefs | Row meta | 3 themes · 89 feedback items behind them · shared 2 days ago by Alex Rivera · link is live | meta |
 | 6.0 Briefs | Row meta | 1 theme · 42 feedback items behind it · started 1 week ago · no link yet, so nobody outside can see it | meta |
-| 6.5 Briefs empty | Scope | 0 briefs. There are 12 themes on Synthesis to build one from, and the top three carry 89 feedback items between them. | helper |
+| 6.5 Briefs empty | Scope | 0 briefs. The top three themes hold 89 items to start from. | helper |
 | 6.5 Briefs empty | Group head | Your briefs · 0 | h2 |
 
 ### Canonical data corrected while rebuilding

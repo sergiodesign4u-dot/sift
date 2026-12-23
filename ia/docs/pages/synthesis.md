@@ -18,14 +18,13 @@ PM does the work.*
 
 1. **App header** (Navigation 0.1, logged-in variant; Synthesis active).
 2. **Page head:** H1 plus one line that names the next move, not the page. At rest the single primary
-   action **Build brief** sits in this row (right on desktop, under the line on mobile).
-3. **Scope line:** the result count and its denominator, `12 themes from 2,904 of 3,750 feedback items
-   in the last 30 days, across 2 sources` (`microcopy.md`, Synthesis, Scope). This is the honesty
-   anchor for everything below it: a ranking with no denominator cannot be checked. The recency
-   facet narrows the ranking, not only the list: its default is the last 30 days, and the line names
-   the window and the corpus it came from. It restates itself when a filter narrows the list
-   (the owner, 2026-12-15, closing the question left open in August 2026). A line under it opens and says how many items stand in the themes
-   shown and where the rest is, so the two numbers do not look like a mistake (2026-12-23).
+   action **Build brief** stands beside the name, at every width, so nothing moves when a tick hides it.
+3. **Scope, drawn:** the result count and its denominator, 12 themes from 2,904 of 3,750 items. This is the
+   honesty anchor for everything below it: a ranking with no denominator cannot be checked. Every item of the
+   workspace stands on one strip: the items of the themes shown in their colours, the rest of the window, and what is
+   older. A key says the three counts in words. Beside it, or above it on a phone, one line says when the synthesis ran and from
+   how many sources. The recency facet narrows the ranking, not only the list: its default is the last 30 days. The scope
+   restates itself when a filter narrows the list (the owner, 2026-12-15; drawn 2026-12-23).
 4. **Filter and sort bar** (canonical filter / sort control): facets carry counts, an active facet is
    visibly on, and a clear-all appears only while something is filtered. Sort names its default.
 5. **Ranked theme list:** the canonical theme card, one per theme, in signal-rank order. The card

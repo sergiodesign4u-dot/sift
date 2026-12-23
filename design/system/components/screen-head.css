@@ -17,6 +17,10 @@
 .sub { color: var(--text-secondary); font-size: var(--type-base); margin-top: var(--space-4); max-width: 62ch; text-wrap: pretty; }
 .screenhead--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-9) var(--space-12); }
 .screenhead--split .btn { margin-top: var(--space-9); }
+/* a head action beside the name (2.0): it goes when a theme is ticked, and nothing under it may move */
+.screenhead--split .screenhead-row { min-height: var(--size-target); align-items: center; }
+.screenhead--split .screenhead-row > .h1 { flex: none; max-width: 100%; }
+.screenhead--split .head-action { width: auto; margin-top: 0; }
 @container (width >= 48rem) {
   .screenhead--split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
 }

@@ -70,9 +70,9 @@ break the chain the whole product rests on (Design principle 5). What the PM add
 - **6.0 populated and 6.5 empty are one screen** with the groups filled or not (`blocks.md` Type 3,
   row 2), the same rule that joins 3.0 and 3.4. A saved brief is a managed object with a lifecycle,
   so the list splits into Shared and Drafts: that split already exists in the data and it decides
-  what the row's one action is, Open for a shared brief and Continue for a draft. The scope line says
-  what the briefs were built from, because a list of documents with no denominator lets a brief from
-  a month ago read as current.
+  what the row's one action is, Open for a shared brief and Continue for a draft. The scope line gives
+  the count and says that each brief keeps the evidence it was built from; how old a brief is stands on its own row,
+  so one from a month ago does not read as current (2026-12-23).
 - **6.5 empty** has the picture of 2.1 and 3.4 (rebuilt 2026-12-22): the three strongest themes with their counts, the card
   "Your first brief" with the one action, and an outlined place for what the stakeholders open. No group that says it is
   empty, and no action in the head: two "Build brief" buttons on one screen would be two primary actions.

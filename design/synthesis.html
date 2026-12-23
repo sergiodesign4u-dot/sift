@@ -66,21 +66,24 @@
 
     <main class="appmain">
 
-      <header class="screenhead">
-        <div class="screenhead-row">
-          <div class="head-text">
+      <header class="screenhead screenhead--split">
+        <div class="head-text">
+          <div class="screenhead-row">
             <h1 class="h1">Synthesis</h1>
-            <p class="sub">Your feedback, clustered into ranked themes. Open one to trace the evidence behind it.</p>
+            <a class="btn head-action" href="build-brief.html"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-evidence"/></svg> Build brief</a>
           </div>
-          <a class="btn head-action" href="build-brief.html"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#i-evidence"/></svg> Build brief</a>
+          <p class="sub">Open a theme to see its evidence.</p>
+          <p class="scope">Synthesized 2 hours ago from 2 sources.</p>
         </div>
-        <p class="scope">
-          <b>12</b> themes from <b>2,904</b> of 3,750 feedback items in the last 30 days, across 2 sources. Synthesized 2 hours ago.
-        </p>
-        <details class="scope-more">
-          <summary>Where the 2,904 items are</summary>
-          <p>The six themes below hold 113 of them. The rest are in smaller themes or do not repeat enough to make one.</p>
-        </details>
+        <div class="scope-draw">
+          <p class="scope-draw-n"><span><b>12</b> themes</span> <span>from <b>2,904</b> of 3,750 items</span></p>
+          <svg class="scope-draw-strip" viewBox="0 0 3750 12" preserveAspectRatio="none" aria-hidden="true"><rect class="thread-1" width="42" height="12"/><rect class="thread-2" x="42" width="28" height="12"/><rect class="thread-3" x="70" width="19" height="12"/><rect class="thread-4" x="89" width="14" height="12"/><rect class="thread-5" x="103" width="6" height="12"/><rect class="thread-6" x="109" width="4" height="12"/><rect x="113" y="3" width="2791" height="9"/><rect class="is-older" x="2904" y="3" width="846" height="9"/></svg>
+          <ul class="scope-draw-key">
+            <li><b>113</b> shown below</li>
+            <li><b>2,791</b> in smaller themes or alone</li>
+            <li><b>846</b> older than 30 days</li>
+          </ul>
+        </div>
       </header>
 
       <div class="filtered-list">

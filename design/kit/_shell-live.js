@@ -15,7 +15,7 @@
   if (!mounts.length || !window.fetch || !window.DOMParser) return;
 
   var MAIN = '<main class="appmain"><h1 class="h1">Synthesis</h1>' +
-    '<p class="sub">Your feedback, clustered into ranked themes. Open one to trace the evidence behind it.</p></main>';
+    '<p class="sub">Open a theme to see its evidence.</p></main>';
 
   fetch('shell.html').then(function (r) { return r.text(); }).then(function (t) {
     var d = new DOMParser().parseFromString(t, 'text/html');

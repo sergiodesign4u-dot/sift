@@ -1,6 +1,7 @@
 /* design/system/components/scope.css - level 1, atom.
-   Reads: --type-xs, --weight-medium, --leading-body, --space-4, --size-target, --container-text,
-          --text-primary, --text-secondary
+   Reads: --font-display, --type-xl, --type-xs, --weight-medium, --weight-strong, --leading-body,
+          --space-1, --space-2, --space-3, --space-4, --space-5, --space-7, --container-text,
+          --text-primary, --text-secondary, --line-hairline, --line-strong
    Page:  design/kit/scope.html
    Stands on: 12 pages: 2.0, 2.2, 2.3, 3.0, 3.5, 4.0, 4.1, 6.0, 6.5, 8.4
 
@@ -18,9 +19,18 @@
 .scope { font-size: var(--type-xs); color: var(--text-secondary); line-height: var(--leading-body); margin-top: var(--space-4); max-width: var(--container-text); }
 .scope b { font-weight: var(--weight-medium); color: var(--text-primary); }
 .scope a { color: var(--text-primary); }
-/* what the line above leaves out, one press away */
-.scope-more { font-size: var(--type-xs); color: var(--text-secondary); max-width: var(--container-text); }
-.scope-more > summary { width: fit-content; min-height: var(--size-target); display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
-.scope-more > summary::-webkit-details-marker { display: none; }
-.scope-more > summary:hover { color: var(--text-primary); }
-.scope-more > p { padding-bottom: var(--space-4); }
+/* the scope drawn (2.0): every item of the workspace on one strip, and the few that stand in the themes shown in their colours.
+   The strip is an svg whose units are items, so a width is a count. The numbers and the key say the same in words. */
+.scope-draw { min-width: 0; font-size: var(--type-xs); color: var(--text-secondary); }
+.scope-draw-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); }
+.scope-draw-n b { font-family: var(--font-display); font-size: var(--type-xl); font-weight: var(--weight-strong); letter-spacing: -0.03em; line-height: 1; color: var(--text-primary); font-variant-numeric: tabular-nums; margin-right: var(--space-1); }
+.scope-draw-strip { display: block; width: 100%; height: 2.75rem; margin: var(--space-4) 0 var(--space-5); -webkit-mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px); mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px); }
+.scope-draw-strip rect { fill: var(--thread, var(--line-strong)); }
+.scope-draw-strip .is-older { fill: var(--line-hairline); }
+.scope-draw-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-7); }
+.scope-draw-key b { font-weight: var(--weight-strong); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+@container (width < 30rem) {   /* a phone: a lower strip, and the key runs on as one line of text */
+  .scope-draw-strip { height: 1.75rem; margin-block: var(--space-3) var(--space-4); }
+  .scope-draw-key { display: block; line-height: var(--leading-body); }
+  .scope-draw-key li { display: inline; margin-right: var(--space-5); }
+}

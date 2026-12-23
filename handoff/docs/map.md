@@ -93,8 +93,8 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `public-doc` | `design/system/components/public-doc.css` | 3 | 1 | `--bg-decision` `--bg-selected` `--bg-surface` `--font-display` `--font-ui` `--gutter-page` `--line-evidence` `--line-hairline` `--radius-lg` `--radius-sm` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-head` `--type-2xl` `--type-3xl` `--type-base` `--type-lead` `--type-lg` `--type-md` `--type-sm` `--type-xl` `--type-xs` `--weight-medium` `--weight-regular` `--weight-strong` |
 | `rank` | `design/system/components/rank.css` | 1 | 4 | `--font-display` `--text-secondary` `--type-md` `--weight-strong` |
 | `rawitem` | `design/system/components/rawitem.css` | 2 | 2 | `--bg-surface` `--container-text` `--line-hairline` `--radius-lg` `--space-4` `--space-5` `--space-8` `--text-primary` `--text-secondary` `--type-2xs` `--type-lg` |
-| `scope` | `design/system/components/scope.css` | 1 | 12 | `--container-text` `--leading-body` `--size-target` `--space-4` `--text-primary` `--text-secondary` `--type-xs` `--weight-medium` |
-| `screen-head` | `design/system/components/screen-head.css` | 2 | 31 | `--space-12` `--space-4` `--space-7` `--space-9` `--text-secondary` `--type-2xl` `--type-base` `--weight-strong` |
+| `scope` | `design/system/components/scope.css` | 1 | 12 | `--container-text` `--font-display` `--leading-body` `--line-hairline` `--line-strong` `--space-1` `--space-2` `--space-3` `--space-4` `--space-5` `--space-7` `--text-primary` `--text-secondary` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
+| `screen-head` | `design/system/components/screen-head.css` | 2 | 31 | `--size-target` `--space-12` `--space-4` `--space-7` `--space-9` `--text-secondary` `--type-2xl` `--type-base` `--weight-strong` |
 | `screen-shell` | `design/system/components/screen-shell.css` | 3 | 33 | `--bg-page` `--container-page` `--dur-base` `--dur-fast` `--ease-standard` `--gutter-page` `--size-tabs` `--space-6` `--space-9` `--text-primary` |
 | `section-note` | `design/system/components/section-note.css` | 1 | 2 | `--container-text` `--space-4` `--text-secondary` `--type-xs` |
 | `selbar` | `design/system/components/selbar.css` | 2 | 3 | `--bg-decision` `--bg-surface` `--dur-base` `--dur-flow` `--ease-enter` `--ease-exit` `--ease-standard` `--gutter-page` `--line-hairline` `--move-md` `--radius-lg` `--radius-md` `--shadow-sheet` `--size-bar` `--space-10` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--text-on-decision` `--text-secondary` `--tracking-display` `--type-sm` `--type-xl` `--type-xs` `--weight-strong` |
@@ -344,14 +344,15 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §2 Synthesis · Head` | `screen-head` |
 | `mc §2 Synthesis · Scope` | `scope` |
-| `mc §2 Synthesis · Scope, more` | `scope` |
+| `mc §2 Synthesis · Scope, key` | `scope` |
+| `mc §2 Synthesis · Scope, drawn` | `scope` |
 | `mc §2 Synthesis · Toolbar` | `chip` |
 | `mc §2 Synthesis · Toolbar` | `link` |
 | `mc §2 Synthesis · Toolbar` | `toolbar` |
 | `mc §2 Synthesis · Toolbar (compact)` | `toolbar` |
 | `mc §2 Synthesis · Source column` | `thread-map` |
 | `mc §2 Synthesis · Theme card` | `theme-card` |
-| `mc §2 Synthesis · Scope` | `confidence` |
+| `mc §2 Synthesis · Scope, drawn` | `confidence` |
 | `mc §2 Synthesis · Theme card` | `confidence` |
 | `mc §2 Synthesis · List foot` | `button` |
 | `mc §2 Synthesis · Brief panel` | `selbar` |
@@ -377,8 +378,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §2 Synthesis · Head` | `screen-head` |
-| `mc §2 Synthesis · Theme card` | `scope` |
+| `mc §2 Loading (2.2) · Head` | `screen-head` |
 | `mc §2 Loading (2.2) · Scope` | `scope` |
 | `mc §2 Loading (2.2) · Steps` | `phase-strip` |
 | no text | `base`, `breadcrumb`, `bundle`, `screen-shell`, `skeleton`, `skeleton-card`, `fonts` |
@@ -994,8 +994,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §2 Synthesis · Head` | `screen-head` |
-| `mc §2 Synthesis · Theme card` | `scope` |
+| `mc §2 Loading (2.2) · Head` | `screen-head` |
 | `mc §2 Loading (2.2) · Scope` | `scope` |
 | `mc §2 Loading (2.2) · Steps` | `phase-strip` |
 | `mc §8 Toast (8.4) · Source connected` | `toast` |
@@ -1183,7 +1182,7 @@ tokens a component reads to reach it.
 | `--space-2` | primitive | direct | all 51 |
 | `--space-3` | primitive | direct | all 51 |
 | `--space-4` | primitive | direct; through `--grid-gap` | all 51 |
-| `--space-5` | primitive | direct | 49: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--space-5` | primitive | direct | 50: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--space-6` | primitive | direct | all 51 |
 | `--space-7` | primitive | direct | 50: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--space-8` | primitive | direct | all 51 |
@@ -1237,5 +1236,5 @@ tokens a component reads to reach it.
 | Token read by no `var()`, only as the literal of an `@media` | 1 | `--bp-shell-wide`: counted as reached, by the rule in `tokens.css` |
 | Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 695) |
 | Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 0 | |
-| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 98 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
+| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 100 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
 | `var()` read in the system and declared nowhere | 1 | `--lines` |

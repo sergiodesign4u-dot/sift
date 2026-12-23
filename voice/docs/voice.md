@@ -211,8 +211,7 @@ secondary (ghost) button is the way back or the lesser path.
 The h1 names the place in Dictionary words. The subhead says, in one plain sentence, what you can
 do here and why.
 
-- Written to the rule: h1 "Synthesis"; subhead "Your feedback, clustered into ranked themes. Open
-  one to trace the evidence behind it."
+- Written to the rule: h1 "Synthesis"; subhead "Open a theme to see its evidence."
 - Breaks it: "Welcome to your dashboard", "Insights overview".
 
 ### Section heading (h2)

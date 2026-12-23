@@ -46,7 +46,15 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <p class="scope"><b>12</b> themes from <b>2,904</b> of 3,750 feedback items in the last 30 days, across 2 sources. Synthesized 2 hours ago.</p>
+        <div class="scope-draw">
+          <p class="scope-draw-n"><span><b>12</b> themes</span> <span>from <b>2,904</b> of 3,750 items</span></p>
+          <svg class="scope-draw-strip" viewBox="0 0 3750 12" preserveAspectRatio="none" aria-hidden="true"><rect class="thread-1" width="42" height="12"/><rect class="thread-2" x="42" width="28" height="12"/><rect class="thread-3" x="70" width="19" height="12"/><rect class="thread-4" x="89" width="14" height="12"/><rect class="thread-5" x="103" width="6" height="12"/><rect class="thread-6" x="109" width="4" height="12"/><rect x="113" y="3" width="2791" height="9"/><rect class="is-older" x="2904" y="3" width="846" height="9"/></svg>
+          <ul class="scope-draw-key">
+            <li><b>113</b> shown below</li>
+            <li><b>2,791</b> in smaller themes or alone</li>
+            <li><b>846</b> older than 30 days</li>
+          </ul>
+        </div>
         <p class="kit-hero-note">Live</p>
       </div>
       <p class="kit-note">The denominator of the ranking: a ranking with no denominator cannot be checked.</p>
@@ -63,14 +71,24 @@
             <tbody>
               <tr><th>Populated<code>.scope</code></th>
                 <td><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. This is the corpus every theme on Synthesis is counted from.</p></td></tr>
+              <tr><th>Drawn<code>.scope-draw</code></th>
+                <td><div class="scope-draw">
+          <p class="scope-draw-n"><span><b>12</b> themes</span> <span>from <b>2,904</b> of 3,750 items</span></p>
+          <svg class="scope-draw-strip" viewBox="0 0 3750 12" preserveAspectRatio="none" aria-hidden="true"><rect class="thread-1" width="42" height="12"/><rect class="thread-2" x="42" width="28" height="12"/><rect class="thread-3" x="70" width="19" height="12"/><rect class="thread-4" x="89" width="14" height="12"/><rect class="thread-5" x="103" width="6" height="12"/><rect class="thread-6" x="109" width="4" height="12"/><rect x="113" y="3" width="2791" height="9"/><rect class="is-older" x="2904" y="3" width="846" height="9"/></svg>
+          <ul class="scope-draw-key">
+            <li><b>113</b> shown below</li>
+            <li><b>2,791</b> in smaller themes or alone</li>
+            <li><b>846</b> older than 30 days</li>
+          </ul>
+        </div></td></tr>
               <tr><th>Zero<code>.scope</code></th>
-                <td><p class="scope"><b>0</b> briefs. There are <b>12</b> themes on Synthesis to build one from, and the top three carry 89 feedback items between them.</p></td></tr>
+                <td><p class="scope"><b>0</b> briefs. The top three themes hold 89 items to start from.</p></td></tr>
               <tr><th>Filtered<code>.scope</code></th>
                 <td class="kit-cell-none">[?] No colour screen carries a filtered line yet. The rule is stated in the note above; the words are not drawn here because none exist to copy.</td></tr>
               <tr><th>Stale<code>.scope</code></th>
                 <td><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. Intercom was last reached <b>2 days ago</b>, so nothing new has been added since then and today's ranking is counted from the same corpus as two days ago.</p></td></tr>
               <tr><th>Emphasis</th>
-                <td class="kit-cell-none">Not an axis, and that is a rule: a denominator does not get louder. If it needed emphasis to be believed, the number would be the problem.</td></tr>
+                <td class="kit-cell-none">Not an axis for the line. Where the list itself is the screen (2.0) the denominator is drawn instead: a picture that can be checked, not a louder sentence.</td></tr>
             </tbody>
           </table>
         </div>
@@ -111,6 +129,7 @@
           <tr><td>Number</td><td>inline</td><td><code>.scope b</code>: medium weight and primary ink</td><td>plain secondary ink</td></tr>
           <tr><td>Link</td><td>inline</td><td><code>.scope a</code>: primary ink, rare</td><td>none</td></tr>
           <tr><td>Content state</td><td>variant, in words</td><td>populated &middot; zero &middot; filtered &middot; stale</td><td>populated</td></tr>
+          <tr><td>Drawn</td><td>form</td><td><code>.scope-draw</code>: <code>.scope-draw-n</code> (two figures), <code>.scope-draw-strip</code> (an svg, <code>viewBox</code> width = all items, one <code>rect</code> a part, <code>.thread-N</code> for a theme, <code>.is-older</code> for what is outside the window), <code>.scope-draw-key</code> (the same counts in words)</td><td>the line</td></tr>
           <tr><td>Emphasis</td><td>not an axis</td><td>one form</td><td>the one form</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive: no hover, focus or pressed</td><td>none</td></tr>
         </tbody></table></div>
@@ -179,15 +198,16 @@
         <h2 class="kit-h2">Anatomy</h2>
         <p class="kit-note">The denominator of the ranking, and it exists because of one sentence: a ranking with no denominator cannot be checked. Attributes A2 and A4 both land here, and 2.0 owns it.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the line</td><td><code>.scope</code></td><td>Secondary ink, capped at the text measure, <code>--container-text</code>. It is prose, not a stat strip</td></tr>
+          <tr><td>the line</td><td><code>.scope</code></td><td>Secondary ink, capped at the text measure, <code>--container-text</code>. It is prose</td></tr>
+          <tr><td>the strip</td><td><code>.scope-draw-strip</code></td><td>A width is a count. The colours stand up over the grey, and no meaning rests on them: the key says it. Hidden from a screen reader for the same reason</td></tr>
           <tr><td>the numbers</td><td><code>.scope b</code></td><td>Medium weight and primary ink. The number is what carries the weight, so it is the only thing that steps forward</td></tr>
           <tr><td>the link</td><td><code>.scope a</code></td><td>Where a number is worth opening. Rare</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A container, no threshold</b> (Stage 10 Step 4). The line stops at <code class="kit-mono">--container-text</code>, 52ch, about 70 characters, and wraps. Until Stage 10 it read <code class="kit-mono">--measure-prose</code>, 92ch, and on a 1440 window held 88 to 108 characters on one line, which the eye cannot track back. Nothing switches: in a narrow place the line simply wraps earlier. The same line, live, in two places:</p>
         <div class="kit-widths">
-          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place</div><p class="scope"><b>12</b> themes from <b>2,904</b> of 3,750 feedback items in the last 30 days, across 2 sources. Synthesized 2 hours ago.</p></div>
-          <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: it stops at 52ch</div><p class="scope"><b>12</b> themes from <b>2,904</b> of 3,750 feedback items in the last 30 days, across 2 sources. Synthesized 2 hours ago.</p></div>
+          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place</div><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. This is the corpus every theme on Synthesis is counted from.</p></div>
+          <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: it stops at 52ch</div><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. This is the corpus every theme on Synthesis is counted from.</p></div>
         </div>
       </section>
 
@@ -204,21 +224,40 @@
       <section class="kit-sec" id="tokens">
         <h2 class="kit-h2">Tokens it reads</h2>
         <div class="tbl-wrap" data-sync="tokens"><table class="kit-tbl"><thead><tr><th>Reads</th><th>Value</th><th>Where</th></tr></thead><tbody>
-          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.scope b</code>, <code>.scope a</code>, <code>.scope-more &gt; summary:hover</code></td></tr>
-          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.scope</code>, <code>.scope-more</code></td></tr>
-          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.scope</code>, <code>.scope-more</code></td></tr>
+          <tr><td><code>--text-primary</code></td><td><code>--plum-950</code> light, <code>--plum-050</code> dark</td><td><code>.scope b</code>, <code>.scope a</code>, <code>.scope-draw-n b</code> and 1 more</td></tr>
+          <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.scope</code>, <code>.scope-draw</code></td></tr>
+          <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.scope-draw-strip .is-older</code></td></tr>
+          <tr><td><code>--line-strong</code></td><td><code>--plum-400</code> light, <code>--plum-450</code> dark</td><td><code>.scope-draw-strip rect</code></td></tr>
+          <tr><td><code>--font-display</code></td><td><code>"Funnel Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif</code></td><td><code>.scope-draw-n b</code></td></tr>
+          <tr><td><code>--type-xl</code></td><td><code>clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)</code></td><td><code>.scope-draw-n b</code></td></tr>
+          <tr><td><code>--type-xs</code></td><td><code>0.9375rem</code></td><td><code>.scope</code>, <code>.scope-draw</code></td></tr>
           <tr><td><code>--weight-medium</code></td><td><code>500</code></td><td><code>.scope b</code></td></tr>
-          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.scope</code></td></tr>
-          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.scope</code>, <code>.scope-more &gt; p</code></td></tr>
-          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.scope-more &gt; summary</code></td></tr>
-          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.scope</code>, <code>.scope-more</code></td></tr>
+          <tr><td><code>--weight-strong</code></td><td><code>650</code></td><td><code>.scope-draw-n b</code>, <code>.scope-draw-key b</code></td></tr>
+          <tr><td><code>--leading-body</code></td><td><code>1.6</code></td><td><code>.scope</code>, <code>.scope-draw-key (by width)</code></td></tr>
+          <tr><td><code>--space-1</code></td><td><code>0.25rem</code></td><td><code>.scope-draw-n b</code></td></tr>
+          <tr><td><code>--space-2</code></td><td><code>0.375rem</code></td><td><code>.scope-draw-n</code>, <code>.scope-draw-key</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.scope-draw-n</code>, <code>.scope-draw-strip (by width)</code></td></tr>
+          <tr><td><code>--space-4</code></td><td><code>0.625rem</code></td><td><code>.scope</code>, <code>.scope-draw-strip</code>, <code>.scope-draw-strip (by width)</code></td></tr>
+          <tr><td><code>--space-5</code></td><td><code>0.75rem</code></td><td><code>.scope-draw-strip</code>, <code>.scope-draw-key li (by width)</code></td></tr>
+          <tr><td><code>--space-7</code></td><td><code>1rem</code></td><td><code>.scope-draw-key</code></td></tr>
+          <tr><td><code>--container-text</code></td><td><code>52ch</code></td><td><code>.scope</code></td></tr>
         </tbody></table></div>
       </section>
 
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;p class="scope"&gt;&lt;b&gt;12&lt;/b&gt; themes from &lt;b&gt;2,904&lt;/b&gt; of 3,750 feedback items ...&lt;/p&gt;</pre>
+          <pre class="kit-pre">&lt;p class="scope"&gt;&lt;b&gt;12&lt;/b&gt; themes from &lt;b&gt;2,904&lt;/b&gt; of 3,750 feedback items ...&lt;/p&gt;
+
+&lt;div class="scope-draw"&gt;
+          &lt;p class="scope-draw-n"&gt;&lt;span&gt;&lt;b&gt;12&lt;/b&gt; themes&lt;/span&gt; &lt;span&gt;from &lt;b&gt;2,904&lt;/b&gt; of 3,750 items&lt;/span&gt;&lt;/p&gt;
+          &lt;svg class="scope-draw-strip" viewBox="0 0 3750 12" preserveAspectRatio="none" aria-hidden="true"&gt;&lt;rect class="thread-1" width="42" height="12"/&gt;&lt;rect class="thread-2" x="42" width="28" height="12"/&gt;&lt;rect class="thread-3" x="70" width="19" height="12"/&gt;&lt;rect class="thread-4" x="89" width="14" height="12"/&gt;&lt;rect class="thread-5" x="103" width="6" height="12"/&gt;&lt;rect class="thread-6" x="109" width="4" height="12"/&gt;&lt;rect x="113" y="3" width="2791" height="9"/&gt;&lt;rect class="is-older" x="2904" y="3" width="846" height="9"/&gt;&lt;/svg&gt;
+          &lt;ul class="scope-draw-key"&gt;
+            &lt;li&gt;&lt;b&gt;113&lt;/b&gt; shown below&lt;/li&gt;
+            &lt;li&gt;&lt;b&gt;2,791&lt;/b&gt; in smaller themes or alone&lt;/li&gt;
+            &lt;li&gt;&lt;b&gt;846&lt;/b&gt; older than 30 days&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/scope.css</code>, imported in the atoms group of
           <code class="kit-mono">design/system/index.css</code>. Stands on: <a href="../synthesis.html">2.0 Synthesis</a>, <a href="../sources.html">3.0 Sources</a>, <a href="../theme.html">4.0 Theme detail</a></p>
@@ -230,6 +269,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The drawn form for 2.0; <code>.scope-more</code> left, because the key says what it hid</td><td><code>docs/decisions.md</code>, "The scope is drawn"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td><code>.scope-more</code>: what the line leaves out, one press away (2.0)</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
