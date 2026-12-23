@@ -55,6 +55,13 @@ always stated. 2.1 has none, because nothing has come in. What the states drop i
 carry counts (block 4), and a control that cannot state its counts is a control that lies.
 
 - **Populated** (default): the ranked theme list.
+- **Filter open:** a facet chip of the full row, and in a narrow place the one Filter button, opens the same dialog over 2.0, so it is a state of this page and not
+  a page of its own, as the dialogs of 3.6 and 7.2. It holds the three facets of block 4, each a named group with every value and
+  its count: source (all / Intercom / CSV, items of the workspace), recency (last 7 / 30 / 90 days, items in the range) and
+  confidence (all / strong only, themes). One value is on in each group; with no range on, after Clear filters, the whole workspace counts. The list stands behind the dialog and cannot be seen
+  change, so nothing changes until the person says so: the closing action names what they will get, `Show 12 themes`, and its
+  number follows the choice. Clear filters stands apart from it. Escape and a press outside close the dialog and leave the list as
+  it was. Focus stays inside and returns to the control that opened it. Sort is not in it: the row names the order beside the button. (2026-12-23, backlog A11-1 and H13-34.)
 - **2.1 First-run empty (no sources):** the picture of 2.0 with nothing in it yet, and the first action in it, on the
   first screen at every width (rebuilt 2026-12-22, `docs/decisions.md`). One line under the title. Then the three columns of 2.0:
   a card "Start with one source" with one primary action, Import a CSV (to 3.2), and a second, Connect Intercom (to 3.3);
@@ -86,7 +93,7 @@ Open a theme (drill to 4.0), or Build brief (to 6.1) after selecting themes.
 
 ## Adaptive
 
-- **Mobile (360px):** the filter bar collapses to a single Filter button opening a sheet, and the
+- **Mobile (360px):** the filter bar collapses to a single Filter button opening a dialog (States, Filter open), and the
   button carries the active-facet count so the narrowing stays visible. The scope line stays, because
   it is the honesty anchor and it is one short line. Theme cards stack full width; the rank number and
   the confidence indicator stay on the card; the representative quote clamps to two lines. The
@@ -128,7 +135,7 @@ Open a theme (drill to 4.0), or Build brief (to 6.1) after selecting themes.
 ### Filter / sort control
 
 - **Filters:** source, recency, confidence. Each facet **carries its count** (the toolbar chips read `2 / 2,904 / 12`, sources, items in range, themes; the source
-  facet keeps the corpus count, `Source: all (3,750)`, `Intercom (2,910)`), because a filter that hides how much it excludes is dishonest, and the source
+  facet keeps the corpus count in the open filter, `All sources 3,750`, `Intercom 2,910`), because a filter that hides how much it excludes is dishonest, and the source
   counts double as a coverage signal no competitor shows.
 - **Active state is visible:** a facet that is on reads its value rather than "all", and a clear-all
   appears beside the row only while something is filtered. Without this, a narrowed list reads as the

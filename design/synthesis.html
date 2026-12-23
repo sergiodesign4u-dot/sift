@@ -89,14 +89,14 @@
       <div class="filtered-list">
         <div class="toolbar">
           <div class="toolbar-full">
-            <button class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-source"/></svg> Source: all <span class="chip-count">2</span></button>
-            <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
-            <button class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg> Confidence: all <span class="chip-count">12</span></button>
+            <button class="chip" type="button" data-dialog="filter" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-source"/></svg> Source: all <span class="chip-count">2</span></button>
+            <button class="chip is-on" type="button" data-dialog="filter" aria-haspopup="dialog">Last 30 days <span class="chip-count">2,904</span> <span class="vh">on</span></button>
+            <button class="chip" type="button" data-dialog="filter" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg> Confidence: all <span class="chip-count">12</span></button>
             <button class="link--action">Clear filters</button>
             <span class="sortnote">Sort: <b>signal rank</b></span>
           </div>
           <div class="toolbar-compact">
-            <button class="chip is-on" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg> Filter <span class="chip-count">1</span></button>
+            <button class="chip is-on" type="button" data-dialog="filter" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg> Filter <span class="chip-count">1</span> <span class="vh">on</span></button>
             <button class="link--action">Clear</button>
             <span class="sortnote"><b>signal rank</b></span>
           </div>
@@ -198,6 +198,31 @@
           </div>
         </div>
       </div>
+
+      <dialog class="dialog" id="filter" closedby="any" aria-labelledby="filter-t">
+        <h2 id="filter-t">Filter themes</h2>
+        <h3 class="group-t group-t--section" id="filter-source">Source</h3>
+        <div class="toolbar-row" role="group" aria-labelledby="filter-source">
+          <button class="chip is-on" type="button" aria-pressed="true">All sources <span class="chip-count">3,750</span></button>
+          <button class="chip" type="button" aria-pressed="false">Intercom <span class="chip-count">2,910</span></button>
+          <button class="chip" type="button" aria-pressed="false">CSV <span class="chip-count">840</span></button>
+        </div>
+        <h3 class="group-t group-t--section" id="filter-recency">Feedback from</h3>
+        <div class="toolbar-row" role="group" aria-labelledby="filter-recency">
+          <button class="chip" type="button" aria-pressed="false">Last 7 days <span class="chip-count">702</span></button>
+          <button class="chip is-on" type="button" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
+          <button class="chip" type="button" aria-pressed="false">Last 90 days <span class="chip-count">3,480</span></button>
+        </div>
+        <h3 class="group-t group-t--section" id="filter-confidence">Confidence</h3>
+        <div class="toolbar-row" role="group" aria-labelledby="filter-confidence">
+          <button class="chip is-on" type="button" aria-pressed="true">All themes <span class="chip-count">12</span></button>
+          <button class="chip" type="button" aria-pressed="false">Strong only <span class="chip-count">4</span></button>
+        </div>
+        <form class="dialog-actions" method="dialog">
+          <button class="link--action u-apart">Clear filters</button>
+          <button class="btn--ghost">Show 12 themes</button>
+        </form>
+      </dialog>
     </main>
 
     <footer class="appfoot">Sift workspace · feedback from CSV and Intercom, PII scrubbed by default</footer>
@@ -214,6 +239,7 @@
 </div>
 
 <script src="system/threads.js"></script>
+<script src="_dialog.js"></script>
 <script src="_nav.js"></script>
 </body>
 </html>

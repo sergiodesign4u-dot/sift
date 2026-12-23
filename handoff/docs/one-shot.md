@@ -59,7 +59,8 @@ WHERE EACH THING COMES FROM
   design/kit/public-bar.html.
   The hidden name of an icon-only button is a .vh text inside it, as design/kit/button.html shows.
   Said, not only shown: a glyph carries aria-hidden="true"; the current tab or link carries
-  aria-current="page", the current step aria-current="step"; a chip carries aria-pressed.
+  aria-current="page", the current step aria-current="step"; a chip carries aria-pressed,
+  and a chip that opens a dialog carries aria-haspopup="dialog" instead.
   Announcing: a notice of an error carries role="alert"; a line that names a wait, or answers what
   the person just did, carries role="status"; everything else carries no role
   (design/kit/notice.html, "Limits"). A control the message speaks of carries aria-invalid="true" and

@@ -4,7 +4,7 @@
           --bg-decision, --text-primary, --text-secondary, --text-on-decision, --line-hairline,
           --shadow-sheet
    Page:  design/kit/dialog.html
-   Stands on: 5 pages: 3.6, 6.3, 7.2, 8.4
+   Stands on: 6 pages: 2.0, 3.6, 6.3, 7.2, 8.4
 
    Dialog. It floats, so it is the one surface besides the frame that carries the shadow, and it
    takes the frame's radius so the two read as the same material. A destructive action is held apart

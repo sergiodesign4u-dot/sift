@@ -102,7 +102,7 @@ column is what Step 3 sorts by. "Dur." is the duration the job asks for, not a n
 | # | Screen | Event | Job | Owner | Level | Dur. | State |
 |---|---|---|---|---|---|---|---|
 | C1 | 2.0 | a theme is checked: the selection bar appears, the head action leaves | CONNECTION | Selection bar, triggered in Screen shell | 2 + 3 | base | exists: `.app:has(.theme .check:checked) .selbar`, display none to flex |
-| C2 | 2.0, narrow | the compact "Filter" button opens a filter panel | CONNECTION | Toolbar (compact) | 2 | slow | **STATE NEEDED**: the open panel (A11-1) |
+| C2 | 2.0, narrow | the compact "Filter" button opens a filter panel | CONNECTION | Toolbar (compact) | 2 | slow | the state exists since 2026-12-23 (A11-1): a dialog. It opens at once, as the dialogs of 3.6 and 7.2 do; a movement for it is the owner's decision |
 | C3 | 2.0, 4.0 | "Load 6 more themes": rows arrive below | CONNECTION | the "Load more" foot, a candidate pattern | pattern | base | **STATE NEEDED**: appended rows, a busy foot (A11-2) |
 | C4 | 4.0, 4.1 | a citation chip lands on its evidence row on the same page | CONNECTION | Citation, Evidence snippet as target | 1 + 2 | base | partial: the scroll exists (`scroll-behavior: smooth`), the "arrived" form of the row does not (A11-3) |
 | C5 | 6.1, 6.2 | "Generate share link" opens the 6.3 dialog over the brief | CONNECTION | Dialog | 3 | slow | **STATE NEEDED**: the dialog over its underlay; today 6.3 is its own page (A11-4) |
@@ -345,7 +345,7 @@ it (a checkbox, a chip, a button), the atom already moves and the molecule adds 
 | Screen head | the action hides while the bar is up | part of C1 | | not in Step 3: Step 4, with C1 |
 | Notice band | three tones, not interactive | C7 | its arrival (A11-6) | not in Step 3: Step 4 |
 | Phase strip | upcoming, current, done; not interactive | S2 | the step change is a STATUS | not in Step 3: Step 4 |
-| Toolbar | none of its own, the chips keep theirs | C2 | an open filter panel does not exist (A11-1) | does not move: no state of its own |
+| Toolbar | none of its own, the chips keep theirs | C2 | the open filter is a dialog since 2026-12-23 (A11-1), without motion | does not move: no state of its own |
 | Composer row | none of its own | drag | the dragging state does not exist (A11-11) | does not move: no state of its own |
 | Account row | checked, which is the checkbox's | none | the atom moves itself | does not move: no state of its own |
 | Form field | the error line | none | the error arrives with its document | does not move: no interactive state |
@@ -385,7 +385,7 @@ moment inventory is sorted by event and names no pattern by construction.
 | Pattern | States in its css | Moments | Verdict |
 |---|---|---|---|
 | Grouped list | none: `patterns/grouped-list.css` places a heading over a body and declares no state | none | does not move: no state of its own. Its rows, cards and empty state move by their own rows above |
-| Filtered list | none: `patterns/filtered-list.css` places a toolbar over its list | C2 (an open filter panel) is A11-1 and does not exist | does not move: no state of its own. A chip re-filters the list in place, an instant recompute with no job (rejected in section 2, B1); the chip's `on` is its own RESPONSE, R9 |
+| Filtered list | none: `patterns/filtered-list.css` places a toolbar over its list | C2, the open filter, is a dialog since 2026-12-23 (A11-1), without motion | does not move: no state of its own. A chip re-filters the list in place, an instant recompute with no job (rejected in section 2, B1); the chip's `on` is its own RESPONSE, R9 |
 
 So Step 4, part B (the transitions of compositions) starts empty, and says so: the one candidate
 with a CONNECTION, the list and its "Load more" foot (C3), is not a pattern yet and its state is
@@ -630,7 +630,7 @@ section 5), and the screen's own moments come from B1. 2026-12-02.
 | 1.1 | `auth.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input | - | every transition 1ms |
 | 1.0 | `auth-signup.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input | - | every transition 1ms |
 | 1.2 | `auth-reset.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input | - | every transition 1ms |
-| 2.0 | `synthesis.html` | colour | **C1** CONNECTION: the selection bar rises `--move-md` over `--dur-base` on `--ease-enter`, leaves on `--ease-exit`; the head action leaves at once and returns when the bar has gone<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R6, R7 Checkbox; R8, R9 Filter chip; R11 Inline link; R13, R14 Theme card; R20 App header tabs, from 37.5rem | C2 (the compact filter panel): waits A11-1; C3 ("Load more" rows): waits A11-2 | every transition 1ms; the bar appears and goes in place |
+| 2.0 | `synthesis.html` | colour | **C1** CONNECTION: the selection bar rises `--move-md` over `--dur-base` on `--ease-enter`, leaves on `--ease-exit`; the head action leaves at once and returns when the bar has gone<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R6, R7 Checkbox; R8, R9 Filter chip; R11 Inline link; R13, R14 Theme card; R20 App header tabs, from 37.5rem | C2 (the compact filter): a dialog since 2026-12-23, without motion; C3 ("Load more" rows): waits A11-2 | every transition 1ms; the bar appears and goes in place |
 | 2.1 | `synthesis-empty.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |
 | 2.2 | `synthesis-loading.html` | colour | **S1** STATUS: the skeleton sheen, `--loop-period` 1.4s on `--ease-loop`, by `transform`<br>RESPONSE on `--dur-fast` and `--ease-standard`: R20 App header tabs, from 37.5rem | S2 (the phase step): arrives with its document (A11-13) | every transition 1ms; the loop is off, the bars stay in one tone |
 | 2.3 | `synthesis-error.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |

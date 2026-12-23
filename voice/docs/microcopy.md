@@ -285,6 +285,12 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Toolbar | Clear filters | ghost-button |
 | Synthesis | Toolbar | Sort: signal rank | sort-label `[DIV-1]` |
 | Synthesis | Toolbar (compact) | Filter 1 / Clear / signal rank | chip / ghost-button / sort-label |
+| Synthesis | Toolbar, Toolbar (compact) | on | hidden word after the count of a filter that is on |
+| Synthesis | Filter dialog | Filter themes | dialog-title |
+| Synthesis | Filter dialog | Source / Feedback from / Confidence | group-label |
+| Synthesis | Filter dialog | All sources / Intercom / CSV; Last 7 days / Last 30 days / Last 90 days; All themes / Strong only | filter-chip |
+| Synthesis | Filter dialog | 3,750 / 2,910 / 840; 702 / 2,904 / 3,480; 12 / 4 (items, items, themes) | chip-count `[UGC]` |
+| Synthesis | Filter dialog | Clear filters / Show 12 themes | link / ghost-button `[UGC]` (the count) |
 | Synthesis | Theme card | 1 / 2 / 3 / 4 / 5 / 6 | rank |
 | Synthesis | Theme card | Onboarding is confusing / Slow export on large accounts / Confusing billing and invoices / Mobile app crashes on upload / Wants Salesforce integration / Dark mode requested | theme-label `[UGC]` |
 | Synthesis | Theme card | "I signed up and just stared at an empty dashboard. No idea what to do first." / "Exporting our account data takes minutes and sometimes just fails." / "I could not tell what I was being charged for on the invoice." / "The app closes itself every time I attach a file over a few megabytes." / "We keep our accounts in Salesforce, so right now I copy things across by hand." / "Reading this at night is rough. A dark theme would help." | quote `[UGC]` |

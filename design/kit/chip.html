@@ -104,7 +104,7 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Chip</td><td>own class</td><td><code>.chip</code> on a <code>button</code>, never a link</td><td>none: the class is required</td></tr>
-          <tr><td>State, on</td><td>modifier</td><td><code>.is-on</code> with <code>aria-pressed="true"</code>; off is <code>aria-pressed="false"</code>. The on chip reads its value instead of the word "all"</td><td>off</td></tr>
+          <tr><td>State, on</td><td>modifier</td><td><code>.is-on</code> with <code>aria-pressed="true"</code>; off is <code>aria-pressed="false"</code>. The facet chips and the Filter chip of the <a href="toolbar.html">toolbar</a> on 2.0 open a dialog and carry <code>aria-haspopup="dialog"</code> instead. The on chip reads its value instead of the word "all"</td><td>off</td></tr>
           <tr><td>Count</td><td>slot</td><td><code>.chip-count</code> after the label, the strong weight</td><td>empty</td></tr>
           <tr><td>Leading icon</td><td>slot</td><td><code>svg.ic</code>, 14px. A facet over a source type or a confidence level takes the glyph of that category (<code>#i-source</code>, <code>#i-signal</code>); a facet over time or a grouping takes none. The compact Filter chip takes <code>#i-filter</code></td><td>empty</td></tr>
           <tr><td>Disabled</td><td>attribute</td><td><code>disabled</code>, dimmed by <code>--opacity-disabled</code></td><td>enabled</td></tr>
@@ -241,6 +241,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>Stands in the open filter of 2.0 as well. The chips that open it carry <code>aria-haspopup</code> and not <code>aria-pressed</code></td><td><code>docs/decisions.md</code>, "The filter opens on a phone"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>On and off are said with <code>aria-pressed</code>, not by tone alone; the glyph is <code>aria-hidden</code> (H13-8). No look changed.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>

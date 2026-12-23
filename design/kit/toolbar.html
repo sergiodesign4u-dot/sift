@@ -44,14 +44,14 @@
       <div class="kit-hero">
         <div class="toolbar">
           <div class="toolbar-full">
-            <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-            <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
-            <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
+            <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+            <button class="chip is-on" aria-haspopup="dialog">Last 30 days <span class="chip-count">2,904</span> <span class="vh">on</span></button>
+            <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
             <button class="link--action">Clear filters</button>
             <span class="sortnote">Sort: <b>signal rank</b></span>
           </div>
           <div class="toolbar-compact">
-            <button class="chip is-on" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span></button>
+            <button class="chip is-on" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span> <span class="vh">on</span></button>
             <button class="link--action">Clear</button>
             <span class="sortnote"><b>signal rank</b></span>
           </div>
@@ -68,23 +68,23 @@
             <tbody>
               <tr><th rowspan="2">Toolbar<code>.toolbar</code></th><td class="kit-st">Full row, 39rem and wider</td><td><div class="toolbar">
   <div class="toolbar-full">
-    <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-    <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
-    <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
+    <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+    <button class="chip is-on" aria-haspopup="dialog">Last 30 days <span class="chip-count">2,904</span> <span class="vh">on</span></button>
+    <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
     <button class="link--action">Clear filters</button>
     <span class="sortnote">Sort: <b>signal rank</b></span>
   </div>
 </div></td></tr>
               <tr><td class="kit-st">Compact, under 39rem</td><td><div class="kit-widths"><div class="kit-width kit-width--narrow"><div class="toolbar">
   <div class="toolbar-full">
-    <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-    <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
-    <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
+    <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+    <button class="chip is-on" aria-haspopup="dialog">Last 30 days <span class="chip-count">2,904</span> <span class="vh">on</span></button>
+    <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
     <button class="link--action">Clear filters</button>
     <span class="sortnote">Sort: <b>signal rank</b></span>
   </div>
   <div class="toolbar-compact">
-    <button class="chip is-on" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span></button>
+    <button class="chip is-on" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span> <span class="vh">on</span></button>
     <button class="link--action">Clear</button>
     <span class="sortnote"><b>signal rank</b></span>
   </div>
@@ -99,12 +99,12 @@
         <p class="kit-note">The compact form is the same block that sits beside <code class="kit-mono">.toolbar-full</code> on 2.0. It is hidden in a place of 39rem and wider, so it is shown here as markup; it is drawn live in the matrix above and under Behaviour at width. The two tiles after it are the toolbar as it stands inside lists on 4.0 and 6.1.</p>
         <div class="kit-forms">
           <div><div class="kit-form-c"><pre class="kit-pre">&lt;div class="toolbar-compact"&gt;
-  &lt;button class="chip is-on" aria-pressed="true"&gt;Filter &lt;span class="chip-count"&gt;1&lt;/span&gt;&lt;/button&gt;
+  &lt;button class="chip is-on" type="button" data-dialog="filter" aria-haspopup="dialog"&gt;Filter &lt;span class="chip-count"&gt;1&lt;/span&gt; &lt;span class="vh"&gt;on&lt;/span&gt;&lt;/button&gt;
   &lt;button class="link--action"&gt;Clear&lt;/button&gt;
   &lt;span class="sortnote"&gt;&lt;b&gt;signal rank&lt;/b&gt;&lt;/span&gt;
 &lt;/div&gt;</pre></div>
             <div class="kit-form-t">Compact, under 39rem</div>
-            <div class="kit-form-d">2.0 Synthesis. A single Filter button carrying the active count, instead of the facet chips.</div></div>
+            <div class="kit-form-d">2.0 Synthesis. A single Filter button carrying the active count, instead of the facet chips. It opens the filter in a dialog, a <code>.toolbar-row</code> of chips for each facet: drawn on the <a href="dialog.html#variants">dialog page</a>, "Choices".</div></div>
           <div><div class="kit-form-c"><div class="toolbar">
   <h2 class="group-t group-t--inline">Evidence &middot; 42 items</h2>
   <div class="toolbar-row">
@@ -160,6 +160,7 @@
             <h3>Limits</h3>
             <p>Usage rules that name this component. Each is written once, on <a href="architecture.html#usage">Architecture, the usage rules</a>, with where it was taken from; this is the short copy.</p>
             <ul>
+              <li><b>A facet chip and the Filter button</b> open one dialog, so each carries <code>aria-haspopup="dialog"</code> with a hidden "on" after the count while its filter is on, and not <code>aria-pressed</code>, which is for a chip that is itself on or off.</li>
               <li><b>R3.</b> A <code>.state</code> never shares a screen with <code>.toolbar</code>, <code>.selbar</code> or <code>.actionbar</code>: there is nothing to filter, select or save on an empty or failed screen.</li>
             </ul>
           </div>
@@ -169,8 +170,8 @@
             <div class="kit-dd-c" inert>
               <div class="toolbar">
   <div class="toolbar-full">
-    <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-    <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
+    <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+    <button class="chip is-on" aria-haspopup="dialog">Last 30 days <span class="chip-count">2,904</span> <span class="vh">on</span></button>
     <span class="sortnote">Sort: <b>signal rank</b></span>
   </div>
 </div>
@@ -180,7 +181,7 @@
           </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
-              <div class="toolbar"><div class="toolbar-full"><button class="chip" aria-pressed="false">Source: all</button><button class="chip" aria-pressed="false">Confidence: all</button></div></div>
+              <div class="toolbar"><div class="toolbar-full"><button class="chip" aria-haspopup="dialog">Source: all</button><button class="chip" aria-haspopup="dialog">Confidence: all</button></div></div>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">Facets with no count</div>
               <div class="kit-dd-d">The chip is the one control that carries its own count, so the person sees what a filter would leave before pressing it.</div></div>
@@ -223,28 +224,28 @@
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><div class="toolbar">
               <div class="toolbar-full">
-                <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-                <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
-                <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
+                <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+                <button class="chip is-on" aria-haspopup="dialog">Last 30 days <span class="chip-count">2,904</span> <span class="vh">on</span></button>
+                <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
                 <button class="link--action">Clear filters</button>
                 <span class="sortnote">Sort: <b>signal rank</b></span>
               </div>
               <div class="toolbar-compact">
-                <button class="chip is-on" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span></button>
+                <button class="chip is-on" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span> <span class="vh">on</span></button>
                 <button class="link--action">Clear</button>
                 <span class="sortnote"><b>signal rank</b></span>
               </div>
             </div></div>
           <div class="kit-width kit-width--full"><div class="kit-width-cap">the rest of this column: the wide form</div><div class="toolbar">
               <div class="toolbar-full">
-                <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
-                <button class="chip is-on" aria-pressed="true">Last 30 days <span class="chip-count">2,904</span></button>
-                <button class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
+                <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg> Source: all <span class="chip-count">2</span></button>
+                <button class="chip is-on" aria-haspopup="dialog">Last 30 days <span class="chip-count">2,904</span> <span class="vh">on</span></button>
+                <button class="chip" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"></use></svg> Confidence: all <span class="chip-count">12</span></button>
                 <button class="link--action">Clear filters</button>
                 <span class="sortnote">Sort: <b>signal rank</b></span>
               </div>
               <div class="toolbar-compact">
-                <button class="chip is-on" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span></button>
+                <button class="chip is-on" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg> Filter <span class="chip-count">1</span> <span class="vh">on</span></button>
                 <button class="link--action">Clear</button>
                 <span class="sortnote"><b>signal rank</b></span>
               </div>
@@ -286,13 +287,13 @@
         <div class="scene">
           <pre class="kit-pre">&lt;div class="toolbar"&gt;
   &lt;div class="toolbar-full"&gt;
-    &lt;button class="chip" aria-pressed="false"&gt;Source: all &lt;span class="chip-count"&gt;2&lt;/span&gt;&lt;/button&gt;
-    &lt;button class="chip is-on" aria-pressed="true"&gt;Last 30 days &lt;span class="chip-count"&gt;2,904&lt;/span&gt;&lt;/button&gt;
+    &lt;button class="chip" type="button" data-dialog="filter" aria-haspopup="dialog"&gt;Source: all &lt;span class="chip-count"&gt;2&lt;/span&gt;&lt;/button&gt;
+    &lt;button class="chip is-on" type="button" data-dialog="filter" aria-haspopup="dialog"&gt;Last 30 days &lt;span class="chip-count"&gt;2,904&lt;/span&gt; &lt;span class="vh"&gt;on&lt;/span&gt;&lt;/button&gt;
     &lt;button class="link--action"&gt;Clear filters&lt;/button&gt;
     &lt;span class="sortnote"&gt;Sort: &lt;b&gt;signal rank&lt;/b&gt;&lt;/span&gt;
   &lt;/div&gt;
   &lt;div class="toolbar-compact"&gt;
-    &lt;button class="chip is-on" aria-pressed="true"&gt;Filter &lt;span class="chip-count"&gt;1&lt;/span&gt;&lt;/button&gt;
+    &lt;button class="chip is-on" type="button" data-dialog="filter" aria-haspopup="dialog"&gt;Filter &lt;span class="chip-count"&gt;1&lt;/span&gt; &lt;span class="vh"&gt;on&lt;/span&gt;&lt;/button&gt;
     &lt;button class="link--action"&gt;Clear&lt;/button&gt;
     &lt;span class="sortnote"&gt;&lt;b&gt;signal rank&lt;/b&gt;&lt;/span&gt;
   &lt;/div&gt;
@@ -308,6 +309,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>The facet chips and the Filter button open one dialog with the facets (A11-1, H13-34); <code>.toolbar-row</code> stands inside it too. No new class, nothing moves</td><td><code>docs/decisions.md</code>, "The filter opens on a phone"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: a new composition. The v1.1 form stands under the tag</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-22</td><td>The compact row wraps under text at 200% on a 360 screen (H13-13). The chips say on or off with <code>aria-pressed</code>. At the default size nothing moves.</td><td><code>docs/decisions.md</code>, "After the handoff: accessibility and the window of 4.0"</td></tr>

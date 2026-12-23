@@ -169,6 +169,8 @@ line 29: the screen that owns a datum names it in its header comment).
 
 - **Workspace:** Northwind workspace. **Person:** Alex Rivera, `alex@northwind.io`.
 - **Corpus:** 3,750 feedback items: CSV 840, Intercom 2,910.
+- **By age (2.0):** last 7 days 702, last 30 days 2,904, last 90 days 3,480. The first and the third are example
+  numbers added 2026-12-23 with the open filter (A11-1).
 - **Intercom:** connected by OAuth, live connection, synced 2 days ago; PII is scrubbed by default.
 - **Plan:** Growth, 5 seats, billed annually, renews 1 September 2026. Limits: feedback items
   "3,750, unlimited"; sources "2 of 3"; seats "5 of 5".

@@ -56,6 +56,10 @@
             <tbody>
               <tr><th rowspan="2">Link and actions<code>.dialog</code></th><td class="kit-st">Rest</td><td><div class="dialog" role="dialog" aria-labelledby="dialog-t2"><h1 id="dialog-t2">The link is live</h1><p>Anyone with this link can read the brief without logging in. It carries customer feedback, scrubbed of personal details. Disable the link and it stops working for everyone.</p><p class="sub">Created 2 minutes ago by Alex Rivera. Not opened yet.</p><div class="dialog-actions"><button class="btn--ghost u-apart">Disable link</button><a class="btn--ghost" href="#">Done</a><a class="btn" href="#">See what they see</a></div></div></td></tr>
               <tr><td class="kit-st">Generating</td><td><div class="dialog" role="dialog" aria-labelledby="dialog-t3" aria-busy="true"><h1 id="dialog-t3">Generating share link</h1><p>Publishing the brief and creating a public link. This takes a moment.</p><div class="skelcard"><div class="skel c"></div><div class="skel a"></div></div><div class="dialog-actions"><a class="btn" href="#">Continue</a></div></div></td></tr>
+              <tr><th>Choices<code>.dialog</code></th><td class="kit-st">Rest</td><td><div class="dialog" role="dialog" aria-labelledby="dialog-f-t"><h2 id="dialog-f-t">Filter themes</h2>
+<h3 class="group-t group-t--section" id="dialog-f-s">Source</h3><div class="toolbar-row" role="group" aria-labelledby="dialog-f-s"><button class="chip is-on" aria-pressed="true">All sources <span class="chip-count">3,750</span></button><button class="chip" aria-pressed="false">Intercom <span class="chip-count">2,910</span></button><button class="chip" aria-pressed="false">CSV <span class="chip-count">840</span></button></div>
+<h3 class="group-t group-t--section" id="dialog-f-c">Confidence</h3><div class="toolbar-row" role="group" aria-labelledby="dialog-f-c"><button class="chip is-on" aria-pressed="true">All themes <span class="chip-count">12</span></button><button class="chip" aria-pressed="false">Strong only <span class="chip-count">4</span></button></div>
+<div class="dialog-actions"><button class="link--action u-apart">Clear filters</button><button class="btn--ghost">Show 12 themes</button></div></div></td></tr>
             </tbody>
           </table>
         </div>
@@ -96,6 +100,7 @@
             <p>Usage rules that name this component. Each is written once, on <a href="architecture.html#usage">Architecture, the usage rules</a>, with where it was taken from; this is the short copy.</p>
             <ul>
               <li><b>R1.</b> At most one filled <code>.btn</code> visible on a screen; every other real action takes <code>.btn--ghost</code>. An action at rest and an action on selection are exclusive in CSS: a ticked theme card shows <code>.selbar</code> and hides <code>.head-action</code>. On 0.0 Home the count is per section.</li>
+              <li><b>Choices.</b> Each group is a <code>.group-t--section</code> heading over a <code>.toolbar-row</code> of chips with <code>role="group"</code>. The closing action is an outline that names the result, because the filled action of the screen stands behind (R1).</li>
               <li><b>R5.</b> A <code>.notice--warn</code> or <code>.notice--error</code> never sits on a raised surface such as <code>.dialog</code>: its ink falls under 4.5 there.</li>
             </ul>
           </div>
@@ -124,8 +129,9 @@
 
       <section class="kit-sec" id="where">
         <h2 class="kit-h2">Where it stands</h2>
-        <p class="kit-note" data-sync="where">5 pages of the 51, counted in the markup.</p>
+        <p class="kit-note" data-sync="where">6 pages of the 51, counted in the markup.</p>
         <div class="kit-where">
+          <a href="../synthesis.html">2.0 Synthesis view</a>
           <a href="../sources-manage.html">3.6 Source manage</a>
           <a href="../share-link.html">6.3 Share-link</a>
           <a href="../share-link-loading.html">6.3 Share-link, generating</a>
@@ -160,7 +166,7 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td>content</td><td><b>link row plus actions, 1</b> / confirm with a destructive action held apart, 1 [?]</td><td>The decision the dialog carries. The destructive action takes <code>.u-apart</code></td></tr>
+          <tr><td>content</td><td>link row plus actions (6.3) / a question before something is taken away (3.6, 7.2) / choices in named groups (2.0, the filter)</td><td>The decision the dialog carries. The destructive action takes <code>.u-apart</code></td></tr>
           <tr><td>state</td><td>rest / generating</td><td>Generating is the same dialog with <code>aria-busy</code> and a skeleton in the body</td></tr>
           <tr><td>centring on the canvas</td><td>not an axis</td><td>The screen shell's</td></tr>
         </tbody></table></div>
@@ -221,6 +227,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-23</td><td>A third content: choices in named groups, the open filter of 2.0. No new class</td><td><code>docs/decisions.md</code>, "The filter opens on a phone"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>Asked before an account is deleted (7.2)</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-22</td><td>New: the dialog as a modal <code>dialog</code>, asked before Intercom is disconnected (3.6)</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>

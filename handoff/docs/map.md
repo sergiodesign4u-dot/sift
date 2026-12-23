@@ -74,12 +74,12 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `composer-row` | `design/system/components/composer-row.css` | 2 | 2 | `--bg-surface` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-3` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-2xs` `--type-md` `--weight-strong` |
 | `confidence` | `design/system/components/confidence.css` | 1 | 10 | `--font-ui` `--radius-sm` `--space-1` `--space-3` `--text-primary` `--text-secondary` `--text-warning` `--type-3xs` `--type-xs` `--weight-strong` |
 | `consent` | `design/system/components/consent.css` | 3 | 2 | `--bg-raised` `--container-text` `--gutter-page` `--layer-shell` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-3` `--space-4` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--tracking-title` `--type-lg` `--type-xs` `--weight-strong` |
-| `dialog` | `design/system/components/dialog.css` | 3 | 5 | `--bg-decision` `--bg-page` `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-10` `--space-12` `--space-4` `--space-6` `--space-7` `--space-8` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-title` `--type-sm` `--type-xl` `--weight-strong` |
+| `dialog` | `design/system/components/dialog.css` | 3 | 6 | `--bg-decision` `--bg-page` `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-10` `--space-12` `--space-4` `--space-6` `--space-7` `--space-8` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-title` `--type-sm` `--type-xl` `--weight-strong` |
 | `drag` | `design/system/components/drag.css` | 1 | 2 | `--size-check` `--size-target` `--text-secondary` `--type-xs` |
 | `field-label` | `design/system/components/field-label.css` | 1 | 14 | `--dur-fast` `--ease-standard` `--size-target` `--space-2` `--space-5` `--text-primary` `--text-secondary` `--type-3xs` |
 | `field` | `design/system/components/field.css` | 2 | 13 | `--space-2` `--space-6` `--text-danger` `--type-3xs` |
 | `form` | `design/system/components/form.css` | 3 | 9 | `--container-text` `--space-8` |
-| `group-heading` | `design/system/components/group-heading.css` | 1 | 13 | `--font-ui` `--space-4` `--text-primary` `--type-base` `--weight-strong` |
+| `group-heading` | `design/system/components/group-heading.css` | 1 | 14 | `--font-ui` `--space-4` `--text-primary` `--type-base` `--weight-strong` |
 | `iconslot` | `design/system/components/iconslot.css` | 1 | 4 | `--bg-selected` `--radius-md` `--radius-sm` `--text-evidence` |
 | `input` | `design/system/components/input.css` | 1 | 19 | `--bg-surface` `--dur-fast` `--ease-standard` `--font-display` `--line-control` `--line-hover` `--opacity-disabled` `--radius-md` `--ring-offset-wide` `--size-target` `--space-2` `--space-4` `--space-5` `--space-7` `--text-primary` `--text-secondary` `--tracking-head` `--type-2xl` `--type-sm` `--type-xs` `--weight-strong` |
 | `legal-doc` | `design/system/components/legal-doc.css` | 3 | 3 | `--container-text` `--leading-loose` `--leading-tight` `--line-hairline` `--size-target` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-title` `--type-2xl` `--type-2xs` `--type-legal` `--type-lg` `--type-xs` `--weight-strong` |
@@ -128,8 +128,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `one-off` |
-| `mc §B Auth (log in / sign up / reset and their states) · Public bar` | `one-off` |
+| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `button` |
 | `mc §0 Home (0.0) · Hero` | `button` |
@@ -156,7 +155,6 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Calculator` | `one-off` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `mc §0 Home (0.0) · Your own feedback` | `input` |
 | `mc §0 Home (0.0) · Your own feedback` | `one-off`, `thread-map` |
 | `mc §0 Home (0.0) · Questions` | `marketing-shell` |
@@ -350,6 +348,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §2 Synthesis · Toolbar` | `link` |
 | `mc §2 Synthesis · Toolbar` | `toolbar` |
 | `mc §2 Synthesis · Toolbar (compact)` | `toolbar` |
+| `mc §2 Synthesis · Filter dialog` | `thread-map` |
 | `mc §2 Synthesis · Source column` | `thread-map` |
 | `mc §2 Synthesis · Theme card` | `theme-card` |
 | `mc §2 Synthesis · Scope, drawn` | `confidence` |
@@ -360,7 +359,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §2 Synthesis · Head` | `button` |
 | `mc §2 Synthesis · Source column` | `base`, `thread-map` |
 | `mc §2 Synthesis · Theme card` | `checkbox` |
-| no text | `breadcrumb`, `notice`, `patterns/filtered-list`, `rank`, `screen-shell`, `fonts` |
+| no text | `breadcrumb`, `dialog`, `group-heading`, `notice`, `patterns/filtered-list`, `rank`, `screen-shell`, `fonts` |
 
 ### 2.0 Synthesis view, first-run empty (2.1) (`design/synthesis-empty.html`)
 
@@ -378,7 +377,8 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §2 Loading (2.2) · Head` | `screen-head` |
+| `mc §2 Synthesis · Head` | `screen-head` |
+| `mc §2 Synthesis · Theme card` | `scope` |
 | `mc §2 Loading (2.2) · Scope` | `scope` |
 | `mc §2 Loading (2.2) · Steps` | `phase-strip` |
 | no text | `base`, `breadcrumb`, `bundle`, `screen-shell`, `skeleton`, `skeleton-card`, `fonts` |
@@ -994,7 +994,8 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §2 Loading (2.2) · Head` | `screen-head` |
+| `mc §2 Synthesis · Head` | `screen-head` |
+| `mc §2 Synthesis · Theme card` | `scope` |
 | `mc §2 Loading (2.2) · Scope` | `scope` |
 | `mc §2 Loading (2.2) · Steps` | `phase-strip` |
 | `mc §8 Toast (8.4) · Source connected` | `toast` |
@@ -1069,7 +1070,7 @@ tokens a component reads to reach it.
 | `--bg-decision` | semantic, dark pair | direct | 25: account-data, account-plan, account-profile, account, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link-loading, share-link, shared-brief, sources-manage, synthesis, theme-low-signal, theme, toast-link-copied |
 | `--bg-hover` | semantic, dark pair | direct | 45: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--bg-page` | semantic, dark pair | direct | all 51 |
-| `--bg-raised` | semantic, dark pair | direct | 22: account-data, account-plan, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link-loading, share-link, sources-manage, theme-low-signal, theme, toast-link-copied, toast |
+| `--bg-raised` | semantic, dark pair | direct | 23: account-data, account-plan, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link-loading, share-link, sources-manage, synthesis, theme-low-signal, theme, toast-link-copied, toast |
 | `--bg-selected` | semantic, dark pair | direct | 37: 404, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--bg-surface` | semantic, dark pair | direct | all 51 |
 | `--bg-warning` | semantic, dark pair | direct | 29: account-plan, account, auth-reset-done, auth-reset-expired, auth-sso-error, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis, theme-error, theme-loading, theme-low-signal, theme |
@@ -1208,7 +1209,7 @@ tokens a component reads to reach it.
 | `--tracking-body` | primitive | direct | 45: 404, account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--tracking-display` | primitive | direct | all 51 |
 | `--tracking-head` | primitive | direct | 40: account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied |
-| `--tracking-title` | primitive | direct | 23: 500, account-data, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-manage, terms, toast-link-copied |
+| `--tracking-title` | primitive | direct | 24: 500, account-data, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-manage, synthesis, terms, toast-link-copied |
 | `--type-2xl` | primitive | direct | 47: account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--type-2xs` | primitive | direct | all 51 |
 | `--type-3xl` | primitive | direct | 16: auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, privacy, security, shared-brief, terms |
@@ -1236,5 +1237,5 @@ tokens a component reads to reach it.
 | Token read by no `var()`, only as the literal of an `@media` | 1 | `--bp-shell-wide`: counted as reached, by the rule in `tokens.css` |
 | Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 695) |
 | Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 0 | |
-| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 100 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
+| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 101 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
 | `var()` read in the system and declared nowhere | 1 | `--lines` |

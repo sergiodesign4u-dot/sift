@@ -2426,6 +2426,20 @@ The owner kept `.scope-draw` the same day.
 **6.0 and 6.5 say it in two lines.** Under the title stood five lines of small text; now one says what a brief is and one counts. That an old link stays readable follows
 from "keeps the evidence it was built from". No drawing: the briefs below carry their own lines.
 
+## The filter opens on a phone (2026-12-23)
+
+Backlog A11-1: on 2.0 in a narrow place "Filter" led nowhere. The owner: close it, IA first, then the component and the screen, and clear the backlog of stale rows.
+
+- **A dialog, not a bottom sheet.** The system has a modal dialog that keeps the focus and closes on Escape (3.6, 7.2); a sheet would be a new look for one screen. IA said "sheet" and now says dialog.
+- **Built from what exists:** dialog, group heading, `.toolbar-row`, chip. No new class and no new value.
+- **The list changes on "Show 12 themes",** not on every press: it stands behind the dialog and nobody would see it change. Rejected: applying at once.
+- **The closing action is an outline.** The filled Build brief of the screen stands behind (R1).
+- **Two example numbers are new:** 702 items in 7 days and 3,480 in 90. "Strong only 4" follows from the list: themes five and six are already low signal and the rest rank under them.
+- **No movement yet.** `motion.md` kept a slow duration for this moment; the other dialogs open at once, and so does this one until the owner decides.
+- **The backlog against the product:** 13 rows closed and 4 half closed, each with its evidence; closed rows stay in the file, as before. One new row, H13-34: the facet chips on a desktop open nothing either.
+- **H13-34 closed the same day by the owner:** the three facet chips of the full row open the same dialog. One place to choose at every width. Rejected: a short list under each chip, a new component for one screen.
+- **The owner kept** the dialog in place of the sheet and the two example numbers.
+
 ## The licence (2026-12-23)
 
 The owner: the work is mine. `LICENSE` keeps all rights and allows reading, a local copy to look at, and a quote with a link. Rejected: MIT and Creative Commons, which would let others use the
