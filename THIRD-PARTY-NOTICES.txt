@@ -1,0 +1,38 @@
+What in this repository belongs to other people. The LICENSE file does not
+cover it.
+
+1. TYPEFACES, SIL Open Font License 1.1. The full text stands beside the files.
+
+   design/system/fonts/ and design/concept/redesign/fonts/
+   Funnel Display, Funnel Sans
+     Copyright 2024 The Funnel Project Authors
+     https://github.com/Dicotype/Funnel
+
+   design/concept/redesign/fonts/
+   Schibsted Grotesk
+     Copyright 2023 The Schibsted-Grotesk Project Authors
+     https://github.com/schibsted/schibsted-grotesk
+   Sofia Sans, Sofia Sans Extra Condensed
+     Copyright 2019 The Sofia Sans Project Authors
+     https://github.com/lettersoup/Sofia-Sans
+
+2. GSAP 3.15.1 with ScrollTrigger and SplitText, design/vendor/gsap/
+   Copyright 2026, GreenSock. All rights reserved.
+   Subject to the terms at https://gsap.com/standard-license
+   The notices inside the files must stay.
+
+3. MERMAID. Some documentation pages load it from cdn.jsdelivr.net. No copy
+   stands in this repository. MIT License, https://github.com/mermaid-js/mermaid
+
+4. ICONS. Drawn for this project after the linear style of the Solar set by
+   480 Design (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+   https://www.figma.com/community/file/1166831539721848736
+
+5. SCREENSHOTS AND QUOTES IN THE RESEARCH, research/
+   Pages of other products, reviews and forum posts are shown as sources, for
+   study and comment. The rights stay with their owners. Each quote names the
+   page it comes from.
+
+6. NAMES. Intercom, Zendesk, Salesforce and other product names are trademarks
+   of their owners. They are used to describe how Sift would work. Sift has no
+   link with these companies.

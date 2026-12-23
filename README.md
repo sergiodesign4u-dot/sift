@@ -98,3 +98,9 @@ Still open, as of 23 December 2026:
 - Nobody has tried the screens with a screen reader or by hand on a real iPhone. The iPhone simulator was used on `v2.2`; what changed after it was seen in Chromium only.
 
 How the redesign went, from three directions to the release, is on its [plan page](https://sergiodesign4u-dot.github.io/sift/design/concept/redesign-plan.html).
+
+## Licence
+
+© 2026 Serhii Shevchenko. All rights reserved. You are welcome to read this repository, run it on your computer and quote it with a link. Using it in a product, publishing it or showing it as your own work needs my written permission: see [`LICENSE`](LICENSE).
+
+The typefaces, GSAP and the research screenshots belong to their owners: see [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).

@@ -2425,3 +2425,9 @@ The owner kept `.scope-draw` the same day.
 
 **6.0 and 6.5 say it in two lines.** Under the title stood five lines of small text; now one says what a brief is and one counts. That an old link stays readable follows
 from "keeps the evidence it was built from". No drawing: the briefs below carry their own lines.
+
+## The licence (2026-12-23)
+
+The owner: the work is mine. `LICENSE` keeps all rights and allows reading, a local copy to look at, and a quote with a link. Rejected: MIT and Creative Commons, which would let others use the
+design in their products. `THIRD-PARTY-NOTICES.txt` names what is not the owner's: typefaces (OFL 1.1), GSAP, Mermaid from a CDN, the Solar style of the icons, research screenshots. The icon paths were
+compared with the published Solar set: none is a copy. A new typeface or library gets its line there in the same step.
