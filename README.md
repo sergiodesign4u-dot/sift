@@ -87,11 +87,13 @@ The latest release is `v2.3`: 22 screens on 51 pages. Small open items are in th
 - **`v2.1`** adds a logo, threads that can be pulled, a landing page that moves and has a board to try with your own feedback, lines that run from a chosen theme into the brief, a theme page that draws itself, a loading screen where a ball of yarn unwinds, and a password reset that goes step by step.
 - **`v2.0`** gave every screen a new look. The look before it is kept under the tag `v1.1`.
 
-After `v2.3`, on `main` without a tag: Synthesis draws how many items stand behind its themes, Briefs says it in two lines, and the [case material](case/docs/case.md) is ready.
+After `v2.3`, on `main` without a tag: Synthesis draws how many items stand behind its themes, Briefs says it in two lines, the filters of Synthesis open in one dialog on a phone and on a desktop, and the [case material](case/docs/case.md) is ready.
 
 Still open, as of 23 December 2026:
 
 - The portfolio case is next. It is written in the portfolio project from `case/docs/case.md`; its angle is chosen: the proof is the interface. A post about the redesign can follow.
+- The filters are drawn, not working: a press on a value in the dialog changes nothing, as with the other filters of the prototype.
+- The [backlog](design/kit/docs/backlog.md) was checked against the product on 23 December: 26 rows are open and 7 are half closed.
 - No product manager has tested Sift, so the main bet, that proof buys trust, is open.
 - The prices on the landing page are a guess until someone tests them with customers.
 - "Contact sales" leads to sign-up, because there is no contact page yet.
