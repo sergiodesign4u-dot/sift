@@ -2461,3 +2461,7 @@ compared with the published Solar set: none is a copy. A new typeface or library
 - **Text enlarged to 200% at 360:** one threshold, 17rem on the place, in the components that broke. The normal size does not move.
 - **The thickness of a bundle says the number in the dialog too:** 42, 28 and 19 were cut to one height on a phone.
 - **39 pictures nobody uses stay,** and the exceptions of the look are written in `DESIGN.md`.
+
+### Release v2.4 (2026-12-29)
+
+The scope drawn on 2.0 and its filter dialog, the base of the case, and the repairs of the audit of the whole project: 22 screens on 51 pages, 58 components, tag `v2.4`. Six pictures in `case/shots/` were taken again, because the screens on them had changed. Seen in Chromium only. Not checked: Safari, a real iPhone, a screen reader, whole flows by keyboard, `scripts/handoff/a11y.js` on 45 of the 51 pages.

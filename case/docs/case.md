@@ -21,8 +21,8 @@ about the handoff]. Follow the rules of this project for the form, take facts on
 | Product | B2B SaaS: turns scattered customer feedback into ranked themes and a brief a product manager can defend | [README](../../README.md) |
 | For whom | The Overloaded PM, segment A | [personas](../../research/docs/personas.md) |
 | Kind of work | A design project by one designer with AI agents, from research to a coded design system and handoff. No backend, no client | [README](../../README.md) |
-| Time | 12 June to 23 December 2026, commits on 28 different days | `git log` |
-| State | `v2.3`: 22 screens on 51 pages, light and dark, from 360px | [README](../../README.md), tag `v2.3` |
+| Time | 12 June to 29 December 2026, commits on 29 different days | `git log` |
+| State | `v2.4`: 22 screens on 51 pages, light and dark, from 360px | [README](../../README.md), tag `v2.4` |
 | System | 58 components, 122 primitive tokens, 44 colour roles | [the showcase](../../design/kit/overview.html), `scripts/kit/sync.py` |
 
 **One sentence:** everyone collects feedback; Sift helps you defend the decision made from it.
@@ -75,6 +75,8 @@ about the handoff]. Follow the rules of this project for the form, take facts on
 | minus 5 to plus 4 | The last phase of the journey, today and as designed. The second figure is a target, not a result | [cjm-to-be](../../research/docs/cjm-to-be.md) |
 | 46, 49, 51 pages | `v2.0`, `v2.1`, `v2.2` and later | git tags |
 | 17, 18, 14 gaps | What three clean readers could not find in the handoff. The second run failed its own gate | [onboarding-gaps](../../handoff/docs/onboarding-gaps.md), sections 4 to 6 |
+| 35 findings, 33 repaired | The audit of the whole project. One is kept by decision, one waits for the build | [the audit of the project](../../design/concept/audit-project.html) |
+| 796 presses on 51 pages, none to a grey page | Every link pressed on a desktop and a phone after the repairs. 792 opened the right address, 4 were covered by a message until it is closed | [the audit of the project](../../design/concept/audit-project.html) |
 | 3,304 to 2,525 px | Height of the shared brief at 1440, before and after the citations moved | Measured on 23 December 2026 |
 
 Prices, limits and conversion figures in the project are hypotheses. Use them only with that word.
@@ -99,6 +101,7 @@ One row is enough for one post: the thought, where the facts are, what to show.
 | Handoff | The examiner is a reader who was never in the room | [onboarding-gaps](../../handoff/docs/onboarding-gaps.md) | [page](../../handoff/handoff.html) |
 | Redesign | New colours on the old composition changed nothing | [decisions](../../docs/decisions.md), "The redesign: Threads 2" | [before and after](../../design/concept/redesign.html) |
 | Audit | The code of the system was right, its description was not | [decisions](../../docs/decisions.md), "The showcase says what the system is" | [page](../../design/concept/audit-system.html) |
+| Links | Four of six themes opened the wrong page, and no check had pressed them | [decisions](../../docs/decisions.md), "The audit of the whole project" | [page](../../design/concept/audit-project.html) |
 
 **Moments for video,** each on the live site: the landing page gathers its lines; a tick in Synthesis sends lines into the brief; the theme page
 draws itself; the ball unwinds while a CSV is sorted (`connect-csv-ready.html`, "Import 840 items"); the reader's own feedback on the board of the landing page.
@@ -107,6 +110,7 @@ draws itself; the ball unwinds while a CSV is sorted (`connect-csv-ready.html`, 
 
 - **No users have seen it.** No interviews with product managers, no usability test, no analytics. The main bet, that proof buys trust, is open.
 - **No working product.** The screens are static pages. Files, Intercom, email and deletion are shown, not done.
+- **The filters are drawn.** The dialog opens, but a value pressed in it changes nothing.
 - **The board on the landing page sorts by words,** not by AI, and says so.
 - **Not checked:** a real iPhone (only its simulator, on `v2.2`), threads pulled by a finger, a screen reader.
 - **AI agents wrote code, documents and checks** by the designer's decisions. A case that leaves this out is not true.
