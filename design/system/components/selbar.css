@@ -49,3 +49,8 @@
   .selbar--static > a { flex: 1; }
   .selbar--static > .btn { flex-basis: 100%; }
 }
+/* threshold 17rem: a phone with enlarged text. The sum and the button stand one under the other (WCAG 1.4.4, 2026-12-29). */
+@container threads (width < 17rem) {
+  .threadmap:has(.theme .check:checked) .brieftray { flex-direction: column; align-items: stretch; padding: var(--space-4); }
+  .brieftray .btn { justify-content: center; }
+}

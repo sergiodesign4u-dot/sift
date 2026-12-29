@@ -16,8 +16,8 @@
 - **3.2 CSV upload + column mapping:** step 1, choose a file; then a column-mapping step, an unmapped-column error, then normalize and PII-scrub loading. Traces Flow 1 (CSV branch).
 - **3.3 Intercom connect (OAuth):** authorize, an auth-failed error (each its own page), then sync loading. Traces Flow 1 (Intercom branch).
 - **3.4 Sources: empty (none connected):** the choice of the first source is the screen: the sources that can be connected stand right under the head.
-- **3.5 Source: sync error / unavailable:** sync failed or a source unavailable, with the affected-themes note and retry. Ties to the citation-cannot-resolve guard (Flow 2).
-- **3.6 Source: manage (disconnect / re-import):** the facts of the source as one band, then two cards side by side: re-import, and a disconnect that asks once more in a dialog. Its button is outlined in the danger ink, never the filled one.
+- **3.5 Source: sync error / unavailable:** sync failed or a source unavailable, with the affected-themes note, and the retry inside that same message (2026-12-29). Ties to the citation-cannot-resolve guard (Flow 2).
+- **3.6 Source: manage (disconnect / re-import):** the facts of the source as one band, then two cards side by side: re-import, and a disconnect that asks once more in a dialog. Its button is outlined in the danger ink, never the filled one. A CSV import has the same page without a sync: a newer file, or remove the import (2026-12-29).
 
 ## Content blocks (priority, mobile-first)
 
@@ -34,7 +34,7 @@
 ## Components
 
 - **Navigation** (0.1, app). **Footer** (0.2, app minimal).
-- **Filter / sort control** (canonical, owned by 2.0): a lighter variant here, status and type.
+- **Filter / sort control** (canonical, owned by 2.0): LATER here (status and type): with two sources there is nothing to filter.
 - **OWNS (canonical):** the **source-type enum**. See below.
 
 ## States
@@ -51,8 +51,8 @@ is not a separate design and the next action is never one navigation away.
   button, and lines run from both into an outlined place for all the feedback. The single primary action is on the CSV row,
   because CSV is the path that does not wait on anyone else (D3, and the As-Is barrier that a PM cannot get an admin to
   authorize an integration before they know the product works). Zendesk is one line below. Once a source is connected, 3.0 opens.
-- **3.5 sync error / unavailable:** the same screen with the failed source carrying its own status,
-  its own explanation and the retry. One source failing is not the screen failing, and blanking the
+- **3.5 sync error / unavailable:** the same screen with the failed source carrying its own status
+  and its likely cause; the message above the list says what still works and holds the one retry. One source failing is not the screen failing, and blanking the
   list would overstate the failure and hide the half that still works. The scope line carries the
   consequence a PM actually needs: the corpus has not moved since the last successful sync, so
   today's ranking is counted from two-day-old data.

@@ -62,18 +62,19 @@ components:
     rounded: "{rounded.md}"
     height: "44px"
   citation-marker:
-    backgroundColor: "{colors.evidence-ground}"
-    textColor: "{colors.evidence}"
+    backgroundColor: "{colors.evidence}"
+    textColor: "{colors.surface}"
+    height: "26px"
     rounded: "{rounded.sm}"
 ---
 
 # Design System: Sift
 
 *Product design language. Rewritten on 2026-12-22 for the redesign (Threads 2, `docs/decisions.md`, "The
-redesign"). The values live in `design/system/tokens.css` and the tables below are generated from it. The
-language of v1.1 (dark, one cyan accent, Inter and IBM Plex Mono) stands in git under that tag.*
+redesign"). The values live in `design/system/tokens.css` and the tables below are copied from it by hand:
+where the two differ, `tokens.css` is right. The language of v1.1 (dark, one cyan accent, Inter and IBM Plex Mono) stands in git under that tag.*
 
-*Released as v2.0, with motion and the logo in v2.1: the foundation, the components and all 49 pages. Internal document, English. No em dash anywhere.*
+*Internal document, English. No em dash anywhere.*
 
 ## Overview
 
@@ -107,8 +108,9 @@ blush gradients), generic corporate SaaS (default blue, hero illustrations of sm
 - **Ink:** `--text-primary` and `--text-secondary`. Nothing dimmer carries text.
 - **Action:** `--bg-action`, aubergine on light and pink on dark. One filled action in a view.
 - **Decision:** `--bg-decision`, the same pink in both themes: the brief and what is in it. Never a
-  button's ground on light, never a hover.
-- **Evidence:** `--text-evidence`, the citation and nothing else.
+  button's ground on light, never a hover. One exception: the current plan on 7.1 (`.acct-plan`).
+- **Evidence:** `--text-evidence`, the citation. Two exceptions: the calculator of 0.0 (the two values and
+  their sliders, `.mk-dial`) and the icons of the sources (`.iconslot`).
 - **Threads 1 to 6:** `--line-thread-*` for lines, `--text-thread-*` for the number of the theme.
 - **Signals:** `--text-warning` for low signal, `--text-danger` for a failure that blocks.
 
@@ -130,6 +132,9 @@ The product ships light. Every role is redefined under `[data-theme="dark"]` in
 the opposite ground. The ratios stand in "Semantic roles" below, each the lowest on the grounds the role
 stands on.
 
+The exceptions are the owner's decision of 2026-12-29: the look stays as it is. Anything else that wants the
+pink ground or the citation ink is a new decision.
+
 ## Typography
 
 **Display:** Funnel Display. **Everything else:** Funnel Sans. Both self-hosted, one variable file each.
@@ -140,14 +145,15 @@ column use tabular figures.
 
 ### Hierarchy
 
-- **`--type-3xl`** `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)`: 38 to 72px. The marketing first line, 0.0.
-- **`--type-2xl`** `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)`: 34 to 54px. Display: the shared brief, the name of a theme.
-- **`--type-xl`** `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)`: 28 to 36px. Headline: a screen H1.
-- **`--type-lg`** `1.375rem`: 22px. Title: a section, a dialog, the name of a theme in a list.
+- **`--type-3xl`** `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)`: 38 to 72px. The first line of 0.0 and of the shared brief.
+- **`--type-2xl`** `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)`: 34 to 54px. The H1 of a screen, the headings of 0.0, a legal title.
+- **`--type-xl`** `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)`: 28 to 36px. The title of a state, a dialog or the brief panel, the count of a theme.
+- **`--type-lg`** `1.375rem`: 22px. A section, the name of a theme, a source or a brief in a list.
+- **`--type-lead`** `clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)`: 18 to 20px. The lead of 0.0 and of the shared brief.
 - **`--type-md`** `1.125rem`: 18px. Reading size: a quote, a claim.
-- **`--type-base`** `1.0625rem`: 17px. Body.
-- **`--type-sm`** `1rem`: 16px. Every control label.
-- **`--type-xs`** `0.9375rem`: 15px. Secondary line, metadata.
+- **`--type-base`** `1.0625rem`: 17px. Body. Legal prose has the same size under its own name, `--type-legal`.
+- **`--type-sm`** `1rem`: 16px. Buttons and fields.
+- **`--type-xs`** `0.9375rem`: 15px. Secondary line, metadata, a filter chip.
 - **`--type-2xs`** `0.90625rem`: 14.5px. Provenance, the badge.
 - **`--type-3xs`** `0.875rem`: 14px. The smallest text.
 
@@ -161,35 +167,32 @@ never a chip.
 
 ## Layout
 
-The product is one column. Two container models exist, and the choice between them is the density
-decision:
+**One frame, one width.** A signed-in screen is a full-width bar, the page and a footer (`.app`,
+`screen-shell.css`). The ground of each runs to the edges of the window; what stands on it is centred in one
+column of `--container-page`, 85rem (1360px). The bar is `--size-bar`, 68px, on the ground of the page with no
+line under it. The page is padded 20px at the top and bottom and `--space-9`, 22px, at the sides. The frame is
+at least as tall as the window, so the footer stands at the bottom of a sparse screen.
 
-- **The app frame** (`max-width: 1080px` page, app frame filling it): a bordered, 12px-radius
-  container with a 52px bar, a flexible main region padded 20px by 22px, and a footer. Minimum
-  height 560px so a sparse state still reads as a screen rather than as a fragment.
-- **The reading column** (`max-width: 720px`, centered, padded 34px by 24px): the public brief. No
-  app chrome at all, so hierarchy has to come from type and rule alone.
+**The public pages take one of three columns** (`public-doc.css`, `marketing-shell.css`): the plain one, 45rem;
+the shared brief, 80rem, with the threads down its left edge; 0.0 in bands and 9.x, up to `--container-page`.
 
-**Density is reasoned from the desktop, order is mobile-first.** A ranked row is a five-column grid
-(check, rank, main, confidence, drill) at desktop and a four-column grid with a named-area reflow at
-360px, where the confidence pill drops to its own row under the body and the representative quote
-clamps to two lines. What drops on mobile is decided by asking what the desktop row can afford to
-lose.
+**Themes, sources and the brief stand side by side when there is room.** The thread map (`thread-map.css`)
+draws lines between columns from 56rem of its own width: 2.0 runs from the sources through the themes to the
+brief. Narrower, the columns stack, and the bundle down the edge of each card carries the thickness.
 
-**One breakpoint, and it is the shell's.** Until Stage 10 the coloured layer changed everything at
-an 820px viewport. Since Stage 10 the one viewport point is `--bp-shell-wide` (37.5rem) and it swaps
-the navigation only; every other change of width is a component answering its own place. The whole
-model is the section "Adaptive" below.
+**A list is a stack of cards,** `--space-2`, 6px, apart. The theme card in reading order: the bundle, the
+checkbox, the rank with the name, the quote and the provenance, the count. Under a 29rem place the quote stops
+at three lines and the name takes the next smaller step.
 
-**Spacing is a scale, in rem.** `--space-1` to `--space-12` (4 to 32px at the default size), the
-steps the product measured on real screens since Stage 07. Since Stage 10 the scale and every
-spacing literal are rem at the same values, so the air grows with the reader's font size.
+**Density is reasoned from the desktop, order is mobile-first.** What drops on a phone is decided by asking what
+the desktop row can afford to lose.
 
-**Target floor: 44px.** Every interactive control has a 44px minimum hit height, with three named
-exceptions, each written down rather than tolerated: the row checkbox is 24px (the AA floor, because
-a 44px checkbox would double the height of every row in a ranked list), the avatar reads at 40px and
-is hit at 44px through a transparent `::after` overlay, and the inline citation marker at 17px is a
-typographic mark inside prose, not a target.
+**Spacing is a scale, in rem:** `--space-1` to `--space-12`, 4 to 32px at the default size, so the air grows
+with the reader's font size. What draws an edge stays in px: a line, a radius, the ring, a target.
+
+**Target floor: 44px.** The look may be smaller than what the finger hits: the avatar is 40px and the citation
+marker 26px, both hit at 44px through a transparent overlay; the checkbox is 24px and takes the same overlay in
+a theme card. The named exceptions stand in `wireframes/docs/conventions.md`.
 
 ## Adaptive
 
@@ -197,8 +200,7 @@ typographic mark inside prose, not a target.
 
 **One layout that breathes, not three versions.** There is no mobile, tablet or desktop edition:
 one layout with one named change, which looks deliberate at 360, 412, 900 and 1440 although nobody
-drew those widths. 360 is the base and did not move by a pixel at this stage; every difference on a
-wide screen is a row of the width audit.
+drew those widths. 360 is the base; every difference on a wide screen is a row of the width audit.
 
 **Three ways, read top down.** Fluid first (`clamp()` with a rem addend, `%`, `minmax()` with
 auto-fit, `flex-wrap`); then the container (a limit and a measure, `--container-page` 85rem and
@@ -213,8 +215,8 @@ tabs do. Exactly one carrier at any width, the hidden one out of the accessibili
 media query cannot read `var()`, so the two queries carry the literal and the token is the register.
 The audit found no second change of behaviour, so there is no second point: two is a ceiling.
 
-**A component measures its place, not the window.** Seventeen `@container` queries on fifteen
-register rows; whoever places a component declares `container-type` (the shell for the page column
+**A component measures its place, not the window.** The thresholds are in the css and in the register of
+`responsive.md`; whoever places a component declares `container-type` (the shell for the page column
 and the frame, the public column, the two patterns). A screen file holds no `@media`, no
 `@container`, no `style=`, ever.
 
@@ -223,11 +225,10 @@ into the header from 37.5rem; no rail, because there is no second level that mus
 The page frame centres one 85rem column while the grounds of the header, page and footer run full
 width.
 
-**Type and space follow the reader.** Every size and space is rem; the three heading steps and two
-reading sizes are fluid from their 360 value; a font size never switches at a point.
+**Type and space follow the reader.** Every size and space is rem; the three heading steps and the lead
+are fluid from their 360 value; a font size never switches at a point.
 
-**No new behaviour at width.** No split view: no list and detail pair reached the threshold, and
-4.0 stays one dense column as the IA asks. Geometry has no theme pair; what exists only wide (the
+**No new behaviour at width.** No split view of a list and its detail: a theme and a quote open as pages. Geometry has no theme pair; what exists only wide (the
 header sections, the account rail, the legal rail) reads colour roles and was checked in the dark
 theme.
 
@@ -241,11 +242,11 @@ A moment with none of the three has no animation. Motion lands on states that ex
 invents one.
 
 **Two durations for controls, two for threads** (`--dur-flow` 700ms, `--dur-gather` 1400ms, motion.md section 9). `--dur-fast` 120ms for a response, `--dur-base` 240ms for a change
-inside a component, plus one loop period, `--loop-period` 1.4s, off the ladder. The slow step for the appearance of a large element is not introduced: every
-such appearance waits for a state that does not exist yet (backlog A11-1, A11-4, A11-5). Four
+inside a component, plus one loop period, `--loop-period` 1.4s, off the ladder. The slow step for the appearance of a large element is not introduced: the
+dialogs open at once, and the other such appearances wait for a state (backlog A11-4, A11-5). Four
 curves, no spring: `--ease-standard`, `--ease-enter`, `--ease-exit` for a change of state, and
 `--ease-loop` (linear) for a loop only. One distance: `--move-md`
-0.75rem; `--move-sm` is not declared until C4 or C7 has its state (A11-3, A11-6).
+0.75rem; `--move-sm` is not declared: nothing reads it (C7 waits for its state, A11-6).
 
 **Less motion is a token override.** Under `prefers-reduced-motion: reduce` the durations become
 1ms and the distances 0px in `tokens.css`; every rule that reads them obeys by itself. An element
@@ -257,44 +258,44 @@ pages at 360 and 1280: nothing runs longer than 1ms, and nothing that arrives fa
 
 **Frame cost.** Only `transform` and `opacity` travel: they cost the compositor alone and keep
 moving while the script is busy. `width`, `height`, `top`, `left`, `margin` and `padding` are never
-animated (they lay the page out again on every frame), `transition: all` is never written (it
+animated (they lay the page out again on every frame; one exception, the answers of the FAQ on 0.0, motion.md
+E6), `transition: all` is never written (it
 animates what nobody ordered), and `will-change` never stands. A response changes a colour, a
 ground or a line for 120 ms on the one element under the pointer: paint, no layout, kept by the
-owner's decision (as is the theme card's 2px inset strip). The skeleton's
+owner's decision. The skeleton's
 sheen moves by `transform` on a layer of its own; the bar under it is still.
 
 ## Elevation & Depth
 
 **Shadows do not carry depth.** A card is white on the lilac page and wears a hairline; in the dark it is
-one step lighter than the page. Exactly one shadow exists in the product.
+one step lighter than the page. Two shadows exist, each a role with its pair.
 
 ### Shadow Vocabulary
 
 - **Sheet** (`--shadow-sheet`: `0 2px 4px`, black at 40 percent in the dark theme, aubergine at 14 percent in
-  the light): the dialog, the one component in the system that reads it. Tight and low. It
-  is a containment device, not an elevation cue: the dialog also carries the hairline, and no
-  separation rests on the shadow. The stand's frame around a screen (`.appframe` in
-  `design/kit/_page.css`) borrows the same role; that frame is prototype chrome, not product.
+  the light): what lies over a page. The dialog, the toast, the consent strip and the brief tray on a phone.
+  A dialog, a toast and the strip also carry the hairline, so no separation rests on the shadow. The stand's
+  frame around a screen (`.appframe` in `design/kit/_page.css`) borrows it; that frame is not product.
+- **Lift** (`--shadow-lift`, three layers): what stands well above the page. The browser of 0.0 and the card of
+  1.x, and nothing in the app.
 
 ### Named Rules
 
-**The Tonal Depth Rule.** To raise something, move it one step up the neutral ladder and give it a
-Line border. Do not add a shadow. A second shadow in this product is a defect, not a variant.
+**The Tonal Depth Rule.** To raise something, move it one step up the neutral ladder and give it a hairline. Do
+not add a shadow. A third shadow is a defect, not a variant.
 
-**The Inset Marker Rule.** State that belongs to a row is drawn as an inset rule on the leading edge
-(`box-shadow: inset 2px 0 0` in the action colour for the selected theme), not as a background wash. The row keeps
-its density and the marker survives at 360px.
+**The Marked Row Rule.** A row that is chosen or traced takes the ground `--bg-selected` and a stronger edge. It
+keeps its size, so nothing moves.
 
 ## Shapes
 
 Corners are soft and few: 8px for a mark or a control inside text, 14px for anything a hand acts on and
 for a row, 22px for a sheet (the frame, the dialog, the brief). Circles are reserved for the avatar, the
-numbered step and the icon disc of a state. A thread is 1.7px with a round cap.
+numbered step. A thread is 1.7px with a round cap.
 
 Borders are a single hairline at 1px in `--line-hairline`, and they are the primary structural device in the
 system. Where a border would have to carry meaning rather than structure, it steps up in tone
-instead of in weight or hue: the switched-on chip and the completed phase step take a lighter
-neutral outline, not a colored one.
+instead of in weight or hue: a completed phase step takes `--line-control`, not a colour.
 
 Icons are Solar at Linear weight, inlined as SVG, on a 1.6 stroke with round caps and joins, drawn in
 `currentColor` so they inherit the text tone they sit beside. There is one icon set in the whole
@@ -330,7 +331,7 @@ Values are read from `design/system/components/`; the form of v1.1 stands in git
 - **Corner:** 14px on a row, 22px on a sheet: the frame, the dialog, the brief.
 - **Surface:** white on the tinted page; the dark theme keeps the same roles on aubergine.
 - **The brief is pink** (`.on-decision`) wherever it stands: the panel of 2.0, the priority of 6.4, the plan that fits on
-  0.0. It is the one coloured surface, and it means "this is the decision".
+  0.0. It means "this is the decision". The current plan of 7.1 wears it too, by exception ("Roles").
 
 ### Inputs
 
@@ -376,10 +377,10 @@ no denominator cannot be checked. In the error state it states what is still tru
 ### Don't:
 
 - **Don't** use a thread colour for anything but its theme: not a button, not a chart, not decoration.
-- **Don't** use pink for anything but the decision (and the one action in the dark theme).
+- **Don't** use the pink ground for anything but the decision, the one action in the dark theme and the exception in "Roles".
 - **Don't** give two bundles on one screen different steps.
 - **Don't** dress a thin theme to look strong.
-- **Don't** add a second shadow, a gradient, a stock photograph or an avatar of an invented person.
+- **Don't** add a third shadow, a gradient, a stock photograph or an avatar of an invented person.
 - **Don't** mix icon sets. Solar Linear, inline SVG, `currentColor`, one stroke weight.
 - **Don't** write a value into a class. Every value is a token.
 
@@ -469,16 +470,18 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 |---|---|---|
 | `--font-display` | `"Funnel Display"`, system fallback | headings, the number of a theme |
 | `--font-ui` | `"Funnel Sans"`, system fallback | everything else |
-| `--type-3xl` | `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)` | 38 to 72px. The marketing first line, 0.0 |
-| `--type-2xl` | `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)` | 34 to 54px. Display: the shared brief, the name of a theme |
-| `--type-xl` | `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)` | 28 to 36px. Headline: a screen H1 |
-| `--type-lg` | `1.375rem` | 22px. Title: a section, a dialog, the name of a theme in a list |
+| `--type-3xl` | `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)` | 38 to 72px. The first line of 0.0 and of the shared brief |
+| `--type-2xl` | `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)` | 34 to 54px. The H1 of a screen, the headings of 0.0 |
+| `--type-xl` | `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)` | 28 to 36px. The title of a state or a dialog, the count of a theme |
+| `--type-lg` | `1.375rem` | 22px. A section, the name of a theme in a list |
 | `--type-md` | `1.125rem` | 18px. Reading size: a quote, a claim |
 | `--type-base` | `1.0625rem` | 17px. Body |
-| `--type-sm` | `1rem` | 16px. Every control label |
+| `--type-sm` | `1rem` | 16px. Buttons and fields |
 | `--type-xs` | `0.9375rem` | 15px. Secondary line, metadata |
 | `--type-2xs` | `0.90625rem` | 14.5px. Provenance, the badge |
 | `--type-3xs` | `0.875rem` | 14px. The smallest text |
+| `--type-lead` | `clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)` | 18 to 20px. The lead of 0.0 and of the shared brief |
+| `--type-legal` | `1.0625rem` | 17px. Legal prose, 9.x only |
 | `--weight-regular` | 400 | not stated |
 | `--weight-medium` | 500 | not stated |
 | `--weight-strong` | 650 | the one strong weight |
@@ -512,10 +515,17 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--space-9` | 22px | not stated |
 | `--space-10` | 26px | not stated |
 | `--space-12` | 32px | not stated |
-| `--size-target` | 44px | the target floor. Three named exceptions, all in conventions.md |
+| `--size-target` | 44px | the target floor. The named exceptions are in `wireframes/docs/conventions.md` |
 | `--size-check` | 24px | the checkbox, at the AA floor by a named exception |
-| `--size-bar` | 52px | the app bar and the public bar |
-| `--measure-prose` | 92ch | the longest line the product allows anywhere |
+| `--size-bar` | 68px | the app bar and the public bar |
+| `--size-tabs` | `calc(21px + 2.5rem)` | 61px. The bottom tabs; the toast stands above them |
+| `--bp-shell-wide` | 37.5rem | the one viewport point. A query carries it as a literal |
+| `--container-page` | 85rem | the widest the page frame grows |
+| `--container-text` | 52ch | the measure of continuous text |
+| `--gutter-page` | `clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)` | 16 to 22px. The side of a public page, a notice in the frame |
+| `--grid-col-min` | 15rem | the narrowest source card |
+| `--grid-gap` | `--space-4` | the gap of the same grid |
+| `--layer-shell` | 1 | the sticky header stands over what follows it |
 
 **Motion and shadows.** Motion tokens since Stage 11 Step 2 (section "Motion" above); no theme pair.
 
@@ -530,7 +540,7 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 | `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure; the mirror of the enter curve |
 | `--ease-loop` | `linear` | a loop only: an even repeat, the tone of loading; the fourth curve, the owner's decision at Stage 11 Step 4 |
 | `--loop-period` | `1.4s` | the period of a loop (the skeleton's sheen), not a step of the duration ladder; not redefined under reduce, where the loop is replaced by its still state. The owner's decision at Stage 11 Step 5 |
-| `--move-sm` | not declared | an arrival that says "this one" (table C row C4, 0.25rem); born with A11-3 or A11-6. Taken out at Stage 11 Step 6: no reader |
+| `--move-sm` | not declared | an arrival that says "this one" (table C row C4, 0.25rem). Taken out at Stage 11 Step 6: no reader |
 | `--move-md` | `0.75rem` | the selection bar rising from its edge (C1) |
 | `--shadow-dark` | `0 2px 4px var(--black-a40)` | the one depth, on a dark ground |
 | `--shadow-light` | `0 2px 4px var(--plum-a14)` | the same depth on a light ground |
@@ -542,6 +552,7 @@ is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
 |---|---|---|
 | `--thread-width` | `1.7px` | one line |
 | `--thread-pitch` | `2.6` | px from one line to the next, read by the script |
+| `--thread-pitch-slim` | `1.32` | the same on the edge of a card and in the brief panel |
 | `--thread-max` | `60` | lines in the largest bundle before one line becomes more than one item |
 
 ### Semantic roles
@@ -590,27 +601,22 @@ A role paints one surface and the prefix says which. The ratio is the lowest on 
 | `--line-hover` | line | `--plum-600` | `--plum-300` | an outlined control under the pointer | 6.54 / 7.47 |
 | `--step-current-line` | line | `--plum-950` | `--plum-050` | LINE. The ring of the current phase | 16.04 / 13.07 |
 | `--tier-mark` | fill | `--plum-400` | `--plum-450` | FILL. The bullet of a plan feature | none of its own |
+| `--opacity-untraced` | none | 0.12 | 0.12 | the other threads while one is traced | a drawing |
 | `--opacity-disabled` | none | 0.50 | 0.50 | a control that cannot act is dimmed, never repainted | exempt (WCAG 1.4.3) |
 | `--shadow-sheet` | depth | `--shadow-light` | `--shadow-dark` | the dialog, the toast | no separation rests on it |
 | `--shadow-lift` | depth | `--shadow-lift-light` | `--shadow-lift-dark` | the browser of 0.0, the card of 1.x | no separation rests on it |
 
 ### Declared literals
 
-These values stay off the type ramp and the radius scale on purpose. Each is kept byte for byte from
-the flat kit and declared on its component page. No value moves without a decision stated as
-"variable, value, why". This list exists so that a detector which reads this document does not flag
-them as drift.
+Font sizes off the scale, on purpose. The list exists so that a check which reads this document does not take
+them for drift. A new one is said out loud as "variable, value, why".
 
-| File | Literal | Line |
+| Where | Literal | What it is |
 |---|---|---|
-| `design/system/components/marketing-shell.css` | 16px (`.mk-lead`) | 18 |
-| `design/system/components/marketing-shell.css` | 27px (`.mk-h1`, narrow) | 28 |
-| `design/system/components/public-doc.css` | 15.5px (`.pub-lede`) | 21 |
-| `design/system/components/public-doc.css` | 24px (`.pub-h1`, narrow) | 67 |
-| `design/system/components/state.css` | 19px (`.state-t`) | 23 |
-| `design/system/components/step-card.css` | 15px (`.mk-step-t`) | 15 |
-| `design/system/components/theme-card.css` | 18px (`.theme-drill`) | 43 |
-| `design/system/components/tier-card.css` | 1px radius (`.tier-feat li::before`) | 19 |
+| `app-header.css`, `.brand` | 1.625rem | the wordmark |
+| `one-off.css`, `.mk-doc h3` | 1.625rem | the title of the example brief on 0.0 |
+| `tier-card.css`, `.tier-price` | `clamp(1.625rem, 1.2rem + 1vw, 2.125rem)` | the price of a plan |
+| `thread-map.css`, `.threadmap--flow .thread-num` | `clamp(3.5rem, 2.5rem + 6cqi, 5.75rem)` | the count in a map with one number |
 
 ### Not product tokens
 
@@ -620,41 +626,9 @@ language, does not enter the component kit, and is excluded from this document o
 
 ## Contributing to the system
 
-The system grows in one direction only: anything new appears in `design/system/` first and on a
-screen second, never the other way round. A screen is where the language is used, not where it
-grows, so a screen carries no style of its own. There are five ways in, and each has its address:
-
-- **A value** goes into `design/system/tokens.css` at its level: a raw value as a primitive with
-  its origin, a colour as a semantic role with its dark pair and its contrast measured in both
-  themes. A state is a token, never a style, and it arrives in both themes in the same edit. The
-  decision is said out loud as "variable, value, why", and from the token it reaches every screen.
-- **A component** is five things before its first use: its css in `design/system/components/`, its
-  page in `design/kit/` (anatomy, variants, when to use it, rule and anti-rule, states in both
-  themes), its registry entry and its inventory row, both with its level, and its `@import` in the
-  group of its level in `index.css`, never at the end.
-- **A composition** becomes a pattern only when three grey screens already stand that way. It goes
-  into `design/system/patterns/`, holds the space between its parts and nothing else, and is
-  imported after the components. On two screens it stays markup and waits as a candidate.
-- **A block on one screen** is not a component: it goes into `design/system/one-off.css` with no
-  page, and a second occurrence makes it a component with the five things.
-- **A usage rule** (how many of a component, next to what, where never) is written once in
-  `design/kit/docs/architecture.md`, with where it was taken from, and copied short onto the page
-  of each component it names.
-
-Anything a screen needs that none of the five covers is not drawn in by hand: it is a row in
-`design/kit/docs/backlog.md`, with its level and its priority. The addresses in full:
-`design/kit/docs/architecture.md`, "Contributing to the system".
-
-## Stage 12 additions to the system (history)
-
-2026-12-15, Stage 12 (Rollout) closed. What the rollout added to `design/system/`, from `docs/decisions.md`
-("Stage 12 - Rollout") and `design/kit/docs/rollout.md` (section 5, the additions log):
-`design/system/fonts.css` with the self-hosted faces in `design/system/fonts/` (Funnel Display, Funnel Sans,
-OFL licences), imported first by `index.css`, so no page makes a third-party font request (D10);
-three components, the section note (atom), the site footer (organism, moved out of `one-off.css`)
-and the panel (organism), which brought the register to 54; the trailing link of the field label,
-the `i-clock` glyph, a note zone in the state block, the composer row's container query (the
-eighteenth), and a registry that now holds 40 product pages, none of them grey.
+New appears in `design/system/` first and on a screen second. The rule, the five ways in and their addresses:
+`design/kit/docs/architecture.md`, "Contributing to the system". What the rollout added: `design/kit/docs/rollout.md`,
+section 5.
 
 ## Sources
 
@@ -665,8 +639,8 @@ eighteenth), and a registry that now holds 40 product pages, none of them grey.
   tone, verified contrast; the origin column above carries its signatures forward)
 - `design/system/tokens.css` (the two-level token source: every value, role, pair and origin comment)
 - `design/kit/docs/tokens-audit.md` (the audit and the named changes of appearance)
-- `design/_theme.css`, `design/synthesis.html` and its three states, `design/shared-brief.html` (the
-  code this document was formed from)
+- `design/system/components/` and `design/system/one-off.css` (the code the sections on layout and components
+  describe)
 - `voice/docs/voice.md` (tone and forbidden vocabulary, which constrains state copy)
 - `research/docs/personas.md`, `research/docs/benchmark.md` (the anxieties and trust mechanisms the
   attributes trace back to)

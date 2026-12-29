@@ -36,18 +36,18 @@
     <div class="kit-tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
 
       <div class="kit-hero">
-        <div class="u-full"><footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer></div>
+        <div class="u-full"><footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default <span class="appfoot-links"><a href="../privacy.html">Privacy</a> <a href="../terms.html">Terms</a></span></footer></div>
         <p class="kit-hero-note">Live. Copy from every product screen</p>
       </div>
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">Not interactive: no hover, focus or pressed state, and nothing in it to press. One form, one line, so there is one row. The footer is an organism of the shell: it sits at the foot of the frame, under the main area, and the frame (<code>.appframe</code>) is owned by the screen shell.</p>
+        <p class="kit-note">The line is text; Privacy and Terms are its two links, each a 44px target with the ring of every link. One form, so there is one row. The footer is an organism of the shell: it sits at the foot of the frame, under the main area, and the frame (<code>.appframe</code>) is owned by the screen shell.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Form</th><th>Specimen</th><th>Note</th></tr></thead>
             <tbody>
-              <tr><th>One line<code>.appfoot</code></th><td><footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer></td><td class="kit-cell-none">The only form. Canonical global 0.2.</td></tr>
+              <tr><th>One line<code>.appfoot</code></th><td><footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default <span class="appfoot-links"><a href="../privacy.html">Privacy</a> <a href="../terms.html">Terms</a></span></footer></td><td class="kit-cell-none">The only form. Canonical global 0.2.</td></tr>
               <tr><th>Public pages<code>.site-footer</code></th><td class="kit-cell-none">No specimen here.</td><td class="kit-cell-none">Not a form of this footer: the public pages (0.0, 9.x, 1.x) wear the <a href="site-footer.html">site footer</a>, a separate organism since Stage 12 Step 1 (B-22).</td></tr>
             </tbody>
           </table>
@@ -58,9 +58,9 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Footer</td><td>class</td><td><code>.appfoot</code> on a <code>&lt;footer&gt;</code></td><td>required</td></tr>
-          <tr><td>Content</td><td>slot</td><td>one line of text, 14.5px</td><td>"Sift workspace, feedback from CSV and Intercom, PII scrubbed by default"</td></tr>
-          <tr><td>Zones</td><td>none</td><td>no child classes</td><td>none</td></tr>
-          <tr><td>State</td><td>none</td><td>not interactive</td><td>none</td></tr>
+          <tr><td>Content</td><td>slot</td><td>one line of text, 14.5px, then <code>.appfoot-links</code> with Privacy and Terms</td><td>"Sift workspace, feedback from CSV and Intercom, PII scrubbed by default"</td></tr>
+          <tr><td>Links</td><td>zone</td><td><code>.appfoot-links</code>; left out on 8.1 and 8.2, where the line has its own words</td><td>present</td></tr>
+          <tr><td>State</td><td>links</td><td>the states of a plain link</td><td>rest</td></tr>
         </tbody></table></div>
       </section>
 
@@ -131,9 +131,9 @@
 
       <section class="kit-sec" id="anatomy">
         <h2 class="kit-h2">Anatomy</h2>
-        <p class="kit-note">One zone: the line. The box around it is the component.</p>
+        <p class="kit-note">Two zones: the line and the links. In a narrow place the links go under the line.</p>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Zone</th><th>Class or element</th><th>Rule</th></tr></thead><tbody>
-          <tr><td>the box</td><td><code>.appfoot</code></td><td>Surface ground, a hairline edge on top, 14px above and below, 22px at the sides</td></tr>
+          <tr><td>the box</td><td><code>.appfoot</code></td><td>Surface ground, a hairline edge on top, at least 52px high, 22px at the sides</td></tr>
           <tr><td>the line</td><td>the text node</td><td>14.5px, secondary ink. One line: the promise about the data</td></tr>
         </tbody></table></div>
       </section>
@@ -143,7 +143,7 @@
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
           <tr><td></td><td><b>no axes</b></td><td>One form, one line, on 29 pages (measured at Stage 12 Step 5; the inventory counted 27 screens in grey)</td></tr>
         </tbody></table></div>
-        <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> The footer has nothing to press.</p>
+        <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> The line has nothing to press; its two links are plain links.</p>
       </section>
 
       <section class="kit-sec" id="tokens">
@@ -152,8 +152,10 @@
           <tr><td><code>--text-secondary</code></td><td><code>--plum-600</code> light, <code>--plum-300</code> dark</td><td><code>.appfoot</code></td></tr>
           <tr><td><code>--line-hairline</code></td><td><code>--plum-200</code> light, <code>--plum-700</code> dark</td><td><code>.appfoot</code></td></tr>
           <tr><td><code>--type-2xs</code></td><td><code>0.90625rem</code></td><td><code>.appfoot</code></td></tr>
-          <tr><td><code>--space-6</code></td><td><code>0.875rem</code></td><td><code>.appfoot</code></td></tr>
+          <tr><td><code>--space-3</code></td><td><code>0.5rem</code></td><td><code>.appfoot</code></td></tr>
+          <tr><td><code>--space-8</code></td><td><code>1.125rem</code></td><td><code>.appfoot-links</code></td></tr>
           <tr><td><code>--space-9</code></td><td><code>1.375rem</code></td><td><code>.appfoot</code></td></tr>
+          <tr><td><code>--size-target</code></td><td><code>44px</code></td><td><code>.appfoot-links a</code></td></tr>
         </tbody></table></div>
         <p class="kit-note">No literals kept: every value equals a primitive.</p>
         <h3 class="kit-h3">Snapshots</h3>
@@ -163,7 +165,8 @@
       <section class="kit-sec" id="markup">
         <h2 class="kit-h2">Copy this</h2>
         <div class="scene">
-          <pre class="kit-pre">&lt;footer class="appfoot"&gt;Sift workspace &amp;middot; feedback from CSV and Intercom, PII scrubbed by default&lt;/footer&gt;</pre>
+          <pre class="kit-pre">&lt;footer class="appfoot"&gt;Sift workspace &amp;middot; feedback from CSV and Intercom, PII scrubbed by default
+  &lt;span class="appfoot-links"&gt;&lt;a href="privacy.html"&gt;Privacy&lt;/a&gt; &lt;a href="terms.html"&gt;Terms&lt;/a&gt;&lt;/span&gt;&lt;/footer&gt;</pre>
         </div>
         <p class="kit-note">File: <code class="kit-mono">design/system/components/app-footer.css</code>, imported in the organisms group of
           <code class="kit-mono">design/system/index.css</code>. Rules that tie it to the shell belong to the screen shell, not to this file.</p>
@@ -176,6 +179,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-29</td><td>Privacy and Terms stand at the end of the line (<code>.appfoot-links</code>)</td><td><code>docs/decisions.md</code>, "The audit of the whole project"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td>Threads 2: type from the scale, no capitals and no second face, new edges where the form needed them</td><td><code>docs/decisions.md</code>, "The first four screens"</td></tr>
           <tr><td>2026-12-05</td><td>Where it stands recounted from the Stage 12 Step 5 census: 29 pages, measured in a browser. Corrected: the grey count 27 and the 20 colour screens in the matrix row.</td><td><code>design/kit/docs/census.md</code></td></tr>

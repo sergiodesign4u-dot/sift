@@ -53,6 +53,7 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Bottom tabs | Synthesis / Sources / Briefs / Account | tab |
 | Bottom tabs | Sections | nav (aria-label of the bottom tab navigation; new, Stage 12 Step 1; one name for one navigation, backlog B-09, the four 2.0 colour screens are corrected from "Primary") |
 | App footer | Sift workspace · feedback from CSV and Intercom, PII scrubbed by default | footer `[DIV-1]` `[DIV-6]` |
+| App footer | Privacy / Terms | link (new, 2026-12-29) |
 | All thread drawings | 1 line = 5 items | meta (written by `design/system/threads.js`, the number is the step; shown only when a line is more than one item) |
 
 ## B. Pre-login shell text (the public bar and the footers on public screens)
@@ -160,9 +161,9 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Trust strip | Transparency | h3 |
 | Trust strip | No black box. Every synthesis conclusion links to the evidence behind it, and confidence is shown honestly. Thin evidence is never dressed up as strong signal. | body |
 | Trust strip | Traceability | h3 |
-| Trust strip | Theme, to evidence items (n=X), to the verbatim quote. Every priority traces to the real user voice behind it, so you can defend the call under challenge. | body |
+| Trust strip | Theme, to evidence items and their count, to the verbatim quote. Every priority traces to the real user voice behind it, so you can defend the call under challenge. | body |
 | Trust strip | PII scrubbed by default | h3 `[DIV-6]` |
-| Trust strip | Names and email addresses are scrubbed from feedback on import. GDPR-ready with EU data residency, so sensitive customer data stays safe. | body `[DIV-6]` |
+| Trust strip | Names, email addresses and phone numbers are scrubbed from feedback on import. GDPR-ready with EU data residency, so sensitive customer data stays safe. | body `[DIV-6]` |
 | Pricing | (H2 and the paragraph under it: `home.md` block B and block C, pricing) | seo, IA-owned |
 | Pricing | Free / Starter / Growth / Enterprise | tier-name x4 |
 | Pricing | $0 / $30 to $40 / $20 to $25 / Custom | tier-price (Starter and Growth from `strategy.md` 3, pricing hypothesis v2; the owner, 2026-12-15) |
@@ -191,9 +192,9 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Questions | How do you decide a theme is strong? | h3 |
 | Questions | By counting. Each theme shows how many feedback items sit behind it and which sources they came from. When the count is low the theme is labelled low signal, and you can still open every item. | body |
 | Questions | What happens to personal details? | h3 |
-| Questions | Names, addresses and contact fields are scrubbed before anything is stored, on every source, by default. On a CSV you also choose which columns are read at all. | body |
+| Questions | Names, email addresses and phone numbers are scrubbed before anything is stored, on every source, by default. On a CSV you also choose which columns are read at all. | body |
 | Questions | What if the AI gets a theme wrong? | h3 |
-| Questions | Every claim carries the citations it was built from, so you can check it in seconds rather than take it on trust. A claim that cannot be traced is removed, not smoothed over. | body |
+| Questions | Every claim carries the citations it was built from, so you can check it in seconds rather than take it on trust. A claim that cannot be traced is marked, not smoothed over. | body |
 | Questions | Who can see a brief I share? | h3 |
 | Questions | Anyone with the link, without logging in. The dialog says so before you copy it, and you can disable the link at any time, which stops it working for everyone. | body |
 | Data links | More about how Sift handles your data | h2 |
@@ -284,7 +285,7 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Toolbar | 2 / 2,904 / 12 (the chip counts: sources, items in range, themes) | chip-count `[UGC]` |
 | Synthesis | Toolbar | Clear filters | ghost-button |
 | Synthesis | Toolbar | Sort: signal rank | sort-label `[DIV-1]` |
-| Synthesis | Toolbar (compact) | Filter 1 / Clear / signal rank | chip / ghost-button / sort-label |
+| Synthesis | Toolbar (compact) | Filter 1 / Clear / Sort: signal rank | chip / ghost-button / sort-label |
 | Synthesis | Toolbar, Toolbar (compact) | on | hidden word after the count of a filter that is on |
 | Synthesis | Filter dialog | Filter themes | dialog-title |
 | Synthesis | Filter dialog | Source / Feedback from / Confidence | group-label |
@@ -293,7 +294,7 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Synthesis | Filter dialog | Clear filters / Show 12 themes | link / ghost-button `[UGC]` (the count) |
 | Synthesis | Theme card | 1 / 2 / 3 / 4 / 5 / 6 | rank |
 | Synthesis | Theme card | Onboarding is confusing / Slow export on large accounts / Confusing billing and invoices / Mobile app crashes on upload / Wants Salesforce integration / Dark mode requested | theme-label `[UGC]` |
-| Synthesis | Theme card | "I signed up and just stared at an empty dashboard. No idea what to do first." / "Exporting our account data takes minutes and sometimes just fails." / "I could not tell what I was being charged for on the invoice." / "The app closes itself every time I attach a file over a few megabytes." / "We keep our accounts in Salesforce, so right now I copy things across by hand." / "Reading this at night is rough. A dark theme would help." | quote `[UGC]` |
+| Synthesis | Theme card | "I signed up and just stared at an empty dashboard. No idea what to do first." / "Exporting our account data takes minutes and sometimes just fails." / "I could not tell what I was being charged for on the invoice." / "The app closes itself every time I attach a file over a few megabytes." / "We'd adopt this fully if it pushed themes into Salesforce so our CS team sees them." / "Reading this at night is rough. A dark theme would help." | quote `[UGC]` |
 | Synthesis | Theme card | CSV, Intercom · latest feedback 2 days ago / Intercom · latest feedback 5 days ago / CSV · latest feedback 3 days ago / Intercom · latest feedback 1 week ago / Intercom only · latest feedback 9 days ago / CSV only · latest feedback 12 days ago | meta `[DIV-1]` |
 | Synthesis | Theme card | 42 / 28 / 19 / 14 / 6 / 4, each over "items" | confidence `[UGC]` |
 | Synthesis | Theme card | low signal (on 6 items, 4 items) | badge |
@@ -317,13 +318,11 @@ navigation and bottom tab navigation carry the aria-label "Sections" (A); the gr
 | Empty (2.1) | Places | Your brief / The themes you pick, with their quotes, in one link your stakeholders can check. | slot-title / slot-body |
 | Empty (2.1) | Footer | the line of Empty (3.4), Footer | footer |
 | Loading (2.2) | Head | Synthesis | h1 |
-| Loading (2.2) | Head | Open a theme to see its evidence. | subhead `[DIV-1]` |
 | Loading (2.2) | Scope | Reading 3,750 feedback items from 2 sources. Themes and their counts appear when clustering finishes. You can leave this screen, the work carries on. | helper `[UGC]` counts |
 | Loading (2.2) | Steps | Synthesis progress (aria-label of the steps) | nav |
 | Loading (2.2) | Steps | Ingested, 3,750 items / Scrubbing and clustering / Ranking by signal | step `[DIV-6]` |
 | Loading (2.2) | Steps | ✓ / 2 / 3 (step marks) | step |
 | Error (2.3) | Head | Synthesis | h1 |
-| Error (2.3) | Head | Open a theme to see its evidence. | subhead `[DIV-1]` |
 | Error (2.3) | Scope | The last complete synthesis is from 2 hours ago, over 12 themes and 3,750 feedback items. It is still readable: open the version from 2 hours ago. | helper / link |
 | Error (2.3) | State | Synthesis failed | state-title |
 | Error (2.3) | State | We could not build the picture this time. Your sources are still connected and no feedback was lost, so a new run starts from the same 3,750 items. | state-body |
@@ -359,12 +358,12 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Empty (3.4) | Place | All your feedback in one place / Personal details are removed on the way in. Every theme on Synthesis is counted from here. | slot-title / slot-body |
 | Empty (3.4) | Note | Zendesk is not connectable yet. Import your tickets as a CSV in the meantime. | helper |
 | Empty (3.4) | Footer | Sift workspace · no sources connected yet, PII scrubbed by default | footer (replaces the section A footer on 3.4 and 2.1, where the section A line is false: no source is connected) |
-| Sync-error (3.5) | Scope | 2 sources connected, 3,750 items in. Intercom was last reached 2 days ago, so nothing new has been added since then and today's ranking is counted from the same corpus as two days ago. | meta `[UGC]` (the counts) |
-| Sync-error (3.5) | Notice | Intercom sync failed. 3 themes cite Intercom evidence, including "Onboarding is confusing" and "Slow export on large accounts". Those citations still open, because the items already ingested are stored in Sift. What is paused is new feedback arriving. | notice `[UGC]` (the theme names) |
+| Sync-error (3.5) | Scope | 2 sources connected, 3,750 items in. | meta `[UGC]` (the counts) |
+| Sync-error (3.5) | Notice | Intercom sync failed. No new feedback has come in for 2 days. Themes that cite Intercom, including "Onboarding is confusing" and "Slow export on large accounts", still open, because the items already in Sift are kept. | notice `[UGC]` (the theme names) |
 | Sync-error (3.5) | Row | Intercom Sync failed / Live connection | source-name + tag / type `[UGC]` `[DIV-2]` |
-| Sync-error (3.5) | Row | Sift could not reach Intercom on the last sync. The source may be unavailable, or the connection may need reauthorizing. | row-alert `[DIV-2]` |
+| Sync-error (3.5) | Row | Intercom may be unavailable, or the connection may need reauthorizing. | row-alert `[DIV-2]` |
 | Sync-error (3.5) | Row values | Intercom: 2,910 / 2 days ago / On | value `[UGC]` |
-| Sync-error (3.5) | Row action | Try again | button `[DIV-4]` |
+| Sync-error (3.5) | Notice | Try again | button, inside the notice (2026-12-29) `[DIV-4]` |
 | CSV (3.2) | Breadcrumb | Sources › CSV upload | breadcrumb |
 | CSV (3.2) | Breadcrumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
 | CSV (3.2) | Steps | Upload / 2 Map columns / 3 Review and import | step |
@@ -378,7 +377,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | CSV (3.2) | Section | Map columns | h2 |
 | CSV (3.2) | Map head | Your column / Sample from your file / Sift field / Import | table-label |
 | CSV (3.2) | Map rows | customer_message, created_at, channel, email, priority | source-column `[UGC]` |
-| CSV (3.2) | Map samples | "I signed up and just stared at an empty dashboard..." / 2026-07-28 09:14:02 / support_ticket / liam.carter82@example.com / P2 | sample `[UGC]` |
+| CSV (3.2) | Map samples | "The setup skipped right past connecting a source..." / 2026-07-31 09:14:02 / support_ticket / liam.carter82@example.com / P2 | sample `[UGC]` |
 | CSV (3.2) | Options | Feedback text / Date / Source channel / Contact (scrubbed) / Rating / Choose a field | option `[DIV-1]` `[DIV-6]` |
 | CSV (3.2) | Field labels | Sift field for customer_message / Sift field for created_at / Sift field for channel / Sift field for email / Sift field for priority | aria-label of the field select `[UGC]` (the column name) |
 | CSV (3.2) | Field labels | Import customer_message / Import created_at / Import channel / Import email / Import priority | aria-label of the import checkbox `[UGC]` (the column name) |
@@ -389,18 +388,19 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | CSV (3.2) | Review | Feedback items / 840 | table-label / value `[UGC]` `[DIV-1]` |
 | CSV (3.2) | Review | Columns imported / 4 of 5 | table-label / value `[UGC]` |
 | CSV (3.2) | Review | "email" is off, so no contact data is read / skipped | table-label / value `[UGC]` (the column name) |
-| CSV (3.2) | Review | Names and addresses found in the text are removed before storage / scrubbed | table-label / value `[DIV-6]` |
+| CSV (3.2) | Review | Names, email addresses and phone numbers found in the text are removed before storage / scrubbed | table-label / value `[DIV-6]` |
 | CSV (3.2) | Action bar | 1 column still needs a field / Back to sources / Import 840 items | helper / ghost-button / button `[UGC]` (the count) `[DIV-1]` |
 | CSV (3.2) | Review (unmapped-column error) | Feedback items / 0; Columns imported / 3 of 5 | table-label / value `[UGC]` (the counts) (new, 2026-12-22). "Columns imported" counts the columns with Import on |
 | CSV (3.2) | Action bar (unmapped-column error) | Feedback text needs a column / Back to sources / Import 0 items | helper / ghost-button / button `[UGC]` (the count) (new, 2026-12-22) |
-| CSV (3.2) | Review (ready to import) | Columns imported / 3 of 5 | table-label / value `[UGC]` (the count) (new, 2026-12-22); screen: `connect-csv-ready.html`. No notice and no action bar note: nothing is missing. The rest is the rows above |
+| CSV (3.2) | Review (ready to import) | Columns imported / 3 of 5 | table-label / value `[UGC]` (the count) (new, 2026-12-22); screen: `connect-csv-ready.html`. No notice: nothing is missing. The rest is the rows above |
+| CSV (3.2) | Action bar (ready to import) | Every imported column has a field | helper (new, 2026-12-29): it keeps the button on the side where it stood |
 | Intercom (3.3), Manage (3.6) | Breadcrumb | Sources › Intercom | breadcrumb |
 | Intercom (3.3), Manage (3.6) | Breadcrumb | Breadcrumb (aria-label of the breadcrumb navigation) | nav |
 | Intercom (3.3) | Head | Connect Intercom | h1 |
 | Intercom (3.3) | Head | Authorize Sift to read your Intercom conversations. Feedback is normalized and PII scrubbed on the way in. | subhead `[DIV-6]` |
 | Intercom (3.3), auth failed | Notice | Authorization failed. Intercom did not confirm access, so nothing was connected. Check that you approved the request in the Intercom window, then try again. | notice |
 | Intercom (3.3) | Panel | Authorize Sift / When you continue, Intercom opens its approval window. Sift will be allowed to: | h2 / body |
-| Intercom (3.3) | Scopes | Read conversations and their tags / Sync new conversations as they arrive / Scrub names and email addresses before synthesis | list `[DIV-6]` |
+| Intercom (3.3) | Scopes | Read conversations and their tags / Sync new conversations as they arrive / Scrub names, email addresses and phone numbers before synthesis | list `[DIV-6]` |
 | Intercom (3.3) | Action | Continue to Intercom | button |
 | Intercom (3.3), auth failed | Action | Try again | button `[DIV-4]`; screen: `connect-intercom-error.html` |
 | Intercom (3.3) | Line | Intercom / your conversations (auth failed: not connected) | source-name / meta |
@@ -460,7 +460,7 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Low-signal (4.1) | Breadcrumb | Synthesis › Wants Salesforce integration | breadcrumb `[UGC]` |
 | Low-signal (4.1) | Head | Wants Salesforce integration | h1 `[UGC]` |
 | Low-signal (4.1) | Head | Add to brief | button `[DIV-5]` |
-| Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6. First seen 5 weeks ago, latest 9 days ago. Rank 5 of 12 by signal. low signal | helper `[UGC]` counts |
+| Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6. First seen 1 month ago, latest 9 days ago. Rank 5 of 12 by signal. low signal | helper `[UGC]` counts |
 | Low-signal (4.1) | Section | What they say | h2 |
 | Low-signal (4.1) | Claim | Six accounts ask to push themes into Salesforce so their CS and RevOps teams can see them without a Sift seat. / Two of the six name it as the reason a wider rollout is on hold. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Citation link | Evidence item 1, Intercom / Evidence item 2, Intercom / Evidence item 3, Intercom / Evidence item 4, Intercom / Evidence item 5, Intercom / Evidence item 6, Intercom | link label |
@@ -516,7 +516,7 @@ The app chrome is section A.
 | Redacted (5.1) | Head | This item cannot be shown / Citation 7 behind "Onboarding is confusing". | h1 / subhead `[UGC]` |
 | Redacted (5.1) | Body | The raw quote was scrubbed beyond display to protect personal data, so it is not available. Rather than show a broken or fabricated quote, Sift flags it. The theme still stands on its other evidence. | state-body `[DIV-6]` |
 | Redacted (5.1) | Section | Affected citation | h2 |
-| Redacted (5.1) | Source, drawn | Intercom / synced 9 days ago | end of the thread `[DIV-2]` |
+| Redacted (5.1) | Source, drawn | Intercom / received 9 days ago | end of the thread `[DIV-2]` |
 | Redacted (5.1) | List | Theme Onboarding is confusing / Citation 7 unresolved / Reason PII scrubbed beyond display (GDPR) / Source Intercom connection | label / value `[DIV-2]` `[DIV-6]` |
 | Redacted (5.1) | Action | Back to theme | button |
 
@@ -582,8 +582,8 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Share-link loading | Dialog | Publishing the brief and creating a public link. This takes a moment. | body |
 | Shared brief (6.4) | Head | Evidence brief, no login required | eyebrow `[DIV-10]` |
 | Shared brief (6.4) | Head | Q3 roadmap: what customers need most | h1 `[UGC]` |
-| Shared brief (6.4) | Head | Three themes carry 89 of the 3,750 feedback items in this workspace. Onboarding leads by a wide margin: 42 items across both sources, and it is the only theme that blocks new accounts before they reach any other problem. | lede `[UGC]` |
-| Shared brief (6.4) | Head meta | Prepared by Alex Rivera, Product / Published 4 August 2026 / Covers all feedback to 4 August 2026 / Sources CSV, Intercom / Reading time 3 min | meta |
+| Shared brief (6.4) | Head | Three themes carry 89 of the 2,904 feedback items of the last 30 days. Onboarding leads by a wide margin: 42 items across both sources, and it is the only theme that blocks new accounts before they reach any other problem. | lede `[UGC]` |
+| Shared brief (6.4) | Head meta | Prepared by Alex Rivera, Product / Published 4 August 2026 / Covers the 30 days to 4 August 2026 / Sources CSV, Intercom / Reading time 3 min | meta |
 | Shared brief (6.4) | Section | Recommended priority | h2 `[DIV-12]` |
 | Shared brief (6.4) | Priority list | Onboarding is confusing / Slow export on large accounts / Confusing billing and invoices, with 42 items / 28 items / 19 items | list `[UGC]` |
 | Shared brief (6.4) | Rationale | Why this order, from Alex: onboarding blocks activation for every new account, so it leads. Export and billing are high volume but affect users who are already working, so they follow. | label (interface) plus rationale `[UGC]` |
@@ -601,7 +601,7 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Shared brief (6.4) | Theme, its citations | "I could not tell what I was being charged for on the invoice." CSV import, 3 days ago, support ticket. | citation `[UGC]` |
 | Shared brief (6.4) | Section | Sources | h2 |
 | Shared brief (6.4) | Sources | Intercom conversations / 2,910 / CSV import, support tickets and survey responses / 840 / Total in the workspace / 3,750 | table-label / count |
-| Shared brief (6.4) | Method | How this was made: the 3,750 items above were clustered into themes, personal details were scrubbed before anything was read, and any theme with thin evidence is labelled rather than dropped. Nothing in this brief was written by hand except the paragraph marked as Alex's. | meta |
+| Shared brief (6.4) | Method | How this was made: the 3,750 items above were clustered into themes and counted over the last 30 days, personal details were scrubbed before anything was read, and any theme with thin evidence is labelled rather than dropped. Nothing in this brief was written by hand except the paragraph marked as Alex's. | meta |
 
 ---
 
@@ -621,10 +621,10 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) | Account nav | Account sections (aria-label of the account navigation) | nav |
 | Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) | Account nav | Account / Plan and limits / Data and privacy / Profile. No node numbers: the grey sets the prototype numbers 7.1, 7.2, 7.3 before the three names, the colour copies do not (the owner, Stage 12 Step 3; the number of a node is in the panel) | nav |
 | Plan (7.1) | Head | Plan and limits | h1 |
-| Plan (7.1) | Head | Your current plan and this month's feedback usage for the Northwind workspace. | subhead `[DIV-1]` `[UGC]` |
+| Plan (7.1) | Head | Your current plan and what the Northwind workspace uses of it. | subhead `[DIV-1]` `[UGC]` |
 | Plan (7.1) | Section | Current plan / Growth | h2 / value |
 | Plan (7.1) | Body | Full synthesis with evidence drill-down, up to 3 sources, team workspace, shareable briefs. 5 seats, billed annually. Renews 1 September 2026. | body `[DIV-2]` `[UGC]` |
-| Plan (7.1) | Section | This month | h2 |
+| Plan (7.1) | Section | In use | h2 |
 | Plan (7.1) | Limit labels | Feedback items / Sources / Seats / Evidence drill-down / Shareable briefs | table-label `[DIV-1]` `[DIV-2]` |
 | Plan (7.1) | Limit values | 3,750, unlimited / 2 of 3 / 5 of 5 / Included / Included | value |
 | Plan (7.1) | Section | Seats | h2 |
@@ -635,7 +635,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Data (7.2) | Head | Data and privacy | h1 |
 | Data (7.2) | Head | How Sift handles the feedback you import, and the controls you have over your data. | subhead |
 | Data (7.2) | Section | Privacy | h2 |
-| Data (7.2) | Row | Scrub PII by default / Names and email addresses in imported feedback are scrubbed on ingest. On by default for every source. | row-title / body (checkbox, on) `[DIV-6]` |
+| Data (7.2) | Row | Scrub PII by default / Names, email addresses and phone numbers in imported feedback are scrubbed on ingest. On by default for every source. | row-title / body (checkbox, on) `[DIV-6]` |
 | Data (7.2) | Row | Data residency / Your workspace data is stored in the United States. EU data residency is available for European teams. | row-title / body |
 | Data (7.2) | Section | Your data | h2 |
 | Data (7.2) | Row | Export data / Download your feedback, themes, and briefs. Meets GDPR and CCPA access requests. / Export data | row-title / body / ghost-button |
@@ -782,6 +782,19 @@ Voice governs the interface around these, never the text inside them:
   option names in the mapping dropdown ARE ours and are in scope.
 
 ---
+
+## Sample data (2026-12-29)
+
+4.0, 4.1, 5.0 and 3.6 are drawn once and show the theme, the quote or the source that was pressed. The words that change
+are user content (`[UGC]`) and live in `design/_sample.js`: names, quotes, claims, reasons, dates and counts. They are an example,
+not product text. The lines around them are the rows above. The interface lines of 3.6 for a file are these:
+
+| Screen | Zone | Line | Type |
+|---|---|---|---|
+| Manage (3.6), CSV | Head | Manage CSV import / Batch import, imported 2 days ago. PII is scrubbed by default. | h1 / subhead |
+| Manage (3.6), CSV | Card | Re-import / Bring in a newer file. Existing items are de-duplicated and PII is scrubbed on the way in. / Import a file | card title / body / ghost-button |
+| Manage (3.6), CSV | Card | Remove / Removing takes the import off the list of sources. Imported feedback and existing citations stay. / Remove CSV import | card title / body / ghost-button, danger |
+| Manage (3.6), CSV | Dialog | Remove CSV import? / It leaves the list of sources. The 840 items already in Sift stay, and so do the citations. / Cancel / Remove | h2 / body / ghost-button / danger button |
 
 ## Rewrite log (was / now)
 

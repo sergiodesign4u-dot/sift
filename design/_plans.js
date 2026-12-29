@@ -5,7 +5,7 @@
 (function () {
   var box = document.querySelector('.mk-calc'); if (!box) return;
   var items = box.querySelector('#plan-items'), seats = box.querySelector('#plan-seats'), out = box.querySelectorAll('output');
-  var total = box.querySelector('.mk-answer-total'), why = box.querySelector('.mk-answer-why'), go = box.querySelector('.mk-answer .btn');
+  var total = box.querySelector('.mk-answer-total'), why = box.querySelector('.mk-answer-why'), go = box.querySelector('.mk-answer a');
   var tiers = Array.prototype.slice.call(document.querySelectorAll('.tier')), STEPS = [100, 250, 500, 1000, 2000, 3750, 5000];
   var button = function (t) { return t.querySelector('.btn, .btn--ghost'); };
   function show() {

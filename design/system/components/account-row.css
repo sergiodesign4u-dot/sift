@@ -19,3 +19,7 @@
 .acct-row-t { display: block; font-size: var(--type-md); font-weight: var(--weight-strong); color: var(--text-primary); }
 .acct-row-d { display: block; font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-1); line-height: 1.55; }
 label.acct-row { cursor: pointer; }
+/* threshold 17rem: enlarged text leaves no room beside the words, so the action takes its own line */
+@container (width < 17rem) {
+  .acct-row:has(> button) { flex-direction: column; }
+}

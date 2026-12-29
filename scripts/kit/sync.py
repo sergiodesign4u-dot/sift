@@ -8,7 +8,8 @@ From design/_nav.js (the 51 pages), design/system/tokens.css and the css of each
   - "Reads:" and "Stands on:" in the header of the component css;
   - the totals of tokens on overview.html and architecture.html.
 Run after a change in a component, a token or the set of screens:  python3 scripts/kit/sync.py
-With --check it writes nothing and exits 1 if a file is out of date.
+With --check it writes nothing and exits 1 if a file is out of date. A warning (a line that starts with "!": no line
+in WEARS, a role with no dark pair, a token no css reads, registry and folder apart) exits 1 with or without --check.
 A new component needs one line in WEARS: the class (or classes) a page must carry to wear it.
 """
 import re, os, sys, html
@@ -149,4 +150,4 @@ for f, s in out.items():
         if not CHECK: open(f, 'w', encoding='utf8').write(s)
 print('%d pages, %d primitives (%d colour), %d roles; %s %d files' % (len(files), len(prim), len(colour), len(role), 'out of date:' if CHECK else 'written:', len(stale)))
 for x in (stale if CHECK else []) + ['! ' + x for x in warn]: print('  ' + x)
-sys.exit(1 if CHECK and stale else 0)
+sys.exit(1 if warn or (CHECK and stale) else 0)

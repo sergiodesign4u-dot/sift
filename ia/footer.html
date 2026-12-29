@@ -151,6 +151,8 @@
   <div class="node-tag"><b>Node 0.2</b> <span class="t">global element</span> <span class="t">group: global</span></div>
   <h1>Footer</h1>
   <p class="lead">The second plane of internal linking, and a recurring trust signal. Two contexts by surface: a full marketing footer on the public pages, and a minimal one-line footer inside the authed app. On the public Shared brief it collapses to a light copyright line. Source: ia/docs/pages/footer.md.</p>
+  <p class="caption">What is marked LATER was planned here and is not built (the owner, 2026-12-29). The rest stands on the screens.</p>
+  <p><b>Built.</b> On <code>0.0</code> and <code>9.x</code>: the brand with its line; Product: Start free, Log in; Legal: Privacy policy, Terms of service, Security and GDPR, Cookie settings; the legal line. On <code>1.x</code>, the compact form: Sift, Privacy, Terms. In the app, one line with links to Privacy and Terms; <code>8.1</code> and <code>8.2</code> carry the line with no links.</p>
 </section>
 
 <hr class="divider">
@@ -170,14 +172,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Trust strip</th><td>full, 4 signals</td><td>stacked</td><td>none</td><td>none</td></tr>
-        <tr><th scope="row">Link columns</th><td>4 columns</td><td>accordions (in DOM)</td><td>none</td><td>none</td></tr>
-        <tr><th scope="row">SEO link block</th><td>full row</td><td>accordion (in DOM)</td><td>none</td><td>none</td></tr>
-        <tr><th scope="row">Bottom row</th><td>copyright + badges + social</td><td>stacked</td><td>thin: copyright, Privacy, Terms, Status</td><td>thin, wraps</td></tr>
+        <tr><th scope="row">Trust strip (LATER)</th><td>full, 4 signals</td><td>stacked</td><td>none</td><td>none</td></tr>
+        <tr><th scope="row">Link columns</th><td>Product and Legal. <b>LATER</b>: 4 columns</td><td>the same two, wrapped. <b>LATER</b>: accordions (in DOM)</td><td>none</td><td>none</td></tr>
+        <tr><th scope="row">SEO link block (LATER)</th><td>full row</td><td>accordion (in DOM)</td><td>none</td><td>none</td></tr>
+        <tr><th scope="row">Bottom row</th><td>the legal line. <b>LATER</b>: badges + social</td><td>the same, wraps</td><td>one line: workspace, Privacy, Terms. <b>LATER</b>: Status</td><td>the same, wraps</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="caption">Mobile: the columns and the SEO block collapse into accordions. They are collapsed visually but present and crawlable in the DOM (never injected on expand), so the second internal-linking plane still works for crawlers.</p>
+  <p class="caption">Mobile, LATER with the four columns: the columns and the SEO block collapse into accordions. They are collapsed visually but present and crawlable in the DOM (never injected on expand), so the second internal-linking plane still works for crawlers.</p>
 </section>
 
 <hr class="divider">
@@ -188,13 +190,15 @@
     <table class="grid">
       <thead><tr><th scope="col">Element</th><th scope="col">Behavior</th><th scope="col">Leads to</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Trust strip item</th><td>static or link</td><td><code>9.2</code> Security and GDPR</td></tr>
-        <tr><th scope="row">Product: Synthesis / Sources / Briefs</th><td>click</td><td><code>2.0</code> / <code>3.0</code> / <code>6.0</code></td></tr>
-        <tr><th scope="row">Product: Pricing</th><td>click</td><td><code>0.0</code> section</td></tr>
+        <tr><th scope="row">Trust strip item (LATER)</th><td>static or link</td><td><code>9.2</code> Security and GDPR</td></tr>
+        <tr><th scope="row">Product: Start free / Log in</th><td>click</td><td><code>1.0</code> / <code>1.1</code></td></tr>
+        <tr><th scope="row">Product: Synthesis / Sources / Briefs (LATER)</th><td>click</td><td><code>2.0</code> / <code>3.0</code> / <code>6.0</code></td></tr>
+        <tr><th scope="row">Product: Pricing (LATER)</th><td>click</td><td><code>0.0</code> section</td></tr>
         <tr><th scope="row">Legal: Privacy / Terms / Security</th><td>click</td><td><code>9.0</code> / <code>9.1</code> / <code>9.2</code></td></tr>
         <tr><th scope="row">Legal: Cookie settings</th><td>opens the consent manager</td><td><code>8.3</code></td></tr>
-        <tr><th scope="row">Resources: Status / Docs / Help</th><td>click</td><td>marketing surface <code>[?]</code></td></tr>
-        <tr><th scope="row">SEO block link</th><td>click, crawlable</td><td>marketing surface <code>[?]</code></td></tr>
+        <tr><th scope="row">App footer: Privacy / Terms</th><td>click</td><td><code>9.0</code> / <code>9.1</code></td></tr>
+        <tr><th scope="row">Resources: Status / Docs / Help (LATER)</th><td>click</td><td>marketing surface <code>[?]</code></td></tr>
+        <tr><th scope="row">SEO block link (LATER)</th><td>click, crawlable</td><td>marketing surface <code>[?]</code></td></tr>
       </tbody>
     </table>
   </div>
@@ -206,7 +210,7 @@
   <div class="section-header"><span class="section-num">03</span><h2>Mockups</h2></div>
   <p class="caption">Wireframe level, black and white. Color, brand, and real icons arrive at the concept stage (06).</p>
 
-  <div class="wire-label">Desktop - marketing footer</div>
+  <div class="wire-label">Desktop - marketing footer, the full plan (only the Legal column and the legal line are built as drawn)</div>
   <div class="device">
     <div class="device-cap">on 0.0 Home and 9.x Legal</div>
     <div class="wtrust">
@@ -238,7 +242,7 @@
     </div>
   </div>
 
-  <div class="wire-label">Desktop - app footer (minimal, noindex app)</div>
+  <div class="wire-label">Desktop - app footer (minimal, noindex app; Status is LATER)</div>
   <div class="device">
     <div class="device-cap">inside Synthesis / Sources / Briefs / Account</div>
     <div class="wappfoot">
@@ -249,7 +253,7 @@
     </div>
   </div>
 
-  <div class="wire-label">Mobile (360px base) - marketing footer, accordions</div>
+  <div class="wire-label">Mobile (360px base) - marketing footer, accordions (LATER)</div>
   <div class="phone">
     <div class="phone-cap">columns + SEO block collapse, still in DOM</div>
     <div class="wtrust wtrust-m">
@@ -264,7 +268,7 @@
     <div class="wbottom-m">
       <span>© 2026 Sift</span>
       <span class="wbadge">GDPR</span>
-      <span class="wbadge">SOC 2</span>
+      <span class="wbadge">SOC 2 planned</span>
       <span class="wsoc" style="width:18px;height:18px"></span>
     </div>
   </div>
@@ -288,8 +292,8 @@
   <div class="section-header"><span class="section-num">05</span><h2>SEO and accessibility</h2></div>
   <ul class="notes">
     <li><b>No H1</b> (global component). Uses the <code>contentinfo</code> footer landmark.</li>
-    <li><b>Second internal-linking plane:</b> all footer links are crawlable <code>&lt;a&gt;</code>; on mobile the accordions keep links in the DOM while collapsed.</li>
-    <li><b>Accordions</b> are keyboard operable with <code>aria-expanded</code>; targets at least 44px.</li>
+    <li><b>Second internal-linking plane:</b> all footer links are crawlable <code>&lt;a&gt;</code>; LATER: on mobile the accordions keep links in the DOM while collapsed.</li>
+    <li><b>Accordions</b> (LATER) are keyboard operable with <code>aria-expanded</code>; targets at least 44px.</li>
     <li><b>App footer</b> is minimal, inside a noindex surface, so no schema and no SEO link block.</li>
     <li><b>Cookie settings</b> reopens the consent manager (<code>8.3</code>) so consent can be changed anytime, an EU-law expectation.</li>
   </ul>

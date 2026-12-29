@@ -58,3 +58,9 @@
 @media print {
   .threadspine { display: none; }
 }
+/* threshold 17rem: a phone with enlarged text. The number goes under the name (WCAG 1.4.4, 2026-12-29). */
+@container (width < 17rem) {
+  .pub-key h2, .pub-h2 { font-size: 12cqi; }   /* the longest word of the head stays whole */
+  .pub-key li { grid-template-columns: auto minmax(0, 1fr); }
+  .pub-key li > .conf { grid-column: 2; justify-self: start; }
+}

@@ -33,6 +33,7 @@
 .notice b { color: var(--text-primary); font-weight: var(--weight-medium); }
 /* The two bands are built the same way and as kit.css drew them: a solid rule in the signal hue
    over its 10 percent wash. Step 6, owner's decision. */
+.notice > .btn { display: flex; width: fit-content; margin-top: var(--space-5); }   /* the one action the message asks for (3.5) */
 .notice > .notice-t { font-weight: var(--weight-strong); }   /* the first sentence: what happened */
 .notice--warn { border-color: var(--line-warning-strong); background: var(--bg-warning); }
 .notice--error { border-color: var(--line-danger); background: var(--bg-danger); }

@@ -35,6 +35,8 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+The checks need Node and Playwright (`npm install -g playwright && npx playwright install chromium`): run them all with `bash scripts/check.sh`.
+
 ## Find your way around
 
 | Folder | What you will find |
@@ -89,7 +91,9 @@ The latest release is `v2.3`: 22 screens on 51 pages. Small open items are in th
 
 After `v2.3`, on `main` without a tag: Synthesis draws how many items stand behind its themes, Briefs says it in two lines, the filters of Synthesis open in one dialog on a phone and on a desktop, and the [case material](case/docs/case.md) is ready.
 
-Still open, as of 23 December 2026:
+On 29 December the whole project was [audited](https://sergiodesign4u-dot.github.io/sift/design/concept/audit-project.html): 35 findings, 33 repaired, one kept as it is by decision, one left for the build. It is not in a release yet.
+
+Still open, as of 29 December 2026:
 
 - The portfolio case is next. It is written in the portfolio project from `case/docs/case.md`; its angle is chosen: the proof is the interface. A post about the redesign can follow.
 - The filters are drawn, not working: a press on a value in the dialog changes nothing, as with the other filters of the prototype.

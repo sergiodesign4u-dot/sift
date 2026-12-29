@@ -42,3 +42,14 @@
   .briefrow > .btn--icon { grid-column: 4; grid-row: 1 / span 2; }
   .briefrow > .conf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
 }
+/* threshold 17rem: a phone with enlarged text. The name takes the whole width under the handle and the rank, and
+   every strip narrows by the same factor, so the lines can still be compared (WCAG 1.4.4, 2026-12-29). */
+@container (width < 17rem) {
+  .briefrow:has(> .bundle--strip) { padding-left: 1.75rem; }
+  .briefrow > .bundle--strip { transform: scaleX(0.4); transform-origin: left; }
+  .briefrow { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .briefrow > .drag, .briefrow > .rank, .briefrow > .btn--icon { grid-row: 1; }
+  .briefrow > .btn--icon { grid-column: 3; }
+  .briefrow > .briefrow-main { grid-column: 1 / -1; grid-row: 2; hyphens: auto; }
+  .briefrow > .conf { grid-column: 1 / -1; grid-row: 3; }
+}

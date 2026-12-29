@@ -44,7 +44,7 @@ stands on every page that carries the shell. One row each, not one per page.
 | global | `app-header` | all 51 | `mc §A · App header`; `mc §A · App header nav` |
 | global | `bottom-tabs` | 33: 404, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, evidence-redacted, evidence, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast | `mc §A · Bottom tabs` |
 | global | `app-footer` | 35: 404, 500, account-data, account-plan, account-profile, account, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, evidence-redacted, evidence, maintenance, share-link-loading, share-link, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast | `mc §3 Empty (3.4) · Footer`; `mc §A · App footer`; `mc §B 500 · Footer`; `mc §B Maintenance · Footer` |
-| global | `site-footer` | 15: auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, privacy, security, terms | `mc §B Auth (all, compact footer) · Footer`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column head`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer legal row`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer links` |
+| global | `site-footer` | 15: auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, privacy, security, terms | `mc §A · App footer`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column head`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer legal row`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer links` |
 | global | `public-bar` | 18: 500, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, cookie-consent-manage, cookie-consent, index, maintenance, privacy, security, shared-brief, terms | `mc §0 Home (0.0) · Pricing`; `mc §5 Evidence · Raw quote`; `mc §B 500 / Maintenance · Public bar`; `mc §B Auth (log in / sign up / reset and their states) · Public bar`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column head`; `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer column links`; `mc §B Privacy (9.0) · Public bar`; `mc §B Security (9.2) · Public bar`; `mc §B Shared brief · Public bar`; `mc §B Terms (9.1) · Public bar` |
 | global, outside the product | the stage panel (`ds-panel`), rendered by `design/_nav.js`, styled by `design/_panel.css` | all 51 | none: prototype chrome on `--pf-*`, never in the system and never in `microcopy.md` |
 
@@ -58,7 +58,7 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `account-row` | `design/system/components/account-row.css` | 2 | 3 | `--bg-surface` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-5` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--type-md` `--type-xs` `--weight-strong` |
 | `account-shell` | `design/system/components/account-shell.css` | 3 | 4 | `--bg-decision` `--bg-hover` `--bg-surface` `--container-text` `--dur-fast` `--ease-standard` `--font-display` `--line-hairline` `--radius-lg` `--radius-md` `--size-target` `--space-1` `--space-10` `--space-2` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--space-9` `--text-accent` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-head` `--type-3xs` `--type-base` `--type-lg` `--type-xl` `--type-xs` `--weight-strong` |
 | `actionbar` | `design/system/components/actionbar.css` | 2 | 9 | `--bg-page` `--line-hairline` `--space-4` `--space-6` `--space-8` `--text-secondary` `--type-xs` |
-| `app-footer` | `design/system/components/app-footer.css` | 3 | 35 | `--line-hairline` `--space-6` `--space-9` `--text-secondary` `--type-2xs` |
+| `app-footer` | `design/system/components/app-footer.css` | 3 | 35 | `--line-hairline` `--size-target` `--space-3` `--space-8` `--space-9` `--text-secondary` `--type-2xs` |
 | `app-header` | `design/system/components/app-header.css` | 3 | 51 | `--bg-page` `--dur-fast` `--ease-standard` `--font-display` `--layer-shell` `--line-hairline` `--size-bar` `--size-target` `--space-6` `--space-9` `--text-accent` `--text-primary` `--type-base` `--weight-strong` |
 | `auth-card` | `design/system/components/auth-card.css` | 2 | 18 | `--bg-page` `--bg-surface` `--container-page` `--gutter-page` `--leading-body` `--line-hairline` `--radius-lg` `--radius-md` `--shadow-lift` `--space-1` `--space-12` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-title` `--type-3xs` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
 | `avatar` | `design/system/components/avatar.css` | 1 | 33 | `--bg-selected` `--bg-surface` `--line-hairline` `--radius-pill` `--text-primary` `--type-3xs` `--type-md` `--weight-strong` |
@@ -136,7 +136,6 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · How it works` | `bundle` |
 | `mc §0 Home (0.0) · Hero` | `bundle` |
 | `mc §2 Synthesis · Theme card` | `bundle` |
-| `ia/docs/pages/home.md (SEO copy)` | `one-off` |
 | `mc §0 Home (0.0) · Live product` | `one-off` |
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
 | `mc §0 Home (0.0) · Your own feedback` | `field-label` |
@@ -153,12 +152,12 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Trust strip` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
 | `mc §0 Home (0.0) · Calculator` | `one-off` |
+| `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
+| `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
 | `mc §0 Home (0.0) · Your own feedback` | `input` |
 | `mc §0 Home (0.0) · Your own feedback` | `one-off`, `thread-map` |
-| `mc §0 Home (0.0) · Questions` | `marketing-shell` |
-| `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | no text | `auth-card`, `base`, `breadcrumb`, `field`, `notice`, `fonts` |
 
 ### 1.0 Auth, log in (1.1) (`design/auth.html`)
@@ -347,7 +346,6 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §2 Synthesis · Toolbar` | `chip` |
 | `mc §2 Synthesis · Toolbar` | `link` |
 | `mc §2 Synthesis · Toolbar` | `toolbar` |
-| `mc §2 Synthesis · Toolbar (compact)` | `toolbar` |
 | `mc §2 Synthesis · Filter dialog` | `thread-map` |
 | `mc §2 Synthesis · Source column` | `thread-map` |
 | `mc §2 Synthesis · Theme card` | `theme-card` |
@@ -441,13 +439,13 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Sources (3.0), Sync-error (3.5) · Drawing` | `thread-map` |
 | `mc §3 Sources (3.0), Sync-error (3.5), Manage (3.6) · Drawing` | `bundle` |
 | `mc §3 Sync-error (3.5) · Notice` | `notice` |
+| `mc §3 Sync-error (3.5) · Notice` | `button` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Group` | `group-heading` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Row labels` | `source-row` |
 | `mc §3 Sync-error (3.5) · Notice` | `tag` |
 | `mc §3 Sync-error (3.5) · Row` | `source-row` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Row values` | `source-row` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Row` | `button` |
-| `mc §3 Sync-error (3.5) · Row action` | `button` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Row` | `source-row` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Row labels` | `tag` |
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Group` | `group-heading` |
@@ -533,10 +531,11 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 CSV (3.2) · Map samples` | `one-off` |
 | `mc §3 CSV (3.2) · Section` | `one-off` |
 | `mc §3 CSV (3.2) · Review (unmapped-column error)` | `one-off` |
+| `mc §3 CSV (3.2) · Action bar (ready to import)` | `actionbar` |
 | `mc §3 CSV (3.2) · Action bar` | `button` |
 | `mc §3 CSV (3.2) · Field labels` | `input` |
 | `mc §3 CSV (3.2) · Field labels` | `checkbox` |
-| no text | `actionbar`, `base`, `screen-shell`, `fonts` |
+| no text | `base`, `screen-shell`, `fonts` |
 
 ### 3.3 Connect Intercom, authorize (`design/connect-intercom.html`)
 
@@ -561,7 +560,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Intercom (3.3) · Panel` | `source-card` |
 | `mc §3 Intercom (3.3), auth failed · Notice` | `notice` |
 | `mc §3 Intercom (3.3) · Scopes` | `one-off` |
-| `mc §3 Sync-error (3.5) · Row action` | `button` |
+| `mc §3 Sync-error (3.5) · Notice` | `button` |
 | `mc §3 Intercom (3.3) · Action` | `button` |
 | `mc §3 Intercom (3.3) · Place` | `slot` |
 | no text | `base`, `bundle`, `screen-shell`, `fonts` |
@@ -604,7 +603,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §4 Theme · Snippet` | `snippet` |
 | `mc §4 Theme · Snippet meta` | `snippet` |
 | `mc §4 Theme · List foot` | `base`, `button` |
-| no text | `bundle`, `notice`, `patterns/filtered-list`, `patterns/grouped-list`, `screen-shell`, `fonts` |
+| no text | `notice`, `patterns/filtered-list`, `patterns/grouped-list`, `screen-shell`, `fonts` |
 
 ### 4.0 Theme detail, low signal (4.1) (`design/theme-low-signal.html`)
 
@@ -860,11 +859,11 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §7 Data (7.2) · Head` | `screen-head` |
 | `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
 | `mc §7 Data (7.2) · Row` | `account-row` |
+| `mc §7 Data (7.2) · Action bar` | `button` |
 | `mc §7 Data (7.2) · Section` | `account-shell` |
 | `mc §7 Data (7.2) · Row` | `button` |
 | `mc §7 Data (7.2) · Link` | `account-shell` |
 | `mc §7 Data (7.2) · Link` | `link` |
-| `mc §7 Data (7.2) · Action bar` | `button` |
 | no text | `actionbar`, `base`, `breadcrumb`, `checkbox`, `dialog`, `screen-shell`, `fonts` |
 
 ### 7.0 Account, profile (7.3) (`design/account-profile.html`)
@@ -911,8 +910,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §8 Cookie consent (8.3) · Banner` | `consent` |
 | `mc §8 Cookie consent (8.3) · Banner, settings` | `link` |
 | `mc §8 Cookie consent (8.3) · Banner` | `button` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `one-off` |
-| `mc §B Auth (log in / sign up / reset and their states) · Public bar` | `one-off` |
+| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `button` |
 | `mc §0 Home (0.0) · Hero` | `button` |
@@ -920,7 +918,6 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · How it works` | `bundle` |
 | `mc §0 Home (0.0) · Hero` | `bundle` |
 | `mc §2 Synthesis · Theme card` | `bundle` |
-| `ia/docs/pages/home.md (SEO copy)` | `one-off` |
 | `mc §0 Home (0.0) · Live product` | `one-off` |
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
 | `mc §0 Home (0.0) · Your own feedback` | `field-label` |
@@ -937,13 +934,12 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Trust strip` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
 | `mc §0 Home (0.0) · Calculator` | `one-off` |
+| `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
+| `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `mc §0 Home (0.0) · Your own feedback` | `input` |
 | `mc §0 Home (0.0) · Your own feedback` | `one-off`, `thread-map` |
-| `mc §0 Home (0.0) · Questions` | `marketing-shell` |
-| `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | no text | `auth-card`, `base`, `breadcrumb`, `field`, `notice`, `fonts` |
 
 ### 8.3 Cookie consent, cookie settings (`design/cookie-consent-manage.html`)
@@ -955,8 +951,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §8 Cookie consent (8.3) · Settings` | `account-row` |
 | `mc §8 Cookie consent (8.3) · Banner` | `button` |
 | `mc §8 Cookie consent (8.3) · Settings` | `button` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `one-off` |
-| `mc §B Auth (log in / sign up / reset and their states) · Public bar` | `one-off` |
+| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `ia/docs/pages/home.md (SEO copy)` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `button` |
 | `mc §0 Home (0.0) · Hero` | `button` |
@@ -964,7 +959,6 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · How it works` | `bundle` |
 | `mc §0 Home (0.0) · Hero` | `bundle` |
 | `mc §2 Synthesis · Theme card` | `bundle` |
-| `ia/docs/pages/home.md (SEO copy)` | `one-off` |
 | `mc §0 Home (0.0) · Live product` | `one-off` |
 | `mc §0 Home (0.0) · Trust strip` | `one-off` |
 | `mc §0 Home (0.0) · Your own feedback` | `field-label` |
@@ -981,13 +975,12 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Trust strip` | `marketing-shell` |
 | `mc §0 Home (0.0) · Pricing` | `tier-card` |
 | `mc §0 Home (0.0) · Calculator` | `one-off` |
+| `mc §0 Home (0.0) · Questions` | `marketing-shell` |
 | `mc §0 Home (0.0) · Questions` | `one-off` |
+| `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | `mc §0 Home (0.0) · Data links` | `one-off` |
-| `mc §B Home (0.0), Privacy, Terms, Security (full footer) · Footer brand` | `marketing-shell` |
 | `mc §0 Home (0.0) · Your own feedback` | `input` |
 | `mc §0 Home (0.0) · Your own feedback` | `one-off`, `thread-map` |
-| `mc §0 Home (0.0) · Questions` | `marketing-shell` |
-| `mc §0 Home (0.0) · Data links` | `marketing-shell` |
 | no text | `auth-card`, `base`, `breadcrumb`, `checkbox`, `field`, `notice`, `fonts` |
 
 ### 8.4 Toast / notification, source connected (`design/toast.html`)
@@ -1235,7 +1228,7 @@ tokens a component reads to reach it.
 | File of the system worn on no page | 0 | none; the Stage 12 census (`design/kit/docs/census.md`, list 3) found none either |
 | Screen of `design/_nav.js` missing from the coverage map (`design/overview.html#coverage`) | 0 | none |
 | Token read by no `var()`, only as the literal of an `@media` | 1 | `--bp-shell-wide`: counted as reached, by the rule in `tokens.css` |
-| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 695) |
+| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 761) |
 | Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 0 | |
-| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 101 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
+| Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 102 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
 | `var()` read in the system and declared nowhere | 1 | `--lines` |

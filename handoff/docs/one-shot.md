@@ -15,6 +15,10 @@ Every screen is static html in design/ showing the canonical data, and every sta
 its own file. Read README.md and handoff/handoff.html first (the route, the boundary of the
 package, the theme, who decides). Read every file from disk; anything already in your context is
 an earlier snapshot and not a source.
+This task is one step of CLAUDE.md, "How we work": build, check, hand back the five lists and wait for the
+owner; nothing is committed. No critique is part of it: when one is run over your result, it uses two
+instruments, Claude and Codex.
+The checks need Node and the npm package playwright with its Chromium; if they are missing, say so in list 4.
 
 THE RULE, IN TWO STEPS. (1) Nothing is invented in a screen file: a screen is assembled from what
 the system already has. (2) What the system lacks appears in the SYSTEM first, as a full set, and
@@ -28,8 +32,8 @@ WHERE EACH THING COMES FROM
   of its mockup in ia/<node>.html, and you say so in your report. Kinds or states named only in the
   node's prose count as named: build each one whose event the repository gives (what happened, on
   which screen), and put the others in list 5. Named nowhere in the node, the feature or its states:
-  stop, a new screen is written in IA first (CLAUDE.md, "Wireframes stay
-  grey"), and that is the owner's step, not yours. A state that exists only with data or memory (a
+  stop, a new screen is written in IA first (CLAUDE.md, "Wireframes are
+  history and stay grey"), and that is the owner's step, not yours. A state that exists only with data or memory (a
   stored choice shown again) is not drawn: see handoff/docs/behaviour.md, "How to read this file";
   name it in the roll call as not drawn, with the reason. A global component (a toast, a banner) is
   "not a page" for the product, but here it is shown on one: a copy of the screen where its event
@@ -116,13 +120,12 @@ THE FILE AND ITS REGISTRATION (without this the screen exists only on disk)
 THE RECORD (after the checks below are clean)
 - node scripts/handoff/map.js rewrites handoff/docs/map.md, and python3 scripts/handoff/page.py
   rebuilds handoff/handoff.html from it. Without them the map does not know your screen.
-- "Where it stands" on the page design/kit/<component>.html of each component you placed: recount it
-  from the new map.md and date the count. The map counts every class of a component's css file, so a
-  component with a part used alone elsewhere (.brand of app-header on the public pages) reads
-  higher there: count the pages that wear the class the kit page is about.
-- The same counts stand in four more places: the component's row in design/kit/docs/inventory.md, its
-  twin on design/kit/overview.html, `uses` in design/kit/_nav.js, and the hand-written totals of
-  handoff/handoff.html (components, pages, screens). The "Stands on" comments in the css are history.
+- python3 scripts/kit/sync.py, after every change of a component, a token or the set of screens. It writes
+  "Where it stands" and "Tokens it reads" on the component pages, `uses` in design/kit/_nav.js, the places in
+  design/kit/docs/inventory.md and design/kit/overview.html, and "Reads" and "Stands on" in the css. Never
+  edit those counts by hand. A new component first needs its line in WEARS at the top of the script: the class
+  a page must carry to wear it. A line that starts with "!" in its output is a defect to close.
+- The totals of handoff/handoff.html (components, pages, screens) are hand-written: correct them.
 - What your page made untrue: the row of handoff/docs/behaviour.md that said it has no page, the list
   of roles in handoff/docs/a11y.md if you placed one, and the backlog row it closes or half closes
   (say which half). Counts with a date on them (the runs of a11y.md, "of the 40 pages" on a kit page
@@ -136,6 +139,7 @@ or a font name outside an inline svg, a class the system does not define. The pa
 classes ds-shell, ds-stage and ds-canvas are allowed.
 
 CHECK YOUR OWN WORK (from the repository root)
+- All checks in one command, at the end: bash scripts/check.sh. The single ones, while you work:
 - The contract gate, every page you made: bash scripts/rollout/gate.sh <file>.html ...
   A clean page prints 0 0 0 0 0 [] [].
 - The browser, every page at 360 and 1280, dark and light (overflow, targets, contrast):

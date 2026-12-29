@@ -45,7 +45,7 @@ Account is a single shell with a section list that mirrors the account areas, no
 
 ## Primary CTA
 
-- 7.1: Add seats (the conversion action), right under the plan it changes. 7.2: Save data settings. 7.3: Save changes (the string `microcopy.md` owns; synced at Stage 12 Step 1, backlog B-30).
+- 7.1: Add seats (the conversion action), right under the plan it changes. 7.2: Save data settings, right under the one checkbox it saves (2026-12-29). 7.3: Save changes (the string `microcopy.md` owns; synced at Stage 12 Step 1, backlog B-30).
 
 ## Adaptive
 

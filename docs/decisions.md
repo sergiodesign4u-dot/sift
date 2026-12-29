@@ -2445,3 +2445,19 @@ Backlog A11-1: on 2.0 in a narrow place "Filter" led nowhere. The owner: close i
 The owner: the work is mine. `LICENSE` keeps all rights and allows reading, a local copy to look at, and a quote with a link. Rejected: MIT and Creative Commons, which would let others use the
 design in their products. `THIRD-PARTY-NOTICES.txt` names what is not the owner's: typefaces (OFL 1.1), GSAP, Mermaid from a CDN, the Solar style of the icons, research screenshots. The icon paths were
 compared with the published Solar set: none is a copy. A new typeface or library gets its line there in the same step.
+
+## The audit of the whole project (2026-12-29)
+
+35 findings, `design/concept/audit-project.html`. The owner agreed with every recommendation. What was decided:
+
+- **No link of the product opens a wireframe.** "Grey original" left the panel and the samples of the kit open the colour pages. The one way to a wireframe is the hub, `design/overview.html`.
+- **What is pressed is what opens.** Four of the six themes opened "Onboarding is confusing", and every quote opened the first one. `design/_sample.js` holds sample data for the six themes and
+  the CSV source; the address carries the choice. Rejected: a page for each theme (six more pages, and the quotes would still be shared).
+- **The shared brief counts the last 30 days:** 89 of 2,904. This reopens the August 2026 decision (89 of 3,750). The new fact: since D-8 the themes of 2.0 are counted over 30 days, so the brief
+  divided a 30-day count by the whole corpus. The Sources block keeps 3,750 and says what it is.
+- **One list of what is scrubbed:** names, email addresses and phone numbers. There were four lists.
+- **The button stands by what it does:** "Save data settings" under its checkbox (7.2), "Try again" inside the message (3.5).
+- **Privacy and Terms in the footer of the app.** The account menu, the mobile menu and the large footer that IA promised are LATER.
+- **Text enlarged to 200% at 360:** one threshold, 17rem on the place, in the components that broke. The normal size does not move.
+- **The thickness of a bundle says the number in the dialog too:** 42, 28 and 19 were cut to one height on a phone.
+- **39 pictures nobody uses stay,** and the exceptions of the look are written in `DESIGN.md`.

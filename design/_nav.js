@@ -16,8 +16,8 @@
   node deliberately left outside the rollout: it has no grey page, so it has no file here and no
   states, only the reason in `why`. It is counted on the map and links nowhere.
 
-  Two optional fields of a state. `grey: false`: it was built straight in colour, so the panel shows
-  no "Grey original". `over: 'x.html'`: it stands on that screen, so scripts/handoff/map.js reads the
+  Two optional fields of a state. `grey: false`: it was built straight in colour and has no wireframe. The panel
+  links to no wireframe at all (the owner, 2026-12-29): the hub does. `over: 'x.html'`: it stands on that screen, so scripts/handoff/map.js reads the
   text behind it as that screen's.
 
   Node numbers X.Y come from ia/docs/sitemap.md, states from wireframes/docs/screens.md, flows
@@ -205,7 +205,6 @@ window.DESIGN_FLOWS = [
     h += '<div class="ds-panel-links"><div class="ds-panel-links-t">Out of the artifact</div>';
     h += '<a href="concept/concept.html">&larr; Product language (Concept)</a>';
     h += '<a href="kit/overview.html">Design system</a>';
-    if (st0 && st0.grey !== false) h += '<a href="../wireframes/' + esc(st0.file) + '">Grey original &nearr;</a>';
     h += '</div>';
 
     h += '</aside>';

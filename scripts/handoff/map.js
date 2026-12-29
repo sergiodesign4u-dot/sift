@@ -12,6 +12,9 @@
     and its component is the innermost element around it that wears a class of the system.
   The reverse list (token -> pages) is the INVERSION of the table: page -> components -> tokens they
   read -> the tokens those point at in tokens.css (both themes, any depth). Not a second pass.
+  Every page is read at rest: less motion is asked for and a page is taken when two readings in a row are
+  the same. Until 2026-12-29 the entrance of 0.0 was running while it was read, its headings cut into lines
+  (SplitText), and a line of a heading was found in a row it does not belong to, now one row, now another.
   Reads only; writes only handoff/docs/map.md. No em dash in this file or in its output.
 */
 const { chromium, newPage, ORIGIN, ROOT } = require('../rollout/lib.js');
@@ -83,6 +86,7 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
 
 (async () => {
   const b = await chromium.launch(); const p = await newPage(b, 1280);
+  await p.emulateMedia({ reducedMotion: 'reduce' });
   await p.goto(ORIGIN + '/design/kit/overview.html', { waitUntil: 'networkidle' });
   const kit = await p.evaluate(() => (window.KIT_NAV && window.KIT_NAV.components) || []);
   const level = {}; for (const k of kit) if (k.css) level[k.css.replace(/\.css$/, '')] = k.level;
@@ -97,7 +101,8 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
   const owned = Object.keys(owner);
   for (const pg of pages) {
     await p.goto(ORIGIN + '/design/' + pg.file, { waitUntil: 'networkidle' });
-    Object.assign(pg, await p.evaluate(owned => {
+    await p.evaluate(() => document.fonts.ready);
+    const read = () => p.evaluate(owned => {
       const app = document.querySelector('.app');
       const own = e => [...(e.classList || [])].filter(c => owned.includes(c));
       const inner = e => { for (let x = e; x && x !== document.body; x = x.parentElement) { const o = own(x); if (o.length) return o; } return []; };
@@ -114,7 +119,10 @@ const SHELL = new Set(['app-header', 'bottom-tabs', 'app-footer', 'site-footer',
       const controls = [...app.querySelectorAll('a[href],button,input,select,textarea,label,[role=button]')].filter(e => e.offsetParent !== null);
       const bare = controls.filter(e => { const o = inner(e); return !o.length || o.every(c => c === 'app' || c === 'appmain'); }).map(e => e.outerHTML.slice(0, 80));
       return { comps: [...new Set(comps)], runs, controls: controls.length, bare, panel: !!document.querySelector('.ds-panel') };
-    }, owned));
+    }, owned);
+    let now = await read(), was, tries = 0;
+    do { if (++tries > 20) throw new Error(pg.file + ' does not come to rest'); was = now; await p.waitForTimeout(100); now = await read(); } while (JSON.stringify(now) !== JSON.stringify(was));
+    Object.assign(pg, now);
   }
   await b.close();
 

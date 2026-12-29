@@ -165,6 +165,7 @@
   <div class="node-tag"><b>Node 0.1</b> <span class="t">global element</span> <span class="t">group: global</span></div>
   <h1>Navigation</h1>
   <p class="lead">The header, account menu, and mobile tab bar. One global element on every page except the public Shared brief, changing shape by auth state: a marketing header for the guest, an app navigation for the logged-in PM. The shortest path to the main job, and the main plane of internal linking. Source: ia/docs/pages/navigation.md.</p>
+  <p class="caption">What is marked LATER was planned here and is not built (the owner, 2026-12-29). The rest stands on the screens.</p>
 </section>
 
 <hr class="divider">
@@ -201,16 +202,16 @@
       <tbody>
         <tr><th scope="row">Brand</th><td>Sift logo to <code>0.0</code></td><td>Sift logo, top bar</td><td>Sift logo to <code>2.0</code></td><td>Sift logo, thin top bar, to <code>2.0</code></td></tr>
         <tr><th scope="row">Primary destinations</th><td>none (marketing)</td><td>none</td><td>Synthesis / Sources / Briefs</td><td>bottom tabs: Synthesis, Sources, Briefs, Account</td></tr>
-        <tr><th scope="row">Marketing links</th><td>Product, Pricing, Security</td><td>inside the menu sheet</td><td>none</td><td>none</td></tr>
-        <tr><th scope="row">Auth / account</th><td>Log in + Sign up</td><td>Log in + menu toggle</td><td>account avatar (opens menu)</td><td>Account is the 4th tab</td></tr>
-        <tr><th scope="row">Utility</th><td>none</td><td>menu (hamburger)</td><td>none (no feedback search in MVP)</td><td>none</td></tr>
+        <tr><th scope="row">Marketing links</th><td>Product, Pricing. <b>LATER</b>: Security</td><td>none: they leave under a 40rem place. <b>LATER</b>: inside the menu sheet</td><td>none</td><td>none</td></tr>
+        <tr><th scope="row">Auth / account</th><td>Log in + Start free</td><td>Log in + Start free. <b>LATER</b>: menu toggle</td><td>account avatar, to <code>7.0</code></td><td>the avatar, to <code>7.0</code>, and Account as the 4th tab</td></tr>
+        <tr><th scope="row">Utility</th><td>none</td><td><b>LATER</b>: menu (hamburger)</td><td>none (no feedback search in MVP)</td><td>none</td></tr>
       </tbody>
     </table>
   </div>
   <h3>Transitional states</h3>
   <ul class="notes">
-    <li><b>Account menu open</b> (logged-in): Settings (to <code>7.0</code>), Plan and limits (to <code>7.1</code>), Log out (to <code>0.0</code>).</li>
-    <li><b>Menu sheet open</b> (guest, mobile): marketing links plus Log in and Sign up.</li>
+    <li><b>Account menu open</b> (logged-in), <b>LATER</b>: Settings (to <code>7.0</code>), Plan and limits (to <code>7.1</code>), Log out (to <code>0.0</code>). Until then the avatar leads straight to <code>7.0</code>; Log out stands on <code>7.3</code>.</li>
+    <li><b>Menu sheet open</b> (guest, mobile), <b>LATER</b>: marketing links plus Log in and Start free.</li>
     <li><b>Scrolled:</b> navigation is sticky; the mobile bottom tabs never scroll away.</li>
     <li><b>Active destination:</b> one per surface, aria-current, shown as a bold label with an indicator bar (color at the concept stage).</li>
   </ul>
@@ -228,12 +229,12 @@
         <tr><th scope="row">Synthesis</th><td>click; active on Synthesis</td><td><code>2.0</code></td></tr>
         <tr><th scope="row">Sources</th><td>click</td><td><code>3.0</code></td></tr>
         <tr><th scope="row">Briefs</th><td>click</td><td><code>6.0</code></td></tr>
-        <tr><th scope="row">Account (avatar / tab)</th><td>desktop opens menu; mobile opens shell</td><td><code>7.0</code> + menu</td></tr>
-        <tr><th scope="row">Menu: Settings</th><td>click</td><td><code>7.0</code></td></tr>
-        <tr><th scope="row">Menu: Plan and limits</th><td>click</td><td><code>7.1</code></td></tr>
-        <tr><th scope="row">Menu: Log out</th><td>click</td><td><code>0.0</code></td></tr>
+        <tr><th scope="row">Account (avatar at every width, tab on mobile)</th><td>click</td><td><code>7.0</code></td></tr>
+        <tr><th scope="row">Menu: Settings (LATER)</th><td>click</td><td><code>7.0</code></td></tr>
+        <tr><th scope="row">Menu: Plan and limits (LATER)</th><td>click</td><td><code>7.1</code></td></tr>
+        <tr><th scope="row">Menu: Log out (LATER)</th><td>click</td><td><code>0.0</code></td></tr>
         <tr><th scope="row">Log in (guest)</th><td>click</td><td><code>1.1</code></td></tr>
-        <tr><th scope="row">Sign up (guest)</th><td>click</td><td><code>1.0</code></td></tr>
+        <tr><th scope="row">Start free (guest)</th><td>click</td><td><code>1.0</code></td></tr>
       </tbody>
     </table>
   </div>
@@ -258,7 +259,7 @@
     </div>
   </div>
 
-  <div class="wire-label">Desktop - logged-in, account menu open</div>
+  <div class="wire-label">Desktop - logged-in, account menu open (LATER)</div>
   <div class="device">
     <div class="device-cap">avatar opens the account menu</div>
     <div class="wbar">
@@ -277,7 +278,7 @@
     <div style="height:74px"></div>
   </div>
 
-  <div class="wire-label">Desktop - guest (marketing header)</div>
+  <div class="wire-label">Desktop - guest (marketing header; the Security link is LATER)</div>
   <div class="device">
     <div class="device-cap">guest header on 0.0 Home</div>
     <div class="wbar">
@@ -287,7 +288,7 @@
       <span class="wlink">Pricing</span>
       <span class="wlink">Security</span>
       <span class="wbtn-ghost">Log in</span>
-      <span class="wbtn">Sign up</span>
+      <span class="wbtn">Start free</span>
     </div>
   </div>
 
@@ -312,7 +313,7 @@
     </div>
 
     <div class="phone">
-      <div class="phone-cap">guest: menu sheet open</div>
+      <div class="phone-cap">guest: menu sheet open (LATER)</div>
       <div class="phone-top">
         <span class="wbrand">SIFT</span>
         <span class="wspacer"></span>
@@ -326,14 +327,14 @@
           <div class="sheet-item">Security</div>
           <div class="sheet-cta">
             <span class="wbtn-ghost" style="flex:1;text-align:center">Log in</span>
-            <span class="wbtn" style="flex:1;text-align:center">Sign up</span>
+            <span class="wbtn" style="flex:1;text-align:center">Start free</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="callout">Mobile-first read: on 360px the four tabs sit at thumb reach, each a 44px target with icon and label; the guest surface collapses marketing links into a menu sheet while keeping Log in one tap away. Desktop promotes the same destinations into a single top header.</div>
+  <div class="callout">Mobile-first read: on 360px the four tabs sit at thumb reach, each a 44px target with icon and label; the guest surface keeps Log in and Start free one tap away and lets the marketing links go (LATER: a menu sheet holds them). Desktop promotes the same destinations into a single top header.</div>
 </section>
 
 <hr class="divider">
@@ -342,7 +343,7 @@
   <div class="section-header"><span class="section-num">05</span><h2>SEO and accessibility</h2></div>
   <ul class="notes">
     <li><b>No H1 here.</b> A global component does not own the page heading; each page node sets its own H1.</li>
-    <li><b>Main internal-linking plane.</b> Destinations are crawlable <code>&lt;a&gt;</code> links; the marketing header links to Product, Pricing, and Security (the indexable surface).</li>
+    <li><b>Main internal-linking plane.</b> Destinations are crawlable <code>&lt;a&gt;</code> links; the marketing header links to Product and Pricing (LATER: Security). The indexable legal pages are linked from the footer and from block 8 of <code>0.0</code>.</li>
     <li><b>Semantics.</b> A <code>&lt;nav&gt;</code> landmark with aria-label; <code>aria-current="page"</code> on the active destination; the mobile tab bar carries visible text labels.</li>
     <li><b>Targets.</b> Every tap target is at least 44px; icon plus label on mobile tabs.</li>
     <li><b>Breadcrumbs</b> are not part of the global nav; where a drill path needs them (Theme detail to Evidence source) they are page-level, on those nodes.</li>

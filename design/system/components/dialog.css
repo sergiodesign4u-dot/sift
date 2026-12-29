@@ -25,7 +25,15 @@
 /* in a place narrower than the sheet the drawing is a band, so the link and Copy stay above the toast (8.4) */
 @container (width < 28.75rem) {
   .dialog-brief { padding-top: var(--space-6); padding-bottom: var(--space-6); margin-bottom: var(--space-8); }
-  .dialog-brief .bundle { max-height: 1.25rem; }
+  /* the bundles share the height and shrink by one factor, so the thickness still says the number */
+  .dialog-brief .brief-threads { display: flex; flex-direction: column; height: 4.125rem; }
+  .dialog-brief .bundle { flex: 0 1 auto; min-height: 0; }
+}
+/* threshold 17rem: a phone with enlarged text (WCAG 1.4.4, 2026-12-29) */
+@container (width < 17rem) {
+  .dialog { padding: var(--space-7); }
+  .dialog-brief { margin: calc(var(--space-7) * -1) calc(var(--space-7) * -1) var(--space-7); padding-inline: var(--space-7); }
+  .dialog :is(h1, h2) { font-size: 11cqi; }
 }
 /* asked before something is taken away (3.6). The browser's own modal dialog: it keeps the focus, and Escape closes it. */
 dialog.dialog { max-width: min(28.75rem, 100% - 2rem); height: fit-content; margin: auto; color: var(--text-primary); }

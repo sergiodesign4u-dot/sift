@@ -86,12 +86,7 @@ controls in this product.
 
 ## Level 2 - Molecules
 
-> **Superseded: this is the Stage 07 census of the GREY layer, not the live spec.** It is kept as
-> the record of what the wireframes drew when the kit was first read. The forms, values and levels
-> in force live in "Stage 08 Step 2: consolidation" and "Stage 08 Step 5: the component register"
-> below, in `design/system/components/`, and on each page of `design/kit/`. Where a row here
-> disagrees with them (a radius, a size, a state that became a variant), they win. Added at
-> Stage 08 Step 9.
+> **Superseded too:** the note under "Level 1 - Atoms" holds here.
 
 *Contains atoms, contains no molecules.*
 
@@ -122,12 +117,7 @@ controls in this product.
 
 ## Level 3 - Organisms
 
-> **Superseded: this is the Stage 07 census of the GREY layer, not the live spec.** It is kept as
-> the record of what the wireframes drew when the kit was first read. The forms, values and levels
-> in force live in "Stage 08 Step 2: consolidation" and "Stage 08 Step 5: the component register"
-> below, in `design/system/components/`, and on each page of `design/kit/`. Where a row here
-> disagrees with them (a radius, a size, a state that became a variant), they win. Added at
-> Stage 08 Step 9.
+> **Superseded too:** the note under "Level 1 - Atoms" holds here.
 
 *Contains molecules, or is a screen shell. Ordered so that organisms containing no other organism
 come first, then the ones that do. That order is the `@import` order Stage 08 inherits.*
@@ -152,7 +142,7 @@ come first, then the ones that do. That order is the `@import` order Stage 08 in
 
 > **Superseded: the Stage 07 list.** The one-off list was re-counted across the whole product at
 > Stage 08 Step 2 ("The one-off list, re-counted across the whole product" below); the provenance
-> list left it at Step 6 and is the component `provlist`. Added at Stage 08 Step 9.
+> list left it at Step 6 as the component `provlist`, which left the system on 2026-12-23. Added at Stage 08 Step 9.
 
 Single occurrence, no form-control exception, no canonical status.
 
@@ -260,16 +250,11 @@ rows for being in two levels at once.
 
 ## Totals
 
-- **50 components** entered the kit at Stage 07: 19 atoms, 20 molecules, 11 organisms. **Live count
-  since Stage 09 Step 5: 51** (17 atoms, 22 molecules, 12 organisms), after the levels were
-  reassigned at Stage 08 and the raw item joined; `design/kit/_nav.js` and `components.html` carry
-  the same number. Corrected at Stage 09 Step 6. **Stage 12 Step 1: 53** (18 atoms, 22
-  molecules, 13 organisms): the section note (atom, S6-1) and the site footer (organism, B-22)
-  joined. **Live count since Stage 12 Step 3: 54** (18 atoms, 22 molecules, 14 organisms): the
-  panel (organism, rollout log A-11) joined; measured at Stage 12 close, 2026-12-15, from
-  `ls design/system/components/*.css`, the register below and `KIT_NAV.components`. **Live count
-  since 2026-12-22: 59** (19 atoms, 24 molecules, 16 organisms): the consent strip (8.3, H13-19), the toast (8.4, H13-22) and the three
-  components of the redesign, kept by the owner (bundle, claim, thread map), joined.
+- **Live count: 58** (18 atoms, 24 molecules, 16 organisms), read from `design/kit/_nav.js` on 2026-12-29; the
+  same 58 files stand in `design/system/components/`. If the two differ, `_nav.js` is right.
+- **50 components** entered the kit at Stage 07: 19 atoms, 20 molecules, 11 organisms. On the way to 58: 51 at
+  Stage 09, 53 and then 54 at Stage 12, 59 with the redesign, 60 with the empty place (`slot`), 58 since the provenance
+  list and the list row link left (`docs/decisions.md`, "Two components leave the system").
 - **13 blocks** stay in One-off.
 - **6 form-control primitives** are in by the stated exception rather than by the threshold: text
   input, textarea, select, checkbox, field label, form. Radio and toggle do not exist in this

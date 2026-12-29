@@ -320,3 +320,12 @@
 .trace-theme { display: grid; gap: var(--space-6); justify-items: start; text-decoration: none; }
 .trace-theme .bundle { width: 100%; }
 @container threads (width < 56rem) { .trace-theme { margin-top: var(--space-6); } }
+
+/* threshold 17rem: a phone with enlarged text (WCAG 1.4.4, 2026-12-29). The number goes under the name of the theme. */
+@container (width < 17rem) {
+  .mk-doc li { grid-template-columns: minmax(0, 1fr); }
+  .mk-doc li > .conf { justify-self: start; }
+  .mk-doc h3 { overflow-wrap: anywhere; }
+  .mk-frame-bar { flex-wrap: wrap; }
+  .mk-frame-act { white-space: normal; }
+}

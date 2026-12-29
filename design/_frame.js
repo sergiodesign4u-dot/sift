@@ -9,7 +9,8 @@
     var file = '';
     try { file = frame.contentWindow.location.pathname.split('/').pop(); } catch (e) { return; }
     if (!/\.html$/.test(file)) return;
-    at.textContent = file.replace(/\.html$/, ''); full.setAttribute('href', file); again.hidden = file === first;
+    if (file === 'index.html') { frame.setAttribute('src', first); return; }   /* Log out leads to the landing page: here that is the page around the frame */
+    at.textContent = file.replace(/\.html$/, ''); full.setAttribute('href', file + frame.contentWindow.location.search); again.hidden = file === first;
   });
   again.addEventListener('click', function () { frame.setAttribute('src', first); frame.focus(); });
 

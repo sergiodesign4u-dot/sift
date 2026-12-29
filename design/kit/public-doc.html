@@ -44,12 +44,12 @@
       <header>
         <p class="public-eyebrow">Evidence brief, no login required</p>
         <h1 class="pub-h1">Q3 roadmap: what customers need most</h1>
-        <p class="pub-lede">Three themes carry 89 of the 3,750 feedback items in this workspace. Onboarding leads by a wide margin: 42 items across both sources, and it is the only theme that blocks new accounts before they reach any other problem.</p>
+        <p class="pub-lede">Three themes carry 89 of the 2,904 feedback items of the last 30 days. Onboarding leads by a wide margin: 42 items across both sources, and it is the only theme that blocks new accounts before they reach any other problem.</p>
 
         <div class="pub-meta">
           <span>Prepared by <b>Alex Rivera, Product</b></span>
           <span>Published <b>4 August 2026</b></span>
-          <span>Covers <b>all feedback to 4 August 2026</b></span>
+          <span>Covers <b>the 30 days to 4 August 2026</b></span>
           <span>Sources <b>CSV, Intercom</b></span>
           <span>Reading time <b>3 min</b></span>
         </div>
@@ -130,11 +130,11 @@
           <table class="kit-matrix" inert>
             <thead><tr><th>Block</th><th>Specimen</th></tr></thead>
             <tbody>
-              <tr><th>Opening<code>.public-eyebrow .pub-h1 .pub-lede</code></th><td><div class="public-eyebrow">Evidence brief &middot; no login required</div><h1 class="pub-h1">Q3 roadmap: what customers need most</h1><p class="pub-lede">Three themes carry 89 of the 3,750 feedback items in this workspace.</p></td></tr>
+              <tr><th>Opening<code>.public-eyebrow .pub-h1 .pub-lede</code></th><td><div class="public-eyebrow">Evidence brief &middot; no login required</div><h1 class="pub-h1">Q3 roadmap: what customers need most</h1><p class="pub-lede">Three themes carry 89 of the 2,904 feedback items of the last 30 days.</p></td></tr>
               <tr><th>Meta line<code>.pub-meta</code></th><td><div class="pub-meta">
           <span>Prepared by <b>Alex Rivera, Product</b></span>
           <span>Published <b>4 August 2026</b></span>
-          <span>Covers <b>all feedback to 4 August 2026</b></span>
+          <span>Covers <b>the 30 days to 4 August 2026</b></span>
           <span>Sources <b>CSV, Intercom</b></span>
           <span>Reading time <b>3 min</b></span>
         </div></td></tr>
@@ -184,7 +184,7 @@
           <tr><td>Citations</td><td>zone</td><td><code>.pub-cites</code>, an <code>ol</code> inside the theme: <code>.cite</code>, the quote, and a <code>small</code> with its source. <code>start</code> continues the count</td><td>required</td></tr>
           <tr><td>Sources</td><td>zone</td><td><code>.pub-sources</code>: coverage per source and a total, the last row in primary ink</td><td>required</td></tr>
           <tr><td>Method</td><td>zone</td><td><code>.pub-method</code>, one honest line on how it was made</td><td>required</td></tr>
-          <tr><td>Width</td><td>responsive</td><td>padding is fluid between a 360 and a 1040 window; the title grows from 24px to 29px; in a column under 21rem the confidence pill follows the label (margin-left 0)</td><td>45rem column</td></tr>
+          <tr><td>Width</td><td>responsive</td><td>padding is fluid between a 360 and a 1040 window; the title grows from 24px to 29px; in a column under 17rem (enlarged text) the count stands under the label</td><td>45rem column</td></tr>
           <tr><td>State</td><td>variant</td><td>none: not interactive</td><td>n/a</td></tr>
         </tbody></table></div>
       </section>
@@ -252,7 +252,7 @@
           <tr><td>method</td><td><code>.pub-method</code></td><td>One line on how it was made (A3)</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
-        <p class="kit-note"><b>Fluid padding, one container threshold</b> (Stage 10 Step 4, round 3). The column is 45rem (720px). Its padding is fluid: the sides are <code class="kit-mono">--gutter-page</code> (16 to 22px), the top grows from 22 to 34px and the bottom from 34 to 44px between a 360 and a 1040 window; until Stage 10 all three switched at an 820 viewport and the sides were 24 above it. <code class="kit-mono">.public-main</code> is the place of what it holds (the shared document, the marketing rows, the legal document), so it declares <code class="kit-mono">container-type</code>, with <code class="kit-mono">width: 100%</code>: a flex item centred by auto margins is sized by its content, which inline-size containment would take to zero. One query, <code class="kit-mono">@container (width &lt; 21rem)</code> on the column: below it the confidence follows the theme label (margin-left 0) instead of standing at the right edge; measured, a key row breaks in two under a 320px column. On this stand the box is the place. The same theme title, live, in two places:</p>
+        <p class="kit-note"><b>Fluid padding, one container threshold</b> (Stage 10 Step 4, round 3). The column is 45rem (720px). Its padding is fluid: the sides are <code class="kit-mono">--gutter-page</code> (16 to 22px), the top grows from 22 to 34px and the bottom from 34 to 44px between a 360 and a 1040 window; until Stage 10 all three switched at an 820 viewport and the sides were 24 above it. <code class="kit-mono">.public-main</code> is the place of what it holds (the shared document, the marketing rows, the legal document), so it declares <code class="kit-mono">container-type</code>, with <code class="kit-mono">width: 100%</code>: a flex item centred by auto margins is sized by its content, which inline-size containment would take to zero. One query, <code class="kit-mono">@container (width &lt; 17rem)</code> on the column, for enlarged text: below it the count stands under the theme label. At the normal size a 360 phone gives the column 20.5rem and the count stays beside the label. On this stand the box is the place. The same theme title, live, in two places:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the pill follows the label</div><section class="pub-theme"><h3>1 &middot; Onboarding is confusing <span class="conf"><span class="conf-n">42 items</span></span></h3></section></div>
           <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: the pill at the right edge</div><section class="pub-theme"><h3>1 &middot; Onboarding is confusing <span class="conf"><span class="conf-n">42 items</span></span></h3></section></div>
@@ -263,7 +263,7 @@
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
           <tr><td></td><td><b>no axes</b></td><td>One form, on 6.4 alone (inventory, Level 3). Everything that varies is the content: the number of themes and of citations</td></tr>
-          <tr><td>width</td><td>45rem column; padding and title fluid; one container threshold at 21rem on the column</td><td>Under a 21rem column the confidence pill would squeeze the theme label, so it follows the label instead of standing at the right edge</td></tr>
+          <tr><td>width</td><td>45rem column; padding and title fluid; one container threshold at 17rem on the column for enlarged text</td><td>Under a 17rem column the count would squeeze the theme label, so it stands under it</td></tr>
         </tbody></table></div>
         <p class="kit-note"><b>.pubfoot is in this file.</b> The footer under the document (<code class="kit-mono">.pubfoot</code>, 6.4 only, in the <code class="kit-mono">kit.css</code> 6.4 block) was read by both the public bar and this page as the other's. It stands only under the shared brief, so it belongs to the document: one centred line of 15px.</p>
       </section>

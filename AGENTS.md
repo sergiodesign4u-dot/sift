@@ -5,10 +5,11 @@ finding here will be a median opinion, not a defect of this project.
 
 ## What this repository is
 
-Sift is a **product design pipeline**, not an application. Nothing here executes. The material is
-markdown sources under `<stage>/docs/` plus the html pages that make them visible, built stage by
-stage: research, user research and CJM, information architecture, wireframes, voice, concept, and
-the visual half under `design/`. It is checked textually.
+Sift is a **product design pipeline** and a clickable prototype, not an application: no server, no data.
+Markdown sources under `<stage>/docs/` and the html pages that make them visible, stage by stage. The product
+is the colour screens in `design/`, built from `design/system/`. The prototype has a few small scripts
+(`design/_*.js`, `design/system/threads.js`). The checks are in `scripts/` and need Node and Playwright;
+`bash scripts/check.sh` runs them all. A screen is accepted in a browser, not by reading its file.
 
 ## Hard rules
 
@@ -21,20 +22,10 @@ the visual half under `design/`. It is checked textually.
    executor, a step number that does not match its heading, a link that does not resolve.
 4. **Deliberate decisions of this project are not defects.** The list below is decided, not
    overlooked. When in doubt, read `CLAUDE.md` and `docs/decisions.md`; the reason is there.
-   - **Wireframes are grey on purpose** and are never colored in place. From stage 06 the color goes
-     on copies in `design/`; `wireframes/` stays the structural source of truth.
-   - **`index.html` is the product home page, `overview.html` is the hub.** In the repo root
-     `index.html` is the project entry point. There is no third meaning.
-   - **The roadmap sidebar is rendered, not written.** Every page carries an empty
-     `<aside id="sidebar">` and the registry `/_nav.js` draws it. A page that describes `nav-*`
-     classes itself is a defect; a page that has no sidebar markup is not.
-   - **Status lives in exactly two places:** `done` in `/_nav.js` and the table in `README.md`.
-     Status inside `CLAUDE.md` is a defect, not an omission.
-   - **Per-stage registries keep their own namespace** (`IA_NODES`, `WF_CLUSTERS`, and later
-     `DESIGN_NAV`, `KIT_NAV`), because hub pages load two registries at once.
+   - **Wireframes are history.** `wireframes/` stays grey and frozen: do not report it and do not start from it.
+     A new screen or state is written in IA first (`ia/docs/`), then built in colour in `design/`.
+   - The meaning of `index.html` and `overview.html`, the sidebar drawn from `/_nav.js`, the registries with
+     their own names and the place of status: `CLAUDE.md`, "Folders and navigation" and "Where a thing is written".
    - **`[?]` is an answer.** A number or an emotion with no source is marked, not invented.
-5. **No em dash in any output file** (md or html). Commas, periods, or a spaced hyphen. This is an
-   anti-AI-tell rule and it applies to the whole repository.
-6. **Internal markdown is English.** Product copy embedded in markdown (the A to E SEO text in
-   `ia/docs/pages/*.md`, the dictionary and examples in `voice/docs/*.md`, render labels in the
-   registries) is the language of the product, also English here.
+   - What is known and still open: `design/kit/docs/backlog.md`.
+5. **No em dash in any output file; internal markdown is English.** `CLAUDE.md`, "How we work", "Language".

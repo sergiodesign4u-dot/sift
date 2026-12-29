@@ -44,3 +44,10 @@
   .brief-actions { width: 100%; }
   .brief-actions .btn--ghost, .brief-actions .btn { flex: 1; }
 }
+/* threshold 17rem: a phone with enlarged text. The status stands under the title and the buttons one under another. */
+@container (width < 17rem) {
+  .brief-row { padding: var(--space-5); }
+  .brief-main { flex: 1 1 100%; }
+  .brief-title { overflow-wrap: break-word; }
+  .brief-actions { flex-wrap: wrap; }
+}

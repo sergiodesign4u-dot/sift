@@ -29,10 +29,10 @@
                notice stands above it, outside the pattern, as in the grey main.
     notice     the warning tone: a recoverable run failure is amber, not red (notice.html, When).
                One notice on the screen (R4).
-    failed row Intercom carries the alert tag, the row alert in words and its own retry. Try again
-               is the one filled button of the screen (R1); Manage is the outline.
+    failed row Intercom carries the alert tag and the likely cause in words; Manage is the outline.
+               Try again, the one filled button (R1), stands in the notice (the owner, 2026-12-29).
     data       the failure data is named in the grey header comment: Intercom last reached 2 days
-               ago, 3,750 items, 2,910 Intercom, 840 CSV, 3 themes cite Intercom evidence.
+               ago, 3,750 items, 2,910 Intercom, 840 CSV.
     text       the grey text. Section 3 of microcopy.md still carries the Step 1 edition of the
                3.5 rows (h1 "Intercom sync failed", "Retry sync"); the grey and the 3.5 lines of
                its Stage 04 reopened log agree with each other, so the grey text stands. Raised as
@@ -87,9 +87,7 @@
                 <p class="sub">Where your feedback comes from. Every source is scrubbed of personal details on the way in.</p>
               
             <p class="scope">
-              <b>2</b> sources connected, <b>3,750</b> items in. Intercom was last reached
-              <b>2 days ago</b>, so nothing new has been added since then and today's ranking is
-              counted from the same corpus as two days ago.
+              <b>2</b> sources connected, <b>3,750</b> items in.
             </p>
           </div>
           <div><div class="threadmap threadmap--flow" aria-hidden="true">
@@ -105,7 +103,7 @@
             </div></div>
         </header>
 
-          <div class="notice notice--warn"><b class="notice-t">Intercom sync failed.</b> 3 themes cite Intercom evidence, including "Onboarding is confusing" and "Slow export on large accounts". Those citations still open, because the items already ingested are stored in Sift. What is paused is new feedback arriving.</div>
+          <div class="notice notice--warn"><b class="notice-t">Intercom sync failed.</b> No new feedback has come in for 2 days. Themes that cite Intercom, including "Onboarding is confusing" and "Slow export on large accounts", still open, because the items already in Sift are kept. <a class="btn" href="sources.html">Try again</a></div>
 
           <div class="grouped-list">
             <div class="group-t">Connected &middot; 2</div>
@@ -115,7 +113,7 @@
                 <div class="src-main">
                   <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span>
                   <span class="src-sub">Live connection</span>
-                  <span class="rowalert">Sift could not reach Intercom on the last sync. The source may be unavailable, or the connection may need reauthorizing.</span>
+                  <span class="rowalert">Intercom may be unavailable, or the connection may need reauthorizing.</span>
                 </div>
                 <div class="src-stats">
                   <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div>
@@ -124,7 +122,6 @@
                 </div>
                 <div class="src-rowactions">
                   <a class="btn--ghost" href="sources-manage.html">Manage</a>
-                  <a class="btn" href="sources.html">Try again</a>
                 </div>
               </li>
               <li class="src-row">
@@ -138,7 +135,7 @@
                   <div class="src-stat"><span class="src-stat-l">Imported</span><span class="src-stat-v">2 days ago</span></div>
                   <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div>
                 </div>
-                <div class="src-rowactions"><a class="btn--ghost" href="sources-manage.html">Manage</a></div>
+                <div class="src-rowactions"><a class="btn--ghost" href="sources-manage.html?source=csv">Manage</a></div>
               </li>
             </ul>
 
@@ -160,7 +157,7 @@
           </div>
         </main>
 
-        <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default</footer>
+        <footer class="appfoot">Sift workspace &middot; feedback from CSV and Intercom, PII scrubbed by default <span class="appfoot-links"><a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></span></footer>
 
         <nav class="bottomtabs" aria-label="Sections">
           <a href="synthesis.html" class="btab"><span class="ico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-signal"></use></svg></span>Synthesis</a>

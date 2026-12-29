@@ -92,7 +92,7 @@ Theme + Feedback-item quotes ──> Evidence brief (public share link)
 
 ## 2. Detailed node map (Detail Layer)
 
-**MVP / LATER:** every node listed in this section is MVP; none is marked LATER. Deferred (LATER) items are not nodes here: they are listed in "Under question (no confirmed MVP job, or deferred)" in section 1 and in "Deliberately deferred, not holes" under Coverage below (J5, S2, global feedback search).
+**MVP / LATER:** every node listed in this section is MVP; none is marked LATER. Parts of three nodes are LATER and say so where they are specified: the account menu and the guest menu sheet of 0.1, the large marketing footer of 0.2, the logged-in state of 0.0. Deferred (LATER) items are not nodes here: they are listed in "Under question (no confirmed MVP job, or deferred)" in section 1 and in "Deliberately deferred, not holes" under Coverage below (J5, S2, global feedback search).
 
 *The Detail Layer expands the concept-sitemap into a node map: the four intent clusters (A to D) plus the platform screens grow into ten flow-clusters (0 to 9), and every screen, state, dialog, and system page becomes a numbered node X.Y. This section is the DATA source: from it the site-map tree (sitemap.html) and the Structure hub chips (structure.html, via _nav.js) are built. It replaces the earlier concept-sitemap list (one list, not two side by side). Cards are deliberately light here (type, group, index, short INCLUDES, transitions); the full per-page specification lives in ia/docs/pages/ (Steps 4 to 6).*
 
@@ -109,19 +109,19 @@ Theme + Feedback-item quotes ──> Evidence brief (public share link)
 #### 0.0 - Home (marketing landing)
 - Type: page · Group: pages · Index: indexed
 - INCLUDES: hero (value proposition + primary CTA), how-it-works, trust strip, pricing teaser, footer link block.
-- TRANSITIONS: -> 1.0 Sign up, -> 1.1 Log in; a logged-in visitor -> 2.0 Synthesis (Flow 0 entry).
+- TRANSITIONS: -> 1.0 Sign up, -> 1.1 Log in; LATER: a logged-in visitor -> 2.0 Synthesis (Flow 0 entry).
 - Serves: Acquisition (AARRR), the guest visitor. The only public app-adjacent surface besides legal.
 
 #### 0.1 - Navigation (header + account menu + mobile tabs)
 - Type: global element · Group: global · Index: n/a (inherited, no H1)
-- INCLUDES: brand, primary entries (Synthesis / Sources / Briefs), account corner; mobile bottom tabs. State matrix by auth and role, detailed in Step 2.
+- INCLUDES: brand, primary entries (Synthesis / Sources / Briefs), account corner (the avatar leads to 7.0; its menu is LATER); mobile bottom tabs. State matrix by auth and role, detailed in Step 2.
 - TRANSITIONS: -> every primary cluster. The main internal-linking plane.
 - Serves: all personas; the shortest path to the main job.
 
 #### 0.2 - Footer
 - Type: global element · Group: global · Index: n/a (inherited)
-- INCLUDES: trust strip, service / legal link columns, SEO link block, bottom row (copyright, socials). Detailed in Step 3.
-- TRANSITIONS: -> 9.x legal, -> support, -> marketing sections. The second internal-linking plane.
+- INCLUDES: the product and legal link columns and the legal line on the public pages; one line with Privacy and Terms in the app. LATER: trust strip, SEO link block, status and social links. Detailed in Step 3.
+- TRANSITIONS: -> 9.x legal, -> 8.3 cookie settings, -> 1.0 and 1.1. LATER: -> support, -> marketing sections. The second internal-linking plane.
 - Serves: trust and crawlable internal linking.
 
 ---
@@ -170,7 +170,7 @@ Theme + Feedback-item quotes ──> Evidence brief (public share link)
 
 #### 2.3 - Synthesis: error
 - Type: state · Group: pages
-- INCLUDES: synthesis-failed message, retry, contact.
+- INCLUDES: synthesis-failed message, retry.
 - TRANSITIONS: -> retry 2.2; -> 3.0 Sources.
 - Serves: failure recovery, never a dead-end.
 
@@ -391,7 +391,7 @@ Discovery pass over the node map and the entity inventory (section 1). **Beyond 
 - **Confidence indicator** (n=X plus low-signal badge). The differentiator, D2 mandatory, the transparency condition H1 requires. Owner: 2.0 Synthesis view (Step 4). Referenced by 4.0, 4.1, 6.1, 6.4.
 - **Theme card** (label, volume n=X, recency, confidence indicator). Owner: 2.0 Synthesis view (Step 4). Referenced by 6.1 selection and 6.4 shared brief.
 - **Evidence item / feedback snippet** (verbatim excerpt, channel, date, citation). Owner: 4.0 Theme detail (Step 5). Referenced by 5.0 and 6.4.
-- **Filter / sort control** (by source, recency, confidence). A page-level control, not a facet system. Owner: 2.0 Synthesis view (Step 4). Reused on 3.0 Sources.
+- **Filter / sort control** (by source, recency, confidence). A page-level control, not a facet system. Owner: 2.0 Synthesis view (Step 4). Not on 3.0 Sources: two connected sources need no filter (`blocks.md` Type 3).
 - **Source-type enum** (CSV, Intercom; Zendesk and Gong later, same abstraction, D3). Owner: 3.0 Sources. Referenced by 3.2 and 3.3.
 - **Modal / dialog shell** (shared UI pattern). The concrete dialogs are already nodes (3.6 manage, 6.3 share-link, 8.3 cookie consent), so there is no separate global node; the shared shell is a component-stage concern.
 
@@ -413,7 +413,7 @@ Three primary entries, one per top-level intent cluster. Cluster C (Trace the ev
 2. **Sources** (to A1) - manage and add signal inputs. Job: J2 (get the pile in and know its provenance). Setup-heavy during activation, occasional afterward.
 3. **Briefs** (to the brief list and D1) - the shareable artifacts. Job: S1 + J1 + J4 (package the call, defend it, align the team).
 
-Plus, on desktop, in a corner (avatar menu), not a primary tab. On mobile the same Account is the 4th bottom tab (Synthesis, Sources, Briefs, Account), per `ia/docs/pages/navigation.md` (state matrix):
+Plus, on desktop, in a corner (the avatar, which leads to 7.0; its menu is LATER), not a primary tab. On mobile the same Account is the 4th bottom tab (Synthesis, Sources, Briefs, Account), per `ia/docs/pages/navigation.md` (state matrix):
 
 - **Account / Settings** (to P2) - [ORPHAN] vs jtbd. Platform: plan and limits, the PII-scrub default, log out. Deliberately low-prominence.
 
@@ -435,7 +435,7 @@ Deepest necessary path for the main job is 2 taps (to raw source). Within the 3-
 
 - **Global (always visible):** the three primary entries (Synthesis, Sources, Briefs) and the account corner. Persist across the app.
 - **Contextual (appears inside a flow):** Theme detail (B2, from a theme in B1); Evidence source (C1, from a citation or item in B2), the whole drill-down chain is contextual; Connect / import (A2, from Sources or the first-run empty state); Build brief (D1, reachable both from Briefs and as a "create brief" action on the Synthesis view after selecting themes).
-- **Deep (rare):** Settings / Workspace (P2, in the account menu); Auth (P1, once); source disconnect or re-import (inside Sources); brief delete or manage (inside Briefs).
+- **Deep (rare):** Settings / Workspace (P2, from the account corner); Auth (P1, once); source disconnect or re-import (inside Sources); brief delete or manage (inside Briefs).
 - **Outside the app nav:** the public Shared brief (D2) is a standalone page reached by its share link, no login and no global nav (anonymous stakeholder viewer). Required by "no login to view".
 
 *Consistent with Design Principle 4 (one decision at a time): Synthesis is the single focal surface, Sources and Briefs are the before and after, and nothing competes with the ranked picture for attention on landing.*

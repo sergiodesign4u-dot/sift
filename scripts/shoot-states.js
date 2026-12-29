@@ -15,7 +15,7 @@
   so a "disabled" frame was the rest scene photographed again. Stage 08 Step 9 removed the six
   frames that proved sameness (button pressed and disabled, input disabled, both themes).
   ONLY_STATES=hover narrows the set further.
-  Needs a static server on the port below and Playwright on the machine.
+  Needs a static server on the port below and Playwright, found the way scripts/rollout/lib.js finds it.
 
   The scene is the page's live hero (.kit-hero), the first block of a card-format page. Until
   Stage 08 Step 7 it was #live, which the card format of Step 5 removed: the script then found no
@@ -25,7 +25,7 @@
 
   No em dash anywhere in this file.
 */
-const { chromium } = require('/opt/homebrew/lib/node_modules/playwright');
+const { chromium } = require('./rollout/lib.js');
 const PORT = process.env.PORT || 8795;
 const name = process.argv[2] || 'button';
 
