@@ -99,6 +99,9 @@ Still open, as of 29 December 2026:
 - The prices on the landing page are a guess until someone tests them with customers.
 - "Contact sales" leads to sign-up, because there is no contact page yet.
 - Nobody has tried the screens with a screen reader or by hand on a real iPhone. The iPhone simulator was used on `v2.2`; what changed after it was seen in Chromium only.
+- Whole flows were not walked by keyboard alone, and after the audit the accessibility script (`scripts/handoff/a11y.js`) ran on the 6 most changed pages of the 51.
+- The extra quotes for the second, third, fourth and sixth theme (`design/_sample.js`) are written examples. Read them over before the case is shown.
+- "Add to brief" always opens the one example brief, and a new name in Profile is not saved. Both wait for a real build.
 
 How the redesign went, from three directions to the release, is on its [plan page](https://sergiodesign4u-dot.github.io/sift/design/concept/redesign-plan.html).
 
