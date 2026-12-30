@@ -22,7 +22,7 @@
 
 - **5.0 default:** the full item in context, drawn as one line from its source through the quote to the
   theme with its count (redesign, 2026-12-22). On 5.1 the line past the item is dashed.
-- **5.1 redacted (PII) / unavailable:** the item was PII-scrubbed beyond display, or it cannot be resolved. Taking a source off the list is not a reason: its items and citations stay (3.6). Shows an honest notice (why), the affected-citation note, and back to theme. This is the traceability guard from Flow 2: rather than showing a broken or fabricated quote, Sift admits the item cannot be shown and flags the theme. Honesty over a false citation.
+- **5.1 redacted (PII) / unavailable:** the item was PII-scrubbed beyond display, or it cannot be resolved. Taking a source off the list is not a reason: its items and citations stay (3.6). Shows an honest notice (why), back to theme right under it (on the first screen of a phone, 2026-12-31), and then the affected-citation note. This is the traceability guard from Flow 2: rather than showing a broken or fabricated quote, Sift admits the item cannot be shown and flags the theme. Honesty over a false citation.
 
 ## Components
 

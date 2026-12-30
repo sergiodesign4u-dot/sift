@@ -12,7 +12,7 @@
    data-to="id:42", and design/system/threads.js draws them in the colour of that element.
    The same ties are always readable as text or as a link, so the drawing is aria-hidden.
 
-   Under 60rem of its OWN width the columns stack and the lines leave: they would cross the text.
+   Under 56rem of its OWN width the columns stack and the lines leave: they would cross the text.
    No em dash anywhere in this file.
 */
 
@@ -59,7 +59,8 @@
 .threadmap--flow .threadmap-col { gap: clamp(var(--space-7), 6cqi, 2.5rem); }
 .threadmap--flow [data-lines] { min-height: calc(var(--lines) * var(--thread-pitch) * 1px); align-content: center; }
 .threadmap--flow .threadmap-end { padding-right: var(--space-5); }
-.threadmap--flow .thread-num { display: block; font-size: clamp(3.5rem, 2.5rem + 6cqi, 5.75rem); line-height: 0.9; letter-spacing: -0.05em; font-family: var(--font-display); font-weight: var(--weight-strong); color: var(--thread-ink, var(--text-primary)); }
+.threadmap--flow .thread-num { display: block; font-size: min(clamp(3.5rem, 2.5rem + 6cqi, 5.75rem), 18cqi); line-height: 0.9; letter-spacing: -0.05em; font-family: var(--font-display); font-weight: var(--weight-strong); color: var(--thread-ink, var(--text-primary)); }
+.threadmap--flow .thread-num[data-long] { font-size: min(11cqi, 5.75rem); white-space: nowrap; }   /* six digits: they never break and leave the sources their room */
 .threadmap--flow .threadmap-total { padding-left: var(--space-5); }
 /* the step of the lines stands under the lines, not under a source */
 .threadmap--flow .threadmap-grid:has(> .thread-scale:not([hidden])) { grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto); row-gap: var(--space-3); }

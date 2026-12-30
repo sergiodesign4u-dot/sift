@@ -40,6 +40,11 @@
 .breadcrumb a:hover { color: var(--text-primary); }
 .breadcrumb .bc-sep, .breadcrumb [aria-current] { color: var(--text-secondary); }
 
+/* One line always (2026-12-31): the long name is the third child of every chain, a theme or a source, and it is cut with an
+   ellipsis. The head under the line says it whole. On two lines it touched the h1. */
+.breadcrumb > * { flex: none; white-space: nowrap; }
+.breadcrumb > :nth-child(3) { flex: 0 1 auto; min-width: 0; display: block; line-height: var(--size-target); overflow: hidden; text-overflow: ellipsis; }
+
 /* The line takes the place of the space above the head, so the name of a screen stands at one height with it and without. */
 .breadcrumb { margin-bottom: calc(var(--space-1) * -1); }
 :is(.breadcrumb, .app > .steps) ~ .appmain { padding-top: 0; }

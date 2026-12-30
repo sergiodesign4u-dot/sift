@@ -47,7 +47,7 @@
 }
 @container (width < 42rem) {
   .selbar--static > a { flex: 1; }
-  .selbar--static > .btn { flex-basis: 100%; }
+  .selbar--static > .btn, .selbar--static > .selbar-note { flex-basis: 100%; }   /* the sum has its own line, so "Save draft" keeps to one */
 }
 /* threshold 17rem: a phone with enlarged text. The sum and the button stand one under the other (WCAG 1.4.4, 2026-12-29). */
 @container threads (width < 17rem) {

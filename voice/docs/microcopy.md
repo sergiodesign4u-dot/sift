@@ -178,7 +178,7 @@ page-only card text. The pointer rows say where an SEO position stands.
 | Pricing | 3 sources, up to 4 seats | feature |
 | Pricing | 5 to 20 seats | feature (the sources come with "Everything in Starter") |
 | Pricing | Team collaboration | feature |
-| Pricing | Roadmap sync and usage analytics | feature |
+| Pricing | Roadmap sync, planned | feature |
 | Pricing | Unlimited seats | feature |
 | Pricing | Required SSO and audit log | feature |
 | Pricing | Dedicated support and SLA | feature |
@@ -251,7 +251,7 @@ Current edition, checked against the grey pages on 2026-12-02 (Stage 12 Step 1).
 | Reset 3 | Card | Choose a new password | h1 |
 | Reset 3 | Field | New password / At least 8 characters | field-label / placeholder |
 | Reset 3 | Field | Confirm new password / Re-enter your new password | field-label / placeholder |
-| Reset 3 | Field error | Use at least 8 characters. / The two passwords do not match. | field-error, on submit (new, 2026-12-22) |
+| Sign up, Reset 3 | Field error | Use at least 8 characters. / The two passwords do not match. | field-error, on submit (new, 2026-12-22) |
 | Reset 3 | Button | Set new password | button |
 | Reset 1, 3 | Switch | Back to log in | link |
 | Log in | Form notice | Your password is changed. Log in with the new one. | notice (new, 2026-12-22); screen: 1.1 after 1.2 (auth-reset-done.html) |
@@ -338,7 +338,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 |---|---|---|---|
 | Sources (3.0), Empty (3.4), Sync-error (3.5) | Head | Sources | h1 |
 | Sources (3.0), Sync-error (3.5) | Head | Where your feedback comes from. Every source is scrubbed of personal details on the way in. | subhead `[DIV-6]` |
-| Sources (3.0) | Scope | 2 sources connected, 3,750 items in. This is the corpus every theme on Synthesis is counted from. | meta `[UGC]` (the counts) |
+| Sources (3.0) | Scope | 2 sources connected, 3,750 items in. Synthesis counts the last 30 days of them. | meta `[UGC]` (the counts) |
 | Sources (3.0), Sync-error (3.5) | Drawing | Intercom 2,910 items / CSV 840 items / 3,750 items | lines from each source to the corpus, aria-hidden: the scope line and the rows say the same `[UGC]` |
 | Sources (3.0), Sync-error (3.5), Manage (3.6) | Drawing | 1 line = 50 items | thread-scale, written by `threads.js` from the step of the screen |
 | Sources (3.0), Sync-error (3.5) | Group | Connected · 2 | group-title `[UGC]` (the count) |
@@ -354,7 +354,7 @@ Current edition, checked against the colour and grey pages on 2026-12-15 (Stage 
 | Empty (3.4) | Head | Sources / Choose your first source. You can add another one later. | h1 / subhead (2026-12-22) |
 | Empty (3.4) | Card | CSV or spreadsheet / The quickest way in: nothing to authorize. You choose which columns are read, and you can leave contact columns out. / Import a file (primary here) | card-name / card-body / button |
 | Empty (3.4) | Card | Intercom / Stays current on its own: new conversations arrive as they happen. Sift reads conversations, not contacts. / Connect | card-name / card-body / ghost-button |
-| Empty (3.4) | Place | All your feedback in one place / Personal details are removed on the way in. Every theme on Synthesis is counted from here. | slot-title / slot-body |
+| Empty (3.4) | Place | All your feedback in one place / Personal details are removed on the way in. Synthesis counts the last 30 days of it. | slot-title / slot-body |
 | Empty (3.4) | Note | Zendesk is not connectable yet. Import your tickets as a CSV in the meantime. | helper |
 | Empty (3.4) | Footer | Sift workspace · no sources connected yet, PII scrubbed by default | footer (replaces the section A footer on 3.4 and 2.1, where the section A line is false: no source is connected) |
 | Sync-error (3.5) | Scope | 2 sources connected, 3,750 items in. | meta `[UGC]` (the counts) |
@@ -461,11 +461,11 @@ The app chrome is section A. All four screens carry the breadcrumb, whose aria-l
 | Low-signal (4.1) | Head | Add to brief | button `[DIV-5]` |
 | Low-signal (4.1) | Scope | 6 items in the last 30 days, from 1 source: Intercom 6. First seen 1 month ago, latest 9 days ago. Rank 5 of 12 by signal. low signal | helper `[UGC]` counts |
 | Low-signal (4.1) | Section | What they say | h2 |
-| Low-signal (4.1) | Claim | Six items ask for a Salesforce connection. / Two of the six name it as the reason a wider rollout is on hold. | body `[UGC]` synthesis output |
+| Low-signal (4.1) | Claim | Six items ask for a Salesforce connection. / Two of them say it holds back wider use. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Citation link | Evidence item 1, Intercom / Evidence item 2, Intercom / Evidence item 3, Intercom / Evidence item 4, Intercom / Evidence item 5, Intercom / Evidence item 6, Intercom | link label |
 | Low-signal (4.1) | Citation link | Intercom | link `[UGC]` |
 | Low-signal (4.1) | Citation number | 1 / 2 / 3 / 4 / 5 / 6 | mark on a claim and on its quote |
-| Low-signal (4.1) | Reason | Why these items are one theme: all six name Salesforce specifically and ask for the same direction of travel, out of Sift and into their CRM. Requests to import Salesforce records into Sift were left out: that is the opposite direction and it sits under "Wants CRM context on feedback", which has 2 items and is below the reporting floor. | body `[UGC]` synthesis output |
+| Low-signal (4.1) | Reason | Why these items are one theme: all six name Salesforce specifically and ask for the same direction of travel, out of Sift and into their CRM. Requests to import Salesforce records into Sift were left out: that is the opposite direction and it sits under "Wants CRM context on feedback", which has 2 items and is not shown. | body `[UGC]` synthesis output |
 | Low-signal (4.1) | Notice | Thin evidence. Six mentions is a weak signal, not a confirmed pattern, so treat this as a lead to watch rather than a decision. All six arrived through Intercom, which means this is one channel's view of the problem. What would change it is more of the same over time, and the count above is the thing to watch. Every item is open below, exactly as on a strong theme. | notice `[DIV-1]` |
 | Low-signal (4.1) | Section | Evidence, 6 items | h2 `[DIV-1]` |
 | Low-signal (4.1) | Evidence controls | Group by source / Intercom 6 / Sort: most recent | chip / sort-label |
@@ -555,6 +555,7 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Build (6.1), Thin-warning (6.2) | Head | Q3 roadmap: what customers need most | title field value `[UGC]` |
 | Build (6.1), Thin-warning (6.2) | Head | Draft | badge |
 | Build (6.1), Thin-warning (6.2) | Head | Order the themes, say why, then generate a link your stakeholders can read without a login. | subhead |
+| Build (6.1) | Notice, when a thin theme is in the brief | Dark mode requested has 4 items, so it is a lead and not a pattern. It keeps its label in the shared brief. / Wants Salesforce integration and Dark mode requested have 6 and 4 items, so they are leads and not patterns. They keep their labels in the shared brief. | notice, one theme / two themes; the first sentence is bold (the owner, 2026-12-31) |
 | Thin-warning (6.2) | Notice | "Dark mode requested" is at position 2, above two themes with several times its evidence. Four mentions is a weak signal, not a confirmed pattern. Sift labels it and leaves it where you put it: the order is your call. In the shared brief it carries the same "low signal" label it has here, so the people reading it see what you saw. | notice |
 | Build (6.1) | Toolbar | In this brief · 3 themes | h2 |
 | Thin-warning (6.2) | Toolbar | In this brief · 4 themes | h2 |
@@ -603,7 +604,7 @@ App chrome (bar, tabs, workspace footer) is section A. On the public Shared brie
 | Shared brief (6.4) | Theme heads | low signal | the canonical badge of 2.0, in the priority list and in the theme, when a thin theme is in the brief (6.2, 2026-12-30) |
 | Shared brief (6.4) | Section | Sources | h2 |
 | Shared brief (6.4) | Sources | Intercom conversations / 2,910 / CSV import, support tickets and survey responses / 840 / Total in the workspace / 3,750 | table-label / count |
-| Shared brief (6.4) | Method | How this was made: the 3,750 items above were clustered into themes and counted over the last 30 days, personal details were scrubbed before anything was stored, and any theme with thin evidence is labelled rather than dropped. Nothing in this brief was written by hand except the paragraph marked as Alex's. | meta |
+| Shared brief (6.4) | Method | How this was made: the 3,750 items above were clustered into themes and counted over the last 30 days, personal details were scrubbed before anything was stored, and any theme with thin evidence is labelled rather than dropped. Nothing in this brief was written by hand except the paragraph marked as Alex's. | meta; without that paragraph the last sentence ends at "by hand" (2026-12-31) |
 
 ---
 

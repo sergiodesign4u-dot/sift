@@ -80,6 +80,8 @@
   .mo-track.is-absent { border-style: dashed; background: transparent; display: flex; align-items: center; padding: 0 10px; font-size: var(--type-2xs); color: var(--text-secondary); }
   .d-fast  .mo-dot { transition: transform calc(var(--dur-fast) * var(--mo-k)) var(--ease-standard); }
   .d-base  .mo-dot { transition: transform calc(var(--dur-base) * var(--mo-k)) var(--ease-standard); }
+  .d-flow  .mo-dot { transition: transform calc(var(--dur-flow) * var(--mo-k)) var(--ease-standard); }
+  .d-gather .mo-dot { transition: transform calc(var(--dur-gather) * var(--mo-k)) var(--ease-standard); }
   .c-std   .mo-dot { transition: transform calc(var(--dur-base) * var(--mo-k)) var(--ease-standard); }
   .c-enter .mo-dot { transition: transform calc(var(--dur-base) * var(--mo-k)) var(--ease-enter); }
   .c-exit  .mo-dot { transition: transform calc(var(--dur-base) * var(--mo-k)) var(--ease-exit); }
@@ -160,19 +162,23 @@
     </div>
     </section>
 
-    <section class="kit-sec" id="durations"><h2 class="kit-h2">Durations: two</h2>
-    <p class="kit-lead">The ladder is fast for a response, base for a change inside a component, slow for the appearance of a large element. Every such appearance in the inventory (the filter panel, the dialog over the brief, the theme picker) waits for a state that does not exist yet, so nothing today would read a slow duration, and a token nobody reads is a defect. <b>Three is a ceiling, not a quota.</b> The difference only reads side by side:</p>
+    <section class="kit-sec" id="durations"><h2 class="kit-h2">Durations: four</h2>
+    <p class="kit-lead">Two durations move controls and two move threads. For controls the ladder is fast for a response, base for a change inside a component, slow for the appearance of a large element. Every such appearance in the inventory (the filter panel, the dialog over the brief, the theme picker) waits for a state that does not exist yet, so nothing today would read a slow duration, and a token nobody reads is a defect. <b>Three is a ceiling, not a quota.</b> The difference only reads side by side:</p>
     <div class="scene">
       <div class="mo-lanes" id="mo-dur">
         <div class="mo-lane d-fast"><div class="mo-lane-name">--dur-fast<span>120 ms, response</span></div><div class="mo-track"><span class="mo-dot"></span></div></div>
         <div class="mo-lane d-base"><div class="mo-lane-name">--dur-base<span>240 ms, inside a component</span></div><div class="mo-track"><span class="mo-dot"></span></div></div>
+        <div class="mo-lane d-flow"><div class="mo-lane-name">--dur-flow<span>700 ms, threads sent</span></div><div class="mo-track"><span class="mo-dot"></span></div></div>
+        <div class="mo-lane d-gather"><div class="mo-lane-name">--dur-gather<span>1400 ms, threads gather</span></div><div class="mo-track"><span class="mo-dot"></span></div></div>
         <div class="mo-lane"><div class="mo-lane-name">--dur-slow<span>not introduced</span></div><div class="mo-track is-absent">born with A11-1, A11-4 or A11-5</div></div>
       </div>
       <div class="mo-row"><button class="btn--ghost" id="mo-dur-btn">Run</button></div>
     </div>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Token</th><th>Value</th><th>Job</th><th>Why this number</th><th>Read by</th></tr></thead><tbody>
       <tr><td><code>--dur-fast</code></td><td><b>120ms</b></td><td>Response: hover, press, a check, a chip turning on</td><td>The census found one job on two numbers: 150 (16 slots, the controls) and 120 (6 slots, the rows). One job, one number, the lower: a response slower than about 150 ms no longer reads as an answer, and 150 sits on that line with no room for the press</td><td>R1 to R22, every component, Step 3</td></tr>
-      <tr><td><code>--dur-base</code></td><td><b>240ms</b></td><td>A change inside a component</td><td>Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a status of its own. No reference gave it: a reference never supplies a duration</td><td>C1 only, the bar and the head action waiting for it; C7 and S5 wait for states, S2 and S4 arrive with their documents</td></tr>
+      <tr><td><code>--dur-base</code></td><td><b>240ms</b></td><td>A change inside a component</td><td>Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a status of its own. No reference gave it: a reference never supplies a duration</td><td>C1 (the bar and the head action waiting for it), the toast, the names on 0.0, its FAQ and the fades of a view transition; C7 and S5 wait for states, S2 and S4 arrive with their documents</td></tr>
+      <tr><td><code>--dur-flow</code></td><td><b>700ms</b></td><td>Threads sent to where they belong, a theme opening</td><td>Section <a href="#threads">Threads that move</a></td><td>T7, T8, T10</td></tr>
+      <tr><td><code>--dur-gather</code></td><td><b>1400ms</b></td><td>Threads finding their themes, a drawing uncovered</td><td>Section <a href="#threads">Threads that move</a></td><td>T1, T2, T11</td></tr>
       <tr><td><code>--loop-period</code></td><td><b>1.4s</b></td><td>The period of a loop, off the ladder</td><td>The census's number, kept: one sweep of the skeleton's sheen, slow enough to read as "still working". A token since Step 5, by the owner's decision; under less motion not shortened, the loop is replaced</td><td>S1, S3, the skeleton bar</td></tr>
       <tr><td><code>--dur-slow</code></td><td>none</td><td>The appearance of a large element</td><td>No existing moment reads it. Said out loud, not forgotten</td><td>born with A11-1, A11-4 or A11-5</td></tr>
     </tbody></table></div>
@@ -211,13 +217,13 @@
     </section>
 
     <section class="kit-sec" id="reduce"><h2 class="kit-h2">Less motion: one mechanism</h2>
-    <p class="kit-lead">For some people motion is not a matter of taste but of nausea and migraine, so this is not an option of the product. It has one mechanism: under <code class="kit-mono">prefers-reduced-motion: reduce</code> the four motion values are <b>redefined in <code class="kit-mono">tokens.css</code></b>, and every rule that reads them obeys by itself, the components Stage 12 has not written yet included. The element still arrives; only the movement goes.</p>
+    <p class="kit-lead">For some people motion is not a matter of taste but of nausea and migraine, so this is not an option of the product. It has one mechanism: under <code class="kit-mono">prefers-reduced-motion: reduce</code> the five motion values are <b>redefined in <code class="kit-mono">tokens.css</code></b>, and every rule that reads them obeys by itself, the components Stage 12 has not written yet included. The element still arrives; only the movement goes.</p>
     <div class="mo-switch">
       <button class="btn--ghost" id="mo-reduce" aria-pressed="false">Show less motion on this page</button>
       <p class="mo-cap">Puts a class on the root that redefines the same tokens to <b>1ms</b> and <b>0px</b>; run the demos above again. The real check is the browser's emulation of the system setting, at Step 5, not this switch.</p>
     </div>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Token</th><th>Normal</th><th>Under reduce</th><th>Why that value</th></tr></thead><tbody>
-      <tr><td><code>--dur-fast</code>, <code>--dur-base</code></td><td>120ms, 240ms</td><td><b>1ms</b></td><td>not 0: a transition of 0s fires no <code>transitionend</code>, and a script waiting for it would wait forever</td></tr>
+      <tr><td><code>--dur-fast</code>, <code>--dur-base</code>, <code>--dur-flow</code>, <code>--dur-gather</code></td><td>120ms, 240ms, 700ms, 1400ms</td><td><b>1ms</b></td><td>not 0: a transition of 0s fires no <code>transitionend</code>, and a script waiting for it would wait forever</td></tr>
       <tr><td><code>--move-md</code></td><td>0.75rem</td><td><b>0px</b></td><td>the element arrives in place: the state stays, the travel goes</td></tr>
       <tr><td>curves</td><td>four</td><td>unchanged</td><td>a curve on 1ms moves nothing</td></tr>
     </tbody></table></div>
@@ -329,13 +335,16 @@
       <p class="mo-cap">The same travel, the same token, the same curve. Run them plainly and they look alike on a desk machine. Run them with the script busy for 0.9 s, which is what a weak phone does while it parses a long list: the <code>left</code> dot freezes and jumps, the <code>transform</code> dot keeps gliding. The <code>left</code> lane is the one place in the kit that animates layout, on purpose.</p>
     </div>
     <h3 class="kit-h3">The audit: every animated property in the system</h3>
+    <p class="kit-note">Counted in <code class="kit-mono">design/system/</code> on 2026-12-31, one row per property in a transition list. Lines moved by script are under <a href="#threads">Threads that move</a> and <a href="#entrance">The entrance</a>.</p>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Declarations</th><th>Where</th><th>Frame cost</th><th>Decision</th></tr></thead><tbody>
-      <tr><td><code>transform</code>, <code>opacity</code></td><td>3</td><td>Selection bar (C1, both), checkbox tick (opacity)</td><td>composite only</td><td><b>the rule</b></td></tr>
-      <tr><td><code>display</code>, discrete</td><td>1</td><td>Selection bar (C1)</td><td>none: it is not interpolated, it only waits for the fade to end</td><td>keep</td></tr>
-      <tr><td><code>color</code>, <code>background-color</code>, <code>border-color</code></td><td>12 + 10 + 4</td><td>every RESPONSE: buttons, chip, citation chip, input, checkbox box, rows, links, navigation</td><td>paint, no layout; one element at a time (the one under the pointer), for 120 ms</td><td><b>kept</b>, the owner's decision: an overlay layer on 15 components buys nothing measured</td></tr>
-      <tr><td><code>box-shadow</code></td><td>1</td><td>Theme card: the 2px inset strip of a selected row</td><td>paint; a hard inset line with no blur, on the one row whose box was checked, inside the rectangle its ground already repaints</td><td><b>kept</b>, the owner's decision</td></tr>
-      <tr><td><code>background-position</code></td><td>1, a loop</td><td>Skeleton bar (S1, S3)</td><td>paint of every bar on every frame for the whole wait: 18 bars at once on the synthesis loading screen</td><td><b>moved to <code>transform</code></b>, below</td></tr>
-      <tr><td><code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>right</code>, <code>bottom</code>, <code>margin</code>, <code>padding</code></td><td><b>0</b></td><td>-</td><td>layout</td><td>none to move</td></tr>
+      <tr><td><code>transform</code>, <code>opacity</code></td><td>3 + 6</td><td>brief panel (C1), toast, checkbox tick, names on 0.0, lines while tracing, the icon of a FAQ question; <code>transform</code> also in the two <code>@keyframes</code> (skeleton sheen, the frame of 0.0 on the scroll)</td><td>composite only</td><td><b>the rule</b></td></tr>
+      <tr><td><code>display</code>, <code>content-visibility</code>, discrete; <code>visibility</code></td><td>2 + 1; 1</td><td>brief panel and toast; FAQ answer; the head action of 2.0</td><td>none: not interpolated, each only switches at its moment</td><td>keep</td></tr>
+      <tr><td><code>color</code>, <code>background-color</code>, <code>border-color</code>, <code>text-decoration-color</code></td><td>12 + 11 + 7 + 1</td><td>every RESPONSE: buttons, chip, citation chip, input, checkbox box, rows, links, navigation, the head action</td><td>paint, no layout; one element at a time (the one under the pointer), for 120 ms</td><td><b>kept</b>, the owner's decision: an overlay layer on 15 components buys nothing measured</td></tr>
+      <tr><td><code>box-shadow</code></td><td>1</td><td>App header tabs: the line under a tab</td><td>paint; a hard line with no blur, on the one tab under the pointer</td><td>keep</td></tr>
+      <tr><td><code>height</code></td><td>1</td><td>FAQ of 0.0, the answer that opens (<code>.mk-faq details::details-content</code> in <code>one-off.css</code>)</td><td>layout on every frame: what stands below moves</td><td>kept for one answer at a click, on 0.0 only</td></tr>
+      <tr><td><code>clip-path</code></td><td>2</td><td>drawings of 0.0 as they are uncovered (<code>[data-draw]</code> in <code>marketing-shell.css</code>); the bundle in the brief panel of 2.0 (<code>selbar.css</code>)</td><td>paint of the clipped box, no layout</td><td>keep: once per drawing, or once per tick</td></tr>
+      <tr><td><code>background-position</code></td><td><b>0</b> (1 until Step 5)</td><td>was the skeleton bar</td><td>paint of every bar on every frame</td><td><b>moved to <code>transform</code></b>, below</td></tr>
+      <tr><td><code>width</code>, <code>top</code>, <code>left</code>, <code>right</code>, <code>bottom</code>, <code>margin</code>, <code>padding</code></td><td><b>0</b></td><td>-</td><td>layout</td><td>none to move</td></tr>
       <tr><td><code>transition: all</code></td><td><b>0</b></td><td>-</td><td>-</td><td>none to replace</td></tr>
       <tr><td><code>will-change</code></td><td><b>0</b></td><td>-</td><td>-</td><td>none left standing</td></tr>
     </tbody></table></div>
@@ -346,6 +355,7 @@
     </section>
 
     <section class="kit-sec" id="screens"><h2 class="kit-h2">Screen to moments</h2>
+    <p class="kit-note"><b>A record of Stage 11 Step 6 (2026-12-02), before v1.0:</b> the pages and the moments of that day. What moves now is under <a href="#durations">Durations</a>, <a href="#cost">Frame cost</a>, <a href="#threads">Threads that move</a> and <a href="#entrance">The entrance</a>.</p>
     <p class="kit-lead">The slice Stage 12 asks for: every page of the product, grey ones included, with what moves on it. Built mechanically from the components standing on each page (the colour page where it exists, the grey wireframe otherwise) and the screen's own moments; the same table is <code class="kit-mono">motion.md</code>, section 8.</p>
     <p class="kit-note"><b>On every page, so not repeated below:</b> the focus ring is instant; leaving the page and the 37.5rem point move nothing; a response is paint on <code class="kit-mono">--dur-fast</code> and <code class="kit-mono">--ease-standard</code>, written in the component. <b>Forbidden in a screen file:</b> <code class="kit-mono">transition</code>, <code class="kit-mono">animation</code>, <code class="kit-mono">@keyframes</code>, <code class="kit-mono">@starting-style</code>, <code class="kit-mono">@view-transition</code>, motion in <code class="kit-mono">style=</code> or <code class="kit-mono">&lt;style&gt;</code>, and motion by script. What a screen needs and the system lacks is a backlog row.</p>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Node</th><th>Page</th><th>Grey or colour</th><th>Moves on this page</th><th>Named, but does not move here</th><th>Under less motion</th></tr></thead><tbody>

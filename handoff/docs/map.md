@@ -699,10 +699,10 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §5 Redacted (5.1) · Body` | `rawitem`, `thread-map` |
 | `mc §5 Redacted (5.1) · Breadcrumb` | `panel` |
 | `mc §A · All thread drawings` | `confidence` |
+| `mc §5 Redacted (5.1) · Action` | `button` |
 | `mc §5 Redacted (5.1) · Section` | `group-heading` |
 | `mc §5 Redacted (5.1) · List` | `source-row` |
 | `mc §5 Redacted (5.1) · Breadcrumb` | `link` |
-| `mc §5 Redacted (5.1) · Action` | `button` |
 | `mc §5 Evidence · Breadcrumb` | `breadcrumb` |
 | no text | `actionbar`, `base`, `citation`, `notice`, `one-off`, `screen-shell`, `fonts` |
 
@@ -748,7 +748,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Build (6.1), Thin-warning (6.2) · Toolbar` | `toolbar` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Theme rows` | `composer-row` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Theme meta` | `composer-row` |
-| `mc §6 Build (6.1), Thin-warning (6.2) · Theme rows` | `confidence` |
+| `mc §6 Build (6.1) · Notice, when a thin theme is in the brief` | `confidence` |
 | `mc §6 Build (6.1), Thin-warning (6.2) · Field` | `field-label` |
 | `mc §6 Build (6.1) · Field` | `input` |
 | `mc §6 Build (6.1) · Action bar` | `selbar` |

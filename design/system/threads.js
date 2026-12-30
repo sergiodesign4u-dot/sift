@@ -90,6 +90,7 @@
 
   function drawMap(map, steps, pitch) {
     var svg = map.querySelector('.threadmap-lines'); if (!svg) return;
+    all('.thread-num', map).forEach(function (n) { if (n.textContent.trim().length > 6) n.setAttribute('data-long', ''); });   /* 100,000 and more: thread-map.css sets it smaller */
     var old = new Map(); all('.thread', svg).forEach(function (p) { if (p.now) old.set(p.key, p); });
     svg.textContent = ''; pitch = parseFloat(getComputedStyle(map).getPropertyValue('--thread-pitch')) || pitch;
     var step = steps.get(scopeOf(map)), ends = new Map(), jobs = [];
@@ -223,7 +224,8 @@
     var page = svg.parentNode, S = all('[data-spine]', page); svg.textContent = ''; if (!S.length) return;
     var box = page.getBoundingClientRect(), G = parseFloat(getComputedStyle(page).getPropertyValue('--spine')) || 34;
     var N = S.map(function (s) { return Math.max(1, Math.round(count(s) / step)); }), sum = N.reduce(function (a, b) { return a + b; }, 0);
-    var wide = G > 60, gap = G * 0.045, g = (G - gap * (S.length - 1)) / (sum + 1), right = G + (wide ? 24 : 8), out = document.createDocumentFragment();
+    var line = token('--thread-width') || 1.7;   /* a brief of few items is a narrow bundle, never thick bars */
+    var wide = G > 60, gap = G * 0.045, g = Math.min(line / 0.72, (G - gap * (S.length - 1)) / (sum + 1)), right = G + (wide ? 24 : 8), out = document.createDocumentFragment();
     S.forEach(function (s, k) {
       var r = s.getBoundingClientRect(), xe = r.left - box.left, ye = r.top - box.top + Math.min(110, r.height / 2);
       for (var i = 0; i < N[k]; i++) {

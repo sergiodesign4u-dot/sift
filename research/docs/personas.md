@@ -271,6 +271,8 @@ Source: benchmark.md (Mechanisms 1-3, Anti-pattern). ux-patterns.md (B3, trust t
 
 [? No real sourced quote was gathered in the research phase. The behavioral patterns are supported by ux-patterns.md and aarrr.md but the actual PM voice has not been captured from a primary source yet. Step 6 re-research will attempt to find real quotes from Reddit, G2, or PM forums. The quote below is illustrative, not a sourced quote.]
 
+Later: quotes from product people were gathered, see [research.md](research.md) Section 10.
+
 Illustrative (not a sourced quote): "I spend more time organizing feedback than thinking about what to do with it. By the time I've synthesized everything, the planning session has started."
 
 ---

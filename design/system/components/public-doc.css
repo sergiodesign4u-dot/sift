@@ -58,6 +58,11 @@
 @media print {
   .threadspine { display: none; }
 }
+/* threshold 24rem: a phone. "6 items, low signal" beside a name left it too little room and long words broke (2026-12-31):
+   in the list of priorities the count and the label of a thin theme go under its name. A theme without the label keeps its row. */
+@container (width < 24rem) {
+  .pub-key li:has(.badge-low) > .conf { grid-column: 2 / -1; justify-self: start; }
+}
 /* threshold 17rem: a phone with enlarged text. The number goes under the name (WCAG 1.4.4, 2026-12-29). */
 @container (width < 17rem) {
   .pub-key h2, .pub-h2 { font-size: 12cqi; }   /* the longest word of the head stays whole */

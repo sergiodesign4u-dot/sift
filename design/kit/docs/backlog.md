@@ -14,7 +14,7 @@ it; H13, the handoff and after.*
 
 *Internal document, English. No em dash anywhere in this file.*
 
-## Open (32)
+## Open (33)
 
 | # | What is missing | Where it shows, and why it waits | Level | Priority | State |
 |---|---|---|---|---|---|
@@ -50,6 +50,7 @@ it; H13, the handoff and after.*
 | H13-38 | 9.x: a plain summary beside the legal text | Found by the audit of 2026-12-30: `ia/docs/blocks.md`, the block for legal pages, marked MVP. 9.0, 9.1 and 9.2 carry the legal text alone | IA block, text, then component | low | Open. For the build |
 | H13-39 | 3.2: the name of the required column at the drop zone | Found by the audit of 2026-12-30: `ia/docs/blocks.md`, the drop zone row, marked MVP: the zone names what the file must hold before it is chosen. `design/connect-csv-upload.html` does not say that "Feedback text" is the one required field (D-2) | text (`microcopy.md` 3.2) | low | Open. For the build |
 | H13-40 | The choice of a data region when a workspace is set up | Found by the audit of 2026-12-30: the legal pages spoke of a region chosen at workspace setup, and the sign up (1.0) has no such choice; 7.2 shows where the data is stored. EU data residency is a rule of day one (`research/docs/strategy.md` section 7) | IA (`auth.md` 1.0), then screen | medium | Open. For the build |
+| H13-41 | 2.0 on Free: the first theme with its evidence | Found by the audit of 2026-12-31: a free user sees names and counts and no quotes, while the activation moment (`research/docs/aarrr.md`) is a theme with its evidence. So a free user cannot reach it. A possible answer, not decided: one theme open with its quotes (`research/docs/strategy.md`, open questions) | product, then IA (`synthesis.md`) | medium | Open. The owner decides |
 
 *The A11 rows: motion lands only on a state that exists. Each is closed in IA first, then by the system
 (the owner, 2026-11-28).*

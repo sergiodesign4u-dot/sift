@@ -47,7 +47,7 @@ branches, CSV and Intercom, meet at the same loading and the same success.
 | 1.2 | 3.4 Sources, none connected (`sources-empty.html`), reached by the Sources tab: the CSV row carries the one primary action "Import a file" and leads to 3.2; the Intercom row's "Connect" is a ghost button and leads to 3.3 | screen `sources-empty.html`; node `sources.md` States, 3.4 |
 | 1.3a | CSV branch: 3.2, step 1 (`connect-csv-upload.html`), "Choose a file"; the prototype goes on to `connect-csv-ready.html`, the person passes `connect-csv.html` first: map columns, review; "Import N items" (button, primary; `mc §3 CSV (3.2) · Action bar`) leads to 2.2. The action bar (component `actionbar`, form `actionbar--hold`) stays at the bottom edge | screens `connect-csv-upload.html`, `connect-csv-ready.html`; flow (Upload, Map, Ingesting) |
 | 1.3b | Intercom branch: 3.3 (`connect-intercom.html`), "Continue to Intercom" opens Intercom's own window; on success the flow goes to 2.2. The prototype has no such window and goes to 2.2 at once | screen `connect-intercom.html`; flow (OAuth, Auth, Ingesting); node `sources.md` 3.3 |
-| 1.4 | 2.2 Synthesizing (`synthesis-loading.html`): ingest, scrub and cluster, rank | screen `synthesis-loading.html`; flow (Ingesting) |
+| 1.4 | 2.2 Synthesizing (`synthesis-loading.html`): ingest and scrub, cluster, rank | screen `synthesis-loading.html`; flow (Ingesting) |
 | 1.5 | Usable feedback found: 2.0 Synthesis, populated (`synthesis.html`). The job is closed | flow (Enough yes, Synth); screen `synthesis.html` |
 | 1.6 | Back: "Back to sources" (button, ghost) on 3.2 and 3.3 returns to 3.0 without importing | screen `connect-csv.html`, `connect-intercom.html` |
 
@@ -150,7 +150,7 @@ re-reading the raw data.
 | Step | State | Behaviour | Source |
 |---|---|---|---|
 | 4.0 | loading | the scope line keeps the count and says the items are opening (`mc §4 Loading (4.0) · Scope`, announced); the groups stand with their counts and no items | screen `theme-loading.html` |
-| 4.0 | error | the count still holds, the items did not load; "treat the count as unverified until it opens"; "Try again" back to loading, "Back to Synthesis" (`mc §4 Error (4.0) · State`) | screen `theme-error.html` |
+| 4.0 | error | the count still holds, the items did not load; "unverified: the point of this screen is that you can check it"; "Try again" back to loading, "Back to Synthesis" (`mc §4 Error (4.0) · State`) | screen `theme-error.html` |
 | 4.0 | more items | "Load N more items" (button, bare; `mc §4 Theme · List foot`); on 4.1 all items are on screen and the list says so | screen `theme.html`, `theme-low-signal.html` |
 | 4.0 | under a recency window | 4.0 counts its items in the window it was opened from and names the window in its scope line; "first seen" stays a fact about the theme (`mc §4 Theme · Scope`) | the owner, 2026-12-15 (D-8) |
 | 5.0 | copy | "Copy quote" copies the quote with its citation; the button reads "Quote copied", then returns, and the status region says it (`mc §5 Evidence · Action, done`, `· Status`). **Not drawn:** the prototype has no script | screen `evidence.html` (the status region exists); `mc §5` |
@@ -190,7 +190,8 @@ flow: no loading state (flow, States).
 |---|---|---|---|
 | 6.0 | populated | two groups, Shared and Drafts; a shared brief offers "Manage link" (6.3 again, so a live link can be disabled at any time) and "Open", a draft "Continue"; an old link stays readable after the themes move on (`mc §6 Briefs (6.0) · Scope`) | screen `briefs.html`; node `briefs.md` |
 | 6.5 | empty | the count of themes to build from; the three strongest themes, the card "Your first brief" with the one action "Build your first brief", and an outlined place for what the stakeholders open | screen `briefs-empty.html` |
-| 6.2 | a thin theme in the brief | a notice names the theme, its position and its weakness; nothing is removed and the order stays the PM's; the theme keeps "low signal" in the shared brief; the action bar counts the thin themes | screen `build-brief-thin-warning.html` (`mc §6 Thin-warning (6.2) · Notice`); node `briefs.md` 6.2; flow (ThinWarn) |
+| 6.1 | a thin theme in the brief | one line above the list names every thin theme with its count and says that it is a lead and not a pattern (`mc §6 Build (6.1) · Notice`) | screen `build-brief.html?themes=1,6`, `design/_sample.js`; the owner, 2026-12-31 |
+| 6.2 | a thin theme ranked above stronger ones | a notice names the theme, its position and its weakness; nothing is removed and the order stays the PM's; the theme keeps "low signal" in the shared brief; the action bar counts the thin themes | screen `build-brief-thin-warning.html` (`mc §6 Thin-warning (6.2) · Notice`); node `briefs.md` 6.2; flow (ThinWarn) |
 | 6.3 | copy the link | "Copy", then "Link copied" in the button and the status region (`mc §6 Share-link (6.3) · Dialog, done`). **Not drawn:** no script | `mc §6` (the row names it) |
 | 6.3 | the dialog itself | it takes focus and keeps it, Escape closes it, and focus returns to "Generate share link". **Not drawn:** no script | `design/kit/dialog.html`, Properties |
 | 6.3 | disable the link | it stops working for everyone (`mc §6 Share-link (6.3) · Dialog`) | screen `share-link.html` |
@@ -244,7 +245,8 @@ stops the form; the prototype lets it through so the pages can be clicked.
 The reader's own feedback on 0.0 (`design/_try.js`): "Add", Enter, a pasted text of several lines or a press on an example makes a
 note, and a thread runs from it to the theme whose words it holds. Nothing is sent or kept. The board holds 9 notes and the oldest
 leaves; the cross removes one, and the focus goes to the next. An empty field gets its error line, an item no theme fits goes to
-"No theme yet", and an email address or a phone number is replaced by "[email]" or "[phone]"; a date and a bare number of 12 digits or more stay.
+"No theme yet", and an email address or a phone number is replaced by "[email]" or "[phone]"; a date, a range of years, an IP address, a version,
+an amount and the number of an order stay.
 The entrance of 0.0 (`design/_motion.js`, GSAP 3.15.1 from `design/vendor/gsap/`): headings rise by line, blocks follow once as they come
 into view, the pink band opens to the edges. Under less motion, or without the files, everything stands in its place.
 1.2 goes step by step (node `auth.md`): step 1 asks for the email and takes no empty field; step 2 names that address, sends the link
@@ -284,5 +286,5 @@ Threads can be pulled with the pointer on every drawing; it changes no data (`de
 
 ## Not decided
 
-None. Every row with no source was answered by the owner on 2026-12-15 (D-1 to D-10 above; D-11 on 2026-12-22); the
-three answered `[?]` (D-3, D-5, D-7) are open for the build, not for this package.
+Three rows wait for the build: D-3, D-5 and D-7, each marked `[?]` above. Every other row with no source was answered by the
+owner on 2026-12-15 (D-1 to D-10) and 2026-12-22 (D-11).

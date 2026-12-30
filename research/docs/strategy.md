@@ -101,7 +101,7 @@ The pattern across competitors is a free tier designed to be genuinely useful fo
 | Free | Paid |
 |---|---|
 | Up to 250 feedback items/month ingested | Unlimited signal volume |
-| Theme clusters visible (theme names and item counts) | Full synthesis: themes + evidence drill-down + confidence scores |
+| Theme clusters visible (theme names and item counts) | Full synthesis: themes + evidence drill-down + item count and "low signal" label |
 | 1 integration source | 3+ integration sources |
 | Single-user workspace | Team workspace with collaboration |
 | No roadmap linking | Roadmap link (native or Jira/Linear sync) |
@@ -109,6 +109,8 @@ The pattern across competitors is a free tier designed to be genuinely useful fo
 | No segment or cohort filtering | Customer segment filters |
 
 *Note: The free limit was revised downward from v1 (500 to 250 items). Reasoning: 250 items is enough to produce a meaningful first synthesis (enough signal to create "aha"), but the typical mid-market team generates 500-2,000 items/month across channels. The limit is hit quickly once the team is actively using the product, creating the natural conversion moment.*
+
+"3+" integration sources sets no upper limit per plan. The product shows up to 3 on Growth: docs/decisions.md, stage 12, Step 7, decision D1.
 
 **Pricing hypothesis (v2 - refined directional, not validated):**
 - Starter: ~$30-40/seat/month (billed annually), up to 4 seats (the owner, 2026-12-22; was 1-3, which left a team of four with no plan)
@@ -225,6 +227,7 @@ These questions are not resolved by the decisions above. They remain open until 
 |---|---|---|
 | Exact baseline time PMs spend on manual synthesis per planning cycle (U1) | OPEN | User interviews; ask PMs to time a real synthesis session |
 | Whether PMs share evidence briefs externally vs. internally (U2) | OPEN | Beta observation: track internal vs. external share link usage |
-| Exact threshold for "low signal" badge | OPEN | Design phase decision; configurable in v2 |
+| Exact threshold for "low signal" badge | DECIDED: below 10 items | D-6, handoff/docs/behaviour.md; an MVP assumption, configurable thresholds stay v2 |
 | Zendesk integration timeline | OPEN by design | Follows Intercom; no commitment made |
+| Activation on Free: a free person sees theme names and counts and no quotes, while the activation moment ([aarrr.md](aarrr.md), Activation, step 3) is a theme with its evidence, so a free user cannot reach it | OPEN. A possible answer, not decided: one theme open with its quotes | Founder decision; backlog H13-41 |
 | Willingness to pay at $30-40/seat/month | OPEN | Van Westendorp price sensitivity research with target PMs |

@@ -19,9 +19,22 @@
   ];
   var ORDER = [4, 2, 1, 0, 3, 5, -1], IDEAS = ['Please add a dark mode', 'The export takes forever', 'Can it post to Slack?', 'My invoice is wrong again', 'It froze during the demo', 'I love it'];
   var START = ['Signed up and had no idea what to do first', 'I was charged twice this month', 'Reports are slow on Mondays', 'The app crashes when I attach a photo', 'Setup is confusing for new users'];
-  /* a date, with or without its time, and a bare number of 12 digits or more (an order, a ticket) are not phones and stay */
-  var NUMBERS = /(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?(?![\d./-]*\d)|\b\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?![\d./-]*\d)|(?<![\d+])\d{12,}(?![\d().-]*\d))|\+?\d[\d\s().-]{7,}\d/g;
-  var scrub = function (t) { return t.replace(/[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[a-z]{2,}/gi, '[email]').replace(NUMBERS, function (all, keep) { return keep || '[phone]'; }); };
+  /* Personal details leave, other numbers stay. A run of digits is a phone unless it is a date, years, an address of a machine,
+     a version, an amount or the number of an order. In doubt it goes: a hidden order is a smaller loss than a shown phone. */
+  var RUN = /(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?(?![\d./-]*\d)|\b\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?![\d./-]*\d))|(?:\+\s?)?\(?\d[\d\s().\u2010-\u2015-]{5,}\d/g;
+  var CODE = /^(?:00|380|44|49|48|33|34|39|31|32|351|353|358|420|421|40|90|91|55|61)/;
+  function phone(all, date, at, text) {
+    var run = all, d = run.replace(/\D/g, ''), before = text.slice(0, at), parts = run.split(/\D+/).filter(Boolean), bare = /^\d+$/.test(run), year = /^(?:19|20)\d\d$/;
+    if (date || d.length < 8) return all;
+    var is = run.charAt(0) === '+' || !(
+      parts.every(function (p) { return year.test(p); }) || parts.length === 2 && d.length === 8 && year.test(parts[0]) ||
+      /^\d{1,3}(?:\.\d{1,3}){3}$/.test(run) || /(?:\bv|\bver|version|build|chrome|safari|firefox|ios|android|macos)[\s.:]*$/i.test(before) ||
+      /[\u20ac$\u00a3\u20b4]\s?$/.test(before) || /^[1-9](?:\s\d{3})+$/.test(run) ||
+      bare && d.charAt(0) !== '0' && /(?:\b(?:order|ticket|invoice|case|id|ref|account)|[#\u2116])(?:\s?(?:no|number|id))?[\s.:#\u2116-]*$/i.test(before) ||
+      bare && (d.length > 15 || d.length > 11 && !CODE.test(d)));
+    return is ? '[phone]' : all;
+  }
+  var scrub = function (t) { return t.replace(/[^\s@,;<>()"]+@[^\s@,;<>()"]+\.(?:xn--[a-z\d-]+|\p{L}{2,})/giu, '[email]').replace(RUN, phone); };
   function themeOf(t) { var best = 0, k = -1; THEMES.forEach(function (th, i) { var n = (t.toLowerCase().match(th[2]) || []).length; if (n > best) { best = n; k = i; } }); return k; }
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   var nameOf = function (k) { return k < 0 ? 'No theme yet' : THEMES[k][0]; }, plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };

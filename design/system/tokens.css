@@ -160,7 +160,7 @@
   --space-10: 1.625rem; /* 26px */
   --space-12: 2rem;     /* 32px */
 
-  --size-target: 44px;   /* the target floor. Three named exceptions, all in conventions.md */
+  --size-target: 44px;   /* the target floor. Its named exceptions stand in DESIGN.md */
   --size-check:  24px;   /* the checkbox, at the AA floor by a named exception */
   --size-bar:    68px;   /* the app bar and the public bar */
   --size-tabs:   calc(21px + 2.5rem);   /* 61px. The bottom tabs: the 20px glyph and the 1px edge do not grow

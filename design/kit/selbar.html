@@ -254,7 +254,7 @@
           <tr><td>the actions</td><td><code>.btn--ghost</code>, <code>.btn</code></td><td>The button atom. One filled action, and it is the next move</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
-        <p class="kit-note"><b>A container query, threshold 42rem</b> (672px) of the frame. Below it the static bar's buttons share their line. The measured reason: the note and the buttons hold one line from about 650px of frame and wrap under it. The place is the frame, not the column: the static bar stands in <code class="kit-mono">.app</code>, which <code class="kit-mono">screen-shell.css</code> declares a container, and on this stand the box stands for it. Its side gutter is now <code class="kit-mono">--gutter-page</code>, 16px at a 360 window growing to 22px at 1040 and up; it used to switch from 22 to 16 at 820. Until Stage 10 both were a viewport query at 820. The same bar, live, in two frames:</p>
+        <p class="kit-note"><b>A container query, threshold 42rem</b> (672px) of the frame. Below it the note takes its own line, the two quiet buttons share the next and the primary action has the last. The measured reason: the note and the buttons hold one line from about 650px of frame and wrap under it. The place is the frame, not the column: the static bar stands in <code class="kit-mono">.app</code>, which <code class="kit-mono">screen-shell.css</code> declares a container, and on this stand the box stands for it. Its side gutter is now <code class="kit-mono">--gutter-page</code>, 16px at a 360 window growing to 22px at 1040 and up; it used to switch from 22 to 16 at 820. Until Stage 10 both were a viewport query at 820. The same bar, live, in two frames:</p>
         <div class="kit-widths">
           <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place: the narrow form</div><div class="selbar--static">
               <span class="selbar-note">3 themes, 89 feedback items behind them</span>
@@ -345,6 +345,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-31</td><td>Below 42rem the note of <code>.selbar--static</code> takes its own line: beside it "Save draft" broke in two at 390 to 414px</td><td><code>docs/decisions.md</code>, "The third audit of the project"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-22</td><td><code>.selbar--static</code> holds at the bottom edge from 42rem, so "Generate share link" is in sight on 6.1 and 6.2</td><td><code>docs/decisions.md</code>, "The six groups of the audit"</td></tr>
           <tr><td>2026-12-22</td><td>The lines in the panel run on once they have crossed (<code>--dur-flow</code>)</td><td><code>docs/decisions.md</code>, "The five ideas"</td></tr>

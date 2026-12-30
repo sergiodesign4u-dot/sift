@@ -821,7 +821,7 @@
 
       <div class="canvas-cell span-2">
         <div class="canvas-cell-label"><span>5</span> Solutions (MVP Scope)</div>
-        <p>Feedback ingestion from 3-5 sources (Intercom, Zendesk, Gong, reviews, CSV). AI synthesis into transparent theme clusters with evidence counts. Full drill-down: theme - evidence items (n=X) - raw source text. Honest confidence display (sample size visible, thin evidence flagged). Prioritization view with scoreable themes. Shareable public evidence brief. Free: 250 items/month, 1 integration, themes visible. Paid: unlimited + full traceability + team features.</p>
+        <p>Feedback ingestion: CSV + Intercom for MVP (D3); LATER: Zendesk, Gong, reviews. AI synthesis into transparent theme clusters with evidence counts. Full drill-down: theme - evidence items (n=X) - raw source text. Honest confidence display (sample size visible, thin evidence flagged). Themes ranked by signal; LATER: a prioritization view with scoreable themes (<code>cjm-to-be.md</code>, backlog item 6). Shareable public evidence brief. Free: 250 items/month, 1 integration, themes visible. Paid: unlimited + full traceability + team features.</p>
       </div>
 
       <div class="canvas-cell span-2">
@@ -939,11 +939,12 @@
     <div class="card">
       <h4>Free Plan</h4>
       <p style="font-size:13px">Up to 250 feedback items/month. Theme clusters visible (names and counts). 1 integration. Single-user workspace. No evidence drill-down. No team features. No sharing or export.</p>
+      <p style="font-size:13px">Open question, not decided: the activation moment (aarrr.md, step 3) is a theme with its evidence, and Free shows no quotes, so a free user cannot reach it. A possible answer: one theme open with its quotes. See strategy.md, Open Questions.</p>
       <p style="font-size:12px;color:var(--text-3)">Goal: Let the team experience the synthesis quality before hitting the evidence-tracing wall.</p>
     </div>
     <div class="card">
       <h4>Paid Plans <span class="badge badge-hypothesis">Hypothesis</span></h4>
-      <p style="font-size:13px">Starter (~$30-40/seat/mo): unlimited signal, full traceability, 3+ integrations. Growth (~$20-25/seat/mo, 5-20 seats): team features, roadmap sync. Enterprise: custom.</p>
+      <p style="font-size:13px">Starter (~$30-40/seat/mo): unlimited signal, full traceability, 3+ integrations (the product shows up to 3 on Growth: docs/decisions.md, stage 12, Step 7, D1). Growth (~$20-25/seat/mo, 5-20 seats): team features, roadmap sync. Enterprise: custom.</p>
       <p style="font-size:12px;color:var(--text-3)">All pricing unvalidated. Willingness-to-pay research required before setting prices.</p>
     </div>
   </div>
@@ -995,7 +996,7 @@
           <td><strong style="color:var(--text)">Retention</strong></td>
           <td>Week-4 retention rate (activated users)</td>
           <td>50% <span class="badge badge-hypothesis">H</span></td>
-          <td>"New signal since last session" digest as re-engagement hook</td>
+          <td>"New signal since last session" digest as re-engagement hook (LATER, not MVP: cjm-to-be.md, backlog item 7)</td>
         </tr>
         <tr>
           <td><strong style="color:var(--text)">Revenue</strong></td>
@@ -1020,6 +1021,7 @@
     </div>
     <div class="card">
       <h3>Activate on real data only</h3>
+      <p style="font-size:13px">Open question: activation needs a theme with its evidence, and Free shows no quotes. Not decided, see strategy.md, Open Questions.</p>
       <p style="font-size:13px">Demo data does not create trust. The activation moment is "I see a theme from my own feedback that I already suspected is real." Confirmation with evidence, not discovery of something new.</p>
     </div>
   </div>
@@ -1342,7 +1344,7 @@
     <div class="card" style="border-top:3px solid var(--amber)">
       <h4 style="color:var(--amber)">Mechanism 3</h4>
       <h3>Honest confidence display</h3>
-      <p style="font-size:13px">From Perplexity + Amplitude combined. Every theme shows item count, source diversity, and a confidence indicator. Thin evidence is flagged. <strong style="color:var(--text)">Honesty about weak evidence increases trust in strong evidence.</strong></p>
+      <p style="font-size:13px">From Perplexity + Amplitude combined. Every theme shows item count, source diversity, and a confidence indicator (MVP: item count and the "low signal" badge; source diversity and time range are LATER: D2). Thin evidence is flagged. <strong style="color:var(--text)">Honesty about weak evidence increases trust in strong evidence.</strong></p>
     </div>
   </div>
 
@@ -1606,7 +1608,7 @@
     <span class="section-num">08</span>
     <h2>Live Research</h2>
   </div>
-  <p>Adversarial verification conducted June 2026. Claims from personas.md and jtbd.md were tested against live sources. The goal was to kill claims first - search for disconfirming evidence before confirming. All sources fetched in June 2026; only sources from the last 1-2 years used.</p>
+  <p>Adversarial verification conducted June 2026. Claims from personas.md and jtbd.md were tested against live sources. The goal was to kill claims first - search for disconfirming evidence before confirming. All sources fetched in June 2026; only sources from the last 1-2 years used. "Confirmed" here means confirmed by public sources (articles, reviews, threads), not by product managers who used Sift.</p>
 
   <!-- STAT LINE -->
   <div class="metric-row" style="margin-top:24px">
@@ -1709,7 +1711,7 @@
           <span class="badge badge-verified">HIGH</span>
         </div>
         <p style="font-size:13px;margin-bottom:10px">Real user reviews and industry analysis independently confirm that competitors have solved collection, not synthesis. The PM voice from Canny reviews names this gap explicitly.</p>
-        <p style="font-size:13px;color:var(--text-3);font-style:italic;margin-bottom:6px">"What is the real value of automatically adding 1000s of feature requests into Canny if there's no way of using AI to query or filter within those posts? I would have rather had some type of AI that could read ticket context and auto-assign tags or teams or categories or add to roadmap." - Freeman C., Senior PM (Capterra, Nov 2025)</p>
+        <p style="font-size:13px;color:var(--text-3);font-style:italic;margin-bottom:6px">"What is the real value of automatically adding 1000s of feature requests into Canny if there's no way of using AI to query or filter within those posts? I would have rather had some type of AI that could read ticket context and auto-assign tags or teams or categories or add to roadmap." - Freeman C., Senior PM (Capterra, Nov 2025) [?] two editions, the original page not re-read ("filter" or "filtering").</p>
         <p class="cite">Sources: capterra.com/p/161103/Canny/reviews/, aipmtools.org/articles/ai-changing-product-management</p>
       </div>
     </div>
@@ -1802,7 +1804,7 @@
   <p style="font-size:14px;margin:10px 0;overflow-wrap:anywhere"><em>New live mining conducted for the Customer Journey Map (As-Is) of the Overloaded PM. Method: Playwright live browser on public / pre-login pages only. Key access finding: Reddit is reachable via old.reddit.com in the live browser (the earlier session's block was on www.reddit.com only). Full journey mapping in research/docs/cjm-as-is.md.</em></p>
   <h3 style="margin-top:32px;margin-bottom:12px">What the CJM mining added</h3>
   <ul style="margin:12px 0 12px 20px;font-size:14px;color:var(--text-2)">
-    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">19 verbatim voice-of-customer quotes across 10 public pages</strong> (Capterra x2, r/ProductManagement x7, ProductPlan blog x1), each mapped to a journey phase with a screenshot in research/screens/. This is the first primary-source PM voice gathered for the project - it fills the [?] gaps flagged in personas.md ("real quotes from target PMs in their own words") and jtbd.md Danger List.</li>
+    <li style="margin-bottom:8px;overflow-wrap:anywhere"><strong style="color:var(--text)">25 verbatim voice-of-customer quotes from product people, plus one line of a PM blog, across 12 public pages</strong> (Capterra x2, r/ProductManagement x9, ProductPlan blog x1), each mapped to a journey phase, with 12 screenshots in research/screens/. This is the first primary-source voice from product people gathered for the project - it fills the [?] gaps flagged in personas.md ("real quotes from target PMs in their own words") and jtbd.md Danger List.</li>
   </ul>
   <h3 style="margin-top:32px;margin-bottom:12px">Findings that firm up earlier hypotheses</h3>
   <ul style="margin:12px 0 12px 20px;font-size:14px;color:var(--text-2)">

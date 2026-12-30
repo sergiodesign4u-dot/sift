@@ -73,7 +73,7 @@ window.KIT_NAV = {
     { file: 'responsive.html',   label: 'Responsive',   blurb: 'One layout that breathes: three ways, one breakpoint, the measure, the grid, fluid type' },
     /* Stage 11 Step 2: motion reads after width, the last foundation born before the components
        move. Also the door the roadmap registers as the child "Animation" of the Design System group. */
-    { file: 'motion.html',       label: 'Motion',       blurb: 'Three jobs, two durations, three curves, two distances, and less motion as a token override' },
+    { file: 'motion.html',       label: 'Motion',       blurb: 'Three jobs, four durations, three curves, two distances, and less motion as a token override' },
     { file: 'icons.html',        label: 'Icons',        blurb: 'The whole set, one sheet, at the sizes the product uses' },
   ],
 

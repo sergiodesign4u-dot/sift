@@ -12,10 +12,10 @@
    NOT HERE: `.appframe > .notice` and `.app > .notice` (a notice in the screen frame rather than
    inside a padded main brings the gutter with it, 22px and 16px at 360). That rule couples the
    notice to the screen shell, which is an organism and comes in round 3.
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2): a CONTAINER. The band stops at --container-text
-   (52ch of its own 12.5px face) and its text wraps inside; it had no measure, and at a 1440
-   window the warning on 4.1 ran 122 characters a line (B-25). Below the measure, as at 360, the
-   band fills its place exactly as before. No query.
+   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 2): a CONTAINER. The band takes the width of
+   its place and its words stop at 116ch: the one exception to the 52ch of --container-text, kept by the
+   owner on 2026-12-31, because a message is two or three sentences and not a text to read. Below the
+   measure, as at 360, the band fills its place. No query.
    ANNOUNCED (Stage 12 Step 5, the owner, backlog R12-4): a .notice--error carries role="alert",
    so a screen reader says the failure when the page shows it; the warning and information tones
    carry no role and are read in place. A markup rule, no style.

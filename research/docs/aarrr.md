@@ -39,9 +39,11 @@ The primary acquisition path is bottom-up, PLG (product-led growth). A PM at a B
 Activation is the moment a PM sees their own data synthesized for the first time and thinks "this is useful." It is not just completing onboarding steps - it requires the user to connect at least one data source and see a real synthesis output from their own feedback.
 
 Activation path:
-1. Connect one source (Intercom, Zendesk, or CSV import)
+1. Connect one source (Intercom or CSV import; Zendesk is LATER: D3, [strategy.md](strategy.md) Section 6)
 2. Run synthesis on their own data (not demo data)
 3. See at least one theme with evidence links they recognize as accurate
+
+Open question: on Free there are theme names and counts and no quotes, so a free user cannot reach step 3. Not decided, see [strategy.md](strategy.md), Open Questions.
 
 **Why this matters:** A PM who sees their own data synthesized accurately in the first session is primed to trust the tool. A PM who only sees demo data has not experienced the value.
 
@@ -86,7 +88,7 @@ Retention risk: The PM runs the synthesis once, trusts the output, adds their th
 **Primary metric:** Week-4 retention rate (% of activated users still active at week 4)
 **Target (hypothesis):** 50% week-4 retention for activated users
 
-**MVP product decision:** Build the "new signal since last session" notification - a single digest that surfaces what has changed since the PM last logged in. This is the primary re-engagement hook. No complex notification system needed - one well-designed summary is enough.
+**Product decision, LATER, not MVP** ([cjm-to-be.md](cjm-to-be.md), backlog item 7): Build the "new signal since last session" notification - a single digest that surfaces what has changed since the PM last logged in. This is the primary re-engagement hook. No complex notification system needed - one well-designed summary is enough.
 
 ---
 
@@ -97,7 +99,7 @@ Retention risk: The PM runs the synthesis once, trusts the output, adds their th
 Revenue comes from conversion of free teams to paid, driven by hitting the signal volume limit. The free plan is designed to make the value concrete before the wall appears.
 
 Conversion triggers:
-1. Signal volume limit hit (primary): The free plan cap (hypothesis: 500 items/month) is reached when the team is actively using the product, creating urgency.
+1. Signal volume limit hit (primary): The free plan cap (hypothesis: 250 items/month, revised from 500: [strategy.md](strategy.md) Section 3) is reached when the team is actively using the product, creating urgency.
 2. Feature desire (secondary): The PM wants to drill down into evidence links or share a brief with a stakeholder - features only in paid. They hit the desire before the volume limit.
 3. Team expansion: A CS or sales colleague asks to access the synthesis. Paid plans unlock team seats.
 
@@ -159,7 +161,7 @@ Referral paths:
 |---|---|---|---|
 | Acquisition | Organic/PLG signups/month | 200/month at 6 months | Build shareable evidence brief as acquisition asset |
 | Activation | % signups completing first synthesis | 40% within 7 days | CSV import + Intercom integration first |
-| Retention | Week-4 retention rate (activated users) | 50% | "New signal since last session" digest |
+| Retention | Week-4 retention rate (activated users) | 50% | "New signal since last session" digest (LATER: [cjm-to-be.md](cjm-to-be.md), item 7) |
 | Revenue | Free-to-paid conversion (within 60 days) | 10% | Context-specific upgrade prompt at limit |
 | Referral | % signups attributed to referral | 25% at 12 months | Public shareable brief with attribution |
 

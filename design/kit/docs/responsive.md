@@ -46,7 +46,7 @@ The census number it replaces: 820px, the colour layer's viewport query since St
 | Token | Value | What | Origin | Read from |
 |---|---|---|---|---|
 | `--container-page` | `85rem` (1360px; 65rem until the redesign, 2026-12-22) | the widest the page frame grows; it stops, it does not switch | the one page container the product had, the marketing page | Step 3, the shell; round 3, the wide public column (`.public-main--wide`) |
-| `--container-text` | `52ch` | the measure of continuous text | measured at Step 2: in Inter 1ch is about 1.35 characters, 52ch holds 70 characters a line on real product text (67 to 73), inside the 65 to 75 of S5-1; 92ch held 98 to 122 | round 1: the scope line; round 2: the snippet, the raw item, the notice; `--measure-prose` deleted; round 3: the theme summary and reason (88ch until then), the legal prose, the form |
+| `--container-text` | `52ch` | the measure of continuous text. One exception, on purpose since 2026-12-23: the message band (`.notice`) takes the width of its place and keeps its own measure, 116ch | measured at Step 2: in Inter 1ch is about 1.35 characters, 52ch holds 70 characters a line on real product text (67 to 73), inside the 65 to 75 of S5-1; 92ch held 98 to 122 | round 1: the scope line; round 2: the snippet, the raw item, the notice; `--measure-prose` deleted; round 3: the theme summary and reason (88ch until then), the legal prose, the form |
 | `--gutter-page` | `clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)` (16 to 22px) | the gutter of the rules that switched from 22 to 16 at 820; it grows instead | owner's decision at Step 2, option A: 360 keeps its three edges (brand 18, breadcrumb 16, page 22), 0 pixels move; the page and the brand keep their fixed gutters | round 2: the breadcrumb, the static selection bar; round 3: a notice in the frame, the public column's sides (24px above 820 until then), the 0.0 footer. The app footer keeps the page's 22px: on the token it would move at 360 |
 | `--grid-col-min` | `15rem` (240px) | the narrowest a card gets in a grid | the source card grid, 3.0 | round 2: `.src-avail`. Not the marketing grids: withdrawn on verification, round 3 |
 | `--grid-gap` | `var(--space-4)` (10px) | the gap of that grid | the same grid | round 2: `.src-avail` |
@@ -75,46 +75,70 @@ at 360 differ from the commit before by 0 pixels.
 
 ## Container thresholds (local, not tokens)
 
-A container threshold belongs to its component and is not a token, but it is listed here, so that
-the check can tell it from a device breakpoint. Each one is the width of the component's PLACE
-where its wide form breaks, measured, plus at least 1rem of margin, rounded up to a whole rem. Every
-one sits above what a 360 window gives its place (316px of page column, 328px of public column,
-360px of frame), so 360 keeps its narrow forms and moves by 0 pixels. One exception, the owner's:
-the breadcrumb's narrow form sits exactly at the 360 frame, so only a narrower window gets it.
+A container threshold belongs to its component and is not a token, but every width query of
+`design/system/` is listed here, so that the check can tell it from a device breakpoint. Where a
+break was measured and recorded, the threshold is that width plus at least 1rem of margin, rounded
+up to a whole rem, and the last column gives it. "not measured" means no measurement is on record;
+most of those rows came with the redesign of 2026-12-22 or later. At 360 the places measure 286 to
+360px (316 the page column, 328 the public column of 1.x and 9.x, 292 that of 6.4, 360 the frame;
+measured 2026-12-31). A threshold wider than its place shows the narrow form on a phone. Under the
+place sit the 17rem rows, for enlarged text only, and 20rem, so that 360 keeps what it had. The breadcrumb's,
+22.5rem, is the 360 frame itself: only a narrower window gets its narrow form.
 
 **Which window these numbers mean.** Every width in this file is the PRODUCT window, the browser a
 customer has open. The stand is not that window: above a 900 window the kit panel takes 252px, so a
 stand window of W shows the product at W minus 252 (a 1024 stand window is a 772 product window, a
 1440 one is 1188). Stage 12 measures the canvas (`.ds-canvas`) or the product page opened alone,
 never the stand window, and a place inside the canvas is measured on its container.
-Since round 4 a row or a toolbar placed by a pattern reads the pattern's box (the grouped list, the
-filtered list), not the page column: today the two are equally wide on every colour screen, on a
-Stage 12 screen with a narrower list they are not.
+The places, as they stand on 2026-12-31 (measured on the screens): the toolbar of 2.0 and the composer
+row read the filtered list; a theme card reads the thread map it stands in, because the map declares
+itself (`threads`) and is the nearer box; the source row and the brief row read the page column
+(the grouped list stopped declaring a place with the redesign of 2026-12-22).
 Written `<` where the base is the wide form, `>=` where the base is the narrow one (the
 account rail and the legal rail are added on top of a column).
 
-| Component | File | Query | Place it reads | Below it | Measured break of the wide form |
+| Component | File | Query | Place it reads | What changes | Measured break |
 |---|---|---|---|---|---|
-| theme card | `theme-card.css` | `@container (width < 29rem)` | the filtered list (2.0, round 4) | tighter paddings and one slot for the strip; the count stays beside the words (Threads 2, 2026-12-22); the quote clamps to 3 lines | the label breaks in two under 435px; the label and quote get less room than the narrow form gives at 360 under 457px |
-| enlarged text (2026-12-29) | `theme-card.css`, `composer-row.css`, `brief-row.css`, `account-row.css`, `source-card.css`, `public-doc.css`, `dialog.css`, `selbar.css`, `one-off.css` | `@container (width < 17rem)` | the place of each component | what stood beside the words goes above or under them | at 200% text on a 360 phone the place is 9 to 10rem and names broke into one letter a line. At the normal size a 360 phone gives 20rem or more, so nothing moves |
-| source row | `source-row.css` | `@container (width < 36rem)` | the grouped list (round 4) | the stats and the actions each take a full row; the buttons share theirs | the row wraps under 550px |
-| saved brief row | `brief-row.css` | `@container (width < 28rem)` | the grouped list (round 4) | the actions take their own row; the buttons share it | the title breaks in two under 430px |
-| composer row | `composer-row.css` | `@container (width < 33rem)` | the filtered list (Stage 12 Step 7, D14, the owner) | the confidence stands under the label and its meta; handle, rank and remove centre on the two lines | the low signal row of 6.2 breaks under 500px; switches at a 528px place (window 572), narrow at 527 |
-| screen head | `screen-head.css` | `@container (width < 26rem)` | the page column | the one action takes the full width; the meta row tightens | a detail title breaks in two under 395px |
-| toolbar | `toolbar.css` | `@container (width < 39rem)` | the filtered list on 2.0 (round 4) | one compact Filter button replaces the full row; only 2.0 wears this pair (`.toolbar-full`, `.toolbar-compact`): 4.0, 4.1, 6.1 and 6.2 wear `.toolbar-row`, which wraps and never compacts | the full row wraps under 600px |
+| theme card | `theme-card.css` | `@container (width < 29rem)` | the thread map of 2.0 (`.threadmap`), the nearest box above the card that declares itself | tighter paddings and one slot for the strip; the quote stops at 3 lines | the label breaks in two under 435px; the label and quote get less room than the narrow form gives at 360 under 457px |
+| enlarged text (2026-12-29) | `theme-card.css`, `composer-row.css`, `brief-row.css`, `account-row.css`, `source-card.css`, `public-doc.css`, `dialog.css`, `selbar.css`, `one-off.css` | `@container (width < 17rem)`, `@container threads (width < 17rem)` in `selbar.css` | the place of each component | what stood beside the words goes above or under them | at 200% text on a 360 phone the place is 9 to 10rem and names broke into one letter a line. At the normal size these places are 292px or more on a 360 phone, so nothing moves |
+| source row | `source-row.css` | `@container (width < 36rem)` | the page column | the stats and the actions each take a full row; the buttons share theirs | the row wraps under 550px |
+| saved brief row | `brief-row.css` | `@container (width < 28rem)` | the page column | the actions take their own row; the buttons share it | the title breaks in two under 430px |
+| composer row | `composer-row.css` | `@container (width < 33rem)` | the filtered list (6.1, 6.2) | the confidence stands under the label and its meta; handle, rank and remove centre on the two lines | the low signal row of 6.2 breaks under 500px |
+| screen head, the one action | `screen-head.css` | `@container (width < 26rem)` | the page column | the action takes the full width | a detail title breaks in two under 395px |
+| screen head, split | `screen-head.css` | `@container (width >= 48rem)`, `@container (width < 48rem)` | the page column | from it the head stands in two columns; below it, where a message with an action follows the head (3.5, 4.0 error), the drawing leaves | not measured |
+| state, inline | `state.css` | `@container (width >= 48rem)`, `@container (width < 48rem)` | the page column | from it the text and the drawing stand in two columns; below it the message and its action come first and the drawing closes the card | not measured |
+| toolbar | `toolbar.css` | `@container (width < 39rem)` | the filtered list on 2.0 | one compact Filter button replaces the full row; only 2.0 wears this pair (`.toolbar-full`, `.toolbar-compact`), the others wear `.toolbar-row`, which wraps and never compacts | the full row wraps under 600px |
 | action bar | `actionbar.css` | `@container (width < 29rem)` | the page column | the note takes its own line; the buttons share the next | the note breaks in two under 450px |
-| selection bar, static | `selbar.css` | `@container (width < 42rem)` | the frame | the buttons share their line | note and buttons wrap under about 650px of frame |
-| consent strip (2026-12-22) | `consent.css` | `@container (width >= 48rem)` | the frame | from it, the text stands left and the answers right in a 28.5rem column | three equal buttons on one line each need 456px; under a 768px frame the text beside them gets less than 15rem |
+| scope drawn (2.0) | `scope.css` | `@container (width < 30rem)` | the page column | a lower strip, and the key runs on as one line of text | not measured |
+| selection bar, static | `selbar.css` | `@container (width >= 42rem)`, `@container (width < 42rem)` | the frame | from it the bar sticks to the bottom edge; below it the sum and the main button each take a line and the other buttons share one | note and buttons wrap under about 650px of frame |
+| brief panel (2.0) | `selbar.css` | `@container threads (width >= 56rem)`, `@container threads (width < 56rem)` | the thread map of 2.0 | from it a panel to the right of the themes, always there; below it a bar above the tabs, only while something is ticked | not measured |
+| thread map | `thread-map.css` | `@container threads (width < 56rem)`, `@container threads (width >= 56rem)` | itself (`.threadmap` declares `threads`) | from it the columns stand side by side and the lines show; below it they stack and the column of ends leaves | not measured; the file says the lines would cross the text |
+| thread map, the small one (4.0 and others) | `thread-map.css` | `@container threads (width < 26rem)` | itself | the scale of the lines takes its own line and wraps | not measured |
+| source card, wide (3.4) | `source-card.css` | `@container (width >= 34rem)` | the thread map of 3.4 | from it the button stands beside the words, in a third column | not measured |
+| phase strip | `phase-strip.css` | `@container (width >= 48rem)` | the frame | from it the strip shares the line of the breadcrumb | not measured |
+| consent strip (2026-12-22) | `consent.css` | `@container (width >= 48rem)` | the frame | from it the text stands left and the answers right in a 28.5rem column | three equal buttons on one line each need 456px; under a 768px frame the text beside them gets less than 15rem |
 | breadcrumb | `breadcrumb.css` | `@container (width < 22.5rem)` | the frame | a back chevron plus the parent (S5-5) | not a break: the owner's option A, the 360 frame itself, so 360 keeps the full chain |
-| account shell | `account-shell.css` | `@container (width >= 35rem)` | the page column | from it, the nav is a 13rem rail beside the panel | beside the rail the panel gets less than the 316px the narrow form gives at 360 under a 542px column |
-| public document | `public-doc.css` | `@container (width < 17rem)` | the public column | the count stands under the theme label; above it, beside the label (Threads 2, 2026-12-22) | enlarged text only: at the normal size a 360 phone gives 20.5rem |
-| legal document, legal TOC | `legal-doc.css`, `legal-toc.css` | `@container (width >= 46rem)` | the public column | from it, the contents are a sticky 13rem rail left of the prose, links in a column | the rail, a 2rem gap and the prose's full 52ch measure need 715.7px |
-| site footer | `site-footer.css` (in `one-off.css` until Stage 12 Step 1) | `@container (width < 34rem)` | the frame | the gaps and the vertical padding tighten | the columns leave the brand's row under a 520px frame |
-| 6.1 brief composer (one-off) | `one-off.css` | `@container (width >= 55rem)` | the page column | from it, the priority panel ("Why this order") is a 20rem column beside the selection | the selection keeps every row on one line down to 500px (the low signal row on 6.2 breaks under it); 500 + a 2rem gap + 20rem is 852px, plus a rem |
+| public bar (0.0) | `public-bar.css` | `@container (width < 40rem)` | the frame | the links to the sections of the page leave | not measured |
+| account shell | `account-shell.css` | `@container (width < 35rem)`, `@container (width >= 35rem)` | the page column | below it the section list is one row above the panel, without its home link; from it a 13rem rail beside the panel | beside the rail the panel gets less than the 316px the narrow form gives at 360 under a 542px column |
+| auth card and its drawing (1.x) | `auth-card.css` | `@container (width < 56rem)`, `@container (width >= 56rem)` | the public column (the top padding of the column reads the frame) | from it the card and the drawing stand side by side; below it the drawing is a band above the card, without names | not measured |
+| dialog | `dialog.css` | `@container (width < 28.75rem)` | the page column | the drawing is a lower band, its bundles side by side | not measured: it is the sheet's own largest width |
+| legal document, legal TOC | `legal-doc.css`, `legal-toc.css` | `@container (width >= 46rem)` | the public column | from it the contents are a sticky 13rem rail left of the prose, links in a column | the rail, a 2rem gap and the prose's full 52ch measure need 715.7px |
+| shared brief, the spine (6.4) | `public-doc.css` | `@container (width >= 40rem)`, `@container (width >= 60rem)` | the frame | the lane of the drawn spine widens, at each of the two | not measured |
+| shared brief, the proof (6.4) | `public-doc.css` | `@container (width >= 48rem)` | the public column | from it the quotes stand beside the claim | not measured |
+| shared brief, the priorities (6.4) | `public-doc.css` | `@container (width < 24rem)` | the public column | the count and the label of a thin theme go under its name | long words broke in windows from 344 to 393px (third audit, finding 12) |
+| marketing hero (0.0) | `marketing-shell.css` | `@container (width >= 68rem)` | the public column | from it the drawing of threads stands behind the text; below it, under the text | at 56rem the lines crossed the headline (`docs/decisions.md`); where they stop crossing is not measured |
+| pricing tiers (0.0) | `tier-card.css` | `@container (width >= 38rem)`, `@container (width >= 56rem)` | the public column | two columns from the first; from the second four in a joined row, the tab above the tier that fits | not measured |
+| site footer | `site-footer.css` | `@container (width < 34rem)` | the frame | the gaps and the vertical padding tighten | the columns leave the brand's row under a 520px frame |
+| 6.1 brief composer (one-off) | `one-off.css` | `@container (width >= 55rem)` | the page column | from it the priority panel ("Why this order") is a 20rem column beside the selection | the selection keeps every row on one line down to 500px (the low signal row on 6.2 breaks under it); 500 + a 2rem gap + 20rem is 852px, plus a rem |
 | 3.2 column map (one-off) | `one-off.css` | `@container (width < 41rem)` | the page column | the head hides; the row is two lines, the sample on its own | the widest select clips its value under a 636px column |
-| grouped list heading, list note (one-off) | `patterns/grouped-list.css`, `one-off.css` | `@container (width < 20rem)` | the grouped list (the note outside it: the page column) | the heading and the note keep 16px at the sides, the rows 8 | not a break: the phone's drift kept for the 360 promise, exactly as wide as a 360 window's 316px place and no wider |
+| list note, 4.1 (one-off) | `one-off.css` | `@container (width < 20rem)` | the filtered list for the first note, the page column for the second | 16px at the sides; 8px from it | not a break: a drift kept so that 360 does not move |
+| product frame of 0.0 (one-off) | `one-off.css` | `@container (width < 40rem)` | the public column | the three dots of the drawn browser leave | not measured |
+| board of 0.0 (one-off) | `one-off.css` | `@container threads (width < 38rem)`, `@container threads (width >= 38rem)` | the board's own map | from it the notes and the themes stand side by side with threads; below it the themes come first and no threads | not measured; it has its own threshold because the board had no threads on a tablet |
+| landing blocks (0.0, one-off) | `one-off.css` | `@container (width >= 56rem)` | the public column; the row gap of the steps reads their map | problems, steps, the example, the questions and the calculator stand side by side | not measured |
+| theme at the end of the trail, 5.x (one-off) | `one-off.css` | `@container threads (width < 56rem)` | the thread map of 5.0 and 5.1 | a margin above it, where the columns stack | not measured; it follows the thread map |
 
-**Who declares the place.** The shell places them, so `screen-shell.css` declares both of its
+**Who declares the place.** A pattern or a map that places a brick declares it (`filtered-list.css`,
+`thread-map.css`). The shell places the rest, so `screen-shell.css` declares both of its
 places: `.appmain` (the page column) and `.app` (the frame, for the static selection bar, which
 stands outside the column). `container-type: inline-size` only: their widths come from the
 canvas, never from their content. On the stand, `.kit-sec`, `.appframe` and `.kit-width` declare
@@ -143,7 +167,7 @@ the layout changes.
 
 | What | Below 37.5rem | From 37.5rem | Code |
 |---|---|---|---|
-| Navigation carrier | bottom tabs: three sections and Account, sticky to the bottom | header text tabs: three sections; Account is the avatar | `bottom-tabs.css`, `app-header.css`, `@media (min-width: 37.5rem)`: the only legal `@media` in a component; `toast.css` follows the tabs with the same literal (2026-12-22) |
+| Navigation carrier | bottom tabs: three sections and Account, sticky to the bottom | header text tabs: three sections; Account is the avatar | `bottom-tabs.css`, `app-header.css`, `@media (min-width: 37.5rem)`, the one width a component may ask the viewport for; `toast.css` follows the tabs with the same literal (2026-12-22), as do `actionbar.css` (the scroll room under its held form) and `screen-shell.css` (`--dock`) |
 | The hidden carrier | `display: none`, out of the accessibility tree too | same | same |
 | Header on scroll | scrolls away | sticky, above the page (`--layer-shell`); restores navigation.md:35, "Scrolled: navigation is sticky and persists", which grey and colour had lost | `app-header.css` |
 | Page frame | no breakpoint: grounds full width, content in one centred `--container-page` column; `--frame-inset` = max(0px, (100% - 85rem) / 2), 0 up to 1360px | same | `screen-shell.css`; read by the header, breadcrumb, page, notice, static selection bar, footer |
@@ -192,8 +216,8 @@ line down; every other screen 0.
 | selection bar | container query on the frame, plus the gutter token | 820 viewport to `@container (width < 42rem)` read on `.app`; the static bar's gutter to `--gutter-page`, `selbar.css` |
 | evidence snippet | container (measure) | `--measure-prose` (92ch) to `--container-text` (52ch), `snippet.css` |
 | raw item | container (measure) | the same, `rawitem.css`. `--measure-prose` has no reader left and is deleted from `tokens.css` |
-| notice band | container (measure) | `max-width: var(--container-text)`, `notice.css`; it had none |
-| panel (Stage 12 Step 4, the owner) | container (measure) | `max-width: var(--container-text)` on its own `--type-xs` face, `panel.css`, so its 52ch is the notice's: 410px at 1280 instead of the full 984px column, one right edge with the notice on 3.3; the 3.6 action bar inside it keeps its wide form, because it queries the page column and the panel declares no container (its two buttons take 251 of the 376px inside). 360 moved by 0 px (the `.app` screenshots of 3.3 and 3.6 byte-identical, both themes) |
+| notice band | container (measure) | `max-width: var(--container-text)`, `notice.css`; it had none. Since 2026-12-23 it is the exception to the 52ch rule, on purpose: the band takes the width of its place and the words keep a measure of 116ch (`docs/decisions.md`, "Lines that close up, messages that take less") |
+| panel (Stage 12 Step 4, the owner) | container (measure) | `max-width: var(--container-text)` on its own `--type-xs` face, `panel.css`, so its 52ch is the notice's: 410px at 1280 instead of the full 984px column, one right edge with the notice on 3.3 (until 2026-12-23, when the notice took its own measure of 116ch); the 3.6 action bar inside it keeps its wide form, because it queries the page column and the panel declares no container (its two buttons take 251 of the 376px inside). 360 moved by 0 px (the `.app` screenshots of 3.3 and 3.6 byte-identical, both themes) |
 | breadcrumb | fluid (gutter token) | 22 switching to 16 at 820 becomes `--gutter-page`, `breadcrumb.css`; its `@media` is gone. Its narrow form S5-5 is not built: see below |
 | source card | fluid (grid) | `.src-avail` reads `--grid-col-min` and `--grid-gap` (the same 240 and 10px), `source-card.css` |
 | auth card | container, already | `400px` to `25rem`, `auth-card.css` |
@@ -277,6 +301,8 @@ header sticky from 600.
 
 ### Round 4, patterns: N 2 = M 2 + K 0
 
+*A record of Stage 10. Since the redesign of 2026-12-22 the grouped list declares no place and has no query of its own.*
+
 | Pattern | Verdict | Done |
 |---|---|---|
 | grouped list | container query, and it declares the place | `container-type: inline-size` on `.grouped-list`, for the rows it places (source row, brief row) and its heading; the heading's 820 viewport rule to `@container (width < 20rem)`, `patterns/grouped-list.css` |
@@ -301,13 +327,14 @@ screens with a grouped list change: the headings and the note align with the row
 widths, 918 frames, 0 overflow, one carrier where there is navigation. Switch: 319px of list, 16;
 320px, 8, for the heading and both list notes.
 
-*Since 2026-12-22 there are three: `toast.css` reads the same point, because the toast stands above the bottom tabs only where they are drawn.*
+*Since 2026-12-22 `toast.css` reads the same point too, because the toast stands above the bottom tabs only where they are drawn.*
 
-**The product's width queries now: exactly the register.** Two `@media` on width, both
-`@media (min-width: 37.5rem)`, in `app-header.css` and `bottom-tabs.css`; 0 in a screen file. The
-product's other `@media` ask for reduced motion, not width, and are not points: since Stage 11 Step 2 the token override in `tokens.css`, the anchor scroll in `base.css` and the still skeleton in `skeleton.css` (`motion.md`). Every other width answer is one of
-the 18 container queries above (16 rows of thresholds: the legal pair and the heading and note pair share theirs), or a fluid value.
-Measured at Stage 12 close, 2026-12-15 (`@container` rules in `design/system/`: 18). The seventeenth came at Step 6, the 6.1 brief composer (N4); the newest, the eighteenth, is the composer row (`composer-row.css`, Stage 12 Step 7, D14).
+**The product's width queries, counted on 2026-12-31.** Five `@media` on width, all
+`@media (min-width: 37.5rem)`, the one point of the register: `app-header.css`, `bottom-tabs.css`,
+`toast.css`, `actionbar.css`, `screen-shell.css`; 0 in a screen file. The
+product's other `@media` ask for reduced motion, not width, and are not points: since Stage 11 Step 2 the token override in `tokens.css`, the anchor scroll in `base.css` and the still skeleton in `skeleton.css` (`motion.md`). Every other width answer is a
+container query of "Container thresholds" above (56 width queries in 27 files of `design/system/`, 37 rows, counted on 2026-12-31), or a fluid value.
+At the Stage 12 close, 2026-12-15, there were 18 (the seventeenth, the 6.1 brief composer, came at Step 6, the eighteenth, the composer row, at Step 7).
 
 ## New behaviour
 
@@ -335,7 +362,7 @@ around the point, plus 359 to 361 and 599 to 601: 91 pages, 49 widths, 4459 fram
 
 **On the product, no gap.** 0 side scroll and exactly one navigation carrier on 1225 of 1225
 frames: the bottom tabs below 600, the header from 600, none on 0.0 and 6.4. The point and the
-container queries (seventeen when this was measured, eighteen since Stage 12 Step 7) hand over without a width where something already breaks.
+container queries (seventeen when this was measured, eighteen at the Stage 12 close) hand over without a width where something already breaks.
 
 **The gaps were the measure and the stand**, named and closed (rows in `critique.md`, frames on
 `pixel-proof.html#s10-sweep`):
@@ -377,6 +404,8 @@ After the fixes: 0 failing frames, except the two kept on purpose: the screen he
 | B-26, `text-wrap: pretty` | not taken: it moves line breaks at 360 |
 
 ## Part A. Census: what adapts today, and how
+
+*Parts A to C are a record of Stage 10 (2026-11-27), before v1.0: the screens, the 51 components and the css of that day (a few rows carry later dated notes). What holds now is in "Container thresholds".*
 
 ### Home: `design/system/`, the 17 width queries
 

@@ -23,7 +23,7 @@
 
 1. **App header** (Navigation 0.1, Sources active).
 2. **Screen head with the scope line:** how many sources are connected and how many items are in,
-   because that corpus is what every theme on Synthesis is counted from.
+   and that Synthesis counts the last 30 days of them.
 3. **Connected group:** one row per source with status, items, last sync and scrub state, and one
    Manage entry.
 4. **Available to connect:** the source-type cards of what is not connected yet (a CSV can always be added), each leading straight to its own flow, with

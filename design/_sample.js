@@ -125,7 +125,7 @@
     title('Source manage', 'Source manage, CSV');
     $('.screenhead .sub').textContent = 'Batch import, imported 2 days ago. PII is scrubbed by default.';
     var end = $('.threadmap-end'); end.id = 'flow-csv'; end.setAttribute('data-to', 'flow-total:840'); end.textContent = 'CSV'; $('#flow-total .thread-num').textContent = '840';
-    var l = all('.src-stat-l'), v = all('.src-stat-v'); v[0].textContent = 'Batch import'; v[1].textContent = 'Imported'; v[2].textContent = '840'; l[3].textContent = 'Imported';
+    var l = all('.src-stat-l'), v = all('.src-stat-v'); v[0].textContent = 'Batch import'; v[1].textContent = 'Imported'; v[2].textContent = '840'; l[3].textContent = 'Imported'; v[3].textContent = '2 days ago';
     var c = all('.src-card'), again = $('button', c[0]);
     $('.src-card-d', c[0]).textContent = 'Bring in a newer file. Existing items are de-duplicated and PII is scrubbed on the way in.';
     again.outerHTML = '<a class="btn--ghost" href="connect-csv-upload.html">Import a file</a>';
@@ -139,7 +139,7 @@
      draws for themes 1, 2 and 3 is used as it stands; the others are built from their quotes, with the same markup. */
   var BRIEF = {
     4: 'The app closes when a file is attached on a phone {0}. The upload is lost and has to be started again {2}.',
-    5: 'Six items ask for a Salesforce connection {0}, and two of them name it as the reason a wider rollout is on hold {3}.',
+    5: 'Six items ask for a Salesforce connection {0}, and two of them say it holds back wider use {3}.',
     6: 'Four items ask for a dark theme {0}, and two of them mention late hours {3}.' };
   var WHY = { '1,6,2,3': 'Onboarding blocks activation for every new account, so it leads. Dark mode has four mentions and I am ranking it second anyway, because it is the cheapest thing on this list to ship. Treat that one as a judgement call, not a finding.' };
   var DATES = { '2 days ago': '2 August', '3 days ago': '1 August', '4 days ago': '31 July', '5 days ago': '30 July', '6 days ago': '29 July', '1 week ago': '28 July', '8 days ago': '27 July', '9 days ago': '26 July', '10 days ago': '25 July', '11 days ago': '24 July', '12 days ago': '23 July', '2 weeks ago': '21 July', '3 weeks ago': '14 July', '1 month ago': '5 July' };
@@ -157,6 +157,12 @@
     all('.appmain a[href^="build-brief.html"]').forEach(function (a) { a.setAttribute('href', 'build-brief.html' + (on.length ? '?themes=' + on : '')); });
   }
 
+  /* 6.1 with a thin theme in it: said before the brief is shared (microcopy.md section 6, "Build (6.1) | Notice") */
+  function thin(ids) {
+    if (!ids.length) return; var one = ids.length === 1, and = function (k) { return ids.map(function (i) { return esc(THEMES[i][k]); }).join(' and '); };
+    $('.brief-compose').insertAdjacentHTML('beforebegin', '<p class="notice notice--warn"><b class="notice-t">' + and('name') + (one ? ' has ' : ' have ') + and('n') + (one ? ' items, so it is a lead and not a pattern.</b> It keeps its label' : ' items, so they are leads and not patterns.</b> They keep their labels') + ' in the shared brief.</p>');
+  }
+
   function build(ids) {
     var list = $('.brief-compose .list'), row = $('.briefrow', list), low = ids.filter(function (i) { return THEMES[i].low; }).length;
     var rows = ids.map(function (i, k) {
@@ -169,7 +175,8 @@
     list.textContent = ''; rows.forEach(function (r) { list.appendChild(r); });
     $('#brief-themes').textContent = 'In this brief \u00b7 ' + countOf(ids);
     $('.selbar-note').textContent = countOf(ids) + ', ' + sumOf(ids) + ' feedback items behind ' + (ids.length === 1 ? 'it' : 'them') + (low ? ' \u00b7 ' + low + ' low signal' : '');
-    if (String(ids) !== '1,2,3') $('#rationale').value = WHY[ids] || '';   /* the reason is the author's own, so a new order starts without one */
+    var own = $('#rationale'); if (String(ids) !== '1,2,3' && own.value === own.defaultValue) own.value = WHY[ids] || '';   /* the reason is the author's own, so a new order starts without one, and what the browser brought back after Back stays */
+    thin(ids.filter(function (i) { return THEMES[i].low; }));
     carry(ids);
   }
 
@@ -193,7 +200,7 @@
       $('.pub-cites', s).setAttribute('start', last + 1);
       all('.pub-cites li', s).forEach(function (c) { last++; moved[c.id] = last; $('.cite', c).textContent = last; });
     });
-    if (String(ids) !== '1,2,3') { if (WHY[ids]) why.innerHTML = '<b>Why this order, from Alex:</b> ' + esc(WHY[ids]); else why.remove(); }
+    if (String(ids) !== '1,2,3') { if (WHY[ids]) why.innerHTML = '<b>Why this order, from Alex:</b> ' + esc(WHY[ids]); else { why.remove(); var made = $('.pub-method'); made.textContent = made.textContent.replace(/ except the paragraph[^.]*\./, '.'); } }
     var lede = $('.pub-lede'), more = ids[0] === 1 && ids.length > 1;
     if (more) lede.firstChild.data = lede.firstChild.data.replace(/^.*? carry \d+/, WORDS[ids.length] + ' ' + sumOf(ids)); else lede.textContent = WORDS[ids.length] + ' ' + sumOf(ids) + ' of the 2,904 feedback items of the last 30 days.';
     all('.public-main a.cite').forEach(function (a) { var n = moved[a.getAttribute('href').slice(1)]; a.textContent = n; a.setAttribute('aria-label', 'Citation ' + n); a.setAttribute('href', '#c' + n); });
@@ -210,6 +217,7 @@
 
   var id = +Q.get('theme'), t = THEMES[id];
   if (page === 'evidence.html' && t) evidence(id, +Q.get('item') || 1);
+  else if (t && /^theme(-low-signal)?\.html$/.test(page) && page !== t.page.split('?')[0]) location.replace(t.page);   /* a thin theme has its own page */
   else if (t && t.claims && page === t.page.split('?')[0]) theme(id);
   else if (page === 'sources-manage.html' && Q.get('source') === 'csv') csv();
 })();

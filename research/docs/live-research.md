@@ -20,6 +20,8 @@ Reddit: blocked via Playwright (network security). old.reddit.com: also blocked 
 
 ## Confirmed Findings
 
+"Confirmed" here means confirmed by public sources (articles, reviews, threads), not by product managers who used Sift.
+
 ### F1 - PM wariness toward AI for prioritization decisions
 
 **Confidence: HIGH**
@@ -30,7 +32,7 @@ Reddit: blocked via Playwright (network security). old.reddit.com: also blocked 
 
 "People are still wary of AI output quality (rightfully so!)." Source: https://blog.ravi-mehta.com/p/building-ai-products-lessons-from (Ravi Mehta, who built Productboard Spark)
 
-Productboard's own positioning acknowledges this: "AI analysis works best as a first pass that surfaces signal for human review, not as a replacement for PM judgment." Source: https://www.productboard.com/blog/productboard-spark-ai-customer-feedback-analysis/
+Productboard's own positioning acknowledges this: "AI analysis works best as a first pass that surfaces signal for human review, not as a replacement for PM judgment." Source: https://www.productboard.com/blog/productboard-spark-ai-customer-feedback-analysis/ [?] two editions, the original page not re-read (research.md Section 8 opens it "Productboard AI customer feedback analysis works best").
 
 **IMPACT:** Validates the trust gap. The wariness is current and named by practitioners, not inferred. Sift's design commitment to transparency is not optional - it is the mechanism that makes the product usable at all for the PM who needs to act on and defend a synthesis.
 
@@ -72,6 +74,8 @@ Productboard positions Spark for direct action: "There is no translation layer, 
 
 From Canny Capterra reviews (Verified Reviewer, Senior PM, November 2025): "Autopilot is magic! The biggest difference I've noticed is there is almost no process overhead which is essential in a fast moving team. It's the most intuitive tool out there for pure PMs - minimal, but powerful!" Source: https://www.capterra.com/p/161103/Canny/reviews/
 
+Note on this quote: it shows that people like low process overhead, not that hidden reasoning is trusted. [benchmark.md](benchmark.md) and [research.md](research.md) Section 5 name Autopilot as the pattern to avoid.
+
 **IMPACT:** H1 as formulated in strategy.md survives verification: PMs act on AI synthesis without RE-SYNTHESIZING raw data. The condition is transparency (evidence links, source counts, ability to drill down). The spot-check before trusting is normal but it is not re-synthesizing. The design conclusion: inline citation and evidence counts are load-bearing features, not polish.
 
 ---
@@ -82,7 +86,7 @@ From Canny Capterra reviews (Verified Reviewer, Senior PM, November 2025): "Auto
 
 **WHAT:** Real user reviews and industry analysis independently confirm that competitors have solved collection, not synthesis. The PM voice from Canny reviews names this gap explicitly.
 
-Freeman C., Senior PM, Information Technology and Services (Capterra review, November 2025): "I can understand autopilot's value, but what is the real value of automatically adding 1000s of feature requests into Canny if there's no way of using AI to query or filter within those posts? I would have rather had some type of AI that could read ticket context and auto-assign tags or teams or categories or add to roadmap." Source: https://www.capterra.com/p/161103/Canny/reviews/
+Freeman C., Senior PM, Information Technology and Services (Capterra review, November 2025): "I can understand autopilot's value, but what is the real value of automatically adding 1000s of feature requests into Canny if there's no way of using AI to query or filter within those posts? I would have rather had some type of AI that could read ticket context and auto-assign tags or teams or categories or add to roadmap." Source: https://www.capterra.com/p/161103/Canny/reviews/ [?] two editions, the original page not re-read ("filter" here, "filtering" in research.md Section 8).
 
 From industry analysis: "A tool that makes collection easier but leaves synthesis, validation, and follow-up on your plate has solved the cheap problem and skipped the expensive one." Source: https://aipmtools.org/articles/ai-changing-product-management
 

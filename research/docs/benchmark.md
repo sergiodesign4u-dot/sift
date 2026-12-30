@@ -174,7 +174,7 @@
 
 **What it is:** Displaying the strength of evidence alongside every conclusion. Not just the conclusion, but the confidence. "This theme appears in 5 feedback items from the last 30 days" is fundamentally different from "this theme appears in 312 feedback items from 8 customer segments over 6 months." Both may be true, but they demand different levels of confidence.
 
-**Where to use in Sift:** Every theme in the synthesis view shows: item count (n=X), source diversity (from N sources), time range, and a visual confidence indicator. Small samples are shown with a visible "low volume" flag. This is not a warning - it is information. The PM who knows the evidence is thin can decide whether to seek more signal or proceed anyway. The tool does not make that decision for them.
+**Where to use in Sift:** Every theme in the synthesis view shows: item count (n=X), source diversity (from N sources), time range, and a visual confidence indicator (in the MVP: the item count and the "low signal" badge; source diversity and time range are LATER: D2, strategy.md Section 6). Small samples are shown with a visible "low volume" flag. This is not a warning - it is information. The PM who knows the evidence is thin can decide whether to seek more signal or proceed anyway. The tool does not make that decision for them.
 
 **Why it works (the psychological mechanism):** Honesty about limitations increases trust in claims that pass the threshold. When a tool admits "this is based on 3 data points," the user trusts the tool when it says "this is based on 200 data points" because the tool has demonstrated it distinguishes between them. A tool that treats all conclusions with equal confidence trains the user to distrust all of them.
 

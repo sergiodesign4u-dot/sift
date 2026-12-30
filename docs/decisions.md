@@ -2474,7 +2474,7 @@ The scope drawn on 2.0 and its filter dialog, the base of the case, and the repa
 - **A thin theme keeps its label in the public brief.** 6.2 promised it and 6.4 did not show it.
 - **The brief carries the themes ticked on 2.0,** by `?themes=` in the address. This closes the limit "Add to brief opens the one example brief". Still an example: the title, and a theme removed or moved on 6.1.
 - **2,767 of 2,904 items in no theme stay as they are.** The answer for a careful reader is in `case/docs/case.md`, section 8. Rejected: new numbers, which would touch about every screen.
-- **A summary says only what its quotes show.** "The most cited", "several accounts" and "a rollout is on hold" are gone; so is the Salesforce line with no quote behind it.
+- **A summary says only what its quotes show.** "The most cited", "several accounts" and "a rollout is on hold" are gone (the last one stayed on 4.1 and 6.4 until 2026-12-31); so is the Salesforce line with no quote behind it.
 - **A working source is hours old, a broken one days:** Intercom reads "2 hours ago", 3.5 keeps "2 days ago". Today in the prototype is 4 August 2026.
 - **Personal details are scrubbed before anything is stored,** one line everywhere. Rejected: "before synthesis" and "before anything was read", which name later moments.
 - **Plans say their limits:** Free has theme names and counts and no quotes; SSO is required on Enterprise.
@@ -2486,3 +2486,25 @@ The scope drawn on 2.0 and its filter dialog, the base of the case, and the repa
 
 Repaired with no question: 13 to 32. To the backlog: 33 and 34 (H13-35 to H13-40). Cut: about 290 lines of `DESIGN.md` that repeated `tokens.css`, `responsive.md` and `motion.md`, 19 lines of `CLAUDE.md`, two unused
 primitives, `.summary` and one function. **Finding 32 was wrong in one part:** `.mk-line-mask` is used, GSAP writes that class while the headings of 0.0 rise. It stays.
+
+## The third audit of the project (2026-12-31)
+
+33 findings, `design/concept/audit-project-3.html`. The owner agreed with every recommendation. What was decided:
+
+- **Salesforce: "Two of them say it holds back wider use."** This is what the two quotes say. "The reason a wider rollout is on hold" said more, and it had stayed on 4.1 and 6.4.
+- **Free cannot reach the moment that proves Sift.** It shows names and counts and no quotes, and activation is a theme with its evidence. An open question (`research/docs/strategy.md`, H13-41); the screens do not change.
+- **A thin theme in a brief is always said on 6.1,** in one line. The full message of 6.2 stays for a thin theme ranked above stronger ones. Before, a brief of two thin themes went out with no word.
+- **Growth sells "Roadmap sync, planned".** The link to a roadmap tool is LATER, and usage analytics had no source at all.
+- **A message keeps its measure of 116ch,** the one exception to 52ch. Rejected: narrowing it, which would bring back the tall boxes the owner sent back on 2026-12-23.
+- **On a phone the main action of 5.1, 7.1 and 7.2 stands on the first screen.** On 5.1 it goes under the explanation. On 7.x the menu is one row without "Account": the tab at the bottom opens the same page.
+- **The drawing of 0.0 opens the theme that is pressed,** the rule of 2026-12-29 on one more place.
+- **The board of 0.0: in doubt a number is hidden.** Dates, years, IP addresses, versions, amounts and the numbers of orders stay; everything else of 8 digits or more goes. A hidden order is a smaller loss than a shown phone.
+- **Steps inside the frame of 0.0 leave no history.** Safari put them in the place of the landing page. The cost: the Back button no longer steps back inside the frame; "Start over" does.
+- **A line of the spine is never thicker than a thread** (6.4): a brief of four items was four ropes.
+- **A view with scoreable themes is LATER in the research too:** the lean canvas and `research.html` still listed it in the MVP, while `cjm-to-be.md` (item 6) had moved it. The MVP ranks by signal.
+
+Repaired with no question: 9 to 33. The case and its pictures follow the version after the repairs, `v2.5`.
+
+### Release v2.5 (2026-12-31)
+
+The repairs of the second and the third audit: 22 screens on 51 pages, 58 components, tag `v2.5`. Not checked: a real iPhone and Safari, a screen reader, threads pulled by a finger.

@@ -9,7 +9,9 @@ From design/_nav.js (the 51 pages), design/system/tokens.css and the css of each
   - the totals of tokens on overview.html and architecture.html.
 Run after a change in a component, a token or the set of screens:  python3 scripts/kit/sync.py
 With --check it writes nothing and exits 1 if a file is out of date. A warning (a line that starts with "!": no line
-in WEARS, a role with no dark pair, a token no css reads, registry and folder apart) exits 1 with or without --check.
+in WEARS, a role with no dark pair, a token of any kind that no css or script of the system reads, registry and
+folder apart) exits 1 with or without --check. A primitive that a role reads counts as read. One token is left out:
+--bp-shell-wide, the register of the breakpoint, because a media query cannot read a token.
 A new component needs one line in WEARS: the class (or classes) a page must carry to wear it.
 """
 import re, os, sys, html
@@ -141,8 +143,8 @@ ov = re.sub(r'<b>\d+</b><span>(colour )?roles, each with a theme pair', '<b>%d</
 a = rd('design/kit/architecture.html'); a = re.sub(r'\d+ of them, \d+ colour', '%d of them, %d colour' % (len(prim), len(colour)), a)
 a = re.sub(r'\d+ of them, each with its pair in the dark theme[^<]*', '%d of them, each with its pair in the dark theme' % len(role), a); wr('design/kit/architecture.html', a)
 used = set(re.findall(r'(?:var\(|[\'"])(--[\w-]+)', ''.join(bare(rd(os.path.join(d, f))) for d, _, fs in os.walk('design/system') for f in fs if f.endswith(('.css', '.js')))))
-dead = [k for k in light if k != '--bp-shell-wide' and k not in used and k in role | {x for x in prim if x not in colour}]
-if dead: warn.append('tokens no css reads: ' + ' '.join(dead))
+dead = [k for k in light if k != '--bp-shell-wide' and k not in used]
+if dead: warn.append('tokens nobody reads: ' + ' '.join(dead))
 if set(role) - set(dark): warn.append('roles with no dark pair: %s' % sorted(role - set(dark)))
 for f, s in out.items():
     if open(f, encoding='utf8').read() != s:

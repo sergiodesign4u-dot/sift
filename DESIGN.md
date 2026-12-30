@@ -197,8 +197,9 @@ the desktop row can afford to lose.
 with the reader's font size. What draws an edge stays in px: a line, a radius, the ring, a target.
 
 **Target floor: 44px.** The look may be smaller than what the finger hits: the avatar is 40px and the citation
-marker 26px, both hit at 44px through a transparent overlay; the checkbox is 24px and takes the same overlay in
-a theme card. The named exceptions stand in `wireframes/docs/conventions.md`.
+marker 26px, both hit at 44px through a transparent overlay, and the checkbox of a theme card is 24px with the
+same overlay. Below the floor, by name: the 24px checkbox of the column map on 3.2 (in a settings or consent row
+the whole row is its label), the citation chip under a claim on 4.0, 28px high, and a link inside running text.
 
 ## Adaptive
 

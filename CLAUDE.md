@@ -84,7 +84,7 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   `research/docs/cjm-to-be.md`: ingestion (CSV + Intercom), AI synthesis, confidence display, evidence
   drill-down with inline citation, shareable evidence brief. Remove one and the To-Be path breaks.
 - **Confidence display is mandatory in MVP** (D2) and its day-one scope is fixed: item count per theme
-  (`n=X`) plus a "low signal" badge. Source diversity, time range, and thresholds are v2. This is the
+  (on screen "42 items") plus a "low signal" badge. Source diversity, time range, and thresholds are v2. This is the
   transparency condition the riskiest assumption requires, not a feature to trade away.
 - **CSV + Intercom are the first integrations** (D3); Zendesk follows on the same abstraction.
 - **Every node and every block carries `MVP` or `LATER`.** The first round of any stage takes the MVP
@@ -131,7 +131,7 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   sizes.
   **Width and motion live in the system, never on a screen:** `design/system/CLAUDE.md`, points 6, 8
   and 9; the detail in `design/kit/docs/responsive.md` and `motion.md`. Type and spacing in rem;
-  continuous text stops at `--container-text`. A width change moves 360 by 0 px, and every wide
+  continuous text stops at `--container-text` (a message, `.notice`, at 116ch). A width change moves 360 by 0 px, and every wide
   difference is a row of the width audit. GSAP is for the entrance of 0.0 only (motion.md section 10).
 - **Wireframes are history and stay grey.** A new screen or state is written in IA first, then built
   in colour from `handoff/docs/one-shot.md` ("Handoff" below), never drawn grey. Something that

@@ -5,14 +5,15 @@
 # Needs python3; the browser checks need Node and Playwright (scripts/rollout/lib.js says how to install it).
 # No server is needed. Nothing in the repository is written: the logs and the shots go to a folder it names.
 #
-#   gate       rollout/gate.sh        the contract of a screen file; grey screens linked from design/kit/
-#   sync       kit/sync.py --check    the showcase against the code of the system
+#   gate       rollout/gate.sh        the contract of a screen file, its stylesheets and raw colours included;
+#                                    grey screens linked from design/kit/
+#   sync       kit/sync.py --check    the showcase against the code of the system; a token nobody reads
 #   system     system.py              the system from its files: raw colours, tokens defined nowhere, own times,
 #                                    outside addresses, em dashes, a component or an md with no page
 #   text       rollout/textcheck.js   every line of a screen against voice/docs/microcopy.md
 #   browser    rollout/accept.js      360 and 1280, both themes: width, targets, contrast, console errors
 #   registry   rollout/cover.js       design/_nav.js against the disk, the panel and the coverage map
-#   legal      rollout/lg.js          9.0 to 9.2 against the text they own
+#   legal      rollout/lg.js          9.0 to 9.2 against the grey pages, and the owner's five changes word for word
 #
 # What it does NOT cover:
 #   - the keyboard walk, focus rings, text at 200%, the width sweep, less motion, names and landmarks:

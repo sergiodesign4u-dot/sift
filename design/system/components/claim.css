@@ -14,15 +14,18 @@
    No em dash anywhere in this file.
 */
 
-.claims { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+/* The strips share one column, as wide as the widest of the list, so every claim starts on one line. */
+.claims, .claims.threadmap-col { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) 0; }
+.claims > * { grid-column: 1 / -1; }
 .claim {
-  display: flex; gap: var(--space-4); align-items: center;
+  display: grid; grid-template-columns: subgrid; align-items: center;
   padding: var(--space-6) var(--space-8);
   background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-md);
   transition: background-color var(--dur-fast) var(--ease-standard);
 }
 .claim:hover, .claim:focus-within, .claim.is-traced { background: var(--bg-selected); }
-.claim-body { min-width: 0; display: grid; gap: var(--space-2); justify-items: start; }
+.claim > .bundle--strip { margin-right: var(--space-4); }
+.claim-body { grid-column: 2; min-width: 0; display: grid; gap: var(--space-2); justify-items: start; }
 .claim-text { margin: 0; overflow-wrap: break-word; font-size: var(--type-md); font-weight: var(--weight-medium); line-height: 1.4; color: var(--text-primary); }
 
 .claim-cites { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }

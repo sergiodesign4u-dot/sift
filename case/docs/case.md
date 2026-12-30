@@ -21,8 +21,8 @@ about the handoff]. Follow the rules of this project for the form, take facts on
 | Product | B2B SaaS: turns scattered customer feedback into ranked themes and a brief a product manager can defend | [README](../../README.md) |
 | For whom | The Overloaded PM, segment A | [personas](../../research/docs/personas.md) |
 | Kind of work | A design project by one designer with AI agents, from research to a coded design system and handoff. No backend, no client | [README](../../README.md) |
-| Time | 12 June to 29 December 2026, commits on 29 different days | `git log` |
-| State | `v2.4`: 22 screens on 51 pages, light and dark, from 360px | [README](../../README.md), tag `v2.4` |
+| Time | 12 June to 31 December 2026, commits on 31 different days | `git log` |
+| State | `v2.5`: 22 screens on 51 pages, light and dark, from 360px | [README](../../README.md), tag `v2.5` |
 | System | 58 components, 120 primitive tokens, 44 colour roles | [the showcase](../../design/kit/overview.html), `scripts/kit/sync.py` |
 
 **One sentence:** everyone collects feedback; Sift helps you defend the decision made from it.
@@ -70,12 +70,12 @@ about the handoff]. Follow the rules of this project for the form, take facts on
 
 | Number | What it is | Source |
 |---|---|---|
-| 19 quotes, 10 public pages | Real PM quotes under the journey today | [cjm-as-is](../../research/docs/cjm-as-is.md), "Coverage and honesty summary" |
-| 8 claims tested, 6 confirmed, 2 unresolved | The live check of the research | [live-research](../../research/docs/live-research.md), "Stat Line" |
+| 25 quotes, 12 public pages | Real quotes from product people (product managers, and people beside them) under the journey today. One more line comes from a PM blog | [cjm-as-is](../../research/docs/cjm-as-is.md), "Coverage and honesty summary" |
+| 8 claims tested, 6 confirmed, 2 unresolved | The live check of the research. "Confirmed" means by public sources, not by product managers who used Sift | [live-research](../../research/docs/live-research.md), "Stat Line" |
 | minus 5 to plus 4 | The last phase of the journey, today and as designed. The second figure is a target, not a result | [cjm-to-be](../../research/docs/cjm-to-be.md) |
 | 46, 49, 51 pages | `v2.0`, `v2.1`, `v2.2` and later | git tags |
 | 17, 18, 14 gaps | What three clean readers could not find in the handoff. The second run failed its own gate | [onboarding-gaps](../../handoff/docs/onboarding-gaps.md), sections 4 to 6 |
-| 35 findings, 33 repaired | The audit of the whole project. One is kept by decision, one waits for the build | [the audit of the project](../../design/concept/audit-project.html) |
+| 102 findings in three audits | The whole project, 29 to 31 December 2026. 35 (33 repaired), 34 (31 repaired), 33 (32 repaired, one is an open question about the Free plan) | [first](../../design/concept/audit-project.html), [second](../../design/concept/audit-project-2.html), [third](../../design/concept/audit-project-3.html) |
 | 796 presses on 51 pages, none to a grey page | Every link pressed on a desktop and a phone after the repairs. 792 opened the right address, 4 were covered by a message until it is closed | [the audit of the project](../../design/concept/audit-project.html) |
 | 3,304 to 2,525 px | Height of the shared brief at 1440, before and after the citations moved | Measured on 23 December 2026 |
 

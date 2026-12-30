@@ -143,7 +143,7 @@ addresses missing is not ready, and a screen does not use it yet.*
 | A block that stands on one screen | `design/system/one-off.css`, its own group after the organisms, and a row in "One-off blocks" on `overview.html`; no page, no registry entry, no inventory row | the owner said "keep"; a second occurrence moves it to `components/` with the five things |
 | A behaviour at width | a shared value in `tokens.css`; the brick in its place in the component's file through `@container`; a composition in its pattern's file; the shell in the shell's files through `@media`. **In a screen file: forbidden** | the threshold is measured and listed in "Container thresholds" of `responsive.md`; the placer declares `container-type`; 360 does not move |
 | A movement | a shared value (a duration, a curve, a distance, a loop period) in `tokens.css`; the brick's motion in the component's file, next to the state it moves; a composition's motion in its pattern's file. **In a screen file: forbidden** | the moment has a row in the inventory of `motion.md` with one of the three jobs; the state it moves exists; it reads tokens, names its properties, moves only `transform` and `opacity` when it travels, and obeys less motion (1ms, or a loop replaced by its still state) |
-| Something on a screen with none of the five above | **nowhere: forbidden** | never. What the system lacks is a row in `backlog.md`, and the screen waits or ships without it |
+| Something on a screen with none of the kinds above | **nowhere: forbidden** | never. What the system lacks is a row in `backlog.md`, and the screen waits or ships without it |
 
 ### A component: five things, and the last two are the ones that get forgotten
 

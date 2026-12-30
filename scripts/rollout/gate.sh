@@ -5,11 +5,14 @@
 #                    bash scripts/rollout/gate.sh kit/grouped-list.html ...  pages of the showcase
 #                    bash scripts/rollout/gate.sh                            all of both
 # Exits 0 when every page is clean, 1 when one is not (a named page that does not exist is not).
-# Per page: forbidden signs (motion, @media, style, fonts), px and hex outside <svg>, classes not
+# Per page: forbidden signs (motion, @media, style, fonts), px and hex outside <svg> (a hex after a quote mark
+# too; an address in href, the quoted #id of an element of the page and a numeric entity are none), classes not
 # defined by a rule anywhere in design/system/ (comments stripped first; double, single or no quotes),
 # any attribute into wireframes/ (href, src, any other), the em dash as a character or an entity, and
 # relative links and files whose target does not exist (the ?query and the #part are cut off first).
-# A clean page prints 0 0 0 0 0 [] []. Three more findings are added at the end only when they are there:
+# A clean page prints 0 0 0 0 0 [] []. Four more findings are added at the end only when they are there:
+#   stylesheet:[]     a linked stylesheet other than the two of the contract: system/index.css, the one the
+#                     product may use, and _panel.css, the chrome of the prototype;
 #   external:[]       a request outside the site (src, srcset, poster, link href ...). A canonical link, an
 #                     <a href> and text are no request;
 #   inline-script:[]  a <script> with a body, an on* attribute, a javascript: address (JSON data is none);
@@ -25,6 +28,7 @@ exec python3 - "$@" <<'PY'
 import re, os, sys, glob
 from html.parser import HTMLParser
 KIT_HISTORY = {'pixel-proof.html'}   # its subject is the grey against the colour
+SHEETS = {'system/index.css', '_panel.css'}   # CLAUDE.md, "A screen is assembled from the system"
 VOID = set('area base br col embed hr img input link meta source track wbr'.split())
 FETCH = {'src', 'srcset', 'poster', 'data', 'action', 'formaction', 'background', 'ping'}
 
@@ -53,6 +57,11 @@ class Page(HTMLParser):
 def lines(rx, text): return sum(1 for l in text.split('\n') if re.search(rx, l))
 def grey(n): return [v for k, v in n['a'].items() if re.search(r'(^|/)wireframes/', v)]
 def uniq(x): return list(dict.fromkeys(x))
+def cut(m): return m[0] if m[0].startswith('<!--') else '\n' * m[0].count('\n')   # a comment stays, and so do the line numbers
+def no_refs(src, ids):   # the page without its drawings and without a # that is an address, not a colour
+    s = re.sub(r'<!--.*?-->|<svg\b[^>]*/>|<svg\b.*?</svg>', cut, src, flags=re.S)
+    s = re.sub(r'''(?<![\w-])(?:xlink:)?href\s*=\s*("[^":]*"|'[^':]*'|[^\s"'>:]+)''', cut, s)
+    return re.sub(r'''(["'])#([\w-]+)\1''', lambda m: '' if m[2] in ids else m[0], s)
 
 css = ''.join(re.sub(r'/\*.*?\*/', '', open(f, encoding='utf8').read(), flags=re.S)
               for d in ('', 'components/', 'patterns/') for f in glob.glob('design/system/' + d + '*.css'))
@@ -83,12 +92,15 @@ def screen(name):
     flat = re.sub(r'<svg[^>]*>', '', src)
     a = lines(r'''@media|@keyframes|@starting-style|@view-transition|transition|animation|<style|style\s*=|font-family|fonts\.googleapis|preconnect|Inter\b|IBM Plex''', src)
     b = lines(r'[0-9]px', flat)
-    c = lines(r'(^|[^"&A-Za-z0-9])#[0-9a-fA-F]{3,8}\b', re.sub(r'<path[^>]*>', '', re.sub(r'<symbol[^>]*>.*</symbol>', '', flat)))
+    c = lines(r'(^|[^&A-Za-z0-9])#[0-9a-fA-F]{3,8}\b', no_refs(src, {n['a'].get('id') for n in T}))
     d = sorted(set().union(*[n['cls'] for n in T]) - declared)
     e = len({n['line'] for n in T if grey(n)})
     g = lines('\u2014|&mdash;|&#0*8212;|&#[xX]0*2014;', src)
-    miss, ext, ins = [], [], ['script, ' + x for x in uniq(p.inline)]
+    miss, ext, ins, sheets = [], [], ['script, ' + x for x in uniq(p.inline)], []
     for n in T:
+        if n['tag'] == 'link':
+            u = n['a'].get('href', '').strip(); t = re.split(r'[?#]', u)[0]
+            if ('stylesheet' in n['a'].get('rel', '').lower().split() or n['a'].get('as', '').lower() == 'style' or t.lower().endswith('.css')) and os.path.normpath(t) not in SHEETS: sheets.append('%s, line %d' % (u, n['line']))
         for k, v in n['a'].items():
             v = v.strip()
             if re.match(r'on[a-z]+$', k): ins.append('%s, line %d' % (k, n['line']))
@@ -104,7 +116,7 @@ def screen(name):
                     if t and not os.path.isfile(os.path.join('design', t)): miss.append(t)
     out = '%s  forbidden:%d px:%d hex:%d wf-href:%d emdash:%d  extra-classes:[%s]  missing-targets:[%s]' % (
         name, a, b, c, e, g, ''.join(x + ' ' for x in d), ''.join(x + ' ' for x in sorted(set(miss))))
-    more = [(k, v) for k, v in (('external', uniq(ext)), ('inline-script', uniq(ins)), ('filled', filled(name, T))) if v]
+    more = [(k, v) for k, v in (('stylesheet', sheets), ('external', uniq(ext)), ('inline-script', uniq(ins)), ('filled', filled(name, T))) if v]
     print(out + ''.join('  %s:[%s]' % (k, '; '.join(v)) for k, v in more))
     return not (a or b or c or d or e or g or miss or more)
 

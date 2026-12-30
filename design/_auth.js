@@ -14,11 +14,11 @@
     if (input.form) input.form.addEventListener('submit', function () { input.type = 'password'; say(); });
   });
   var KEY = 'sift-reset-email', kept = ''; try { kept = sessionStorage.getItem(KEY) || ''; } catch (e) {}
-  /* What is wrong with a field, or nothing. An empty form of 1.0 and 1.1 goes on; 1.2 asks for its fields (required). */
+  /* What is wrong with a field, or nothing. An empty form of 1.0 and 1.1 goes on, and what is typed there is checked; 1.2 asks for its fields (required). */
   function wrong(f) {
     var v = f.type === 'email' ? f.value.trim() : f.value;
     if (f.type === 'email') return (v || f.required) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Enter a full email address, like name@company.com.' : '';
-    if (f.minLength > 0 && f.required && v.length < f.minLength) return 'Use at least ' + f.minLength + ' characters.';
+    if (f.minLength > 0 && (v || f.required) && v.length < f.minLength) return 'Use at least ' + f.minLength + ' characters.';
     var twin = f.getAttribute('data-same'); if (twin && v !== document.getElementById(twin).value) return 'The two passwords do not match.';
     return '';
   }

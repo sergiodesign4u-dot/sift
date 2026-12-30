@@ -4,7 +4,7 @@
    Page:  design/kit/checkbox.html
    Stands on: 6 pages: 2.0, 3.2, 7.2, 8.3
 
-   24px, not 44, and it is one of the three named exceptions in wireframes/docs/conventions.md: a
+   24px, not 44, and it is one of the named exceptions in DESIGN.md: a
    44px checkbox would double the height of every row in a ranked list. The AA floor for a control
    of this kind is 24 and that is what it takes.
 

@@ -243,12 +243,14 @@ geometry, with an origin comment on each. **No theme pair**: the light pair is a
 semantic level, that is of colour; a duration, a curve and a distance do not change with the
 theme, like a width at Stage 10. Shown live on `motion.html#durations`, `#curves`, `#distances`.
 
-### Durations: two
+### Durations: four, two for controls and two for threads
 
 | Token | Value | Job | Why this number | Read by |
 |---|---|---|---|---|
 | `--dur-fast` | 120ms | RESPONSE | The census found one job on two numbers, 150 (16 slots, the controls) and 120 (6 slots, the rows). One job, one number, the lower: a response slower than about 150 ms no longer reads as an answer, and 150 sits on that line with no room for the press | R1 to R22, Step 3 |
-| `--dur-base` | 240ms | a change inside a component | Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a STATUS of its own. Table C supplies no duration, by rule | **C1 only** (the bar, and the head action waiting for it). C7 and S5 wait for their states (A11-6, A11-12); S2 and S4 arrive with their documents (fork A). Corrected at Step 6 |
+| `--dur-base` | 240ms | a change inside a component | Twice the fast step, so the two jobs read as different side by side, and under the ~300 ms past which a wait deserves a STATUS of its own. Table C supplies no duration, by rule | C1 (the bar, and the head action waiting for it); since 2026-12-22 also the toast, the names of the drawing on 0.0 (T1), the FAQ of 0.0 (E6) and the fades of a view transition (T8). C7 and S5 wait for their states (A11-6, A11-12); S2 and S4 arrive with their documents (fork A) |
+| `--dur-flow` | 700ms | threads: lines running to where they were sent, a theme opening | section 9 | T7, T8, T10 (section 9) |
+| `--dur-gather` | 1400ms | threads: lines finding their themes, a drawing uncovered along its length | section 9 | T1, T2, T11 (section 9) |
 | `--dur-slow` | **not introduced** | the appearance of a large element | Every such appearance (C2, C5, C6) is STATE NEEDED (A11-1, A11-4, A11-5); no existing moment reads it, and a token nobody reads fails the idle check | born with the first of those states |
 
 The skeleton's 1.4 s is the period of a loop, not a step of this ladder: under reduce a loop is not
@@ -280,7 +282,7 @@ move, is A11-3.
 ### Less motion
 
 One mechanism: `@media (prefers-reduced-motion: reduce)` right after the `:root` block of
-`tokens.css` redefines `--dur-fast` and `--dur-base` to 1ms and `--move-md` to 0px (`--move-sm` until Step 6).
+`tokens.css` redefines `--dur-fast`, `--dur-base`, `--dur-gather` and `--dur-flow` to 1ms and `--move-md` to 0px (`--move-sm` until Step 6).
 Every rule that reads them obeys by itself, the components of Stage 12 included. 1ms, not 0, so
 that `transitionend` still fires; 0px, so that an element still arrives, in place: **less motion
 never cancels a state**. The curves stay: a curve on 1ms moves nothing.
@@ -501,17 +503,19 @@ On each frame of a movement the browser may lay out (where every box is), paint 
 changed) and composite (put the layers together). `width`, `height`, `top`, `left`, `right`,
 `bottom`, `margin` and `padding` cost all three on every frame. A colour, a ground or a shadow
 costs paint and composite. `transform` and `opacity` cost composite only, on the compositor's own
-thread, so they keep moving while the page's script is busy. Counted in `design/system/` by grep,
-2026-12-01, one row per property in a transition list:
+thread, so they keep moving while the page's script is busy. Counted in `design/system/` on
+2026-12-31, one row per property in a transition list. Lines moved by script are sections 9 and 10.
 
 | Property | Declarations | Where | Frame cost | Decision |
 |---|---|---|---|---|
-| `transform`, `opacity` | 3 | Selection bar C1 (both), checkbox tick (opacity) | composite only | the rule |
-| `display`, discrete | 1 | Selection bar C1 | none: not interpolated, it waits for the fade to end | keep |
-| `color`, `background-color`, `border-color` | 12 + 10 + 4 | every RESPONSE: buttons, chip and its count, citation chip, input, checkbox box, the rows, links, navigation | paint, no layout; one element at a time, the one under the pointer, for 120 ms | **kept**, the owner's decision (2026-12-01): one element at a time, no layout; an overlay layer on 15 components buys nothing measured |
-| `box-shadow` | 1 | Theme card, the 2px inset strip of a selected row | paint: a hard inset line, no blur, on the one row just checked, inside the rectangle its ground already repaints | **kept**, the owner's decision (2026-12-01) |
-| `background-position` | 1, a loop | Skeleton bar (S1, S3) | paint of every bar on every frame for the whole wait, 18 bars at once on 2.2 loading | **moved to `transform`**, below |
-| `width`, `height`, `top`, `left`, `right`, `bottom`, `margin`, `padding` | **0** | - | layout | none to move |
+| `transform`, `opacity` | 3 + 6 | brief panel C1, toast, checkbox tick, names on 0.0, lines while tracing, the icon of a FAQ question; `transform` also in the two loops of `@keyframes` (skeleton sheen, the frame of 0.0 on the scroll, T6) | composite only | the rule |
+| `display`, `content-visibility`, discrete; `visibility` | 2 + 1; 1 | brief panel and toast; FAQ answer; the head action of 2.0 | none: not interpolated, each only switches at its moment | keep |
+| `color`, `background-color`, `border-color`, `text-decoration-color` | 12 + 11 + 7 + 1 | every RESPONSE: buttons, chip and its count, citation chip, input, checkbox box, the rows, links, navigation, the head action | paint, no layout; one element at a time, the one under the pointer, for 120 ms | **kept**, the owner's decision (2026-12-01): one element at a time, no layout; an overlay layer on 15 components buys nothing measured |
+| `box-shadow` | 1 | App header tabs, the line under a tab | paint: a hard line, no blur, on the one tab under the pointer | keep |
+| `height` | 1 | FAQ of 0.0, the answer that opens (`one-off.css`, `.mk-faq details::details-content`), E6 | layout on every frame: what stands below moves | kept for one answer at a click, on 0.0 only |
+| `clip-path` | 2 | drawings of 0.0 as they are uncovered (`marketing-shell.css`, `[data-draw]`, T2); the bundle in the brief panel of 2.0 (`selbar.css`, `.brieftray-picks .bundle`, T7) | paint of the clipped box, no layout | keep: once per drawing, or once per tick |
+| `background-position` | **0** (1 until Step 5) | was the skeleton bar | paint of every bar on every frame | **moved to `transform`**, below |
+| `width`, `top`, `left`, `right`, `bottom`, `margin`, `padding` | **0** | - | layout | none to move |
 | `transition: all` | **0** | - | - | none to replace |
 | `will-change` | **0** | - | - | none standing |
 
@@ -604,6 +608,8 @@ goes when it is cleared; the checkbox tick is there (opacity 1); on 2.2 loading 
 
 ## 8. Screen to moments, the slice for Stage 12
 
+*A record of Stage 11 Step 6 (2026-12-02), before v1.0: the pages and the moments of that day. What moves now is in sections 4, 7, 9 and 10.*
+
 The inventory above is sorted by event; Stage 12 asks by screen. This slice is built mechanically,
 not written: every page of the product registry (`wireframes/_nav.js`, 17 screens, 37 pages, grey
 ones included, since those are the ones Stage 12 assembles) was read for the components that stand
@@ -676,7 +682,7 @@ scroll on 2 (4.0, 4.1); 13 moments wait for a state, named on 11 pages, every on
 ## 9. Threads that move, and the browser of 0.0
 
 The owner asked for it on 2026-12-22: motion on the landing page, and threads a pointer can pull. It overrides two lines
-above: "scroll reveal or hero motion on 0.0 (no job)" in section 2, and "Durations: two" in section 4. The line it does not
+above: "scroll reveal or hero motion on 0.0 (no job)" in section 2, and the two durations of section 4, which now lists all four. The line it does not
 override: text and cards still do not fade in on scroll. Only a thread moves, and the one frame that holds the product.
 
 | # | Where | Event | Job | How | Less motion |

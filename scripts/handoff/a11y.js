@@ -1,6 +1,6 @@
 /*
   scripts/handoff/a11y.js - runs, NOW, every check that handoff/docs/a11y.md marks "confirmed" (Stage 13 Step 4).
-  Usage: node scripts/handoff/a11y.js [page.html ...]     (default: the 40 colour pages of design/_nav.js)
+  Usage: node scripts/handoff/a11y.js [page.html ...]     (default: every colour page of design/_nav.js)
   Prints one line per check: what was measured, the count of failures, the first failures.
   Exits 0 when no check found a failure, 1 when one did, 2 when the script itself broke.
   Nothing is fixed here; a failure is a debt and a row of design/kit/docs/backlog.md.

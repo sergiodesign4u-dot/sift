@@ -97,7 +97,7 @@ PMs will trust Sift's AI synthesis enough to act on a real roadmap decision with
 |---|---|---|---|
 | Acquisition | Organic/PLG signups/month | 200/month at 6 months | Build shareable evidence brief as acquisition asset |
 | Activation | % completing first synthesis (own data) | 40% within 7 days | CSV import + Intercom integration as first connections |
-| Retention | Week-4 retention (activated users) | 50% | "New signal since last session" digest as re-engagement hook |
+| Retention | Week-4 retention (activated users) | 50% | "New signal since last session" digest as re-engagement hook (LATER, not MVP: [cjm-to-be.md](cjm-to-be.md), backlog item 7) |
 | Revenue | Free-to-paid within 60 days of limit | 10% | Context-specific upgrade prompt at the moment of limit |
 | Referral | % signups attributed to referral | 25% at 12 months | Public brief with attribution as viral artifact |
 
@@ -160,7 +160,7 @@ The evidence brief is the single most important product artifact for AARRR: it d
 
 2. **Progressive drill-down from conclusion to raw signal (Amplitude):** Theme - Evidence items (n=X) - Full original text. The chain is accessible without leaving the view. Decomposability is the rational foundation of trust. (Source: amplitude.com)
 
-3. **Honest confidence and sample size display (Perplexity + Amplitude combined):** Every theme shows item count, source diversity, time range, and a confidence indicator. Thin evidence is flagged visibly. Honesty about weak evidence increases trust in strong evidence. (Source: benchmark.md)
+3. **Honest confidence and sample size display (Perplexity + Amplitude combined):** Every theme shows item count, source diversity, time range, and a confidence indicator (MVP is the item count and the "low signal" badge; source diversity and time range are LATER: D2, Section 9). Thin evidence is flagged visibly. Honesty about weak evidence increases trust in strong evidence. (Source: benchmark.md)
 
 ### 1 Mechanism That Will NOT Work
 
@@ -272,6 +272,8 @@ The evidence brief is the single most important product artifact for AARRR: it d
 
 *All claims verified from live sources fetched in June 2026. Every fact cites a URL.*
 
+"Confirmed" here means confirmed by public sources (articles, reviews, threads), not by product managers who used Sift.
+
 ### H1 - Riskiest assumption: CONDITIONALLY CONFIRMED (MEDIUM confidence)
 
 H1 as stated: PMs will trust AI synthesis enough to act on a real roadmap decision without re-synthesizing the raw data themselves.
@@ -282,7 +284,7 @@ H1 as stated: PMs will trust AI synthesis enough to act on a real roadmap decisi
 
 "People are still wary of AI output quality (rightfully so!)." Source: https://blog.ravi-mehta.com/p/building-ai-products-lessons-from (Ravi Mehta, formerly Productboard CPO, describing what they learned building Spark)
 
-"Productboard AI customer feedback analysis works best as a first pass that surfaces signal for human review, not as a replacement for PM judgment." Source: https://www.productboard.com/blog/productboard-spark-ai-customer-feedback-analysis/
+"Productboard AI customer feedback analysis works best as a first pass that surfaces signal for human review, not as a replacement for PM judgment." Source: https://www.productboard.com/blog/productboard-spark-ai-customer-feedback-analysis/ [?] two editions, the original page not re-read (live-research.md opens it "AI analysis works best").
 
 These three sources confirm that unconditional H1 (trust any AI synthesis without verification) is NOT the current state. Black-box synthesis is not trusted for decisions.
 
@@ -328,7 +330,7 @@ Productboard Spark positions for direct action: "There is no translation layer, 
 
 "A tool that makes collection easier but leaves synthesis, validation, and follow-up on your plate has solved the cheap problem and skipped the expensive one." Source: https://aipmtools.org/articles/ai-changing-product-management
 
-Freeman C., Senior PM, Capterra review of Canny (November 2025): "I can understand autopilot's value, but what is the real value of automatically adding 1000s of feature requests into Canny if there's no way of using AI to query or filtering within those posts? I would have rather had some type of AI that could read ticket context and auto-assign tags or teams or categories or add to roadmap." Source: https://www.capterra.com/p/161103/Canny/reviews/
+Freeman C., Senior PM, Capterra review of Canny (November 2025): "I can understand autopilot's value, but what is the real value of automatically adding 1000s of feature requests into Canny if there's no way of using AI to query or filtering within those posts? I would have rather had some type of AI that could read ticket context and auto-assign tags or teams or categories or add to roadmap." Source: https://www.capterra.com/p/161103/Canny/reviews/ [?] two editions, the original page not re-read ("filtering" here, "filter" in live-research.md).
 
 **Conclusion:** The market gap is confirmed at the synthesis layer, not the collection layer. All major competitors solve collection. The PM voice from actual user reviews confirms that collection without synthesis leaves the PM's core problem unsolved. This directly validates Sift's positioning.
 
@@ -426,7 +428,7 @@ Cross-reference updates: personas.md (gaps table: CSV vs. integration row update
 
 ### What the CJM mining added
 
-- **19 verbatim voice-of-customer quotes across 10 public pages** (Capterra x2, r/ProductManagement x7, ProductPlan blog x1), each mapped to a journey phase with a screenshot in research/screens/. This is the first primary-source PM voice gathered for the project - it fills the [?] gaps flagged in personas.md ("real quotes from target PMs in their own words") and jtbd.md Danger List.
+- **25 verbatim voice-of-customer quotes from product people, plus one line of a PM blog, across 12 public pages** (Capterra x2, r/ProductManagement x9, ProductPlan blog x1), each mapped to a journey phase, with 12 screenshots in research/screens/. This is the first primary-source voice from product people gathered for the project - it fills the [?] gaps flagged in personas.md ("real quotes from target PMs in their own words") and jtbd.md Danger List.
 
 ### Findings that firm up earlier hypotheses
 

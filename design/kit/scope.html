@@ -70,7 +70,7 @@
             <thead><tr><th>Content state</th><th>The line, in words</th></tr></thead>
             <tbody>
               <tr><th>Populated<code>.scope</code></th>
-                <td><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. This is the corpus every theme on Synthesis is counted from.</p></td></tr>
+                <td><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. Synthesis counts the last 30 days of them.</p></td></tr>
               <tr><th>Drawn<code>.scope-draw</code></th>
                 <td><div class="scope-draw">
           <p class="scope-draw-n"><span><b>12</b> themes</span> <span>from <b>2,904</b> of 3,750 items</span></p>
@@ -204,8 +204,8 @@
         <h3 class="kit-h3">Behaviour at width</h3>
         <p class="kit-note"><b>A container, no threshold</b> (Stage 10 Step 4). The line stops at <code class="kit-mono">--container-text</code>, 52ch, about 70 characters, and wraps. Until Stage 10 it read <code class="kit-mono">--measure-prose</code>, 92ch, and on a 1440 window held 88 to 108 characters on one line, which the eye cannot track back. Nothing switches: in a narrow place the line simply wraps earlier. The same line, live, in two places:</p>
         <div class="kit-widths">
-          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place</div><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. This is the corpus every theme on Synthesis is counted from.</p></div>
-          <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: it stops at 52ch</div><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. This is the corpus every theme on Synthesis is counted from.</p></div>
+          <div class="kit-width kit-width--narrow"><div class="kit-width-cap">a 260px place</div><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. Synthesis counts the last 30 days of them.</p></div>
+          <div class="kit-width kit-width--wide"><div class="kit-width-cap">the rest of this column: it stops at 52ch</div><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. Synthesis counts the last 30 days of them.</p></div>
         </div>
       </section>
 
@@ -267,6 +267,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-31</td><td>3.0 says what Synthesis counts: "Synthesis counts the last 30 days of them."</td><td><code>docs/decisions.md</code>, "The third audit of the project"</td></tr>
           <tr><td>2026-12-30</td><td>The stale state left the page: on 3.5 the line states the corpus, and the message carries the consequence. The 4.0 line names its window</td><td><code>docs/decisions.md</code>, "The audit of the whole project"</td></tr>
           <tr><td>2026-12-23</td><td>The drawn form for 2.0; <code>.scope-more</code> left, because the key says what it hid</td><td><code>docs/decisions.md</code>, "The scope is drawn"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>

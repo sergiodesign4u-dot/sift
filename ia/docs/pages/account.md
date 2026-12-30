@@ -16,7 +16,7 @@ Account is a single shell with a section list that mirrors the account areas, no
 
 ## Nodes / sections
 
-- **7.0 Shell:** who is logged in, with Log out, and three cards (Plan and limits, Data and privacy, Profile), each with its facts and one way in. The cards are the section list here; on 7.1 to 7.3 it is a rail beside the content.
+- **7.0 Shell:** who is logged in, with Log out, and three cards (Plan and limits, Data and privacy, Profile), each with its facts and one way in. The cards are the section list here; on 7.1 to 7.3 it is a rail beside the content, and on a phone one row above it with no "Account" link, because the tab at the bottom opens the same page (2026-12-31).
 - **7.1 Plan and limits (billing):** current plan, the feedback-volume usage against the limit, and upgrade. **The free-to-paid conversion surface**: the PM hits the volume wall here, at a moment of real need (aarrr conversion hypothesis).
 - **7.2 Data and privacy:** the PII-scrub default toggle (on by default), the data-residency note (the United States, the EU as an option), and export or delete of data (GDPR and CCPA). Delete asks once more in a dialog. Links to 9.2 Security and GDPR.
 - **7.3 Profile / log out:** name, email, password, and log out (to 0.0), in a row of its own, away from Save changes.
@@ -49,7 +49,7 @@ Account is a single shell with a section list that mirrors the account areas, no
 
 ## Adaptive
 
-- **Mobile (360px):** the section list becomes a top list; tapping a section opens its content full width (a master-detail pattern); the usage bar stays legible.
+- **Mobile (360px):** the section list becomes one row above the content, so the main action of 7.1 and 7.2 stands on the first screen; tapping a section opens its content full width; the usage bar stays legible.
 - **Desktop:** the section list is a left rail beside the content.
 
 ## SEO and accessibility

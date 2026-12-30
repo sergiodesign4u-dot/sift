@@ -57,10 +57,10 @@ Primary JTBD: *When I have a roadmap planning session coming up, I want to see a
 
 ## 5. Solutions (MVP Scope)
 
-Feedback ingestion from a first integration set (CSV import + Intercom for MVP; Zendesk, Gong, reviews follow the same abstraction pattern). AI synthesis into transparent theme clusters with evidence counts. Full drill-down: theme, evidence items (n=X), raw source text, with no navigation away from context. Honest confidence display (sample size visible, thin evidence flagged with a "low signal" badge). Prioritization view with interrogable, scoreable themes. Shareable public evidence brief as the go-to-market artifact.
+Feedback ingestion from a first integration set (CSV import + Intercom for MVP; Zendesk, Gong, reviews follow the same abstraction pattern). AI synthesis into transparent theme clusters with evidence counts. Full drill-down: theme, evidence items (n=X), raw source text, with no navigation away from context. Honest confidence display (sample size visible, thin evidence flagged with a "low signal" badge). Themes ranked by signal; LATER: a prioritization view with scoreable themes ([cjm-to-be.md](cjm-to-be.md), backlog item 6). Shareable public evidence brief as the go-to-market artifact.
 
 - **Free:** up to 250 feedback items/month, 1 integration, theme clusters visible (no evidence drill-down), single-user.
-- **Paid:** unlimited signal, full synthesis with traceability, confidence scoring, 3+ integrations, team workspace, roadmap linking, shareable briefs.
+- **Paid:** unlimited signal, full synthesis with traceability, item count and "low signal" label, 3+ integrations, team workspace, roadmap linking, shareable briefs.
 
 First integration set locked to CSV + Intercom (founder decision D3). Full scope and pricing hypothesis: [strategy.md](strategy.md) Sections 3 and 6.
 

@@ -140,7 +140,7 @@
 
 ### Coverage and honesty summary (Step 4)
 
-- 19 verbatim quotes, 10 public pages read (Capterra x2, r/ProductManagement x7, ProductPlan blog x1; Gleap vendor blog read but not used). 8 screenshots saved as evidence.
+- 25 verbatim quotes from product people, plus one line of a PM blog, 12 public pages (Capterra x2, r/ProductManagement x9, ProductPlan blog x1; Gleap vendor blog read but not used). 12 screenshots saved as evidence.
 - Every phase now stands on a real quote. No phase is left on a drawn-in emotion.
 - Strength honestly split (after Step 6 re-research): Phases 2, 3, 4, 6 are patterns; Phases 1 and 5 remain signals (one strong voice with partial corroboration) and are marked as the weaker points to firm up. Phase 6 is the deepest and strongest, and Phase 4 (promoted to a pattern) is the second pillar, so both differentiator growth zones (GZ1, GZ2) now stand on pattern-strength evidence.
 - Still [?]: an exact baseline duration for the manual synthesis per planning cycle (Phase 3 gives "8+ hours" for 20 interviews, tool-specific, not a per-cycle figure). The order of magnitude (hours) holds; the precise number stays [?] pending interviews.

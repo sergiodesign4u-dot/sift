@@ -48,6 +48,13 @@
 .acct-plan-d { display: block; margin-top: var(--space-3); max-width: var(--container-text); }
 .acct-seclink { font-size: var(--type-xs); color: var(--text-secondary); margin-top: var(--space-8); }
 
+/* below 35rem the nav is one row above the panel, so the main action stays on the first screen of a phone. The home link
+   leaves it: the tab "Account" at the bottom of the same screen opens the same page (2026-12-31) */
+@container (width < 35rem) {
+  .acct-nav { flex-flow: row wrap; }
+  .acct-nav-home { display: none; }
+  .acct-nav-link { padding-inline: var(--space-3); font-size: var(--type-xs); }
+}
 /* threshold 35rem: from it the nav is a rail beside the panel */
 @container (width >= 35rem) {
   .acct-layout { flex-direction: row; align-items: flex-start; }

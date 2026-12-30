@@ -80,7 +80,7 @@
 **When a stakeholder questions a decision I've made, I want to feel grounded and prepared rather than defensive or caught off guard, so that I project confidence and move the conversation forward rather than backing down or apologizing.**
 
 - **Persona:** A - primary. B - secondary (higher-visibility version of the same feeling: the board call).
-- **Research source:** strategy.md (Segment A motivation: "feel confident, not just defensible"). CLAUDE.md ("emotion to design for: confidence and calm instead of overload"). research.md (Section 2: Objective 1 - "PMs trust and act on Sift's synthesis" - the behavioral outcome that makes E2 achievable). [? The "defensive vs. confident" emotional framing is a hypothesis; the research confirms the situation (stakeholder challenges a decision) but the exact emotional texture is not yet sourced from a primary PM voice.]
+- **Research source:** strategy.md (Segment A motivation: "feel confident, not just defensible"). CLAUDE.md ("emotion to design for: confidence and calm instead of overload"). research.md (Section 2: Objective 1 - "PMs trust and act on Sift's synthesis" - the behavioral outcome that makes E2 achievable). [? The "defensive vs. confident" emotional framing is a hypothesis; the research confirms the situation (stakeholder challenges a decision) but the exact emotional texture is not yet sourced from a primary PM voice. Later quotes from product people: research.md Section 10; this framing was not re-checked against them.]
 
 ---
 
@@ -214,7 +214,7 @@ Claims that DIRECTLY affect a design or product decision and are currently stand
 **2. Behavioral patterns B1-B5 are all hypotheses with no primary-source PM data.**
 
 - What depends on them: the entire UX pattern choice (synthesis-first report rather than inbox or dashboard), the activation design (show synthesis first, not raw data), the retention hook (event-driven re-engagement), the sharing design (evidence brief as primary output).
-- Where to look: Reddit posts where PMs describe their actual workflow during planning sessions. G2 reviews that describe HOW users use Productboard or Dovetail during planning (not just what they think of the product). The behavioral patterns are directionally strong but have no PM-voice confirmation.
+- Where to look: Reddit posts where PMs describe their actual workflow during planning sessions. G2 reviews that describe HOW users use Productboard or Dovetail during planning (not just what they think of the product). The behavioral patterns are directionally strong but have no PM-voice confirmation. Later quotes from product people: research.md Section 10.
 
 **3. "3-5 hours per planning cycle on manual synthesis" - the baseline time figure.**
 

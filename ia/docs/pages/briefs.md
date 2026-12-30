@@ -14,7 +14,7 @@
 
 - **6.0 Briefs (list):** saved briefs with title, date, and share status; a New brief action.
 - **6.1 Build evidence brief (D1):** select themes (the canonical theme card), state a recommended priority and rationale, then generate the share link.
-- **6.2 Brief: thin-theme warning:** if a selected theme is low-signal, label it, do not hide it. Honest confidence in the shared artifact.
+- **6.2 Brief: thin-theme warning:** if a selected theme is low-signal, say so on 6.1 and label it, do not hide it. Honest confidence in the shared artifact.
 - **6.3 Brief: share-link generated:** a dialog with the public link, a copy action, the link-generation loading, and the access note (no login to view).
 - **6.4 Shared brief (public, no login) (D2):** the read-only public view: top themes, evidence, source quotes, recommended priority. The stakeholder and referral surface. **Standalone: no app navigation.**
 - **6.5 Briefs: empty:** one explanation and a Build first brief CTA.
@@ -41,7 +41,9 @@
       while it moves, so a thin theme cannot be quietly promoted without the promoter seeing it is thin.
    d. **The PM's rationale, in its own field,** visually separate from the evidence, so a reader can
       always tell the claim from what supports it.
-   e. **Thin-theme warning (6.2)** before publishing: which themes are thin, and label rather than drop.
+   e. **Thin-theme warning (6.2)** before publishing: which themes are thin, and label rather than drop. It stands in two
+      forms (the owner, 2026-12-31): any thin theme in the brief gets one line, its count and that it is a lead and not a
+      pattern; a thin theme ranked above stronger ones gets the full message of 6.2.
    f. **Preview** of 6.4 exactly as the stakeholder will see it, then the Generate link action.
    The brief opens with the themes ticked on 2.0, in the order of their signal (2026-12-30).
 4. **6.3 dialog:** a plain sentence naming the consequence (anyone with the link can read it without

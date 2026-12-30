@@ -15,7 +15,7 @@
    headings and the bodies. A modifier form of the heading (--section, --inline) is never a direct
    child here; it keeps its own margins.
 
-   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 4). The pattern PLACES its rows, so it declares
+   BEHAVIOUR AT WIDTH (Stage 10 Step 4, round 4; until 2026-12-22, today the rows read the page column). The pattern PLACES its rows, so it declares
    their place: container-type on .grouped-list, and the source row, the brief row and the
    heading read it (it is as wide as the column on every screen, so no threshold moved). The
    heading's narrow form is not a break, it is a drift kept for the 360 promise: on the phone the
