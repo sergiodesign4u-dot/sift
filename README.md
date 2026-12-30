@@ -90,7 +90,7 @@ The latest release is `v2.4`: 22 screens on 51 pages. Small open items are in th
 - **`v2.1`** adds a logo, threads that can be pulled, a landing page that moves and has a board to try with your own feedback, lines that run from a chosen theme into the brief, a theme page that draws itself, a loading screen where a ball of yarn unwinds, and a password reset that goes step by step.
 - **`v2.0`** gave every screen a new look. The look before it is kept under the tag `v1.1`.
 
-Still open, as of 29 December 2026:
+Still open, as of 30 December 2026:
 
 - The portfolio case is next. It is written in the portfolio project from `case/docs/case.md`; its angle is chosen: the proof is the interface. A post about the redesign can follow.
 - The filters are drawn, not working: a press on a value in the dialog changes nothing, as with the other filters of the prototype.
@@ -98,11 +98,11 @@ Still open, as of 29 December 2026:
 - No product manager has tested Sift, so the main bet, that proof buys trust, is open.
 - The prices on the landing page are a guess until someone tests them with customers.
 - "Contact sales" leads to sign-up, because there is no contact page yet.
-- Nobody has tried the screens with a screen reader or by hand on a real iPhone. The iPhone simulator was used on `v2.2`; what changed after it was seen in Chromium only.
-- Whole flows were not walked by keyboard alone, and after the audit the accessibility script (`scripts/handoff/a11y.js`) ran on the 6 most changed pages of the 51.
+- Nobody has tried the screens with a screen reader or by hand on a real iPhone. The iPhone simulator was used on `v2.2`. On 30 December all 51 pages were opened in the engine of Safari, and the 21 changed ones again after the repairs, with no error; whole flows were not walked there.
+- Whole flows were not walked by keyboard alone. The accessibility script (`scripts/handoff/a11y.js`) passed on all 51 pages on 30 December.
 - The extra quotes for the second, third, fourth and sixth theme (`design/_sample.js`) are written examples. Read them over before the case is shown.
 - A brief opens with the themes you ticked, but its title is the example's and a theme removed or moved there is not carried on. A new name in Profile is not saved. Both wait for a real build.
-- A [second audit](https://sergiodesign4u-dot.github.io/sift/design/concept/audit-project-2.html) on 30 December found 34 things; 32 are repaired after `v2.4`, two went to the backlog.
+- A [second audit](https://sergiodesign4u-dot.github.io/sift/design/concept/audit-project-2.html) on 30 December found 34 things: 31 are repaired after `v2.4`, with no new tag, one is kept as it is by decision, two went to the backlog.
 
 How the redesign went, from three directions to the release, is on its [plan page](https://sergiodesign4u-dot.github.io/sift/design/concept/redesign-plan.html).
 
