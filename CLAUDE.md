@@ -129,19 +129,13 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   desk: what drops on mobile is decided by asking what the desktop row can afford to lose, not the
   other way round. A block that only fits by being cut in half at 360 is a block that is wrong at both
   sizes.
-  **Width lives in the system, never on a screen** (Stage 10, `design/kit/docs/responsive.md`): one
-  viewport point, `--bp-shell-wide` 37.5rem, and it only swaps the shell's navigation; every other
-  width answer is a component's `@container` on a place its placer declares, each threshold in the
-  register. Type and spacing in rem; continuous text stops at `--container-text`. A width change
-  moves 360 by 0 px, and every wide difference is a row of the width audit.
-  **Motion lives in the system the same way** (Stage 11, `design/kit/docs/motion.md`): a movement
-  exists only for a job (connection, status, response) on a state that exists, reads the motion
-  tokens, travels by `transform` and `opacity` (a thread also by its own path), and obeys less motion.
-  No `transition`, `animation`, `@keyframes` or motion by script in a screen file: `design/system/threads.js`
-  alone draws and moves threads (motion.md section 9), and GSAP is for the entrance of 0.0 only (section 10); a new value is the owner's decision.
+  **Width and motion live in the system, never on a screen:** `design/system/CLAUDE.md`, points 6, 8
+  and 9; the detail in `design/kit/docs/responsive.md` and `motion.md`. Type and spacing in rem;
+  continuous text stops at `--container-text`. A width change moves 360 by 0 px, and every wide
+  difference is a row of the width audit. GSAP is for the entrance of 0.0 only (motion.md section 10).
 - **Wireframes are history and stay grey.** A new screen or state is written in IA first, then built
-  in colour under the contract of `design/kit/docs/rollout.md` section 4, never drawn grey. Something
-  that appears first on a screen is an IA defect: fix it upstream in IA, then render.
+  in colour from `handoff/docs/one-shot.md` ("Handoff" below), never drawn grey. Something that
+  appears first on a screen is an IA defect: fix it upstream in IA, then render.
 - **States are first class and there are more than four.** Floor: empty, error, loading, success. The
   real set is the States section of the node spec, and each state is its own page. No dead ends.
 - **Text ownership after stage 05.** SEO copy (title, description, H1, the block C body) belongs to the
@@ -156,9 +150,7 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   "simply", blaming the reader, filler "please".
 - **Tokens: two levels, not three, and values are never re-derived.** The code of the system lives
   in `design/system/` (rules in `design/system/CLAUDE.md`), the showcase and its documents in
-  `design/kit/`. Primitive holds raw values; semantic holds colour roles, and a component reads
-  colour only through a role. A role or a state token exists only with its pair in
-  `[data-theme="dark"]`; light is the default.
+  `design/kit/`. Light is the default theme.
 - **A screen is assembled from the system, and a fix lands in the system.** The one stylesheet a
   product screen may use is `design/system/index.css`: no `style=` attribute, no `<style>` block,
   no appearance written on a page, no request outside the site (the typefaces live in
@@ -167,28 +159,17 @@ registered in that page's `NAV_SECTIONS`, or a satellite page declaring `NAV_ACT
   (`.foo .btn { font-size: X }`) is an undeclared variant, not a patch. Prototype chrome
   (`design/_panel.css`, the stands' frames) is a separate layer on `--pf-*` and never enters it; it
   stays dark in both themes, and its text owes 4.5:1 like the product's.
-- **A contrast check multiplies opacity.** Ink is the colour times the opacity of the element and
-  of every ancestor.
 
 ## Contributing to the system
 
 New appears in `design/system/` FIRST and on a screen second, never the other way round; something
-new on a screen with none of the five below is forbidden, and what the system lacks is a row in
+new on a screen with no place in the system is forbidden, and what the system lacks is a row in
 `design/kit/docs/backlog.md` with an ID, a level and a priority, shown on
 `design/kit/why.html#backlog`. A builder may DRAFT a missing component in its five places,
 uncommitted and named first in the report; it is in the system, and its screen ships, only when the
-owner says "keep" («залишаємо»):
-- about a **value**: the token of its level in `design/system/tokens.css`, said as "variable, value,
-  why", in both themes if it is a role or a state; it reaches every screen by itself.
-- about a **component**: `design/system/components/<name>.css` and `design/kit/<name>.html`, plus its
-  `_nav.js` entry and its `inventory.md` row, both with the level, and its `@import` in its level
-  group of `index.css`, never at the end.
-- about a **composition**: `design/system/patterns/<name>.css` and its pattern page, only from three
-  screens of the colour product (grey until Stage 12), with no style of its own, imported after the components.
-- about a **block on one screen**: `design/system/one-off.css`, no page; a second occurrence makes it
-  a component.
-A new usage rule is a row in "Usage rules" with its source plus a "Limits" line on each page it
-names. Addresses and details: `design/kit/docs/architecture.md`, "Contributing to the system".
+owner says "keep" («залишаємо»). The kinds of new (a value, a component, a composition, a block on
+one screen, a usage rule) and the places each one takes: `design/kit/docs/architecture.md`,
+"Contributing to the system".
 
 ## Handoff
 

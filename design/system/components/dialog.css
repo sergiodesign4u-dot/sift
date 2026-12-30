@@ -25,9 +25,9 @@
 /* in a place narrower than the sheet the drawing is a band, so the link and Copy stay above the toast (8.4) */
 @container (width < 28.75rem) {
   .dialog-brief { padding-top: var(--space-6); padding-bottom: var(--space-6); margin-bottom: var(--space-8); }
-  /* the bundles share the height and shrink by one factor, so the thickness still says the number */
-  .dialog-brief .brief-threads { display: flex; flex-direction: column; height: 4.125rem; }
-  .dialog-brief .bundle { flex: 0 1 auto; min-height: 0; }
+  /* the bundles stand side by side at their own thickness: one under another they need twice this height, and squeezed
+     into it the lines ran together into solid bars (2026-12-30) */
+  .dialog-brief .brief-threads { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; }
 }
 /* threshold 17rem: a phone with enlarged text (WCAG 1.4.4, 2026-12-29) */
 @container (width < 17rem) {

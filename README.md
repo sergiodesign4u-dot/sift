@@ -2,7 +2,7 @@
 
 Customers tell you what is wrong with your product all the time: in support tickets, on sales calls, in reviews and interviews. Then someone asks why a feature is on the roadmap, and you have ten seconds to find the proof.
 
-Sift is a design for a tool that helps with that moment. It groups scattered feedback into ranked themes, shows how many people stand behind each one, and keeps every claim linked to the quote it came from. If only four people asked for something, Sift says so.
+Sift is a design for a tool that helps with that moment. It groups scattered feedback into ranked themes, shows how many pieces of feedback stand behind each one, and keeps every claim linked to the quote it came from. If only four of them ask for something, Sift says so.
 
 **[Open the clickable product](https://sergiodesign4u-dot.github.io/sift/design/index.html)** · [Design system](https://sergiodesign4u-dot.github.io/sift/design/kit/overview.html) · [How it was made, stage by stage](https://sergiodesign4u-dot.github.io/sift/)
 
@@ -94,14 +94,15 @@ Still open, as of 29 December 2026:
 
 - The portfolio case is next. It is written in the portfolio project from `case/docs/case.md`; its angle is chosen: the proof is the interface. A post about the redesign can follow.
 - The filters are drawn, not working: a press on a value in the dialog changes nothing, as with the other filters of the prototype.
-- The [backlog](design/kit/docs/backlog.md) was checked against the product on 23 December: 26 rows are open and 7 are half closed.
+- The [backlog](design/kit/docs/backlog.md) has 32 open rows and 7 half closed (30 December).
 - No product manager has tested Sift, so the main bet, that proof buys trust, is open.
 - The prices on the landing page are a guess until someone tests them with customers.
 - "Contact sales" leads to sign-up, because there is no contact page yet.
 - Nobody has tried the screens with a screen reader or by hand on a real iPhone. The iPhone simulator was used on `v2.2`; what changed after it was seen in Chromium only.
 - Whole flows were not walked by keyboard alone, and after the audit the accessibility script (`scripts/handoff/a11y.js`) ran on the 6 most changed pages of the 51.
 - The extra quotes for the second, third, fourth and sixth theme (`design/_sample.js`) are written examples. Read them over before the case is shown.
-- "Add to brief" always opens the one example brief, and a new name in Profile is not saved. Both wait for a real build.
+- A brief opens with the themes you ticked, but its title is the example's and a theme removed or moved there is not carried on. A new name in Profile is not saved. Both wait for a real build.
+- A [second audit](https://sergiodesign4u-dot.github.io/sift/design/concept/audit-project-2.html) on 30 December found 34 things; 32 are repaired after `v2.4`, two went to the backlog.
 
 How the redesign went, from three directions to the release, is on its [plan page](https://sergiodesign4u-dot.github.io/sift/design/concept/redesign-plan.html).
 

@@ -6,11 +6,11 @@
           --line-warning-strong, --bg-hover
    Page:  design/kit/source-row.html
    Stands on: 7 pages: 3.0, 3.5, 3.6, 5.0, 5.1, 7.0, 7.1
-   Contains: the icon slot (.iconslot--row), the status tag (.tag, .tag--alert), the buttons (.btn--ghost, .btn).
+   Contains: the icon slot (.iconslot--row), the status tag (.tag, .tag--alert), the button (.btn--ghost).
 
    The source row, and the failed edition of it. The alert line under the row explains the state
-   in words and offers the retry, because a tag alone says something is wrong and nothing
-   about what to do (Voice: every state names the next move).
+   in words, because a tag alone says something is wrong and nothing about why. The retry is not
+   in the row: it stands in the message above the list (3.5), the one filled button of the screen.
 
    It is one of seven row-shaped components kept apart on purpose: its zones are icon, name, stats,
    status, action, and a zone that is gone means a different component, not a variant.

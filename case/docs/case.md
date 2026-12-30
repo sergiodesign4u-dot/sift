@@ -23,7 +23,7 @@ about the handoff]. Follow the rules of this project for the form, take facts on
 | Kind of work | A design project by one designer with AI agents, from research to a coded design system and handoff. No backend, no client | [README](../../README.md) |
 | Time | 12 June to 29 December 2026, commits on 29 different days | `git log` |
 | State | `v2.4`: 22 screens on 51 pages, light and dark, from 360px | [README](../../README.md), tag `v2.4` |
-| System | 58 components, 122 primitive tokens, 44 colour roles | [the showcase](../../design/kit/overview.html), `scripts/kit/sync.py` |
+| System | 58 components, 120 primitive tokens, 44 colour roles | [the showcase](../../design/kit/overview.html), `scripts/kit/sync.py` |
 
 **One sentence:** everyone collects feedback; Sift helps you defend the decision made from it.
 
@@ -113,6 +113,7 @@ draws itself; the ball unwinds while a CSV is sorted (`connect-csv-ready.html`, 
 - **The filters are drawn.** The dialog opens, but a value pressed in it changes nothing.
 - **The board on the landing page sorts by words,** not by AI, and says so.
 - **Not checked:** a real iPhone (only its simulator, on `v2.2`), threads pulled by a finger, a screen reader.
+- **Most of the example feedback is in no theme.** Of 2,904 items at least 2,767 are in none of the 12 themes. The numbers are invented and were left as they are. If asked: a theme is made only of items that name the same problem, and Sift says how many it left out ("2,791 in smaller themes or alone") rather than force them in. What a real share would be is not known.
 - **AI agents wrote code, documents and checks** by the designer's decisions. A case that leaves this out is not true.
 
 ## 9. What changed since the summer

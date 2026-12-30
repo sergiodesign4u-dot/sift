@@ -23,7 +23,10 @@
 /* The bar of a long screen: it holds at the bottom edge, above the tabs, until its own place comes, so the one primary
    action is in sight from the start. The scroll leaves room for it, so a focused field is never under it. */
 .actionbar--hold { position: sticky; bottom: var(--dock, 0px); z-index: 1; margin-top: var(--space-8); padding: var(--space-6) 0; border-top: 1px solid var(--line-hairline); background: var(--bg-page); }
-:root:has(.actionbar--hold, .selbar--static) { scroll-padding-bottom: 9rem; }
+:root:has(.actionbar--hold, .selbar--static, .brieftray) { scroll-padding-bottom: 15rem; }   /* on a phone the bar takes three rows and stands on the tabs: 223px at 320 */
+@media (min-width: 37.5rem) {   /* --bp-shell-wide */
+  :root:has(.actionbar--hold, .selbar--static, .brieftray) { scroll-padding-bottom: 9rem; }
+}
 
 /* threshold 29rem: below it the note takes its own line and the buttons share the next */
 @container (width < 29rem) {

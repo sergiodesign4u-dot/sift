@@ -317,7 +317,7 @@ the full level from `inventory.md` and closed by N = M + K.
 | Filter chip | hover, on, disabled | R8, R9 | `color`, `border-color`, `background-color`, and the count's `color`, **new**: it snapped on "on" while the chip faded | moves |
 | Citation marker | hover (linked form) | R10 | `background-color`, `color`. The static index is a mark | moves |
 | Inline text link | hover | R11 | text action: `color`. The plain link is underlined at rest since Stage 12 Step 5 (R12-7) and does not change on hover; the muted form was removed then (census list 3). Was 0 before the stage | moves |
-| List row link | hover | R12 | `background-color`; was 120 ms | moves |
+| List row link | hover | R12 | `background-color`; was 120 ms | moved; left the system on 2026-12-23 |
 | Skeleton bar | the loop | S1, S3 | STATUS: the curve moved off the `--ease` alias to `--ease-standard`, the same curve; period and curve are Step 5; still under reduce since Step 2 | moves |
 | Drag handle | the cursor only | none | a cursor does not animate; the dragging state is A11-11 in the backlog | does not move: no animatable state |
 | Avatar | focus-visible | none | the ring is global and at once; the hover is empty on purpose | does not move: no state of its own to animate |
@@ -350,7 +350,8 @@ it (a checkbox, a chip, a button), the atom already moves and the molecule adds 
 | Account row | checked, which is the checkbox's | none | the atom moves itself | does not move: no state of its own |
 | Form field | the error line | none | the error arrives with its document | does not move: no interactive state |
 | Skeleton card | none | S1, S3 | the shimmer is the bar atom's | does not move: no state of its own |
-| Provenance list, Raw item, Source card, Action bar, Auth card, Tier card, Step card | none | none | their links and buttons keep their own | do not move (7): not interactive |
+| Raw item, Source card, Action bar, Auth card, Tier card, Step card | none | none | their links and buttons keep their own | do not move (6): not interactive |
+| Provenance list | none | none | | did not move (1); left the system on 2026-12-23 |
 
 New motion in this round: three. Two close gaps of the census (breadcrumb and legal TOC links,
 on `color`, the answer the muted link atom already gives), and one is the selected strip, the only
@@ -653,7 +654,7 @@ section 5), and the screen's own moments come from B1. 2026-12-02.
 | 6.3 | `share-link.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem | - | every transition 1ms |
 | 6.3 generating | `share-link-loading.html` | colour | **STATUS** STATUS: the skeleton sheen, `--loop-period` 1.4s on `--ease-loop`, by `transform`<br>RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | S4 ("Generating" gives way to the link): arrives with its document | every transition 1ms; the loop is off, the bars stay in one tone |
 | 6.4 | `shared-brief.html` | colour | **nothing moves**: a public read-only document; its bar and links are static (Public bar, Public document: do not move). The focus ring only | - | nothing to reduce |
-| 7.0 | `account.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R12 List row link; R20 App header tabs, from 37.5rem; R21 Account nav | - | every transition 1ms |
+| 7.0 | `account.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem | - | every transition 1ms |
 | 7.1 | `account-plan.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R20 App header tabs, from 37.5rem; R21 Account nav | - | every transition 1ms |
 | 7.2 | `account-data.html` | colour | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R6, R7 Checkbox; R11 Inline link; R20 App header tabs, from 37.5rem; R21 Account nav | C9 ("Delete account" confirm): the dialog opens at once; S9 ("Export data" busy): waits A11-9 | every transition 1ms |
 | 7.3 | `account-profile.html` | grey | RESPONSE on `--dur-fast` and `--ease-standard`: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem; R21 Account nav | - | every transition 1ms |

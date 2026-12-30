@@ -71,8 +71,8 @@ components:
 # Design System: Sift
 
 *Product design language. Rewritten on 2026-12-22 for the redesign (Threads 2, `docs/decisions.md`, "The
-redesign"). The values live in `design/system/tokens.css` and the tables below are copied from it by hand:
-where the two differ, `tokens.css` is right. The language of v1.1 (dark, one cyan accent, Inter and IBM Plex Mono) stands in git under that tag.*
+redesign"). The values, the pairs and the measured contrast live in `design/system/tokens.css`; where a value named here
+differs, `tokens.css` is right. The language of v1.1 (dark, one cyan accent, Inter and IBM Plex Mono) stands in git under that tag.*
 
 *Internal document, English. No em dash anywhere.*
 
@@ -121,6 +121,8 @@ whatever its rank. The seventh starts the six again.
 
 **The Never Alone Rule.** The name and the number stand beside every coloured line. Honey is both a
 theme colour and the low-signal colour, so low signal is always said in words and drawn dashed.
+One exception: in the window 6.3 and in the list 6.0 the bundle is a stamp of the brief, a small picture of the whole. It
+stands without a name and a number for each line and is hidden from a screen reader; the brief it stands for carries both.
 
 **The Same Step Rule.** One line is one item up to 60 in the largest bundle; above that every bundle on
 the screen takes the same larger step, and the screen says so.
@@ -129,10 +131,14 @@ the screen takes the same larger step, and the screen says so.
 
 The product ships light. Every role is redefined under `[data-theme="dark"]` in
 `design/system/tokens.css`, and no primitive is. The pair is not a mirror: contrast is measured against
-the opposite ground. The ratios stand in "Semantic roles" below, each the lowest on the grounds the role
-stands on.
+the opposite ground. The ratio of each ink and line stands in the comment beside its role in `tokens.css`, the lowest
+on the grounds the role stands on.
 
-The exceptions are the owner's decision of 2026-12-29: the look stays as it is. Anything else that wants the
+What is under the floor on purpose: the lines of themes 1, 2 and 3 on light (2.88, 1.93 and 2.87) are a drawing, and the
+name and the number beside them carry the meaning; a hairline, `--line-strong` and the edge of a citation are decoration;
+a disabled control is dimmed to half and is exempt (WCAG 1.4.3). No separation rests on a shadow.
+
+The exceptions named in "Roles" are the owner's decision of 2026-12-29: the look stays as it is. Anything else that wants the
 pink ground or the citation ink is a new decision.
 
 ## Typography
@@ -196,74 +202,15 @@ a theme card. The named exceptions stand in `wireframes/docs/conventions.md`.
 
 ## Adaptive
 
-*Stage 10. Source: `design/kit/docs/responsive.md`, shown on `design/kit/responsive.html`.*
-
-**One layout that breathes, not three versions.** There is no mobile, tablet or desktop edition:
-one layout with one named change, which looks deliberate at 360, 412, 900 and 1440 although nobody
-drew those widths. 360 is the base; every difference on a wide screen is a row of the width audit.
-
-**Three ways, read top down.** Fluid first (`clamp()` with a rem addend, `%`, `minmax()` with
-auto-fit, `flex-wrap`); then the container (a limit and a measure, `--container-page` 85rem and
-`--container-text` 52ch); a breakpoint last, only where the fluid physically cannot do the job.
-The number of grid columns is not a token: `auto-fit` from `--grid-col-min` counts them.
-
-**One point, named by the change: `--bp-shell-wide`, 37.5rem.** Its origin is the audit row "shell"
-(every signed-in screen): the header row of brand, three sections and avatar measures 24.1rem, so at
-360 it does not fit, and 37.5rem is the smallest width of the census above that (the grey
-contract's 600). From it the header carries the three sections and is sticky; below it the bottom
-tabs do. Exactly one carrier at any width, the hidden one out of the accessibility tree too. A
-media query cannot read `var()`, so the two queries carry the literal and the token is the register.
-The audit found no second change of behaviour, so there is no second point: two is a ceiling.
-
-**A component measures its place, not the window.** The thresholds are in the css and in the register of
-`responsive.md`; whoever places a component declares `container-type` (the shell for the page column
-and the frame, the public column, the two patterns). A screen file holds no `@media`, no
-`@container`, no `style=`, ever.
-
-**The shell, form A.** Three sections and an account in a corner (IA, Stage 03a): the sections move
-into the header from 37.5rem; no rail, because there is no second level that must stay visible.
-The page frame centres one 85rem column while the grounds of the header, page and footer run full
-width.
-
-**Type and space follow the reader.** Every size and space is rem; the three heading steps and the lead
-are fluid from their 360 value; a font size never switches at a point.
-
-**No new behaviour at width.** No split view of a list and its detail: a theme and a quote open as pages. Geometry has no theme pair; what exists only wide (the
-header sections, the account rail, the legal rail) reads colour roles and was checked in the dark
-theme.
+One layout that breathes, with one viewport point, 37.5rem, where the shell swaps its navigation. A theme and a quote
+open as pages at every width. The rules, the thresholds and the width audit: `design/kit/docs/responsive.md`, shown on
+`design/kit/responsive.html`.
 
 ## Motion
 
-*Stage 11. Source: `design/kit/docs/motion.md`, shown on `design/kit/motion.html`.*
-
-**Three jobs.** A movement exists when it shows where something came from
-(CONNECTION), that a process is still working (STATUS), or that an action was taken (RESPONSE).
-A moment with none of the three has no animation. Motion lands on states that exist; it never
-invents one.
-
-**Two durations for controls, two for threads** (`--dur-flow` 700ms, `--dur-gather` 1400ms, motion.md section 9). `--dur-fast` 120ms for a response, `--dur-base` 240ms for a change
-inside a component, plus one loop period, `--loop-period` 1.4s, off the ladder. The slow step for the appearance of a large element is not introduced: the
-dialogs open at once, and the other such appearances wait for a state (backlog A11-4, A11-5). Four
-curves, no spring: `--ease-standard`, `--ease-enter`, `--ease-exit` for a change of state, and
-`--ease-loop` (linear) for a loop only. One distance: `--move-md`
-0.75rem; `--move-sm` is not declared: nothing reads it (C7 waits for its state, A11-6).
-
-**Less motion is a token override.** Under `prefers-reduced-motion: reduce` the durations become
-1ms and the distances 0px in `tokens.css`; every rule that reads them obeys by itself. An element
-still arrives: only the movement goes. The safety net on every element was removed at Stage 11
-Step 2 and does not return (the owner's decision, Step 5); what the override does not reach is a list in `motion.md`, section 7, and every row of it
-is closed: a loop is replaced by its still state (the skeleton bar stays, in one even tone), the
-anchor scroll is set to `auto`. Proved at Step 5 by the browser's emulation of the setting on all 92
-pages at 360 and 1280: nothing runs longer than 1ms, and nothing that arrives fails to arrive.
-
-**Frame cost.** Only `transform` and `opacity` travel: they cost the compositor alone and keep
-moving while the script is busy. `width`, `height`, `top`, `left`, `margin` and `padding` are never
-animated (they lay the page out again on every frame; one exception, the answers of the FAQ on 0.0, motion.md
-E6), `transition: all` is never written (it
-animates what nobody ordered), and `will-change` never stands. A response changes a colour, a
-ground or a line for 120 ms on the one element under the pointer: paint, no layout, kept by the
-owner's decision. The skeleton's
-sheen moves by `transform` on a layer of its own; the bar under it is still.
+A movement exists for one of three jobs, connection, status or response, on a state that exists, and it obeys less
+motion. The durations, the curves, the frame cost and the two exceptions of 0.0 (its entrance, the answers of its FAQ):
+`design/kit/docs/motion.md`, shown on `design/kit/motion.html`.
 
 ## Elevation & Depth
 
@@ -359,16 +306,17 @@ said three times, by the lines, the number and the word, so it survives grayscal
 ### The Scope Line (signature component)
 
 One line under the screen head, its numbers in the primary ink, stating the result count and its denominator. It restates
-itself when a filter narrows the list, and it stays in every state, including when the count is zero, because a ranking with
-no denominator cannot be checked. In the error state it states what is still true and links to it.
+itself when a filter narrows the list, and it stays in every state that has something to count, because a ranking with
+no denominator cannot be checked. Before the first source is connected (2.1, 3.4) there is no scope line: a count of zero of
+everything is not a denominator (`ia/docs/pages/synthesis.md`, 2.1). In the error state it states what is still true and links to it.
 
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** spend the filled action once in a view.
-- **Do** put the name and the number beside every bundle.
-- **Do** keep the scope line in every state, and state the denominator even when it is zero.
+- **Do** put the name and the number beside every bundle (one exception: "The Never Alone Rule").
+- **Do** keep the scope line, with its denominator, in every state once a source is connected.
 - **Do** put a representative customer quote on the row.
 - **Do** give every state a named next move and a visible exit.
 - **Do** hold the 44px target floor, and write down any exception with its reason next to it.
@@ -391,220 +339,9 @@ with no meaning: colour, type, geometry and motion. The **semantic** level holds
 each one a `var()` onto a primitive, each one redefined under `[data-theme="dark"]`; the product
 ships light, so `:root` carries the light theme. Geometry has no semantic level by rule, because there
 is nothing for a theme to override in a radius: a component reads radius, space and size straight
-from the primitive. A component reads colour ONLY through a semantic role. Origins are carried as
-the comment beside each token in `tokens.css` has them, shortened to key words, never invented.
-
-### Primitive
-
-**Plum:** the neutral ramp: aubergine, from the dark ground up to the light one.
-
-| Token | Value | Note |
-|---|---|---|
-| `--plum-950` | `#24101E` | the ink on light, the page on dark |
-| `--plum-900` | `#331A2B` | the dark card |
-| `--plum-850` | `#3E2235` | the dark raised surface |
-| `--plum-800` | `#472A3D` | the dark selected row |
-| `--plum-750` | `#4A2740` | the hover of the filled action on light |
-| `--plum-700` | `#5A3B4F` | the dark hairline |
-| `--plum-600` | `#645062` | secondary ink on light |
-| `--plum-500` | `#857286` | a control edge on light |
-| `--plum-450` | `#9C7C8E` | a control edge on dark |
-| `--plum-400` | `#A493A8` | a heavier rule on light |
-| `--plum-300` | `#D3B4C4` | secondary ink on dark |
-| `--plum-200` | `#D5CEDD` | the light hairline |
-| `--plum-100` | `#F3F1F7` | the light page |
-| `--plum-075` | `#FBF7FD` | the light hover |
-| `--plum-050` | `#FFF3F6` | primary ink on dark |
-| `--white` | `#FFFFFF` | the light card |
-
-**Rose:** the decision and the selection.
-
-| Token | Value | Note |
-|---|---|---|
-| `--pink-300` | `#FFC4D6` | the brief: what was chosen. The filled action on dark |
-| `--pink-100` | `#FFE9F0` | the light selected row and the ground of a citation |
-| `--pink-200` | `#F2B8CB` | the edge of a citation on light |
-| `--pink-500` | `#8A5A72` | the edge of a citation on dark |
-| `--pink-700` | `#A3265F` | the accent as ink on light |
-
-**Threads:** six hues, each in three steps: 300 for a dark ground, 500 for a line on light, 700 for a number on light.
-
-| Token | Value | Note |
-|---|---|---|
-| `--coral-300` | `#FF7D5C` | see the group |
-| `--coral-500` | `#F2603C` | see the group |
-| `--coral-700` | `#B83614` | darker than the concept (#C63D1A read 4.4 on the citation ground) |
-| `--honey-300` | `#FFC94D` | see the group |
-| `--honey-500` | `#E5A50A` | see the group |
-| `--honey-700` | `#8D6200` | see the group |
-| `--jade-300` | `#7ADFB4` | see the group |
-| `--jade-500` | `#1FA371` | see the group |
-| `--jade-700` | `#0E7650` | see the group |
-| `--sky-300` | `#8CC8FF` | see the group |
-| `--sky-500` | `#3C86E8` | see the group |
-| `--sky-700` | `#1F63BE` | also the keyboard ring on light |
-| `--magenta-300` | `#FF9CCB` | see the group |
-| `--magenta-500` | `#DC5599` | see the group |
-| `--magenta-700` | `#B52F75` | see the group |
-| `--clay-300` | `#D9C7B8` | see the group |
-| `--clay-500` | `#8F7A6A` | see the group |
-| `--clay-700` | `#75604F` | see the group |
-
-**Signals:** low signal and failure. Low signal shares the honey hue with thread 2 and never relies on it: the word says it.
-
-| Token | Value | Note |
-|---|---|---|
-| `--honey-100` | `#FFF3D6` | the ground of a warning on light |
-| `--honey-200` | `#E5C67A` | its soft edge on light |
-| `--honey-900` | `#4A3420` | the ground of a warning on dark |
-| `--honey-800` | `#7A5A28` | its soft edge on dark |
-| `--red-700` | `#B3261E` | a failure on light |
-| `--red-300` | `#FF9A8A` | a failure on dark |
-| `--red-100` | `#FDE7E2` | its ground on light |
-| `--red-900` | `#4F1F24` | its ground on dark |
-
-**Type.** Two faces, and the scale the product actually renders, measured on the screens. The scale
-is `--type-*` and not `--text-*`, because `--text-` means ink and nothing else.
-
-| Token | Value | Origin |
-|---|---|---|
-| `--font-display` | `"Funnel Display"`, system fallback | headings, the number of a theme |
-| `--font-ui` | `"Funnel Sans"`, system fallback | everything else |
-| `--type-3xl` | `clamp(2.375rem, 1.9rem + 2.1vw, 4.5rem)` | 38 to 72px. The first line of 0.0 and of the shared brief |
-| `--type-2xl` | `clamp(2.125rem, 1.8rem + 1.4vw, 3.375rem)` | 34 to 54px. The H1 of a screen, the headings of 0.0 |
-| `--type-xl` | `clamp(1.75rem, 1.6rem + 0.6vw, 2.25rem)` | 28 to 36px. The title of a state or a dialog, the count of a theme |
-| `--type-lg` | `1.375rem` | 22px. A section, the name of a theme in a list |
-| `--type-md` | `1.125rem` | 18px. Reading size: a quote, a claim |
-| `--type-base` | `1.0625rem` | 17px. Body |
-| `--type-sm` | `1rem` | 16px. Buttons and fields |
-| `--type-xs` | `0.9375rem` | 15px. Secondary line, metadata |
-| `--type-2xs` | `0.90625rem` | 14.5px. Provenance, the badge |
-| `--type-3xs` | `0.875rem` | 14px. The smallest text |
-| `--type-lead` | `clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)` | 18 to 20px. The lead of 0.0 and of the shared brief |
-| `--type-legal` | `1.0625rem` | 17px. Legal prose, 9.x only |
-| `--weight-regular` | 400 | not stated |
-| `--weight-medium` | 500 | not stated |
-| `--weight-strong` | 650 | the one strong weight |
-| `--leading-tight` | 1.2 | not stated |
-| `--leading-body` | 1.6 | not stated |
-| `--leading-loose` | 1.75 | document prose only |
-| `--tracking-display` | -0.022em | not stated |
-| `--tracking-head` | -0.02em | not stated |
-| `--tracking-title` | -0.015em | not stated |
-| `--tracking-body` | -0.011em | not stated |
-
-**Geometry.** No semantic level.
-
-| Token | Value | Origin |
-|---|---|---|
-| `--radius-sm` | 8px | a mark or a control inside text |
-| `--radius-md` | 14px | anything a hand acts on, a row |
-| `--radius-lg` | 22px | a sheet: the frame, the dialog, the brief |
-| `--radius-pill` | 50% | the avatar and the numbered circle |
-| `--ring-width` | 2px | the keyboard ring's stroke, in `--line-focus` (Stage 09 Step 6: a literal until then) |
-| `--ring-offset` | 2px | the gap between a control and its ring |
-| `--ring-offset-wide` | 4px | the title input only, so the ring clears its dashed underline |
-| `--space-1` | 4px | not stated |
-| `--space-2` | 6px | not stated |
-| `--space-3` | 8px | not stated |
-| `--space-4` | 10px | not stated |
-| `--space-5` | 12px | not stated |
-| `--space-6` | 14px | not stated |
-| `--space-7` | 16px | not stated |
-| `--space-8` | 18px | not stated |
-| `--space-9` | 22px | not stated |
-| `--space-10` | 26px | not stated |
-| `--space-12` | 32px | not stated |
-| `--size-target` | 44px | the target floor. The named exceptions are in `wireframes/docs/conventions.md` |
-| `--size-check` | 24px | the checkbox, at the AA floor by a named exception |
-| `--size-bar` | 68px | the app bar and the public bar |
-| `--size-tabs` | `calc(21px + 2.5rem)` | 61px. The bottom tabs; the toast stands above them |
-| `--bp-shell-wide` | 37.5rem | the one viewport point. A query carries it as a literal |
-| `--container-page` | 85rem | the widest the page frame grows |
-| `--container-text` | 52ch | the measure of continuous text |
-| `--gutter-page` | `clamp(1rem, 0.8014rem + 0.8823vw, 1.375rem)` | 16 to 22px. The side of a public page, a notice in the frame |
-| `--grid-col-min` | 15rem | the narrowest source card |
-| `--grid-gap` | `--space-4` | the gap of the same grid |
-| `--layer-shell` | 1 | the sticky header stands over what follows it |
-
-**Motion and shadows.** Motion tokens since Stage 11 Step 2 (section "Motion" above); no theme pair.
-
-| Token | Value | Origin |
-|---|---|---|
-| `--dur-fast` | `120ms` | RESPONSE; the census's one job on 150 and 120, the lower kept (motion.md, section 4) |
-| `--dur-base` | `240ms` | a change inside a component; twice the fast step, under ~300 ms |
-| `--dur-flow` | `700ms` | lines running to where they were sent, a theme opening into its page |
-| `--dur-gather` | `1400ms` | loose lines finding their themes, a drawing uncovered along its length; once, on first sight |
-| `--ease-standard` | `cubic-bezier(0.22,1,0.36,1)` | the former `--ease`, technical decision. Ease out, restrained |
-| `--ease-enter` | `cubic-bezier(0.16,1,0.3,1)` | an arrival; table C row C4, perplexity.ai measured |
-| `--ease-exit` | `cubic-bezier(0.7,0,0.84,0)` | a departure; the mirror of the enter curve |
-| `--ease-loop` | `linear` | a loop only: an even repeat, the tone of loading; the fourth curve, the owner's decision at Stage 11 Step 4 |
-| `--loop-period` | `1.4s` | the period of a loop (the skeleton's sheen), not a step of the duration ladder; not redefined under reduce, where the loop is replaced by its still state. The owner's decision at Stage 11 Step 5 |
-| `--move-sm` | not declared | an arrival that says "this one" (table C row C4, 0.25rem). Taken out at Stage 11 Step 6: no reader |
-| `--move-md` | `0.75rem` | the selection bar rising from its edge (C1) |
-| `--shadow-dark` | `0 2px 4px var(--black-a40)` | the one depth, on a dark ground |
-| `--shadow-light` | `0 2px 4px var(--plum-a14)` | the same depth on a light ground |
-| `--shadow-lift-dark`, `--shadow-lift-light` | three layers, down to `0 60px 90px` | a thing that stands well above the page |
-
-**Threads.** Geometry of a line, no theme pair.
-
-| Token | Value | Note |
-|---|---|---|
-| `--thread-width` | `1.7px` | one line |
-| `--thread-pitch` | `2.6` | px from one line to the next, read by the script |
-| `--thread-pitch-slim` | `1.32` | the same on the edge of a card and in the brief panel |
-| `--thread-max` | `60` | lines in the largest bundle before one line becomes more than one item |
-
-### Semantic roles
-
-A role paints one surface and the prefix says which. The ratio is the lowest on the grounds the role stands on.
-
-| Role | Surface | Light | Dark | Paints | Lowest contrast light / dark |
-|---|---|---|---|---|---|
-| `--bg-page` | fill | `--plum-100` | `--plum-950` | the ground of every screen | none of its own |
-| `--bg-surface` | fill | `--white` | `--plum-900` | card, panel, bar | none of its own |
-| `--bg-raised` | fill | `--white` | `--plum-850` | a surface above another: dialog, toast | none of its own |
-| `--bg-action` | fill | `--plum-950` | `--pink-300` | the one filled action | none of its own |
-| `--bg-decision` | fill | `--pink-300` | `--pink-300` | the brief: what was chosen. The same in both themes, and its ink is --text-on-decision | none of its own |
-| `--bg-selected` | fill | `--pink-100` | `--plum-800` | a row that is chosen or traced | none of its own |
-| `--bg-warning` | fill | `--honey-100` | `--honey-900` | low signal, a recoverable failure | none of its own |
-| `--bg-danger` | fill | `--red-100` | `--red-900` | a failure that blocks | none of its own |
-| `--text-primary` | ink | `--plum-950` | `--plum-050` | every heading, label and name | 16.04 / 13.07 |
-| `--text-secondary` | ink | `--plum-600` | `--plum-300` | metadata, placeholder, a recessed label | 6.54 / 7.47 |
-| `--text-on-action` | ink | `--white` | `--plum-950` | on --bg-action | 17.98 / 12.09 |
-| `--text-on-decision` | ink | `--plum-950` | `--plum-950` | on --bg-decision | 12.09 / 12.09 |
-| `--text-evidence` | ink | `--coral-700` | `--coral-300` | the citation marker | 5.08 / 5.00 |
-| `--text-warning` | ink | `--honey-700` | `--honey-300` | the low-signal word | 4.91 / 7.61 |
-| `--text-danger` | ink | `--red-700` | `--red-300` | the field error | 5.51 / 6.59 |
-| `--text-accent` | ink | `--pink-700` | `--pink-300` | the brand mark and "you are here" | 6.25 / 9.51 |
-| `--text-thread-1` | ink | `--coral-700` | `--coral-300` | a number or a word in the colour of theme 1 | 5.24 / 5.62 |
-| `--text-thread-2` | ink | `--honey-700` | `--honey-300` | a number or a word in the colour of theme 2 | 4.83 / 9.23 |
-| `--text-thread-3` | ink | `--jade-700` | `--jade-300` | a number or a word in the colour of theme 3 | 5.03 / 8.78 |
-| `--text-thread-4` | ink | `--sky-700` | `--sky-300` | a number or a word in the colour of theme 4 | 5.22 / 7.96 |
-| `--text-thread-5` | ink | `--magenta-700` | `--magenta-300` | a number or a word in the colour of theme 5 | 5.16 / 7.32 |
-| `--text-thread-6` | ink | `--clay-700` | `--clay-300` | a number or a word in the colour of theme 6 | 5.29 / 8.63 |
-| `--line-hairline` | line | `--plum-200` | `--plum-700` | DECORATIVE. Dividers and card edges | 1.37 / 1.46 |
-| `--line-control` | line | `--plum-500` | `--plum-450` | IDENTIFYING. An input, a chip, an outlined button | 3.95 / 3.83 |
-| `--line-focus` | line | `--sky-700` | `--honey-300` | IDENTIFYING. The keyboard ring | 5.22 / 9.23 |
-| `--line-strong` | line | `--plum-400` | `--plum-450` | DECORATIVE. Where a block starts | 2.56 / 3.83 |
-| `--line-evidence` | line | `--pink-200` | `--pink-500` | DECORATIVE. The edge of a citation | 1.50 / 2.55 |
-| `--line-warning-strong` | line | `--honey-700` | `--honey-300` | IDENTIFYING. The rule of a warning band | 4.83 / 9.23 |
-| `--line-danger` | line | `--red-700` | `--red-300` | IDENTIFYING. The rule of an error band | 5.83 / 6.90 |
-| `--line-thread-1` | line | `--coral-500` | `--coral-300` | the lines of theme 1. A drawing: the name and the number beside it carry the meaning | 2.88 / 5.62 |
-| `--line-thread-2` | line | `--honey-500` | `--honey-300` | the lines of theme 2. A drawing: the name and the number beside it carry the meaning | 1.93 / 9.23 |
-| `--line-thread-3` | line | `--jade-500` | `--jade-300` | the lines of theme 3. A drawing: the name and the number beside it carry the meaning | 2.87 / 8.78 |
-| `--line-thread-4` | line | `--sky-500` | `--sky-300` | the lines of theme 4. A drawing: the name and the number beside it carry the meaning | 3.25 / 7.96 |
-| `--line-thread-5` | line | `--magenta-500` | `--magenta-300` | the lines of theme 5. A drawing: the name and the number beside it carry the meaning | 3.23 / 7.32 |
-| `--line-thread-6` | line | `--clay-500` | `--clay-300` | the lines of theme 6. A drawing: the name and the number beside it carry the meaning | 3.63 / 8.63 |
-| `--bg-hover` | fill | `--plum-075` | `--plum-850` | a row under the pointer | none of its own |
-| `--bg-action-hover` | fill | `--plum-750` | `--white` | the filled action under the pointer | none of its own |
-| `--line-hover` | line | `--plum-600` | `--plum-300` | an outlined control under the pointer | 6.54 / 7.47 |
-| `--step-current-line` | line | `--plum-950` | `--plum-050` | LINE. The ring of the current phase | 16.04 / 13.07 |
-| `--tier-mark` | fill | `--plum-400` | `--plum-450` | FILL. The bullet of a plan feature | none of its own |
-| `--opacity-untraced` | none | 0.12 | 0.12 | the other threads while one is traced | a drawing |
-| `--opacity-disabled` | none | 0.50 | 0.50 | a control that cannot act is dimmed, never repainted | exempt (WCAG 1.4.3) |
-| `--shadow-sheet` | depth | `--shadow-light` | `--shadow-dark` | the dialog, the toast | no separation rests on it |
-| `--shadow-lift` | depth | `--shadow-lift-light` | `--shadow-lift-dark` | the browser of 0.0, the card of 1.x | no separation rests on it |
+from the primitive. A component reads colour ONLY through a semantic role. The list of tokens is not repeated here: each
+stands in `tokens.css` with its value, its origin and its contrast, and is shown on `design/kit/color.html`,
+`typography.html` and `geometry.html`.
 
 ### Declared literals
 
@@ -636,7 +373,7 @@ section 5.
   attribute naming the data line it was derived from)
 - `design/concept/docs/references.md` (base language and borrowed techniques)
 - `DESIGN-artifacts.md` (Stage 06 draft: identity, palette with roles, typography, icon language, UI
-  tone, verified contrast; the origin column above carries its signatures forward)
+  tone, verified contrast)
 - `design/system/tokens.css` (the two-level token source: every value, role, pair and origin comment)
 - `design/kit/docs/tokens-audit.md` (the audit and the named changes of appearance)
 - `design/system/components/` and `design/system/one-off.css` (the code the sections on layout and components

@@ -27,6 +27,9 @@
 */
 
 .bottomtabs { display: flex; flex-wrap: wrap;   /* at 200% text four labels need two rows */ min-height: var(--size-tabs); position: sticky; bottom: 0; border-top: 1px solid var(--line-hairline); background: var(--bg-surface); }
+/* The page keeps this much free above the tabs when the keyboard moves the focus, so what has it is never under them
+   (WCAG 2.4.11, 2026-12-30). :where, so a page with a held bar or the cookie notice keeps its own larger room. */
+:root:where(:has(.bottomtabs)) { scroll-padding-bottom: 6rem; }
 .btab { display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; text-decoration: none; color: var(--text-secondary); font-size: var(--type-3xs); flex: 1 0 22%; padding: var(--space-3) 0; }
 .btab .ico { width: 20px; height: 20px; color: var(--text-secondary); }
 .btab .ico svg { width: 20px; height: 20px; display: block; }
@@ -35,4 +38,5 @@
 
 @media (min-width: 37.5rem) {   /* --bp-shell-wide */
   .bottomtabs { display: none; }
+  :root:where(:has(.bottomtabs)) { scroll-padding-bottom: 0; }
 }

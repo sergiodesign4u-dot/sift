@@ -1,5 +1,7 @@
 # Token audit - Sift
 
+*Which version: a record of Stages 08 to 10, before the redesign (v2.0). The names and values of today are in `design/system/tokens.css`.*
+
 *Stage 08 Step 1. The facts, in two halves. This half is read out of the code: where every
 variable is used and what role it is carrying in each place. The other half, the census of how
 each control actually renders, is `census.md`.*

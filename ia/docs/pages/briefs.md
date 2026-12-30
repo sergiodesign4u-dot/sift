@@ -43,12 +43,13 @@
       always tell the claim from what supports it.
    e. **Thin-theme warning (6.2)** before publishing: which themes are thin, and label rather than drop.
    f. **Preview** of 6.4 exactly as the stakeholder will see it, then the Generate link action.
+   The brief opens with the themes ticked on 2.0, in the order of their signal (2026-12-30).
 4. **6.3 dialog:** a plain sentence naming the consequence (anyone with the link can read it without
    logging in, and it contains scrubbed customer feedback), the link shown in full, Copy, and
    **Disable link**.
 5. **6.4 public view:** brief title, recommended priority, each theme with its confidence and a few evidence quotes, a light Sift mark, no app nav. The themes run down the
    page as bundles, as thick as their counts, and each turns into its own section (redesign, 2026-12-22). Every quote stands in its theme, beside the claim,
-   with its citation number, source, date and who said it or the kind of record (a support ticket); there is no citations section at the end, and a quote
+   with its citation number, source, date (a calendar date, because the brief is read later than it is made) and who said it or the kind of record (a support ticket); there is no citations section at the end, and a quote
    with no source is not shown (owner, 2026-12-23).
 6. **App footer** (0.2) on the private pages; 6.4 has only a minimal public line.
 
@@ -70,7 +71,8 @@ break the chain the whole product rests on (Design principle 5). What the PM add
 - **6.0 populated and 6.5 empty are one screen** with the groups filled or not (`blocks.md` Type 3,
   row 2), the same rule that joins 3.0 and 3.4. A saved brief is a managed object with a lifecycle,
   so the list splits into Shared and Drafts: that split already exists in the data and it decides
-  what the row's one action is, Open for a shared brief and Continue for a draft. The scope line gives
+  what the row offers: Manage link and Open for a shared brief, Continue for a draft. **Manage link** opens 6.3 again, so a live
+  link can be disabled at any time and not only right after it is made (the owner, 2026-12-30). The scope line gives
   the count and says that each brief keeps the evidence it was built from; how old a brief is stands on its own row,
   so one from a month ago does not read as current (2026-12-23).
 - **6.5 empty** has the picture of 2.1 and 3.4 (rebuilt 2026-12-22): the three strongest themes with their counts, the card
@@ -80,7 +82,7 @@ break the chain the whole product rests on (Design principle 5). What the PM add
   notice fires on the thing worth interrupting for: not that a thin theme is in the brief, but that
   it has been ranked above themes with several times its evidence. It is recoverable (label and
   continue) and the row keeps its `n` and its low-signal badge at whatever position it is dragged to,
-  so a thin theme cannot be quietly promoted. **6.3 generating link** (loading, with nothing to press) then generated: it opens by itself. An
+  so a thin theme cannot be quietly promoted. The badge goes on into 6.4, in the priority list and in the theme. **6.3 generating link** (loading, with nothing to press) then generated: it opens by itself. An
   ignored public brief is not a dead-end (Flow 4 hands off to defend live).
 - **Changed decision: revoking a share link moves from fast-follow to MVP.** The first pass marked it
   `[?] fast-follow`. The block bank (Type 6, row 11) overturns that, and the reason is not a feature

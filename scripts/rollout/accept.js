@@ -14,7 +14,6 @@
 */
 const { chromium, newPage, pool, allPages, ORIGIN, SHOTS } = require('./lib.js');
 const pages = process.argv.length > 2 ? process.argv.slice(2) : allPages();
-function lum(c){const a=c.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];}
 (async () => {
   const b = await chromium.launch();
   const jobs = pages.flatMap(f => [360, 1280].flatMap(w => ['dark', 'light'].map(th => [f, w, th])));

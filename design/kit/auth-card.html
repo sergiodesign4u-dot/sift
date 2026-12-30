@@ -100,9 +100,9 @@
         <h2 class="kit-h2">Properties</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Property</th><th>Type</th><th>Values</th><th>Default</th></tr></thead><tbody>
           <tr><td>Sheet</td><td>class</td><td><code>.auth-card</code>, a sheet on the surface with the large radius</td><td>required</td></tr>
-          <tr><td>Stack</td><td>class</td><td><code>.auth-card + .auth-card</code> puts 16px between sheets on one screen (1.2 stacks three)</td><td>none</td></tr>
+          <tr><td>Stack</td><td>class</td><td><code>.auth-card + .auth-card</code> puts 16px between sheets on one screen; no page stacks them since 1.2 took a page per step</td><td>none</td></tr>
           <tr><td>Column</td><td>class</td><td><code>.auth-wrap</code>, 25rem at most (400px at the default size) and centered</td><td>optional</td></tr>
-          <tr><td>Title</td><td>zone</td><td><code>.auth-title</code> on the page <code>h1</code> inside the card (R6: one <code>h1</code>, and it names the screen; the grey 1.x draws an <code>h1</code> there). A step card stacked under it on 1.2 carries an <code>h2</code> with the same class. The specimens on this page are <code>h2</code> because the page has its own <code>h1</code></td><td>required</td></tr>
+          <tr><td>Title</td><td>zone</td><td><code>.auth-title</code> on the page <code>h1</code> inside the card (R6: one <code>h1</code>, and it names the screen; the grey 1.x draws an <code>h1</code> there). The specimens on this page are <code>h2</code> because the page has its own <code>h1</code></td><td>required</td></tr>
           <tr><td>Step marker</td><td>zone</td><td><code>.auth-step</code>, 14px, medium weight, on the three steps of the reset only</td><td>none</td></tr>
           <tr><td>Value line</td><td>zone</td><td><code>.auth-value</code></td><td>none</td></tr>
           <tr><td>Divider</td><td>zone</td><td><code>.auth-or</code>, a rule on each side of the word</td><td>none</td></tr>
@@ -132,7 +132,7 @@
             <h3>Limits</h3>
             <p>Usage rules that name this component. Each is written once, on <a href="architecture.html#usage">Architecture, the usage rules</a>, with where it was taken from; this is the short copy.</p>
             <ul>
-              <li><b>R1.</b> One filled <code>.btn</code> per card where a page stacks the steps of one flow as cards (1.2 Reset: request, sent, set new). Each card is one moment with its one primary action; the product shows one at a time. Anywhere else the count is per screen.</li>
+              <li><b>R1.</b> At most one filled <code>.btn</code> on a screen, so one per card: each step of 1.2 Reset is a page of its own since 2026-12-23.</li>
             </ul>
           </div>
         </div>

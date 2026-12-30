@@ -19,7 +19,9 @@
   ];
   var ORDER = [4, 2, 1, 0, 3, 5, -1], IDEAS = ['Please add a dark mode', 'The export takes forever', 'Can it post to Slack?', 'My invoice is wrong again', 'It froze during the demo', 'I love it'];
   var START = ['Signed up and had no idea what to do first', 'I was charged twice this month', 'Reports are slow on Mondays', 'The app crashes when I attach a photo', 'Setup is confusing for new users'];
-  var scrub = function (t) { return t.replace(/[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[a-z]{2,}/gi, '[email]').replace(/\+?\d[\d\s().-]{7,}\d/g, '[phone]'); };
+  /* a date, with or without its time, and a bare number of 12 digits or more (an order, a ticket) are not phones and stay */
+  var NUMBERS = /(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?(?![\d./-]*\d)|\b\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?![\d./-]*\d)|(?<![\d+])\d{12,}(?![\d().-]*\d))|\+?\d[\d\s().-]{7,}\d/g;
+  var scrub = function (t) { return t.replace(/[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[a-z]{2,}/gi, '[email]').replace(NUMBERS, function (all, keep) { return keep || '[phone]'; }); };
   function themeOf(t) { var best = 0, k = -1; THEMES.forEach(function (th, i) { var n = (t.toLowerCase().match(th[2]) || []).length; if (n > best) { best = n; k = i; } }); return k; }
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   var nameOf = function (k) { return k < 0 ? 'No theme yet' : THEMES[k][0]; }, plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };

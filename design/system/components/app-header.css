@@ -23,4 +23,5 @@ a.brand { min-height: var(--size-target); }   /* the way home: 2.0 when signed i
 @media (min-width: 37.5rem) {   /* --bp-shell-wide */
   .navtabs { display: flex; }
   .appbar { position: sticky; top: 0; z-index: var(--layer-shell); }
+  :root:where(:has(.appbar)) { scroll-padding-top: calc(var(--size-bar) + var(--space-5)); }   /* the focus never stops under it (2026-12-30) */
 }

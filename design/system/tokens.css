@@ -81,9 +81,7 @@
 
   /* --- low signal and failure. Low signal shares the honey hue with thread 2 and never relies on it: the word says it. --- */
   --honey-100: #FFF3D6;  /* the ground of a warning on light */
-  --honey-200: #E5C67A;  /* its soft edge on light */
   --honey-900: #4A3420;  /* the ground of a warning on dark */
-  --honey-800: #7A5A28;  /* its soft edge on dark */
   --red-700: #B3261E;  /* a failure on light */
   --red-300: #FF9A8A;  /* a failure on dark */
   --red-100: #FDE7E2;  /* its ground on light */

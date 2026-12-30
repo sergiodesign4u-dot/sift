@@ -2465,3 +2465,24 @@ compared with the published Solar set: none is a copy. A new typeface or library
 ### Release v2.4 (2026-12-29)
 
 The scope drawn on 2.0 and its filter dialog, the base of the case, and the repairs of the audit of the whole project: 22 screens on 51 pages, 58 components, tag `v2.4`. Six pictures in `case/shots/` were taken again, because the screens on them had changed. Seen in Chromium only. Not checked: Safari, a real iPhone, a screen reader, whole flows by keyboard, `scripts/handoff/a11y.js` on 45 of the 51 pages.
+
+## The second audit of the project (2026-12-30)
+
+34 findings, `design/concept/audit-project-2.html`. The owner agreed with every recommendation. What was decided:
+
+- **A live link can be disabled at any time:** "Manage link" stands in the row of a shared brief (6.0) and opens 6.3 again. Rejected: a menu in the row, a new thing for one action.
+- **A thin theme keeps its label in the public brief.** 6.2 promised it and 6.4 did not show it.
+- **The brief carries the themes ticked on 2.0,** by `?themes=` in the address. This closes the limit "Add to brief opens the one example brief". Still an example: the title, and a theme removed or moved on 6.1.
+- **2,767 of 2,904 items in no theme stay as they are.** The answer for a careful reader is in `case/docs/case.md`, section 8. Rejected: new numbers, which would touch about every screen.
+- **A summary says only what its quotes show.** "The most cited", "several accounts" and "a rollout is on hold" are gone; so is the Salesforce line with no quote behind it.
+- **A working source is hours old, a broken one days:** Intercom reads "2 hours ago", 3.5 keeps "2 days ago". Today in the prototype is 4 August 2026.
+- **Personal details are scrubbed before anything is stored,** one line everywhere. Rejected: "before synthesis" and "before anything was read", which name later moments.
+- **Plans say their limits:** Free has theme names and counts and no quotes; SSO is required on Enterprise.
+- **The legal pages promise nothing the sign-up does not have:** no choice of region, no plans at sign-up. The region itself is H13-40. The grey 9.x pages are frozen, so `scripts/rollout/lg.js` names the lines that changed.
+- **On a phone a message with its action stands above its drawing** (3.5, the errors of 2.3 and 4.0).
+- **A document read later carries dates, not ages** (6.4).
+- **The bundle without a name is an exception** in 6.0 and 6.3: a small picture of the brief, written in `DESIGN.md`.
+- **R7 asks for the count on the theme panel of 5.0 and 5.1,** not on every provenance line that names a theme. The count already stands on that screen.
+
+Repaired with no question: 13 to 32. To the backlog: 33 and 34 (H13-35 to H13-40). Cut: about 290 lines of `DESIGN.md` that repeated `tokens.css`, `responsive.md` and `motion.md`, 19 lines of `CLAUDE.md`, two unused
+primitives, `.summary` and one function. **Finding 32 was wrong in one part:** `.mk-line-mask` is used, GSAP writes that class while the headings of 0.0 rise. It stays.

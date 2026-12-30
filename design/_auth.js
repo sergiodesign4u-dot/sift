@@ -37,7 +37,8 @@
       /* on to the next page by its address alone: a form sent with GET would put the password into it */
       var go = e.submitter && e.submitter.getAttribute('formaction') || form.getAttribute('action'); if (go) location.href = go;
     });
-    fields.forEach(function (f) { f.addEventListener('input', function () { if (!wrong(f)) clear(f); }); });
+    /* every field is asked again: the second password can become right when the first one is corrected */
+    fields.forEach(function (f) { f.addEventListener('input', function () { fields.forEach(function (g) { if (!wrong(g)) clear(g); }); }); });
   });
 
   /* 1.2, step by step: the address given in step 1 is named in step 2 and waits in the log in form at the end */

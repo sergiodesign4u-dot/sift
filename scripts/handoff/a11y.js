@@ -2,12 +2,14 @@
   scripts/handoff/a11y.js - runs, NOW, every check that handoff/docs/a11y.md marks "confirmed" (Stage 13 Step 4).
   Usage: node scripts/handoff/a11y.js [page.html ...]     (default: the 40 colour pages of design/_nav.js)
   Prints one line per check: what was measured, the count of failures, the first failures.
+  Exits 0 when no check found a failure, 1 when one did, 2 when the script itself broke.
   Nothing is fixed here; a failure is a debt and a row of design/kit/docs/backlog.md.
 
   The four instruments of the pipeline, none new:
   - CONTRAST (Stage 08): the computed ink of every visible text run (colour times the opacity of the
     element and every ancestor) against its ground, WCAG formula, both themes, 360 and 1280;
-    4.5:1, or 3:1 for large text (24px, or 18.66px bold). Non-text: the border of every form
+    4.5:1, or 3:1 for large text (24px, or 18.66px bold). Transitions and animations are switched off
+    first: on a busy computer a colour was read in the middle of the change of theme. Non-text: the border of every form
     control against its ground, 3:1 (WCAG 1.4.11).
   - FOCUS (Stage 08): a Tab walk through every page in both themes; each stop must draw a ring
     (outline or shadow) whose colour reaches 3:1 against the ground around it.
@@ -15,7 +17,8 @@
     exactly one carrier of the top navigation (the header tabs or the bottom tabs) on app pages; then
     the user's text at 200% (root font size) at 1280 and 360.
   - MOTION (Stage 11): every element and its two pseudo elements under prefers-reduced-motion:
-    reduce; a transition or animation longer than 1ms is a debt.
+    reduce; a transition or animation longer than 1ms is a debt. It opens its own page, where nothing
+    is switched off, so it measures the motion the product really has.
   Plus the static checks the product already promised: names of controls, images and icons, one
   h1, one main, the page language, targets of 44px outside a sentence.
   No em dash in this file.
@@ -39,32 +42,34 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
     await p.context().close();
   }
   const R = {}; const add = (k, n, items) => { R[k] = R[k] || { measured: 0, fail: [] }; R[k].measured += n; R[k].fail.push(...items); };
-  const types = {};
+  const types = {}, exempt = new Set();   /* the text of a disabled control: WCAG 1.4.3 asks no contrast of it, so it is listed and fails nothing */
 
   for (const f of pages) {
     for (const th of ['dark', 'light']) for (const w of [360, 1280]) {
       const p = await newPage(b, w);
       await p.emulateMedia({ reducedMotion: 'reduce' });   /* ink is measured at rest, not while a name is still arriving */
       await p.goto(ORIGIN + '/design/' + f, { waitUntil: 'networkidle' });
+      await p.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
       if (th === 'dark') await p.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
       await p.waitForTimeout(100);
       const r = await p.evaluate(`(() => { ${LUM}
-        const app = document.querySelector('.app') || document.body; const low = []; let n = 0;
+        const app = document.querySelector('.app') || document.body; const low = [], off = []; let n = 0;
         const wk = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
         while (wk.nextNode()) { const t = wk.currentNode; if (!t.textContent.trim()) continue; const e = t.parentElement; const st = getComputedStyle(e);
           if (st.display === 'none' || st.visibility === 'hidden' || !e.getClientRects().length) continue; n++;
           const fg = rgba(st.color), bg = bgOf(e), o = (fg[3] === undefined ? 1 : fg[3]) * op(e); const c = cr(mix(fg, bg, o), bg);
           const big = parseFloat(st.fontSize) >= 24 || (parseFloat(st.fontSize) >= 18.66 && +st.fontWeight >= 700);
-          if (c < (big ? 3 : 4.5)) low.push(t.textContent.trim().slice(0, 30) + ' ' + c.toFixed(2)); }
+          if (c < (big ? 3 : 4.5)) (e.closest(':disabled') ? off : low).push(t.textContent.trim().slice(0, 30) + ' ' + c.toFixed(2)); }
         const ctl = [...app.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(e => e.getClientRects().length);
         const lines = []; for (const e of ctl) { const st = getComputedStyle(e);
           const side = ['Top', 'Right', 'Bottom', 'Left'].map(k => ({ w: parseFloat(st['border' + k + 'Width']) || 0, c: st['border' + k + 'Color'] })).sort((a, b) => b.w - a.w)[0];
           if (e.type === 'range') { const q = document.createElement('i'); q.style.color = 'var(--line-control)'; e.parentElement.append(q); side.w = 1; side.c = getComputedStyle(q).color; q.remove(); }   /* the edge of a slider is on its track, a part no script can read: the role it is drawn in is measured */
           if (!side.w) { lines.push(name(e) + ' no border'); continue; }
           const c = cr(rgba(side.c).slice(0, 3), bgOf(e.parentElement)); if (c < 3) lines.push(name(e) + ' ' + c.toFixed(2)); }
-        return { n, low, nc: ctl.length, lines };
+        return { n, low, off, nc: ctl.length, lines };
       })()`);
       add('contrast-ink', r.n, r.low.map(x => `${f} ${th} ${w}: ${x}`));
+      r.off.forEach(x => exempt.add(`${f} ${th} ${w}: ${x}`));
       add('contrast-control-line', r.nc, r.lines.map(x => `${f} ${th} ${w}: ${x}`));
 
       if (w === 1280) {
@@ -202,9 +207,13 @@ const LUM = `const L=x=>{const a=x.map(v=>{v/=255;return v<=0.03928?v/12.92:Math
   }
   await b.close();
   console.log('pages ' + pages.length + '; focus stops by type: ' + JSON.stringify(types));
+  let failed = 0;
   for (const [k, v] of Object.entries(R)) {
-    const uniq = [...new Set(v.fail)];
+    const uniq = [...new Set(v.fail)]; if (uniq.length) failed++;
     console.log(`${k}: measured ${v.measured}, failures ${uniq.length}`);
     uniq.slice(0, 14).forEach(x => console.log('   - ' + x));
   }
+  if (exempt.size) { console.log(`exempt, disabled controls under the contrast threshold: ${exempt.size}`); [...exempt].slice(0, 14).forEach(x => console.log('   - ' + x)); }
+  console.log(failed ? `FAIL: ${failed} of ${Object.keys(R).length} checks found a failure` : `ok: ${Object.keys(R).length} checks, no failure`);
+  process.exitCode = failed ? 1 : 0;
 })();

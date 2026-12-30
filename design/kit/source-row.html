@@ -76,7 +76,7 @@
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">One axis: emphasis, healthy or failed. A failed row carries the alert tag (dashed, so it cannot read as a healthy one), a row-level alert line that says in words what happened, and its own retry. Hover is the row's own rule, <code>--bg-hover</code>. Focus is shown on the button inside, because the row itself is not focusable. There is no pressed row: <code>source-row.css</code> paints none. The tag, the icon slot and the buttons keep their own states on their own pages: <a class="link" href="tag.html">Status tag</a>, <a class="link" href="iconslot.html">Icon slot</a>, <a class="link" href="button.html">Button</a>.</p>
+        <p class="kit-note">One axis: emphasis, healthy or failed. A failed row carries the alert tag (dashed, so it cannot read as a healthy one), and a row-level alert line that says in words what may have caused it. The retry is not in the row: it stands in <a class="link" href="notice.html">the message</a> above the list, the one filled button of the screen (R1). Hover is the row's own rule, <code>--bg-hover</code>. Focus is shown on the button inside, because the row itself is not focusable. There is no pressed row: <code>source-row.css</code> paints none. The tag, the icon slot and the buttons keep their own states on their own pages: <a class="link" href="tag.html">Status tag</a>, <a class="link" href="iconslot.html">Icon slot</a>, <a class="link" href="button.html">Button</a>.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Emphasis</th><th>State</th><th>Row</th></tr></thead>
@@ -84,9 +84,9 @@
               <tr><th rowspan="3">Healthy<code>.src-row</code></th><td class="kit-st">Rest</td><td><div class="src-row"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span> <div class="src-main"> <span class="src-name">CSV import <span class="tag">Imported</span></span> <span class="src-sub">Batch import</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">840</span></div> <div class="src-stat"><span class="src-stat-l">Imported</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"><a class="btn--ghost" href="#">Manage</a></div> </div></td></tr>
               <tr><td class="kit-st">Hover</td><td><div class="src-row" data-kit-st="hover"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span> <div class="src-main"> <span class="src-name">CSV import <span class="tag">Imported</span></span> <span class="src-sub">Batch import</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">840</span></div> <div class="src-stat"><span class="src-stat-l">Imported</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"><a class="btn--ghost" href="#">Manage</a></div> </div></td></tr>
               <tr class="kit-group-end"><td class="kit-st">Focus</td><td><div class="src-row"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg></span> <div class="src-main"> <span class="src-name">CSV import <span class="tag">Imported</span></span> <span class="src-sub">Batch import</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">840</span></div> <div class="src-stat"><span class="src-stat-l">Imported</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"><a class="btn--ghost" data-kit-st="focus" href="#">Manage</a></div> </div></td></tr>
-              <tr><th rowspan="3">Failed<code>.src-row + .tag--alert + .rowalert</code></th><td class="kit-st">Rest</td><td><div class="src-row"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <div class="src-main"> <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span> <span class="src-sub">Live connection</span> <span class="rowalert">Sift could not reach Intercom on the last sync. The source may be unavailable, or the connection may need reauthorizing.</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div> <div class="src-stat"><span class="src-stat-l">Last sync</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"> <a class="btn--ghost" href="#">Manage</a> <a class="btn" href="#">Try again</a> </div> </div></td></tr>
-              <tr><td class="kit-st">Hover</td><td><div class="src-row" data-kit-st="hover"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <div class="src-main"> <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span> <span class="src-sub">Live connection</span> <span class="rowalert">Sift could not reach Intercom on the last sync. The source may be unavailable, or the connection may need reauthorizing.</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div> <div class="src-stat"><span class="src-stat-l">Last sync</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"> <a class="btn--ghost" href="#">Manage</a> <a class="btn" href="#">Try again</a> </div> </div></td></tr>
-              <tr><td class="kit-st">Focus</td><td><div class="src-row"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <div class="src-main"> <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span> <span class="src-sub">Live connection</span> <span class="rowalert">Sift could not reach Intercom on the last sync. The source may be unavailable, or the connection may need reauthorizing.</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div> <div class="src-stat"><span class="src-stat-l">Last sync</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"> <a class="btn--ghost" href="#">Manage</a> <a class="btn" data-kit-st="focus" href="#">Try again</a> </div> </div></td></tr>
+              <tr><th rowspan="3">Failed<code>.src-row + .tag--alert + .rowalert</code></th><td class="kit-st">Rest</td><td><div class="src-row"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <div class="src-main"> <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span> <span class="src-sub">Live connection</span> <span class="rowalert">Intercom may be unavailable, or the connection may need reauthorizing.</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div> <div class="src-stat"><span class="src-stat-l">Last sync</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"> <a class="btn--ghost" href="#">Manage</a> </div> </div></td></tr>
+              <tr><td class="kit-st">Hover</td><td><div class="src-row" data-kit-st="hover"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <div class="src-main"> <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span> <span class="src-sub">Live connection</span> <span class="rowalert">Intercom may be unavailable, or the connection may need reauthorizing.</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div> <div class="src-stat"><span class="src-stat-l">Last sync</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"> <a class="btn--ghost" href="#">Manage</a> </div> </div></td></tr>
+              <tr><td class="kit-st">Focus</td><td><div class="src-row"> <span class="iconslot iconslot--row" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-source"></use></svg></span> <div class="src-main"> <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span> <span class="src-sub">Live connection</span> <span class="rowalert">Intercom may be unavailable, or the connection may need reauthorizing.</span> </div> <div class="src-stats"> <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div> <div class="src-stat"><span class="src-stat-l">Last sync</span><span class="src-stat-v">2 days ago</span></div> <div class="src-stat"><span class="src-stat-l">PII scrub</span><span class="src-stat-v">On</span></div> </div> <div class="src-rowactions"> <a class="btn--ghost" data-kit-st="focus" href="#">Manage</a> </div> </div></td></tr>
             </tbody>
           </table>
         </div>
@@ -108,7 +108,7 @@
           <tr><td>Icon</td><td>slot</td><td><code>.iconslot--row</code>, 34px</td><td>required</td></tr>
           <tr><td>Name and line</td><td>slot</td><td><code>.src-main</code> holding <code>.src-name</code> (the tag sits inside it), <code>.src-sub</code>, and on a failed row <code>.rowalert</code></td><td>required</td></tr>
           <tr><td>Stats</td><td>slot</td><td><code>.src-stats</code> of <code>.src-stat</code>, each a <code>.src-stat-l</code> label over a <code>.src-stat-v</code> value</td><td>3 stats: Items, the date, PII scrub</td></tr>
-          <tr><td>Actions</td><td>slot</td><td><code>.src-rowactions</code>: <code>.btn--ghost</code> Manage; on a failed row <code>.btn</code> Try again beside it</td><td>one outlined action</td></tr>
+          <tr><td>Actions</td><td>slot</td><td><code>.src-rowactions</code>: <code>.btn--ghost</code> Manage, on a failed row too</td><td>one outlined action</td></tr>
           <tr><td>State</td><td>variant</td><td>rest &middot; hover &middot; focus-visible (on the buttons). Connected, syncing and failed are content, not CSS states</td><td>rest</td></tr>
         </tbody></table></div>
       </section>
@@ -119,7 +119,7 @@
           <div>
             <h3>When</h3>
             <p>A connected source on 3.0 and 3.5: what it is, how much it holds, when it last arrived, whether PII is scrubbed, and the one way to manage it.</p>
-            <p>The alert line under a failed row explains the state in words and offers the retry, because a tag alone says something is wrong and nothing about what to do. The voice rule is that every state names the next move.</p>
+            <p>The alert line under a failed row explains the state in words, because a tag alone says something is wrong and nothing about what to do. The next move, "Try again", stands in the message above the list (3.5).</p>
           </div>
           <div>
             <h3>When not</h3>
@@ -137,7 +137,7 @@
   <div class="src-main">
     <span class="src-name">Intercom <span class="tag tag--alert">Sync failed</span></span>
     <span class="src-sub">Live connection</span>
-    <span class="rowalert">Sift could not reach Intercom on the last sync. The source may be unavailable, or the connection may need reauthorizing.</span>
+    <span class="rowalert">Intercom may be unavailable, or the connection may need reauthorizing.</span>
   </div>
   <div class="src-stats">
     <div class="src-stat"><span class="src-stat-l">Items</span><span class="src-stat-v">2,910</span></div>
@@ -146,12 +146,11 @@
   </div>
   <div class="src-rowactions">
     <a class="btn--ghost" href="#">Manage</a>
-    <a class="btn" href="#">Try again</a>
   </div>
 </div></div>
             </div>
-            <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">A failed row says what and offers the retry</div>
-              <div class="kit-dd-d">The tag marks it, the alert line explains it, and the retry sits in the row. The person does not have to leave the list to know the next move.</div></div>
+            <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">A failed row says why, the message above holds the retry</div>
+              <div class="kit-dd-d">The tag marks it and the alert line explains it. "Try again" stands once, in the message over the list, so the screen has one filled button.</div></div>
           </div>
           <div class="kit-dd kit-dd--dont">
             <div class="kit-dd-c" inert>
@@ -172,7 +171,7 @@
   </div>
 </div></div>
             </div>
-            <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A failed tag with no line and no retry</div>
+            <div class="kit-dd-b"><div class="kit-dd-k">Do not</div><div class="kit-dd-t">A failed tag with no line</div>
               <div class="kit-dd-d">A tag alone says something is wrong and nothing about what to do. This is the case the alert line exists for.</div></div>
           </div>
         </div>
@@ -205,7 +204,7 @@
           <tr><td>line</td><td><code>.src-sub</code></td><td>14.5px, secondary ink: what kind of source it is</td></tr>
           <tr><td>alert line, failed only</td><td><code>.rowalert</code></td><td>Explains the failure in words. Left rule in <code>--line-warning-strong</code>, solid amber</td></tr>
           <tr><td>stats</td><td><code>.src-stats</code> &gt; <code>.src-stat</code></td><td>A 14px label over a strong 17px value. Wraps</td></tr>
-          <tr><td>actions</td><td><code>.src-rowactions</code></td><td>The outlined button, and the filled retry on a failed row</td></tr>
+          <tr><td>actions</td><td><code>.src-rowactions</code></td><td>One outlined button, Manage, on a healthy and on a failed row</td></tr>
           <tr><td>the rule</td><td><code>border-bottom</code></td><td>Belongs to the row, so a row can stand alone</td></tr>
         </tbody></table></div>
         <h3 class="kit-h3">Behaviour at width</h3>
@@ -237,7 +236,7 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td>emphasis</td><td>healthy 5 &middot; failed 1</td><td><b>A failure is shown by the alert tag, the alert line and its own retry together.</b> The tag is dashed so a failed source cannot read as a healthy one</td></tr>
+          <tr><td>emphasis</td><td>healthy 5 &middot; failed 1</td><td><b>A failure is shown by the alert tag and the alert line together; the retry stands in the message above the list.</b> The tag is dashed so a failed source cannot read as a healthy one</td></tr>
           <tr><td>content</td><td>with stats 6 &middot; with row actions 1</td><td>Counts from the inventory (Level 2 table)</td></tr>
           <tr><td>state</td><td>connected, syncing, failed</td><td>Syncing is accepted as the same anatomy as failed with a different tag word (inventory, findings table)</td></tr>
         </tbody></table></div>
@@ -290,14 +289,13 @@
   &lt;div class="src-main"&gt;
     &lt;span class="src-name"&gt;Intercom &lt;span class="tag tag--alert"&gt;Sync failed&lt;/span&gt;&lt;/span&gt;
     &lt;span class="src-sub"&gt;Live connection&lt;/span&gt;
-    &lt;span class="rowalert"&gt;Sift could not reach Intercom on the last sync. ...&lt;/span&gt;
+    &lt;span class="rowalert"&gt;Intercom may be unavailable, or the connection may need reauthorizing.&lt;/span&gt;
   &lt;/div&gt;
   &lt;div class="src-stats"&gt;
     &lt;div class="src-stat"&gt;&lt;span class="src-stat-l"&gt;Items&lt;/span&gt;&lt;span class="src-stat-v"&gt;2,910&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="src-rowactions"&gt;
     &lt;a class="btn--ghost" href="sources-manage.html"&gt;Manage&lt;/a&gt;
-    &lt;a class="btn" href="sources.html"&gt;Try again&lt;/a&gt;
   &lt;/div&gt;
 &lt;/li&gt;</pre>
         </div>
@@ -310,6 +308,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-30</td><td>The failed row has no retry of its own: since 2026-12-29 "Try again" stands in the message of 3.5. Samples, markup and rules follow the screen</td><td><code>docs/decisions.md</code>, "The audit of the whole project"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td>The band is worn by 5.0, 5.1 and 7.1 too, and the facts stand inside a card on 7.0</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>
           <tr><td>2026-12-23</td><td>New <code>.src-stats--band</code>: the facts of one source as a row of their own (3.6)</td><td><code>docs/decisions.md</code>, "Lines that close up, messages that take less"</td></tr>

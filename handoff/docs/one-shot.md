@@ -117,14 +117,15 @@ THE FILE AND ITS REGISTRATION (without this the screen exists only on disk)
   neighbours disagree on titles, name the state.
 - Links inside the page point at design/ file names, never into wireframes/.
 
-THE RECORD (after the checks below are clean)
-- node scripts/handoff/map.js rewrites handoff/docs/map.md, and python3 scripts/handoff/page.py
-  rebuilds handoff/handoff.html from it. Without them the map does not know your screen.
+THE RECORD (before the checks below: they come out clean only after it. A fix made after a check: run
+the scripts here again)
 - python3 scripts/kit/sync.py, after every change of a component, a token or the set of screens. It writes
   "Where it stands" and "Tokens it reads" on the component pages, `uses` in design/kit/_nav.js, the places in
   design/kit/docs/inventory.md and design/kit/overview.html, and "Reads" and "Stands on" in the css. Never
   edit those counts by hand. A new component first needs its line in WEARS at the top of the script: the class
   a page must carry to wear it. A line that starts with "!" in its output is a defect to close.
+- node scripts/handoff/map.js rewrites handoff/docs/map.md, and python3 scripts/handoff/page.py
+  rebuilds handoff/handoff.html from it. Without them the map does not know your screen.
 - The totals of handoff/handoff.html (components, pages, screens) are hand-written: correct them.
 - What your page made untrue: the row of handoff/docs/behaviour.md that said it has no page, the list
   of roles in handoff/docs/a11y.md if you placed one, and the backlog row it closes or half closes
@@ -139,7 +140,7 @@ or a font name outside an inline svg, a class the system does not define. The pa
 classes ds-shell, ds-stage and ds-canvas are allowed.
 
 CHECK YOUR OWN WORK (from the repository root)
-- All checks in one command, at the end: bash scripts/check.sh. The single ones, while you work:
+- All checks in one command, at the end, after THE RECORD: bash scripts/check.sh. The single ones, while you work:
 - The contract gate, every page you made: bash scripts/rollout/gate.sh <file>.html ...
   A clean page prints 0 0 0 0 0 [] [].
 - The browser, every page at 360 and 1280, dark and light (overflow, targets, contrast):
@@ -149,8 +150,8 @@ CHECK YOUR OWN WORK (from the repository root)
 - Accessibility of what YOU added, the instruments of handoff/docs/a11y.md (contrast of pairs in
   both themes, a Tab walk, text at 200%, emulated reduced motion, names, targets):
   node scripts/handoff/a11y.js <file>.html ...
-  A failure is fixed, or, if it lies outside your work, written down in your report. A disabled
-  control is exempt from contrast, but accept.js and a11y.js still list it: say so, change nothing.
+  It ends with an error when anything fails. A failure is fixed, or, if it lies outside your work,
+  written down in your report. A disabled control is exempt from contrast: a11y.js lists it as exempt, and accept.js may list it: say so, change nothing.
 - A component or token you added: its page in design/kit/ opens with no error in the console, and
   node scripts/rollout/accept.js and node scripts/handoff/a11y.js run on kit/<name>.html find nothing
   that the same run on kit/notice.html does not find too (the stand's own panel and tables fail

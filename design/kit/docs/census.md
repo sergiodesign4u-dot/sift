@@ -1,5 +1,7 @@
 # Control census - Sift
 
+*Which version: a record of the system before the redesign (v2.0), measured three times, the last on 2026-12-05 to 2026-12-07 over 40 pages. It does not describe the screens of today.*
+
 *Stage 08 Step 1, part B. Not read out of the code: measured in a browser with
 `getComputedStyle` on every control of every colour screen, at two viewports. The file says what
 a class declares; this says what the pixel actually is, and the difference between the two is

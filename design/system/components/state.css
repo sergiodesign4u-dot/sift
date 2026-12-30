@@ -20,4 +20,8 @@
   .state--inline { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--space-12); }
   .state--inline > .thread-art { grid-area: 1 / 2 / 4 / 3; width: calc(100% + var(--space-10)); margin: 0 calc(var(--space-10) * -1) 0 0; align-self: center; }
 }
+/* in one column the message and its action come first and the drawing closes the card (2026-12-30) */
+@container (width < 48rem) {
+  .state--inline > .thread-art { order: 1; margin-bottom: calc(var(--space-10) * -1); }
+}
 .state--inline .state-actions { justify-content: flex-start; }

@@ -61,10 +61,10 @@
 
       <section class="kit-sec" id="variants">
         <h2 class="kit-h2">Variants and states</h2>
-        <p class="kit-note">Not interactive: no hover, focus or pressed state. The scope line is a sentence. Its four states are
+        <p class="kit-note">Not interactive: no hover, focus or pressed state. The scope line is a sentence. Its three states are
           content states, written in words by whoever owns the screen, not interaction states. The line restates itself rather
           than going stale: under a filter it says the filtered denominator; on an empty screen it says what there is to build
-          from; on 3.5 it says the corpus is the same as two days ago and why.</p>
+          from. On 3.5 it states the corpus and no more: the message under it says that a sync failed and what still works.</p>
         <div class="kit-matrix-wrap">
           <table class="kit-matrix" inert>
             <thead><tr><th>Content state</th><th>The line, in words</th></tr></thead>
@@ -85,8 +85,6 @@
                 <td><p class="scope"><b>0</b> briefs. The top three themes hold 89 items to start from.</p></td></tr>
               <tr><th>Filtered<code>.scope</code></th>
                 <td class="kit-cell-none">[?] No colour screen carries a filtered line yet. The rule is stated in the note above; the words are not drawn here because none exist to copy.</td></tr>
-              <tr><th>Stale<code>.scope</code></th>
-                <td><p class="scope"><b>2</b> sources connected, <b>3,750</b> items in. Intercom was last reached <b>2 days ago</b>, so nothing new has been added since then and today's ranking is counted from the same corpus as two days ago.</p></td></tr>
               <tr><th>Emphasis</th>
                 <td class="kit-cell-none">Not an axis for the line. Where the list itself is the screen (2.0) the denominator is drawn instead: a picture that can be checked, not a louder sentence.</td></tr>
             </tbody>
@@ -96,14 +94,14 @@
 
       <section class="kit-sec" id="forms">
         <h2 class="kit-h2">Other forms</h2>
-        <p class="kit-note">Lines on the colour screens that go beyond the four content states. All of them are the one <code class="kit-mono">.scope</code>.</p>
+        <p class="kit-note">Lines on the colour screens that go beyond the three content states. All of them are the one <code class="kit-mono">.scope</code>.</p>
         <div class="kit-forms">
           <div>
             <div class="kit-form-c" inert>
-              <p class="scope"><b>42</b> items from 2 sources: <b>Intercom 30</b>, <b>CSV 12</b>. First seen 5 weeks ago, latest 2 days ago.</p>
+              <p class="scope"><b>42</b> items in the last 30 days, from 2 sources: <b>Intercom 30</b>, <b>CSV 12</b>. First seen 5 weeks ago, latest 2 days ago. Rank 1 of 12 by signal.</p>
             </div>
             <div class="kit-form-t">With the split by source</div>
-            <div class="kit-form-d">4.0 Theme detail. The size, the split by source, and the age.</div>
+            <div class="kit-form-d">4.0 Theme detail. The size in its window, the split by source, the age and the rank.</div>
           </div>
           <div>
             <div class="kit-form-c" inert>
@@ -114,7 +112,7 @@
           </div>
           <div>
             <div class="kit-form-c" inert>
-              <p class="scope">The last complete synthesis is from <b>2 hours ago</b>, over 12 themes and 3,750 feedback items. It is still readable: <a href="../synthesis.html">open the version from 2 hours ago</a>.</p>
+              <p class="scope">The last complete synthesis is from <b>2 hours ago</b>, over 12 themes from 2,904 of 3,750 feedback items. It is still readable: <a href="../synthesis.html">open the version from 2 hours ago</a>.</p>
             </div>
             <div class="kit-form-t">With a link</div>
             <div class="kit-form-d"><code>.scope a</code>, where a number is worth opening. Rare. 2.3 Synthesis error.</div>
@@ -128,7 +126,7 @@
           <tr><td>Line</td><td>block</td><td><code>.scope</code> on a <code>p</code>: secondary ink, capped at the product measure</td><td>none: the class is required</td></tr>
           <tr><td>Number</td><td>inline</td><td><code>.scope b</code>: medium weight and primary ink</td><td>plain secondary ink</td></tr>
           <tr><td>Link</td><td>inline</td><td><code>.scope a</code>: primary ink, rare</td><td>none</td></tr>
-          <tr><td>Content state</td><td>variant, in words</td><td>populated &middot; zero &middot; filtered &middot; stale</td><td>populated</td></tr>
+          <tr><td>Content state</td><td>variant, in words</td><td>populated &middot; zero &middot; filtered</td><td>populated</td></tr>
           <tr><td>Drawn</td><td>form</td><td><code>.scope-draw</code>: <code>.scope-draw-n</code> (two figures), <code>.scope-draw-strip</code> (an svg, <code>viewBox</code> width = all items, one <code>rect</code> a part, <code>.thread-N</code> for a theme, <code>.is-older</code> for what is outside the window), <code>.scope-draw-key</code> (the same counts in words)</td><td>the line</td></tr>
           <tr><td>Emphasis</td><td>not an axis</td><td>one form</td><td>the one form</td></tr>
           <tr><td>State</td><td>none</td><td>not interactive: no hover, focus or pressed</td><td>none</td></tr>
@@ -141,7 +139,7 @@
           <div>
             <h3>When</h3>
             <p>Under the head of every screen that ranks, counts or filters a list. It is the sentence that turns a list into a claim somebody can check, and in this product that is the difference between a synthesis and a summary.</p>
-            <p>Its hardest job is the stale case. On 3.5 a source has failed, and the honest line is not "something went wrong": it is that the ranking is counted from the same corpus as two days ago, which tells the person exactly how much to trust what they are looking at.</p>
+            <p>When a source fails (3.5) the line keeps stating the corpus. What stopped, since when and what still opens is said once, by <a class="link" href="notice.html">the message</a> above the list.</p>
           </div>
           <div>
             <h3>When not</h3>
@@ -156,7 +154,7 @@
         <div class="kit-dodont">
           <div class="kit-dd kit-dd--do">
             <div class="kit-dd-c" inert>
-              <p class="scope"><b>42</b> items from 2 sources: <b>Intercom 30</b>, <b>CSV 12</b>. First seen 5 weeks ago, latest 2 days ago.</p>
+              <p class="scope"><b>42</b> items in the last 30 days, from 2 sources: <b>Intercom 30</b>, <b>CSV 12</b>. First seen 5 weeks ago, latest 2 days ago. Rank 1 of 12 by signal.</p>
             </div>
             <div class="kit-dd-b"><div class="kit-dd-k">Do</div><div class="kit-dd-t">The size, the split by source, and the age</div>
               <div class="kit-dd-d">Three facts that let a person judge the claim without opening anything.</div></div>
@@ -214,10 +212,10 @@
       <section class="kit-sec" id="axes">
         <h2 class="kit-h2">Axes, with the rule that chooses</h2>
         <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Axis</th><th>Values</th><th>The rule that chooses</th></tr></thead><tbody>
-          <tr><td>state</td><td>populated 9 &middot; zero 2 &middot; filtered 1 &middot; stale 1</td><td><b>The line restates itself rather than going stale.</b> Under a filter it says the filtered denominator; on an empty screen it says what there is to build from; on 3.5 it says the corpus is the same as two days ago and why</td></tr>
+          <tr><td>state</td><td>populated 9 &middot; zero 2 &middot; filtered 1</td><td><b>The line restates itself rather than going stale.</b> Under a filter it says the filtered denominator; on an empty screen it says what there is to build from; on 3.5 it states the corpus, and the message above the list says what stopped</td></tr>
           <tr><td>emphasis</td><td><b>not an axis</b></td><td>A denominator does not get louder. If it needed emphasis to be believed, the number would be the problem</td></tr>
         </tbody></table></div>
-        <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> The scope line is a sentence. Its four states are content states, written in words by whoever owns the screen, not interaction states.</p>
+        <p class="kit-note"><b>No states, and that is a decision rather than an omission.</b> The scope line is a sentence. Its three states are content states, written in words by whoever owns the screen, not interaction states.</p>
         <p class="kit-note">Four states are given to a component because it is interactive, not because a template has four cells. Faking one with a class the product does not carry (<code class="kit-mono">.is-hover</code>) would be the same defect as an invented role.</p>
       </section>
 
@@ -269,6 +267,7 @@
       <section class="kit-sec">
         <h2 class="kit-h2">Changes, newest first</h2>
         <div class="tbl-wrap"><table class="kit-tbl kit-hist"><thead><tr><th>Date</th><th>What changed</th><th>Record</th></tr></thead><tbody>
+          <tr><td>2026-12-30</td><td>The stale state left the page: on 3.5 the line states the corpus, and the message carries the consequence. The 4.0 line names its window</td><td><code>docs/decisions.md</code>, "The audit of the whole project"</td></tr>
           <tr><td>2026-12-23</td><td>The drawn form for 2.0; <code>.scope-more</code> left, because the key says what it hid</td><td><code>docs/decisions.md</code>, "The scope is drawn"</td></tr>
           <tr><td>2026-12-23</td><td>The page describes Threads 2: sizes, faces and samples taken from the product; places and token tables are written by <code>scripts/kit/sync.py</code></td><td><code>docs/decisions.md</code>, "The showcase says what the system is"</td></tr>
           <tr><td>2026-12-23</td><td><code>.scope-more</code>: what the line leaves out, one press away (2.0)</td><td><code>docs/decisions.md</code>, "Eight smaller fixes"</td></tr>

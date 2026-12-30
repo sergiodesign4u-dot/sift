@@ -114,7 +114,7 @@ Open a theme (drill to 4.0), or Build brief (to 6.1) after selecting themes.
 
 - **What it shows:** the evidence count `n=X`, plus a `low signal` badge when the evidence is thin. Day-one scope only; source diversity and time range are v2 (D2).
 - **Not color-only:** the count and the badge word carry the meaning, so it survives grayscale and colorblindness.
-- **States:** strong (n above the threshold, no badge), low signal (badge shown), and [?] thin threshold value pending (a v2 tuning question, marked [?] not invented).
+- **States:** strong (10 items or more, no badge) and low signal (below 10 items, badge shown). The threshold is the owner's decision D-6 (`docs/decisions.md`), an MVP assumption; tuning it is v2.
 - **Referenced by:** 4.0 Theme detail, 4.1 low-signal variant, 6.1 Build brief, 6.4 Shared brief.
 
 ### Theme card

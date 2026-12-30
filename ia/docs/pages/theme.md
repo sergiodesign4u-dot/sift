@@ -56,8 +56,8 @@ and 13.
   thin theme is labelled, not thinned further: the confidence indicator shows the low-signal badge, a
   caution line explains the evidence is thin, and the items are still fully drillable (transparency,
   not suppression). Two things are specific to this state. The denominator split (block 5) is the
-  finding, not a detail: all six items arrived through one channel, and the empty second group is
-  rendered with its zero rather than omitted, so the gap is visible instead of assumed. And the list
+  finding, not a detail: all six items arrived through one channel, and one line under the evidence says
+  that no CSV item mentions it, so the gap is stated instead of assumed. And the list
   closes with a stated end instead of a Load more, because an unterminated list reads as truncated
   and "all of it is here" is the point on a thin theme. Its lines are dashed, one for each item, and
   every item is tied to a claim (redesign, 2026-12-22).
@@ -89,8 +89,8 @@ Open an evidence item (drill to 5.0), or Add to brief (to 6.1).
 
 ## Adaptive
 
-- **Mobile (360px):** the theme header stacks (label, confidence, summary); each evidence snippet is a full-width card with the citation number inline; the Add to brief action is a sticky bar.
-- **Desktop:** the header sits above a single dense column of snippets; Add to brief is in the header.
+- **Mobile (360px):** one column in reading order: the name, the scope line, Add to brief, the drawn count, the claims, then the evidence. Each snippet is a full-width card with its citation number inline. Add to brief stays in the header, it is not a sticky bar.
+- **Desktop:** the header holds the name and Add to brief on the left and the drawn count on the right. Below it, two columns: the claims, which stay in view, and the evidence, with lines from each claim to its quotes.
 
 ## SEO and accessibility
 

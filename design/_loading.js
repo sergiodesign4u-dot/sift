@@ -4,7 +4,7 @@
 (function () {
   /* 6.3 generating: opened from the brief, the link is ready after a moment and 6.3 opens by itself. */
   if (document.querySelector('.dialog[aria-busy]')) {
-    if (/\/build-brief[^\/]*\.html/.test(document.referrer)) setTimeout(function () { location.replace('share-link.html'); }, 2600);
+    if (/\/build-brief[^\/]*\.html/.test(document.referrer)) setTimeout(function () { location.replace('share-link.html' + location.search); }, 2600);
     return;
   }
   /* 4.0 loading: opened by "Try again" the items arrive after a moment. */

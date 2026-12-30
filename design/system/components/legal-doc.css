@@ -48,12 +48,14 @@
 .legal-related a { display: inline-flex; align-items: center; min-height: var(--size-target); margin-right: var(--space-8); color: var(--text-primary); text-decoration: none; }
 .legal-related a:hover { text-decoration: underline; }
 
+.legal-body { margin-top: var(--space-8); }
+
 /* threshold 46rem: from it the contents are a sticky rail on the left of the prose (B-27).
    The body steps down by the contents' own top margin (--space-8): in flow the box keeps that
    margin, in the rail it has none, and until Stage 10 Step 6 (D17) the rail's frame stood flush
    under the "Last updated" line. Rail and prose share that one top edge. */
 @container (width >= 46rem) {
-  .legal-body { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-12); align-items: start; margin-top: var(--space-8); }
+  .legal-body { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-12); align-items: start; }
   .legal-body > .legal-prose { grid-column: 2; }
   .legal-body > .legal-toc { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: var(--space-9); }
 }

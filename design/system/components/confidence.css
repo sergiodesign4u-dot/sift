@@ -18,3 +18,4 @@
   color: var(--thread-ink, var(--text-warning)); border: 1.5px dashed currentColor; border-radius: var(--radius-sm);
   padding: 0.0625rem var(--space-3); white-space: nowrap;
 }
+.on-decision .badge-low { color: var(--text-on-decision); }   /* on the pink ground of 6.4 the ink of theme 6 reads 3.99 */

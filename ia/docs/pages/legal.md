@@ -28,9 +28,9 @@ Every legal page (9.0 to 9.2) has:
 
 Section outlines (H2 lists):
 
-- **9.0 Privacy:** What we collect · How we use it · PII scrubbing · Cookies · Data residency (EU) · Your rights (GDPR / CCPA) · Contact.
-- **9.1 Terms:** Acceptance · The service · Acceptable use · Plans and billing · Liability · Changes · Contact.
-- **9.2 Security and GDPR:** Data handling · PII scrubbing by default · Encryption · Data residency (EU) · SOC 2 (planned) · Sub-processors · DPA request · Contact.
+- **9.0 Privacy:** Data we handle · PII scrubbing · Cookies · Your rights (GDPR and CCPA) · Contact.
+- **9.1 Terms:** The agreement · Acceptable use · Liability · Changes · Contact.
+- **9.2 Security and GDPR:** Security posture · SOC 2 (planned) · Data residency (EU option) · Request a DPA · Contact.
 
 ## Components
 

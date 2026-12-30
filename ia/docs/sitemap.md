@@ -247,7 +247,7 @@ the source-type enum. Recorded in `docs/decisions.md` and in `blocks.md` Type 3.
 
 #### 5.1 - Evidence: item redacted (PII) / unavailable
 - Type: state · Group: pages
-- INCLUDES: redacted or unavailable notice, why (PII / source removed), affected-citation note.
+- INCLUDES: redacted or unavailable notice, why (scrubbed beyond display, or the item cannot be resolved), affected-citation note.
 - TRANSITIONS: -> back 4.0.
 - Serves: GDPR honesty and the traceability guard (Flow 2).
 
@@ -349,7 +349,7 @@ the source-type enum. Recorded in `docs/decisions.md` and in `blocks.md` Type 3.
 
 #### 8.4 - Toast / notification
 - Type: component · Group: global
-- INCLUDES: transient success / error / info messages, aria-live; no SEO impact.
+- INCLUDES: a transient success message, aria-live; an error stays on the screen where it happened; no SEO impact.
 - TRANSITIONS: n/a.
 - Serves: system feedback across the app.
 

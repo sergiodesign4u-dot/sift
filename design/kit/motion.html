@@ -236,6 +236,7 @@
     <section class="kit-sec" id="components"><h2 class="kit-h2">Components: motion on the states that exist</h2>
     <p class="kit-lead">Motion lands on a state Stage 08 already declared, in the component's own file, next to the state. Every transition reads <code>--dur-fast</code> and <code class="kit-mono">--ease-standard</code>, names its properties, and stands on the base selector, so the return to rest fades too. Nothing travels: every RESPONSE here is a colour, plus one opacity. The focus ring is never in a transition list. Rounds go up the ladder, atoms first, so a molecule never gets a motion of its own where its atom already moves.</p>
     <h3 class="kit-h3">Round 1, atoms: 17 = 8 move + 9 do not</h3>
+    <p class="kit-note">The counts of the rounds are those of Stage 11. Two components of these tables have left the system since, and their rows say so.</p>
     <div class="tbl-wrap"><table class="kit-tbl"><thead><tr><th>Atom</th><th>States in its css</th><th>Moments</th><th>What moves</th><th>Verdict</th></tr></thead><tbody>
       <tr><td>Button</td><td>hover, active, disabled, done form</td><td>R1, R2, R3</td><td>ground, line, ink; the done form swaps at once</td><td><b>moves</b></td></tr>
       <tr><td>Input</td><td>hover, disabled</td><td>R4 (R5 is the global ring, R23)</td><td>border colour; focus is the ring, at once</td><td><b>moves</b></td></tr>
@@ -243,7 +244,7 @@
       <tr><td>Filter chip</td><td>hover, on, disabled</td><td>R8, R9</td><td>ink, ground, line, and the count's ink, new</td><td><b>moves</b></td></tr>
       <tr><td>Citation marker</td><td>hover, linked form only</td><td>R10</td><td>ground and ink</td><td><b>moves</b></td></tr>
       <tr><td>Inline text link</td><td>hover</td><td>R11</td><td>the ink of the text action; the plain link is underlined at rest since Stage 12 Step 5 and does not change</td><td><b>moves, was 0</b></td></tr>
-      <tr><td>List row link</td><td>hover</td><td>R12</td><td>ground; was 120 ms</td><td><b>moves</b></td></tr>
+      <tr><td>List row link</td><td>hover</td><td>R12</td><td>ground; was 120 ms</td><td>left the system on 2026-12-23</td></tr>
       <tr><td>Skeleton bar</td><td>the loop</td><td>S1, S3</td><td>STATUS; linear since Step 4; on <code>transform</code> since Step 5</td><td><b>moves</b></td></tr>
       <tr><td>Drag handle</td><td>the cursor only</td><td>none</td><td>a cursor does not animate; dragging is A11-11</td><td>does not move</td></tr>
       <tr><td>Avatar</td><td>focus-visible</td><td>none</td><td>the ring is global and at once; hover empty on purpose</td><td>does not move</td></tr>
@@ -264,7 +265,8 @@
       <tr><td>Legal TOC</td><td>hover</td><td>R19</td><td>the link's ink</td><td><b>moves, was 0</b></td></tr>
       <tr><td>Selection bar, Screen head, Notice band, Phase strip</td><td>hidden or present, a tone, a step: no interactive state</td><td>C1, C7, S2</td><td>an arrival or a status</td><td>not in Step 3: Step 4</td></tr>
       <tr><td>Toolbar, Composer row, Account row, Form field, Skeleton card</td><td>none of their own</td><td>none</td><td>the atoms inside move themselves; an open filter (A11-1) and dragging (A11-11) do not exist; the field error arrives with its document</td><td>does not move</td></tr>
-      <tr><td>Provenance list, Raw item, Source card, Action bar, Auth card, Tier card, Step card</td><td>none</td><td>none</td><td>not interactive (7)</td><td>does not move</td></tr>
+      <tr><td>Raw item, Source card, Action bar, Auth card, Tier card, Step card</td><td>none</td><td>none</td><td>not interactive (6)</td><td>does not move</td></tr>
+      <tr><td>Provenance list</td><td>none</td><td>none</td><td>not interactive (1)</td><td>left the system on 2026-12-23</td></tr>
     </tbody></table></div>
     <div class="scene mo-comp">
       <nav class="breadcrumb" aria-label="Breadcrumb, live example"><a href="#components">Synthesis</a> <span class="bc-sep" aria-hidden="true">&rsaquo;</span> <span aria-current="page">Onboarding is confusing</span></nav>
@@ -374,7 +376,7 @@
       <tr><td>6.3</td><td><code>share-link.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
       <tr><td>6.3 generating</td><td><code>share-link-loading.html</code></td><td>colour</td><td><b>STATUS</b> STATUS: the skeleton sheen, <code>--loop-period</code> 1.4s on <code>--ease-loop</code>, by <code>transform</code><br>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>S4 ("Generating" gives way to the link): arrives with its document</td><td>every transition 1ms; the loop is off, the bars stay in one tone</td></tr>
       <tr><td>6.4</td><td><code>shared-brief.html</code></td><td>colour</td><td><b>nothing moves</b>: a public read-only document; its bar and links are static (Public bar, Public document: do not move). The focus ring only</td><td>-</td><td>nothing to reduce</td></tr>
-      <tr><td>7.0</td><td><code>account.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R12 List row link; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>-</td><td>every transition 1ms</td></tr>
+      <tr><td>7.0</td><td><code>account.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem</td><td>-</td><td>every transition 1ms</td></tr>
       <tr><td>7.1</td><td><code>account-plan.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>-</td><td>every transition 1ms</td></tr>
       <tr><td>7.2</td><td><code>account-data.html</code></td><td>colour</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R6, R7 Checkbox; R11 Inline link; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>C9 ("Delete account" confirm): the dialog opens at once; S9 ("Export data" busy): waits A11-9</td><td>every transition 1ms</td></tr>
       <tr><td>7.3</td><td><code>account-profile.html</code></td><td>grey</td><td>RESPONSE on <code>--dur-fast</code> and <code>--ease-standard</code>: R1, R2 Button; R4 Input; R20 App header tabs, from 37.5rem; R21 Account nav</td><td>-</td><td>every transition 1ms</td></tr>
@@ -436,7 +438,7 @@
       <tr><td>1</td><td>Filter chip</td><td>hover, on, disabled</td><td>R8 hover, R9 on</td><td>150</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
       <tr><td>1</td><td>Citation marker</td><td>hover</td><td>R10 hover</td><td>150</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
       <tr><td>1</td><td>Inline text link</td><td>hover</td><td>R11 hover</td><td><b>0</b>, a gap</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
-      <tr><td>1</td><td>List row link</td><td>hover</td><td>R12 hover</td><td>120</td><td>done, Step 3, <code>--dur-fast</code></td></tr>
+      <tr><td>1</td><td>List row link</td><td>hover</td><td>R12 hover</td><td>120</td><td>done, Step 3; the component left the system on 2026-12-23</td></tr>
       <tr><td>1</td><td>Skeleton bar</td><td>the shimmer</td><td>(S1, S3)</td><td>1.4 s loop</td><td>done: <code>--loop-period</code> on <code>--ease-loop</code>, by <code>transform</code> (Steps 4, 5)</td></tr>
       <tr><td>1</td><td>Drag handle</td><td>the cursor only</td><td>dragging</td><td>0</td><td>deferred, A11-11</td></tr>
       <tr><td>1</td><td>Avatar; Field label, Confidence, Status tag, Rank, Icon slot, Scope line, Group heading</td><td>focus only, or not interactive</td><td>none</td><td>0</td><td>do not move (8)</td></tr>

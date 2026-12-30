@@ -17,4 +17,4 @@
 .snippet-quote { font-size: var(--type-md); line-height: 1.45; color: var(--text-primary); max-width: var(--container-text); text-wrap: pretty; }
 .snippet-meta { display: flex; gap: var(--space-1) var(--space-6); flex-wrap: wrap; align-items: center; font-size: var(--type-xs); color: var(--text-secondary); }
 .snippet-meta b { color: var(--text-primary); font-weight: var(--weight-strong); }
-li:has(> .snippet) { scroll-margin-top: calc(var(--size-bar) + var(--space-7)); }
+li:has(> .snippet) { scroll-margin-top: var(--space-5); }

@@ -215,7 +215,7 @@ window.KIT_NAV = {
       purpose: 'A place where something will stand once there is feedback, in words and never in example data.',
       uses: '6 pages', screens: '2.1, 3.4, 3.2, 3.3, 6.5', states: 'none, not interactive' },
     { file: 'brief-row.html', css: 'brief-row.css', title: 'Saved brief row', category: 'content', level: 2, card: true,
-      purpose: 'A managed object with a status and one way in. Not a variant of the composer row.',
+      purpose: 'A managed object with a status and its own actions. Not a variant of the composer row.',
       uses: '1 page', screens: '6.0', states: 'row hover, title hover, focus-visible' },
     { file: 'composer-row.html', css: 'composer-row.css', title: 'Composer brief row', category: 'content', level: 2, card: true,
       purpose: 'A theme in the brief being built. The order is the output, so the handle comes first.',

@@ -5,12 +5,14 @@
   var box = document.querySelector('.mk-frame'); if (!box) return;
   var frame = box.querySelector('iframe'), at = box.querySelector('.mk-frame-url b'), again = box.querySelector('button.mk-frame-act'), full = box.querySelector('a.mk-frame-act');
   var first = frame.getAttribute('src');
+  /* the link opens what is open inside, down to the quote that was pressed */
+  function whole() { var l = frame.contentWindow.location; full.setAttribute('href', l.pathname.split('/').pop() + l.search + l.hash); }
   frame.addEventListener('load', function () {
     var file = '';
     try { file = frame.contentWindow.location.pathname.split('/').pop(); } catch (e) { return; }
     if (!/\.html$/.test(file)) return;
     if (file === 'index.html') { frame.setAttribute('src', first); return; }   /* Log out leads to the landing page: here that is the page around the frame */
-    at.textContent = file.replace(/\.html$/, ''); full.setAttribute('href', file + frame.contentWindow.location.search); again.hidden = file === first;
+    at.textContent = file.replace(/\.html$/, ''); whole(); frame.contentWindow.addEventListener('hashchange', whole); again.hidden = file === first;
   });
   again.addEventListener('click', function () { frame.setAttribute('src', first); frame.focus(); });
 

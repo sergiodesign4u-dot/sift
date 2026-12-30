@@ -171,20 +171,23 @@ line 29: the screen that owns a datum names it in its header comment).
 - **Corpus:** 3,750 feedback items: CSV 840, Intercom 2,910.
 - **By age (2.0):** last 7 days 702, last 30 days 2,904, last 90 days 3,480. The first and the third are example
   numbers added 2026-12-23 with the open filter (A11-1).
-- **Intercom:** connected by OAuth, live connection, synced 2 days ago; PII is scrubbed by default.
+- **Intercom:** connected by OAuth, live connection, synced 2 hours ago; PII is scrubbed by default.
 - **Plan:** Growth, 5 seats, billed annually, renews 1 September 2026. Limits: feedback items
   "3,750, unlimited"; sources "2 of 3"; seats "5 of 5".
 - **Free plan, for reference:** up to 250 feedback items a month, 1 source.
 - **Legal pages:** last updated 19 July 2026. SOC 2 Type II: "planned", with no year (B-32, `[?]`).
 - **Password reset link:** expires in 30 minutes.
-- **The prototype's today** (assumption, no source): August 2026, which is what "synced 2 days ago",
+- **The prototype's today** (assumption, no source): 4 August 2026, which is what "synced 2 hours ago",
   "renews 1 September 2026" and "last updated 19 July 2026" read as together.
 
 A number, a name or a date an agent needs and this list lacks is an order to the parent, not a guess.
 
 ---
 
-## 4. The subagent contract (Контракт субагента)
+## 4. The subagent contract (Контракт субагента), closed
+
+**Closed on 2026-12-30.** It served Stage 12, which built the colour pages from the grey ones, and stays as
+the record of what those agents were told. A new screen or state starts from `handoff/docs/one-shot.md`.
 
 *Kept in the language the agents received it in: the text below is the contract handed verbatim to
 every rollout agent at Stage 12 (from the course pack), so translating it would change the record of

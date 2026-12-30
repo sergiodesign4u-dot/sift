@@ -40,7 +40,7 @@
   .briefrow > .briefrow-main { grid-column: 3; grid-row: 1; }
   .briefrow > .conf { grid-column: 3; grid-row: 2; justify-self: start; }
   .briefrow > .btn--icon { grid-column: 4; grid-row: 1 / span 2; }
-  .briefrow > .conf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+  .briefrow > .conf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: var(--space-1) var(--space-3); }
 }
 /* threshold 17rem: a phone with enlarged text. The name takes the whole width under the handle and the rank, and
    every strip narrows by the same factor, so the lines can still be compared (WCAG 1.4.4, 2026-12-29). */

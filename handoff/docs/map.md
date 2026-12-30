@@ -57,9 +57,9 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 |---|---|---|--:|---|
 | `account-row` | `design/system/components/account-row.css` | 2 | 3 | `--bg-surface` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-5` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--type-md` `--type-xs` `--weight-strong` |
 | `account-shell` | `design/system/components/account-shell.css` | 3 | 4 | `--bg-decision` `--bg-hover` `--bg-surface` `--container-text` `--dur-fast` `--ease-standard` `--font-display` `--line-hairline` `--radius-lg` `--radius-md` `--size-target` `--space-1` `--space-10` `--space-2` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--space-9` `--text-accent` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-head` `--type-3xs` `--type-base` `--type-lg` `--type-xl` `--type-xs` `--weight-strong` |
-| `actionbar` | `design/system/components/actionbar.css` | 2 | 9 | `--bg-page` `--line-hairline` `--space-4` `--space-6` `--space-8` `--text-secondary` `--type-xs` |
+| `actionbar` | `design/system/components/actionbar.css` | 2 | 10 | `--bg-page` `--line-hairline` `--space-4` `--space-6` `--space-8` `--text-secondary` `--type-xs` |
 | `app-footer` | `design/system/components/app-footer.css` | 3 | 35 | `--line-hairline` `--size-target` `--space-3` `--space-8` `--space-9` `--text-secondary` `--type-2xs` |
-| `app-header` | `design/system/components/app-header.css` | 3 | 51 | `--bg-page` `--dur-fast` `--ease-standard` `--font-display` `--layer-shell` `--line-hairline` `--size-bar` `--size-target` `--space-6` `--space-9` `--text-accent` `--text-primary` `--type-base` `--weight-strong` |
+| `app-header` | `design/system/components/app-header.css` | 3 | 51 | `--bg-page` `--dur-fast` `--ease-standard` `--font-display` `--layer-shell` `--line-hairline` `--size-bar` `--size-target` `--space-5` `--space-6` `--space-9` `--text-accent` `--text-primary` `--type-base` `--weight-strong` |
 | `auth-card` | `design/system/components/auth-card.css` | 2 | 18 | `--bg-page` `--bg-surface` `--container-page` `--gutter-page` `--leading-body` `--line-hairline` `--radius-lg` `--radius-md` `--shadow-lift` `--space-1` `--space-12` `--space-3` `--space-4` `--space-6` `--space-7` `--space-8` `--text-primary` `--text-secondary` `--tracking-title` `--type-3xs` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
 | `avatar` | `design/system/components/avatar.css` | 1 | 33 | `--bg-selected` `--bg-surface` `--line-hairline` `--radius-pill` `--text-primary` `--type-3xs` `--type-md` `--weight-strong` |
 | `bottom-tabs` | `design/system/components/bottom-tabs.css` | 3 | 33 | `--bg-surface` `--line-hairline` `--size-tabs` `--space-3` `--text-accent` `--text-secondary` `--type-3xs` `--weight-strong` |
@@ -72,7 +72,7 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `citation` | `design/system/components/citation.css` | 1 | 5 | `--dur-fast` `--ease-standard` `--line-control` `--radius-sm` `--space-2` `--space-3` `--text-evidence` `--text-on-action` `--text-primary` `--type-3xs` `--type-xs` `--weight-strong` |
 | `claim` | `design/system/components/claim.css` | 2 | 3 | `--bg-selected` `--bg-surface` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-4` `--space-6` `--space-8` `--text-primary` `--type-md` `--weight-medium` |
 | `composer-row` | `design/system/components/composer-row.css` | 2 | 2 | `--bg-surface` `--line-hairline` `--radius-md` `--space-1` `--space-2` `--space-3` `--space-5` `--space-6` `--text-primary` `--text-secondary` `--type-2xs` `--type-md` `--weight-strong` |
-| `confidence` | `design/system/components/confidence.css` | 1 | 10 | `--font-ui` `--radius-sm` `--space-1` `--space-3` `--text-primary` `--text-secondary` `--text-warning` `--type-3xs` `--type-xs` `--weight-strong` |
+| `confidence` | `design/system/components/confidence.css` | 1 | 14 | `--font-ui` `--radius-sm` `--space-1` `--space-3` `--text-on-decision` `--text-primary` `--text-secondary` `--text-warning` `--type-3xs` `--type-xs` `--weight-strong` |
 | `consent` | `design/system/components/consent.css` | 3 | 2 | `--bg-raised` `--container-text` `--gutter-page` `--layer-shell` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-3` `--space-4` `--space-7` `--space-9` `--text-primary` `--text-secondary` `--tracking-title` `--type-lg` `--type-xs` `--weight-strong` |
 | `dialog` | `design/system/components/dialog.css` | 3 | 6 | `--bg-decision` `--bg-page` `--bg-raised` `--leading-body` `--line-hairline` `--radius-lg` `--shadow-sheet` `--space-10` `--space-12` `--space-4` `--space-6` `--space-7` `--space-8` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-title` `--type-sm` `--type-xl` `--weight-strong` |
 | `drag` | `design/system/components/drag.css` | 1 | 2 | `--size-check` `--size-target` `--text-secondary` `--type-xs` |
@@ -102,7 +102,7 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `skeleton-card` | `design/system/components/skeleton-card.css` | 2 | 4 | `--bg-page` `--bg-surface` `--line-hairline` `--radius-md` `--radius-sm` `--space-2` `--space-3` `--space-6` `--space-7` `--space-8` |
 | `skeleton` | `design/system/components/skeleton.css` | 1 | 4 | `--bg-page` `--ease-loop` `--line-hairline` `--loop-period` `--radius-sm` |
 | `slot` | `design/system/components/slot.css` | 2 | 6 | `--line-control` `--radius-lg` `--space-2` `--space-8` `--text-secondary` `--tracking-head` `--type-lg` `--type-xs` `--weight-strong` |
-| `snippet` | `design/system/components/snippet.css` | 2 | 2 | `--bg-hover` `--bg-selected` `--bg-surface` `--container-text` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--size-bar` `--space-1` `--space-3` `--space-6` `--space-7` `--space-8` `--text-evidence` `--text-primary` `--text-secondary` `--type-md` `--type-xs` `--weight-strong` |
+| `snippet` | `design/system/components/snippet.css` | 2 | 2 | `--bg-hover` `--bg-selected` `--bg-surface` `--container-text` `--dur-fast` `--ease-standard` `--line-hairline` `--radius-md` `--space-1` `--space-3` `--space-5` `--space-6` `--space-7` `--space-8` `--text-evidence` `--text-primary` `--text-secondary` `--type-md` `--type-xs` `--weight-strong` |
 | `source-card` | `design/system/components/source-card.css` | 2 | 9 | `--bg-surface` `--font-display` `--grid-col-min` `--grid-gap` `--line-hairline` `--radius-lg` `--space-10` `--space-2` `--space-4` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-head` `--type-2xs` `--type-lg` `--type-xs` `--weight-strong` |
 | `source-row` | `design/system/components/source-row.css` | 2 | 7 | `--bg-hover` `--bg-surface` `--bg-warning` `--dur-fast` `--ease-standard` `--font-display` `--line-hairline` `--line-warning-strong` `--radius-lg` `--radius-md` `--radius-sm` `--space-1` `--space-2` `--space-3` `--space-4` `--space-5` `--space-7` `--space-8` `--space-9` `--text-primary` `--text-secondary` `--tracking-head` `--type-2xs` `--type-3xs` `--type-base` `--type-lg` `--weight-strong` |
 | `state` | `design/system/components/state.css` | 3 | 5 | `--bg-surface` `--container-text` `--leading-body` `--line-hairline` `--radius-lg` `--space-10` `--space-12` `--space-3` `--space-4` `--space-5` `--text-primary` `--text-secondary` `--tracking-display` `--type-base` `--type-xl` `--weight-strong` |
@@ -116,7 +116,7 @@ Every file of `design/system/` a page wears, with the tokens it reads directly. 
 | `patterns/filtered-list` | `design/system/patterns/filtered-list.css` | pattern | 6 | `--space-2` |
 | `patterns/grouped-list` | `design/system/patterns/grouped-list.css` | pattern | 6 | `--space-4` `--space-9` |
 | `base` | `design/system/base.css` | frame | 45 | `--bg-page` `--dur-base` `--dur-flow` `--ease-standard` `--font-display` `--font-ui` `--line-focus` `--line-strong` `--radius-sm` `--ring-offset` `--ring-width` `--space-2` `--text-accent` `--text-primary` `--text-secondary` `--tracking-body` `--type-base` |
-| `one-off` | `design/system/one-off.css` | frame | 18 | `--bg-decision` `--bg-page` `--bg-raised` `--bg-surface` `--container-text` `--dur-base` `--ease-standard` `--font-display` `--leading-body` `--line-control` `--line-focus` `--line-hairline` `--line-strong` `--radius-lg` `--radius-md` `--radius-pill` `--radius-sm` `--ring-offset-wide` `--ring-width` `--shadow-lift` `--size-bar` `--size-target` `--space-1` `--space-10` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-accent` `--text-evidence` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-head` `--type-2xl` `--type-2xs` `--type-3xs` `--type-base` `--type-lg` `--type-md` `--type-sm` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
+| `one-off` | `design/system/one-off.css` | frame | 18 | `--bg-decision` `--bg-page` `--bg-raised` `--bg-surface` `--container-text` `--dur-base` `--ease-standard` `--font-display` `--leading-body` `--line-control` `--line-focus` `--line-hairline` `--line-strong` `--radius-lg` `--radius-md` `--radius-pill` `--radius-sm` `--ring-offset-wide` `--ring-width` `--shadow-lift` `--size-bar` `--size-target` `--space-1` `--space-10` `--space-12` `--space-2` `--space-3` `--space-4` `--space-5` `--space-6` `--space-7` `--space-8` `--space-9` `--text-accent` `--text-evidence` `--text-on-decision` `--text-primary` `--text-secondary` `--tracking-display` `--tracking-head` `--type-2xl` `--type-2xs` `--type-3xs` `--type-lg` `--type-md` `--type-sm` `--type-xl` `--type-xs` `--weight-medium` `--weight-strong` |
 | `fonts` | `design/system/fonts.css` | frame, loaded by index.css | 51 | none |
 
 ## 4. Screen, zone, component, key
@@ -145,6 +145,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `step-card` |
+| `mc §0 Home (0.0) · How it works` | `confidence`, `step-card` |
 | `mc §0 Home (0.0) · Example brief` | `button` |
 | `mc §0 Home (0.0) · Example brief` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `one-off` |
@@ -357,7 +358,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §2 Synthesis · Head` | `button` |
 | `mc §2 Synthesis · Source column` | `base`, `thread-map` |
 | `mc §2 Synthesis · Theme card` | `checkbox` |
-| no text | `breadcrumb`, `dialog`, `group-heading`, `notice`, `patterns/filtered-list`, `rank`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `breadcrumb`, `dialog`, `group-heading`, `notice`, `patterns/filtered-list`, `rank`, `screen-shell`, `fonts` |
 
 ### 2.0 Synthesis view, first-run empty (2.1) (`design/synthesis-empty.html`)
 
@@ -396,6 +397,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | Zone (key) | Component |
 |---|---|
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Head` | `screen-head` |
+| `mc §3 Sources (3.0), Sync-error (3.5) · Head` | `screen-head` |
 | `mc §3 Sync-error (3.5) · Scope` | `scope` |
 | `mc §3 Sources (3.0) · Scope` | `scope` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Drawing` | `thread-map` |
@@ -408,6 +410,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Sources (3.0), Sync-error (3.5) · Row` | `button` |
 | `mc §3 Manage (3.6) · Detail values` | `tag` |
 | `mc §3 Sync-error (3.5) · Row` | `source-row` |
+| `mc §3 Manage (3.6) · Head` | `source-row` |
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Group` | `group-heading` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Card` | `source-card` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Card` | `button` |
@@ -435,6 +438,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | Zone (key) | Component |
 |---|---|
 | `mc §3 Sources (3.0), Empty (3.4), Sync-error (3.5) · Head` | `screen-head` |
+| `mc §3 Sources (3.0), Sync-error (3.5) · Head` | `screen-head` |
 | `mc §3 Sync-error (3.5) · Scope` | `scope` |
 | `mc §3 Sources (3.0), Sync-error (3.5) · Drawing` | `thread-map` |
 | `mc §3 Sources (3.0), Sync-error (3.5), Manage (3.6) · Drawing` | `bundle` |
@@ -577,6 +581,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §3 Manage (3.6) · Section` | `base` |
 | `mc §3 Manage (3.6) · Detail labels` | `source-row` |
 | `mc §3 Manage (3.6) · Detail values` | `source-row` |
+| `mc §3 Manage (3.6) · Head` | `source-row` |
 | `mc §3 Manage (3.6) · Section` | `source-card` |
 | `mc §3 Manage (3.6) · Body` | `source-card` |
 | `mc §3 Manage (3.6) · Button` | `button` |
@@ -784,10 +789,9 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Share-link (6.3) · Dialog` | `button` |
 | `mc §6 Share-link (6.3) · Dialog` | `screen-head` |
 | `mc §6 Share-link (6.3) · Action` | `base`, `button` |
-| `mc §6 Shared brief (6.4) · Theme blocks` | `button` |
 | `mc §6 Share-link (6.3) · Action` | `button` |
 | `mc §6 Share-link (6.3) · Field` | `input` |
-| no text | `breadcrumb`, `bundle`, `one-off`, `screen-shell`, `fonts` |
+| no text | `breadcrumb`, `bundle`, `confidence`, `one-off`, `screen-shell`, `fonts` |
 
 ### 6.3 Share-link, generating (`design/share-link-loading.html`)
 
@@ -795,7 +799,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §6 Build (6.1), Thin-warning (6.2), Share-link (6.3), Share-link loading · Phase strip` | `phase-strip` |
 | `mc §6 Share-link loading · Dialog` | `dialog` |
-| no text | `base`, `breadcrumb`, `bundle`, `screen-shell`, `skeleton`, `skeleton-card`, `fonts` |
+| no text | `base`, `breadcrumb`, `bundle`, `confidence`, `screen-shell`, `skeleton`, `skeleton-card`, `fonts` |
 
 ### 6.4 Shared brief (public), read only (`design/shared-brief.html`)
 
@@ -803,11 +807,12 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 |---|---|
 | `mc §6 Shared brief (6.4) · Head` | `public-doc` |
 | `mc §6 Shared brief (6.4) · Head meta` | `public-doc` |
-| `mc §6 Shared brief (6.4) · Section` | `public-doc` |
+| `mc §6 Shared brief (6.4) · Section` | `confidence`, `public-doc` |
 | `mc §6 Shared brief (6.4) · Priority list` | `bundle` |
 | `mc §6 Shared brief (6.4) · Head` | `confidence` |
 | `mc §6 Shared brief (6.4) · Priority list` | `confidence` |
 | `mc §6 Shared brief (6.4) · Rationale` | `public-doc` |
+| `mc §6 Shared brief (6.4) · Section` | `public-doc` |
 | `mc §6 Shared brief (6.4) · Priority list` | `public-doc` |
 | `mc §6 Shared brief (6.4) · Theme blocks` | `bundle`, `public-doc` |
 | `mc §6 Shared brief (6.4) · Theme, its citations` | `bundle` |
@@ -821,13 +826,13 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `screen-head` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `screen-head` |
 | `mc §7 Account · Head` | `screen-head` |
 | `mc §7 Account · Identity` | `account-shell` |
 | `mc §7 Account · Identity` | `button` |
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `source-card` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `source-card` |
 | `mc §7 Account · Card` | `source-card` |
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `source-row` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `source-row` |
 | `mc §7 Plan (7.1) · Section` | `source-row` |
 | `mc §7 Plan (7.1) · Limit labels` | `source-row` |
 | `mc §7 Plan (7.1) · Limit values` | `source-row` |
@@ -839,9 +844,9 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 
 | Zone (key) | Component |
 |---|---|
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `screen-head` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `screen-head` |
 | `mc §7 Plan (7.1) · Head` | `screen-head` |
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
 | `mc §7 Plan (7.1) · Section` | `account-shell` |
 | `mc §7 Plan (7.1) · Body` | `account-shell` |
 | `mc §7 Plan (7.1) · Meter label` | `one-off` |
@@ -849,15 +854,15 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §7 Plan (7.1) · Limit labels` | `source-row` |
 | `mc §7 Plan (7.1) · Limit values` | `source-row` |
 | `mc §7 Plan (7.1) · Body` | `section-note` |
-| no text | `actionbar`, `base`, `breadcrumb`, `bundle`, `screen-shell`, `fonts` |
+| no text | `actionbar`, `base`, `breadcrumb`, `bundle`, `confidence`, `screen-shell`, `fonts` |
 
 ### 7.0 Account, data and privacy (7.2) (`design/account-data.html`)
 
 | Zone (key) | Component |
 |---|---|
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `screen-head` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `screen-head` |
 | `mc §7 Data (7.2) · Head` | `screen-head` |
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
 | `mc §7 Data (7.2) · Row` | `account-row` |
 | `mc §7 Data (7.2) · Action bar` | `button` |
 | `mc §7 Data (7.2) · Section` | `account-shell` |
@@ -871,7 +876,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | Zone (key) | Component |
 |---|---|
 | `mc §7 Profile (7.3) · Head` | `screen-head` |
-| `mc §7 Account (7.0), Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
+| `mc §7 Plan (7.1), Data (7.2), Profile (7.3) · Account nav` | `account-shell` |
 | `mc §7 Profile (7.3) · Fields` | `field-label` |
 | `mc §7 Profile (7.3) · Action` | `button` |
 | `mc §7 Profile (7.3) · Row` | `account-shell` |
@@ -927,6 +932,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `step-card` |
+| `mc §0 Home (0.0) · How it works` | `confidence`, `step-card` |
 | `mc §0 Home (0.0) · Example brief` | `button` |
 | `mc §0 Home (0.0) · Example brief` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `one-off` |
@@ -968,6 +974,7 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §0 Home (0.0) · Problem` | `one-off` |
 | `mc §0 Home (0.0) · How it works` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `step-card` |
+| `mc §0 Home (0.0) · How it works` | `confidence`, `step-card` |
 | `mc §0 Home (0.0) · Example brief` | `button` |
 | `mc §0 Home (0.0) · Example brief` | `marketing-shell` |
 | `mc §0 Home (0.0) · How it works` | `one-off` |
@@ -1004,12 +1011,11 @@ with no text of their own (an icon slot, a frame, a rule) are listed together un
 | `mc §6 Share-link (6.3) · Dialog, done` | `button` |
 | `mc §6 Share-link (6.3) · Dialog` | `screen-head` |
 | `mc §6 Share-link (6.3) · Action` | `base`, `button` |
-| `mc §6 Shared brief (6.4) · Theme blocks` | `button` |
 | `mc §6 Share-link (6.3) · Action` | `button` |
 | `mc §8 Toast (8.4) · Link copied` | `toast` |
 | `mc §8 Toast (8.4) · Close` | `base` |
 | `mc §6 Share-link (6.3) · Field` | `input` |
-| no text | `breadcrumb`, `bundle`, `one-off`, `screen-shell`, `fonts` |
+| no text | `breadcrumb`, `bundle`, `confidence`, `one-off`, `screen-shell`, `fonts` |
 
 ### 9.0 Privacy policy, policy (`design/privacy.html`)
 
@@ -1069,7 +1075,7 @@ tokens a component reads to reach it.
 | `--bg-warning` | semantic, dark pair | direct | 29: account-plan, account, auth-reset-done, auth-reset-expired, auth-sso-error, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis, theme-error, theme-loading, theme-low-signal, theme |
 | `--black-a40` | primitive | through `--shadow-lift` `--shadow-sheet` | 38: 500, account-data, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-manage, synthesis, terms, theme-low-signal, theme, toast-link-copied, toast |
 | `--black-a60` | primitive | through `--shadow-lift` | 33: 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, terms, theme-low-signal, theme, toast-link-copied |
-| `--bp-shell-wide` | primitive | as the literal of an `@media` in `app-header` and `bottom-tabs` and `screen-shell` and `toast` (a media query cannot read `var()`) | all 51 |
+| `--bp-shell-wide` | primitive | as the literal of an `@media` in `actionbar` and `app-header` and `bottom-tabs` and `screen-shell` and `toast` (a media query cannot read `var()`) | all 51 |
 | `--clay-300` | primitive | through `--line-thread-6` `--text-thread-6` | 42: 404, 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--clay-500` | primitive | through `--line-thread-6` | 42: 404, 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--clay-700` | primitive | through `--text-thread-6` | 42: 404, 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
@@ -1176,7 +1182,7 @@ tokens a component reads to reach it.
 | `--space-2` | primitive | direct | all 51 |
 | `--space-3` | primitive | direct | all 51 |
 | `--space-4` | primitive | direct; through `--grid-gap` | all 51 |
-| `--space-5` | primitive | direct | 50: 404, 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
+| `--space-5` | primitive | direct | all 51 |
 | `--space-6` | primitive | direct | all 51 |
 | `--space-7` | primitive | direct | 50: 500, account-data, account-plan, account-profile, account, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-ready, connect-csv-unmapped-error, connect-csv-upload, connect-csv, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, privacy, security, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, terms, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--space-8` | primitive | direct | all 51 |
@@ -1195,7 +1201,7 @@ tokens a component reads to reach it.
 | `--text-thread-4` | semantic, dark pair | direct | 42: 404, 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--text-thread-5` | semantic, dark pair | direct | 42: 404, 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--text-thread-6` | semantic, dark pair | direct | 42: 404, 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
-| `--text-warning` | semantic, dark pair | direct | 13: briefs, build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, shared-brief, sources-sync-error, sources, synthesis, theme-low-signal |
+| `--text-warning` | semantic, dark pair | direct | 17: account-plan, briefs, build-brief-thin-warning, build-brief, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, share-link-loading, share-link, shared-brief, sources-sync-error, sources, synthesis, theme-low-signal, toast-link-copied |
 | `--thread-pitch` | primitive | direct | 19: briefs-empty, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis, theme-error, theme-loading, theme-low-signal, theme |
 | `--thread-width` | primitive | direct | 42: 404, 500, account-plan, auth-error, auth-reset-done, auth-reset-expired, auth-reset-new, auth-reset-sent, auth-reset, auth-signup, auth-sso-error, auth, briefs-empty, briefs, build-brief-thin-warning, build-brief, connect-csv-upload, connect-intercom-error, connect-intercom, cookie-consent-manage, cookie-consent, evidence-redacted, evidence, index, maintenance, share-link-loading, share-link, shared-brief, sources-empty, sources-manage, sources-sync-error, sources, synthesis-empty, synthesis-error, synthesis-loading, synthesis, theme-error, theme-loading, theme-low-signal, theme, toast-link-copied, toast |
 | `--tier-mark` | semantic, dark pair | direct | 3: cookie-consent-manage, cookie-consent, index |
@@ -1224,11 +1230,11 @@ tokens a component reads to reach it.
 
 | Check | Count | Items |
 |---|--:|---|
-| Token in `tokens.css` that no chain reaches | 4 | `--honey-200` `--honey-800` `--thread-max` `--thread-pitch-slim` |
+| Token in `tokens.css` that no chain reaches | 2 | `--thread-max` `--thread-pitch-slim` |
 | File of the system worn on no page | 0 | none; the Stage 12 census (`design/kit/docs/census.md`, list 3) found none either |
 | Screen of `design/_nav.js` missing from the coverage map (`design/overview.html#coverage`) | 0 | none |
 | Token read by no `var()`, only as the literal of an `@media` | 1 | `--bp-shell-wide`: counted as reached, by the rule in `tokens.css` |
-| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 761) |
+| Visible control whose only system class around it is the page frame | 0 | none (controls read at 1280: 763) |
 | Text run found in no row of `microcopy.md` nor in the 0.0 IA node | 0 | |
 | Short or numeric run (a count, a rank) with no row of its own, read as data of its component's zone | 102 | not a zone of its own: `[UGC]` counts in the row of the zone around it |
 | `var()` read in the system and declared nowhere | 1 | `--lines` |

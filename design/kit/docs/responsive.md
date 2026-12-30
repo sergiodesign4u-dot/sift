@@ -183,7 +183,7 @@ line down; every other screen 0.
 
 | Molecule | Verdict | Done |
 |---|---|---|
-| theme card | container query | 820 viewport to `@container (width < 29rem)`, `theme-card.css`. The quote keeps 78ch (below) |
+| theme card | container query | 820 viewport to `@container (width < 29rem)`, `theme-card.css`. The quote kept 78ch (below); 62ch since Threads 2 |
 | source row | container query | 820 viewport to `@container (width < 36rem)`, `source-row.css` |
 | saved brief row | container query | 820 viewport to `@container (width < 28rem)`, `brief-row.css` |
 | screen head | container query | 820 viewport to `@container (width < 26rem)`, `screen-head.css`. The sub keeps 70ch (below) |
@@ -200,7 +200,8 @@ line down; every other screen 0.
 | phase strip | fluid, already | none: it wraps |
 | legal TOC | fluid, already | none: it wraps; the sticky rail of 9.x (B-27) came with the legal document in round 3 |
 | tier card, step card | through their placer | none here: the marketing grid places them (marketing shell, done in round 3) |
-| provenance list, account row, form field, skeleton card | does not adapt | reasons in the inventory's Width column |
+| account row, form field, skeleton card | does not adapt | reasons in the inventory's Width column |
+| provenance list | did not adapt | left the system on 2026-12-23; its facts stand in `.src-stats--band` |
 
 **Two measures kept, withdrawn on verification.** The census asked whether the nine `ch` measures
 are one question. The theme quote (78ch) and the screen head's sub (70ch) were moved onto
@@ -236,7 +237,7 @@ and 760), 750 frames, 0 overflow, one navigation carrier, the header sticky from
 | dialog | container | `460px` to `28.75rem`, `dialog.css` |
 | legal document | container + container query | the prose reads `--container-text`; new `.legal-body`: from a 46rem place the contents are a sticky 13rem rail left of the prose, `legal-doc.css` and `legal-toc.css` (B-27, `ia/docs/pages/legal.md:50`). No colour 9.x screen: in the 45rem column the place is 676px and the rail never shows; 9.x takes it by standing in the wide column, which Stage 12 states on the screen |
 | account shell | container query | the 821px viewport query to `@container (width >= 35rem)` on the page column; the rail `208px` to `13rem`, `account-shell.css`. The census said a fluid wrap; revised on verification: a wrapping rail grows by its share of the free space beside the panel, so it cannot be 13rem there and full width on its own row at once |
-| public document | container + fluid | the column `720px` to `45rem`; padding fluid: sides `--gutter-page` (24 above 820 until then), top 22 to 34px, bottom 34 to 44px between a 360 and a 1040 window, the gutter's span; `.public-main` declares `container-type`; the pill's 820 rule to `@container (width < 21rem)`, `public-doc.css` |
+| public document | container + fluid | the column `720px` to `45rem`; padding fluid: sides `--gutter-page` (24 above 820 until then), top 22 to 34px, bottom 34 to 44px between a 360 and a 1040 window, the gutter's span; `.public-main` declares `container-type`; the pill's 820 rule to `@container (width < 21rem)`, 17rem since 2026-12-29, `public-doc.css` |
 | marketing shell | container + fluid | the wide column `1040px` to `var(--container-page)`; the grid `minmax(220px, 1fr)` to `minmax(min(13.75rem, 100%), 1fr)`, `marketing-shell.css` |
 | screen shell | point + container | Step 3: the frame and both places; round 3: a notice in the frame takes `--gutter-page`, its 820 `@media` is gone. The shell now holds no `@media` of its own |
 | app footer, public bar | does not adapt | one wrapping line each; their 22px gutters are the page's and the brand's, which stay (Step 2, option A) |
@@ -313,6 +314,8 @@ Measured at Stage 12 close, 2026-12-15 (`@container` rules in `design/system/`: 
 **The product needs no new behaviour at width.** Step 5 ran in its short form (2026-11-27): no
 split view, no new state, no new string in `voice/docs/microcopy.md`, no new pattern. What was
 weighed, and why it did not pass (the full rows are in Part B, "New behaviour: the candidates"):
+
+(Written at Stage 10. Since the redesign of December 2026 the IA draws 4.0 on a wide screen as two columns, claims beside evidence; the quotes of `theme.md:88` below are the record of that day.)
 
 | considered | why it did not pass |
 |---|---|

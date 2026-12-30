@@ -274,11 +274,8 @@ have dropped it.
 
 - 6.4 has one state in MVP: the read-only document. A revoked link (Type 6 row 11) lands the reader on
   a plain page saying the link is no longer active, with no content and no leak of what it held.
-- **Where row 5 is actually demonstrated.** The base 6.4 carries three strong themes, to stay
-  consistent with the brief built on 6.1, so the low-signal badge does not appear on it. The claim that
-  the badge survives publication is demonstrated on the thin path: 6.2 warns, the PM labels rather than
-  drops, and the resulting brief carries the badge. Said here so the claim is not taken as proven by a
-  screen that does not show it.
+- **Where row 5 is demonstrated.** The base 6.4 carries three strong themes. Opened from 6.2 it carries the fourth, thin theme
+  with its badge, in the priority list and in its section (2026-12-30).
 
 ---
 

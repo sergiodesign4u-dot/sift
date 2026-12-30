@@ -33,13 +33,6 @@
 
 /* ---------- layout pieces of one screen ---------- */
 
-/* 4.0 and 4.1 Theme detail: the synthesis itself. Set at reading size in primary ink, because this
-   paragraph IS the product's claim, and every clause of it carries a citation that resolves in the
-   list below (A2). kit.css:130
-   Its measure, and the reason's below, is --container-text (52ch) since Stage 10 Step 4, round 3:
-   at 88ch they ran 89 characters a line at 1440 (backlog B-25). */
-.summary { font-size: var(--type-base); line-height: 1.8; color: var(--text-primary); margin-top: var(--space-7); max-width: var(--container-text); }
-
 /* 6.1 and 6.2 Build brief: the title row of an artifact. The name is typed where it will be read,
    and the marker beside it says the artifact has not been shared yet. kit.css:429 */
 .titlerow { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
@@ -319,6 +312,7 @@
 /* 5.0, 5.1: the theme at the end of the trail. */
 .trace-theme { display: grid; gap: var(--space-6); justify-items: start; text-decoration: none; }
 .trace-theme .bundle { width: 100%; }
+.trace-theme .conf { justify-items: start; }   /* a number of one digit starts at the edge the name starts at */
 @container threads (width < 56rem) { .trace-theme { margin-top: var(--space-6); } }
 
 /* threshold 17rem: a phone with enlarged text (WCAG 1.4.4, 2026-12-29). The number goes under the name of the theme. */

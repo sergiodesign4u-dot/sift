@@ -164,7 +164,7 @@ not new inventions. This section settles the twelve divergences found in the Ste
 - A count is a number and its word, **42 items**. Thousands take a comma: **3,750**, **2,904**.
 - **PII** is uppercase, as are **CSV, OAuth, SSO, GDPR, CCPA, SOC 2, DPA**. Product names stay as
   given: **Intercom, Zendesk, Gong, Salesforce**.
-- Time reads "**2 days ago**"; name the event where it helps ("synced 2 days ago", "imported 2 days
+- Time reads "**2 days ago**"; name the event where it helps ("synced 2 hours ago", "imported 2 days
   ago"), but keep the "... ago" form.
 
 ---
@@ -286,7 +286,7 @@ chatter.
 
 - Written to the rule: "Reading 3,750 feedback items from 2 sources. Themes and their counts
   appear when clustering finishes. You can leave this screen, the work carries on." plus a phase
-  strip, "Ingested, 3,750 items / Scrubbing and clustering / Ranking by signal".
+  strip, "Ingested and scrubbed, 3,750 items / Clustering / Ranking by signal".
 - A wait says what is already known and what is not yet. The denominator is known the moment the
   items are in, so withholding it would be silence for its own sake.
 - Breaks it: "Hang tight!", "Almost there!", "Working some magic".

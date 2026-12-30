@@ -24,6 +24,11 @@
 @container (width >= 48rem) {
   .screenhead--split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
 }
+/* a message that asks for an action follows the head (3.5, 4.0 error): in one column the drawing leaves, because its
+   numbers stand in the text and the message has to be on the first screen (2026-12-30) */
+@container (width < 48rem) {
+  .screenhead--split:has(+ .state--inline, + .notice > .btn) > :last-child { display: none; }
+}
 @container (width < 26rem) {
   .head-action { width: 100%; justify-content: center; }
 }

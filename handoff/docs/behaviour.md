@@ -84,7 +84,7 @@ branches, CSV and Intercom, meet at the same loading and the same success.
 |---|---|---|
 | The PM cannot get an admin to authorize Intercom before knowing the product works | CSV is the path that waits on no one, so the primary action stands on the CSV card, Intercom is secondary | node `sources.md` States, 3.4 (D3) |
 | A file carries contact columns | the column can be left out entirely (its Import off), and the review says no contact data is read; mapped, it is "Contact (scrubbed)" | screen `connect-csv.html`; `mc §3 Empty (3.4) · Card` |
-| Personal details inside the feedback text | removed before storage, said on the review and on every screen of the flow | screen `connect-csv.html` (`mc §3 CSV (3.2) · Review`); node `sources.md` Purpose |
+| Personal details inside the feedback text | removed before anything is stored, said on the review and on every screen of the flow | screen `connect-csv.html` (`mc §3 CSV (3.2) · Review`); node `sources.md` Purpose |
 | The person leaves 2.2 before it finishes | allowed; the run carries on | screen `synthesis-loading.html` (`mc §2 Loading (2.2) · Scope`) |
 | A second source is added later | the themes recount | screen `sources-empty.html` (`mc §3 Empty (3.4) · Head`); node `sources.md` |
 | One failed run | not terminal: the previous synthesis stays readable and the run can be repeated from the same corpus | screen `synthesis-error.html` |
@@ -155,7 +155,7 @@ re-reading the raw data.
 | 4.0 | under a recency window | 4.0 counts its items in the window it was opened from and names the window in its scope line; "first seen" stays a fact about the theme (`mc §4 Theme · Scope`) | the owner, 2026-12-15 (D-8) |
 | 5.0 | copy | "Copy quote" copies the quote with its citation; the button reads "Quote copied", then returns, and the status region says it (`mc §5 Evidence · Action, done`, `· Status`). **Not drawn:** the prototype has no script | screen `evidence.html` (the status region exists); `mc §5` |
 | 5.1 | the raw item cannot be shown | scrubbed beyond display (GDPR): Sift says so rather than show a broken quote; the citation is flagged as unresolved and the theme stands on its other evidence; "Back to theme" | screen `evidence-redacted.html` |
-| 3.5 | a source unavailable | the citations to items already stored still open; what pauses is new feedback; the failed source carries its own status and "Try again" | screen `sources-sync-error.html` (`mc §3 Sync-error (3.5) · Notice`); flow (Avail, SrcErr) |
+| 3.5 | a source unavailable | the citations to items already stored still open; what pauses is new feedback; the failed source carries its own status and the likely cause, and the message above the list holds the one "Try again" (button, primary) | screen `sources-sync-error.html` (`mc §3 Sync-error (3.5) · Notice`); flow (Avail, SrcErr) |
 
 ## Flow 3: Defend live under challenge
 
@@ -178,7 +178,7 @@ flow: no loading state (flow, States).
 | # | Screen, action, screen | Source |
 |---|---|---|
 | 4.1 | Into 6.1 from 2.0 ("Build brief" in the brief panel), from 4.0 ("Add to brief"), or from 6.0 ("Build brief"; on 6.5 empty, "Build your first brief") | screen `synthesis.html`, `theme.html`, `briefs.html`, `briefs-empty.html` |
-| 4.2 | 6.1 Build (`build-brief.html`): the title with a draft marker; the ordered themes, the order IS the recommended priority (`mc §6 Build (6.1), Thin-warning (6.2) · Toolbar`); "Add themes", remove one (button, icon); "Why this order" in the PM's words, kept apart from the evidence (component `field`, textarea) | screen `build-brief.html`; node `briefs.md` 6.1 |
+| 4.2 | 6.1 Build (`build-brief.html`): the title with a draft marker; the themes ticked on 2.0, by signal; the order IS the recommended priority (`mc §6 Build (6.1), Thin-warning (6.2) · Toolbar`); "Add themes", remove one (button, icon); "Why this order" in the PM's words, kept apart from the evidence (component `field`, textarea) | screen `build-brief.html`; node `briefs.md` 6.1 |
 | 4.3 | The action bar (component `selbar`, variant `static`): the count of themes and items behind them, "Save draft" (to 6.0), "Preview" (6.4 as the stakeholder will see it), "Generate share link" (button, primary) | screen `build-brief.html` (`mc §6 Build (6.1), Thin-warning (6.2) · Action bar`); node `briefs.md` 6.1 f |
 | 4.4 | Generating: 6.3 loading (`share-link-loading.html`), announced (`mc §6 Share-link loading · Dialog`), with nothing to press; when the link is ready 6.3 opens by itself. In the prototype that runs after 6.1 and 6.2 (`design/_loading.js`) | screen `share-link-loading.html`; flow (Gen) |
 | 4.5 | 6.3 The link is live (`share-link.html`, component `dialog`): the link in a read-only field, "Copy", who made it and whether it was opened; "Disable link", "Done" (to 6.0), "See what they see" (button, primary, to 6.4) | screen `share-link.html` |
@@ -188,7 +188,7 @@ flow: no loading state (flow, States).
 
 | Step | State | Behaviour | Source |
 |---|---|---|---|
-| 6.0 | populated | two groups, Shared and Drafts; the row's one action is "Open" for a shared brief, "Continue" for a draft; an old link stays readable after the themes move on (`mc §6 Briefs (6.0) · Scope`) | screen `briefs.html`; node `briefs.md` |
+| 6.0 | populated | two groups, Shared and Drafts; a shared brief offers "Manage link" (6.3 again, so a live link can be disabled at any time) and "Open", a draft "Continue"; an old link stays readable after the themes move on (`mc §6 Briefs (6.0) · Scope`) | screen `briefs.html`; node `briefs.md` |
 | 6.5 | empty | the count of themes to build from; the three strongest themes, the card "Your first brief" with the one action "Build your first brief", and an outlined place for what the stakeholders open | screen `briefs-empty.html` |
 | 6.2 | a thin theme in the brief | a notice names the theme, its position and its weakness; nothing is removed and the order stays the PM's; the theme keeps "low signal" in the shared brief; the action bar counts the thin themes | screen `build-brief-thin-warning.html` (`mc §6 Thin-warning (6.2) · Notice`); node `briefs.md` 6.2; flow (ThinWarn) |
 | 6.3 | copy the link | "Copy", then "Link copied" in the button and the status region (`mc §6 Share-link (6.3) · Dialog, done`). **Not drawn:** no script | `mc §6` (the row names it) |
@@ -244,7 +244,7 @@ stops the form; the prototype lets it through so the pages can be clicked.
 The reader's own feedback on 0.0 (`design/_try.js`): "Add", Enter, a pasted text of several lines or a press on an example makes a
 note, and a thread runs from it to the theme whose words it holds. Nothing is sent or kept. The board holds 9 notes and the oldest
 leaves; the cross removes one, and the focus goes to the next. An empty field gets its error line, an item no theme fits goes to
-"No theme yet", and an email address or a phone number is replaced by "[email]" or "[phone]".
+"No theme yet", and an email address or a phone number is replaced by "[email]" or "[phone]"; a date and a bare number of 12 digits or more stay.
 The entrance of 0.0 (`design/_motion.js`, GSAP 3.15.1 from `design/vendor/gsap/`): headings rise by line, blocks follow once as they come
 into view, the pink band opens to the edges. Under less motion, or without the files, everything stands in its place.
 1.2 goes step by step (node `auth.md`): step 1 asks for the email and takes no empty field; step 2 names that address, sends the link
@@ -257,8 +257,10 @@ A theme pressed in 2.0 opens into the head of 4.0, and back (`motion.md` section
 the page as before.
 A theme, a quote or a source opens as itself: the address says which one was pressed (`theme.html?theme=2`, `evidence.html?theme=2&item=3`,
 `sources-manage.html?source=csv`) and `design/_sample.js` puts its data into the page that is drawn once. **For the build:** the server does
-this, and that file is only a sample of the shape of the data. Limit of the prototype: "Add to brief" opens the one example brief, which does
-not hold every theme.
+this, and that file is only a sample of the shape of the data. The brief carries its themes the
+same way, `?themes=2,6`, from the ticks of 2.0 through 6.1 and 6.3 to 6.4. Limits of the prototype: the title of a new brief is the example's, its
+reason starts empty, a theme removed or moved on 6.1 is not carried on, and "Build brief" with nothing ticked opens the example with three themes.
+A first import of 840 items (3.2) leads to a 2.2 that reads the whole example, 3,750 items from 2 sources; in the product it reads what was imported.
 4.0 failed (`theme-error.html`): "Try again" goes through the loading state and opens the theme (`design/_loading.js`).
 "Log out" pressed inside the browser drawn on 0.0 returns that browser to its first screen (`design/_frame.js`).
 7.3: "Save changes" keeps nothing in the prototype, so a new name is gone on the next page; the build stores it.

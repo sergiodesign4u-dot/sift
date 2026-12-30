@@ -25,5 +25,6 @@
     go.textContent = button(tiers[k]).textContent;
   }
   items.addEventListener('input', show); seats.addEventListener('input', show);
+  window.addEventListener('pageshow', show);   /* Back puts the sliders where they were left, after this file has run */
   box.hidden = false; show();
 })();
